@@ -22,7 +22,7 @@ class LocalLinks(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, href in attrs:
-            if name in ("href", "src") and href:
+            if name in ("href", "src", "srcset") and href:
                 url = urlsplit(href)
                 if not url.scheme and not url.netloc and url.path:
                     self.links.append(unquote(url.path))
@@ -68,8 +68,10 @@ def verify(require_all):
         assert ('class="concept-pending"' in content) == (number not in actual), page
     for page in gallery.rglob("*.html"):
         check_links(page)
-    for page in (PUBLISH / "index.html", PUBLISH / "en/index.html", PUBLISH / "help/index.html"):
-        assert f'href="{BASE}/concepts/"' in page.read_text(), page
+    for page in (PUBLISH / "index.html", PUBLISH / "en/index.html", PUBLISH / "help/index.html", gallery / "index.html"):
+        nav = page.read_text().split('<nav class="site-nav"', 1)[1].split('</nav>', 1)[0]
+        help_root = f'{BASE}/en/help/' if page.relative_to(PUBLISH).parts[0] == 'en' else f'{BASE}/help/'
+        assert nav.index(f'href="{help_root}"') < nav.index(f'href="{BASE}/concepts/"'), page
     print(f"Verified 500 question pages and {len(actual)} illustrated answers")
 
 

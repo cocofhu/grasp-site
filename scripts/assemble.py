@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import shutil
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 
@@ -46,15 +47,26 @@ def comic_text():
         yield slug, title, summaries[i], parts, links
 
 
+@lru_cache(maxsize=1)
+def chrome(base):
+    homepage = (PUBLISH / "index.html").read_text()
+    header = re.search(r'<header class="site-header">[\s\S]*?</header>', homepage)[0]
+    header = header.replace('href="#deploy"', f'href="{base}/#deploy"')
+    header = header.replace(f'href="{base}/concepts/"', f'href="{base}/concepts/" aria-current="page"')
+    search = re.search(r'<dialog class="search-dialog"[\s\S]*?</dialog>', homepage)[0]
+    return header, search
+
+
 def html_page(base, site_url, route, title, description, content, script=False):
     library = f"{base}/concepts/"
     javascript = f'\n  <script src="{base}/js/concept-library.js" defer></script>' if script else ""
+    header, search = chrome(base)
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfaf7">
+  <meta name="theme-color" content="#ffffff">
   <title>{escape(title)} · Grasp</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{site_url}{route}">
@@ -62,20 +74,18 @@ def html_page(base, site_url, route, title, description, content, script=False):
   <link rel="stylesheet" href="{base}/css/tokens.css">
   <link rel="stylesheet" href="{base}/css/site.css">
   <link rel="stylesheet" href="{base}/css/concept-library.css">{javascript}
+  <noscript><style>[data-search-open] {{ display: none; }}</style></noscript>
+  <script src="{base}/js/locale.js" defer></script>
+  <script src="{base}/js/docs.js" defer></script>
 </head>
-<body class="concept-page">
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header"><div class="site-header__inner">
-    <a class="brand" href="{base}/"><img src="{base}/assets/logo-mark.svg" alt="" width="34" height="34">Grasp</a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="{library}" aria-current="page">概念图解</a>
-      <a href="{base}/help/">帮助中心</a>
-    </nav>
-  </div></header>
+  {header}
   {content}
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接"><a href="{base}/">Grasp 主页</a><a href="{base}/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="{library}credits/">角色与图源</a></nav>
   </div></footer>
+  {search}
 </body>
 </html>
 '''
@@ -89,8 +99,13 @@ def catalog(base, site_url, ready):
     episodes = []
     for slug, title, summary, _, _ in comic_text():
         episodes.append(f'''<article class="comic-preview">
-          <a href="{slug}/"><img src="{base}/assets/concepts/{slug}-preview.webp" alt="" width="1110" height="370" loading="lazy" decoding="async"><h3>{title}</h3></a>
-          <p>{summary}</p>
+          <a href="{slug}/" aria-labelledby="{slug}-title">
+            <div class="comic-preview__copy"><h3 id="{slug}-title">{title}</h3><p class="comic-preview__summary">{summary}</p><span class="comic-preview__read">读三格漫画</span></div>
+            <picture class="comic-preview__art">
+              <source media="(min-width: 37rem) and (max-width: 60rem)" srcset="{base}/assets/concepts/{slug}-panels.webp">
+              <img src="{base}/assets/concepts/{slug}-preview.webp" alt="" width="544" height="448" decoding="async">
+            </picture>
+          </a>
         </article>''')
     options = ''.join(f'<option value="{i}">{i} · {escape(stage)}</option>' for i, stage in enumerate(STAGES, start=1))
     cards = []
@@ -101,19 +116,18 @@ def catalog(base, site_url, ready):
           <a href="questions/{number}/">{image}<span><small>{number} · {escape(question['topic'])}</small><strong>{inline(question['question'])}</strong></span></a>
         </li>''')
     content = f'''<main id="main">
-      <div class="concept-hero"><div class="concept-shell concept-hero__grid">
-        <div><p class="concept-kicker">Grasp 学习指南</p><h1>概念图解</h1>
-          <p class="concept-lead">从第一次提需求，到看懂沙箱、工作流和部署。用 500 个问题和 Q 版漫画，一步步学会使用 Grasp。</p>
-          <div class="concept-actions"><a class="concept-button" href="questions/001/">从第 001 题开始</a><a class="concept-link" href="#library">浏览全部问题</a></div>
+      <div class="concept-opening"><div class="concept-shell">
+        <div class="concept-masthead">
+          <div><h1>用漫画读懂 Grasp</h1><p class="concept-lead">从订单导出入门，理解沙箱、工作流和部署。</p></div>
+          <a class="concept-quicklink" href="#library">查阅 500 道题</a>
         </div>
-        <img class="concept-hero__art" src="{base}/assets/concepts/hero.webp" alt="GPT 白龙娘提出需求，Claude 大小姐在工作区修改并测试，最后交付可验收的页面。" width="900" height="600" fetchpriority="high">
+        <section aria-labelledby="opening-title">
+          <div class="concept-section__heading"><h2 id="opening-title">先看懂沙箱</h2></div>
+          <div class="comic-grid">{''.join(episodes)}</div>
+        </section>
       </div></div>
-      <section class="concept-shell concept-section" aria-labelledby="opening-title">
-        <div class="concept-section__heading"><h2 id="opening-title">先看懂沙箱</h2></div>
-        <div class="comic-grid">{''.join(episodes)}</div>
-      </section>
       <section class="concept-shell concept-section concept-library" id="library" aria-labelledby="library-title">
-        <div class="concept-section__heading"><h2 id="library-title">500 问题库</h2><p>{len(ready)} / 500 题已配图</p></div>
+        <div class="concept-section__heading"><h2 id="library-title">题库</h2><p>{len(ready)} / 500 题已配图</p></div>
         <div class="library-controls" hidden>
           <label>查问题<input id="query" type="search" placeholder="输入 沙箱、CSV、001 …" autocomplete="off"></label>
           <label>学习阶段<select id="stage"><option value="">全部阶段</option>{options}</select></label>
@@ -182,7 +196,8 @@ def install_upstream(source, revision, base):
         label = "Concept Comics" if english else "概念图解"
         lang = ' hreflang="zh-CN"' if english else ""
         item = f'<a href="{base}/concepts/"{lang}>{label}</a>'
-        doc, count = re.subn(r'(<nav class="site-nav"[^>]*>[\s\S]*?)(\s+<a href="' + re.escape(base) + r'/(?:en/)?help/"(?: aria-current="true")?>)', r'\g<1>\n        ' + item + r'\g<2>', doc, count=1)
+        anchor = r'(<nav class="site-nav"[^>]*>[\s\S]*?<a href="' + re.escape(base) + r'/(?:en/)?help/"(?: aria-current="true")?>[^<]+</a>)'
+        doc, count = re.subn(anchor, r'\g<1>\n        ' + item, doc, count=1)
         assert count == 1, file
         put(file, doc)
     put(PUBLISH / "LICENSE-grasp.txt", (ROOT / "data/upstream-LICENSE").read_text())
@@ -208,7 +223,7 @@ def main():
     gallery = PUBLISH / "assets/concepts"
     art = gallery / "questions"
     generated = args.assets / ".build/site-assets"
-    for name in ("hero.webp", "q-why-sandbox-preview.webp", "q-e2b-sandbox-preview.webp", "concept-chinese.woff2"):
+    for name in ("q-why-sandbox-preview.webp", "q-e2b-sandbox-preview.webp", "q-why-sandbox-panels.webp", "q-e2b-sandbox-panels.webp", "concept-chinese.woff2"):
         copy_asset(generated / name, gallery / name)
     for slug, *_ in comic_text():
         copy_asset(sources / f"{slug}.png", gallery / f"{slug}.png")

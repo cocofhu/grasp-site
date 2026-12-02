@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfaf7">
+  <meta name="theme-color" content="#ffffff">
   <title>概念图解 · Grasp</title>
   <meta name="description" content="用 500 个问题和 Q 版漫画学习 Grasp，从第一次提需求走到部署和运维。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/">
@@ -12,36 +12,64 @@
   <link rel="stylesheet" href="/grasp-site/css/site.css">
   <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
   <script src="/grasp-site/js/concept-library.js" defer></script>
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
 </head>
-<body class="concept-page">
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header"><div class="site-header__inner">
-    <a class="brand" href="/grasp-site/"><img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp</a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
-      <a href="/grasp-site/help/">帮助中心</a>
-    </nav>
-  </div></header>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
   <main id="main">
-      <div class="concept-hero"><div class="concept-shell concept-hero__grid">
-        <div><p class="concept-kicker">Grasp 学习指南</p><h1>概念图解</h1>
-          <p class="concept-lead">从第一次提需求，到看懂沙箱、工作流和部署。用 500 个问题和 Q 版漫画，一步步学会使用 Grasp。</p>
-          <div class="concept-actions"><a class="concept-button" href="questions/001/">从第 001 题开始</a><a class="concept-link" href="#library">浏览全部问题</a></div>
+      <div class="concept-opening"><div class="concept-shell">
+        <div class="concept-masthead">
+          <div><h1>用漫画读懂 Grasp</h1><p class="concept-lead">从订单导出入门，理解沙箱、工作流和部署。</p></div>
+          <a class="concept-quicklink" href="#library">查阅 500 道题</a>
         </div>
-        <img class="concept-hero__art" src="/grasp-site/assets/concepts/hero.webp" alt="GPT 白龙娘提出需求，Claude 大小姐在工作区修改并测试，最后交付可验收的页面。" width="900" height="600" fetchpriority="high">
-      </div></div>
-      <section class="concept-shell concept-section" aria-labelledby="opening-title">
-        <div class="concept-section__heading"><h2 id="opening-title">先看懂沙箱</h2></div>
-        <div class="comic-grid"><article class="comic-preview">
-          <a href="q-why-sandbox/"><img src="/grasp-site/assets/concepts/q-why-sandbox-preview.webp" alt="" width="1110" height="370" loading="lazy" decoding="async"><h3>为什么需要沙箱？</h3></a>
-          <p>两次运行各用一份代码。误删文件时，另一份副本仍可打开。</p>
+        <section aria-labelledby="opening-title">
+          <div class="concept-section__heading"><h2 id="opening-title">先看懂沙箱</h2></div>
+          <div class="comic-grid"><article class="comic-preview">
+          <a href="q-why-sandbox/" aria-labelledby="q-why-sandbox-title">
+            <div class="comic-preview__copy"><h3 id="q-why-sandbox-title">为什么需要沙箱？</h3><p class="comic-preview__summary">两次运行各用一份代码。误删文件时，另一份副本仍可打开。</p><span class="comic-preview__read">读三格漫画</span></div>
+            <picture class="comic-preview__art">
+              <source media="(min-width: 37rem) and (max-width: 60rem)" srcset="/grasp-site/assets/concepts/q-why-sandbox-panels.webp">
+              <img src="/grasp-site/assets/concepts/q-why-sandbox-preview.webp" alt="" width="544" height="448" decoding="async">
+            </picture>
+          </a>
         </article><article class="comic-preview">
-          <a href="q-e2b-sandbox/"><img src="/grasp-site/assets/concepts/q-e2b-sandbox-preview.webp" alt="" width="1110" height="370" loading="lazy" decoding="async"><h3>E2B 沙箱是什么？</h3></a>
-          <p>AI 在一台隔离的 Linux 微虚拟机里运行。你用自己的浏览器打开预览。</p>
+          <a href="q-e2b-sandbox/" aria-labelledby="q-e2b-sandbox-title">
+            <div class="comic-preview__copy"><h3 id="q-e2b-sandbox-title">E2B 沙箱是什么？</h3><p class="comic-preview__summary">AI 在一台隔离的 Linux 微虚拟机里运行。你用自己的浏览器打开预览。</p><span class="comic-preview__read">读三格漫画</span></div>
+            <picture class="comic-preview__art">
+              <source media="(min-width: 37rem) and (max-width: 60rem)" srcset="/grasp-site/assets/concepts/q-e2b-sandbox-panels.webp">
+              <img src="/grasp-site/assets/concepts/q-e2b-sandbox-preview.webp" alt="" width="544" height="448" decoding="async">
+            </picture>
+          </a>
         </article></div>
-      </section>
+        </section>
+      </div></div>
       <section class="concept-shell concept-section concept-library" id="library" aria-labelledby="library-title">
-        <div class="concept-section__heading"><h2 id="library-title">500 问题库</h2><p>3 / 500 题已配图</p></div>
+        <div class="concept-section__heading"><h2 id="library-title">题库</h2><p>3 / 500 题已配图</p></div>
         <div class="library-controls" hidden>
           <label>查问题<input id="query" type="search" placeholder="输入 沙箱、CSV、001 …" autocomplete="off"></label>
           <label>学习阶段<select id="stage"><option value="">全部阶段</option><option value="1">1 · 零基础认识与第一次上手</option><option value="2">2 · 接入项目、核对改动与随时接手</option><option value="3">3 · 团队协作、工作流与智能体编排</option><option value="4">4 · 部署架构、沙箱环境与数据恢复</option><option value="5">5 · 安全运维、故障排查与系统集成</option></select></label>
@@ -1055,5 +1083,19 @@
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
   </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
 </body>
 </html>
