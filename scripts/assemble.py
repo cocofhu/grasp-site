@@ -8,6 +8,7 @@ import shutil
 from functools import lru_cache
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,13 +167,18 @@ def details(base, site_url, question, prev, following, ready):
 
 def story(base, site_url, slug, title, description, parts, links):
     text = ''.join(f'<div><h2>{escape(label)}</h2><p>{inline(body)}</p></div>' for label, body in parts)
-    references = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in links)
+    references = []
+    for name, url in links:
+        location = urlsplit(url)
+        if location.hostname in {"approving-ai.com", "www.approving-ai.com"}:
+            url = urlunsplit(("", "", base + location.path, location.query, location.fragment))
+        references.append(f'<a href="{escape(url)}">{escape(name)}</a>')
     image = f"{base}/assets/concepts/{slug}.png"
     body = f'''<main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span> / </span>沙箱漫画</nav>
       <h1>{escape(title)}</h1><p class="concept-answer">{description}</p>
       <a class="concept-art" href="{image}"><img src="{image}" alt="{escape(title)}三格漫画" width="1500" height="1140" decoding="async"></a>
-      <details class="comic-transcript"><summary>阅读完整文字</summary>{text}<p>{references}</p></details>
+      <details class="comic-transcript"><summary>阅读完整文字</summary>{text}<p>{' · '.join(references)}</p></details>
     </main>'''
     return html_page(base, site_url, f"/concepts/{slug}/", title, description, body)
 
