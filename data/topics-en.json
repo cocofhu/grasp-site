@@ -1,0 +1,36 @@
+{
+  "chapters": [
+    ["basics", "Grasp fundamentals", "What Grasp does, when to use it, what it costs, and how it is licensed."],
+    ["setup", "First sign-in and model setup", "Set up your workspace, model accounts, tools, and credentials."],
+    ["solo", "Solo sessions", "Run one task, from creating the session to opening the preview."],
+    ["requirements", "Requirements and feedback", "Describe the change, provide examples, and define what success looks like."],
+    ["sandbox", "Sandboxes and workspaces", "Understand isolation, shared files, resource ownership, and the sandbox lifecycle."],
+    ["repositories", "Repositories and Git access", "Register projects, work with branches, and configure Git access."],
+    ["references", "References and attachments", "Give an agent the project files, tasks, and supporting material it needs."],
+    ["changes", "Changes and artifacts", "Inspect file diffs, test reports, and downloadable outputs."],
+    ["preview", "Previews and local IDEs", "Verify results in the browser, mark up the interface, or take over in your editor."],
+    ["sessions", "Sessions and model switching", "Pause, retry, switch models, and preserve work in progress."],
+    ["workflows", "Workflows", "Turn a one-off task into a reusable delivery process."],
+    ["nodes", "Nodes, variables, and connections", "Define each step's inputs, outputs, and routing conditions."],
+    ["runs", "Runs and handover", "Track runs, handle retries and timeouts, and take over when needed."],
+    ["reviews", "Reviews and delivery", "Ask a teammate to verify a change, share a review, and deliver the code."],
+    ["agents", "Agent Studio", "Configure agent roles, tools, and how a team shares the work."],
+    ["architecture", "System architecture", "Trace a request from the browser through the Grasp server and gateway to the sandbox."],
+    ["docker", "Docker deployment", "Start Grasp with Compose and understand which settings take precedence."],
+    ["e2b", "E2B templates and recovery", "Build a template, configure networking, and learn how pause and resume work."],
+    ["clusters", "Kubernetes and Tencent Cloud AGS", "Choose and connect a sandbox backend that can scale."],
+    ["backup", "Capacity, archiving, and recovery", "Plan resources and retention, then verify workspace recovery."],
+    ["security", "Accounts and permissions", "Understand the boundaries around users, secrets, networks, and external access."],
+    ["audit", "Notifications, usage, and auditing", "Track work through the board, notifications, usage records, and the audit log."],
+    ["troubleshooting", "Troubleshooting", "Identify where startup, authorization, execution, preview, or delivery went wrong."],
+    ["api", "Workflow API", "Trigger workflows from an external system and read their status and results."],
+    ["rollout", "Pilots, upgrades, and contributions", "Try Grasp with a team, plan upgrades, and contribute to the open-source project."]
+  ],
+  "groups": [
+    ["environment", "Runtime environments", "See where code runs and how workspaces are isolated.", [5, 18, 19]],
+    ["getting-started", "Getting started", "Sign in and complete your first change that you can verify.", [1, 2, 3, 4]],
+    ["projects", "Projects and verification", "Connect a repository, inspect changes, and open a preview.", [6, 7, 8, 9, 10]],
+    ["team", "Workflows and teams", "Turn a one-off task into a repeatable, reviewable team process.", [11, 12, 13, 14, 15]],
+    ["deployment", "Deployment and operations", "Configure Grasp, maintain its runtime, and connect existing systems.", [16, 17, 20, 21, 22, 23, 24, 25]]
+  ]
+}

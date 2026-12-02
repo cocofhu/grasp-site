@@ -7,6 +7,7 @@
   <title>拉取私有镜像仓库时，ImagePullSecret 为什么必须建在对应 Pod 所在的命名空间里？ · Grasp</title>
   <meta name="description" content="Pod 只能引用同一命名空间可见的镜像拉取凭据。控制面和沙箱分开放时，分别配置需要的 Secret，并检查网关引用的名称。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/364/">
+  <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/364/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -35,18 +36,21 @@
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
   </button>
-        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="language-link" href="/grasp-site/en/concepts/questions/364/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
         <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
       </div>
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav>
-      <h1>拉取私有镜像仓库时，ImagePullSecret 为什么必须建在对应 Pod 所在的命名空间里？</h1><p class="concept-answer">Pod 只能引用同一命名空间可见的镜像拉取凭据。控制面和沙箱分开放时，分别配置需要的 Secret，并检查网关引用的名称。</p>
-      <nav class="concept-reading__pager" aria-label="相邻题目"><a href="../363/">上一个概念</a><a href="../365/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>拉取私有镜像仓库时，ImagePullSecret 为什么必须建在对应 Pod 所在的命名空间里？</h1><p class="concept-answer">Pod 只能引用同一命名空间可见的镜像拉取凭据。控制面和沙箱分开放时，分别配置需要的 Secret，并检查网关引用的名称。</p>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../363/">上一个概念</a><a href="../365/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+    <nav aria-label="相关链接">
+      <a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a>
+      <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
+      <a href="/grasp-site/concepts/credits/">角色与图源</a>
+    </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
     data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">

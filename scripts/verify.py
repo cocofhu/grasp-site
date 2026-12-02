@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Verify question pages, image inventory, and the deployed site layout."""
+"""Verify both locales, concept coverage, image assets, and upstream navigation."""
 
 import argparse
 import hashlib
 import json
 import re
-from pathlib import Path
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 
-PUBLISH = Path(__file__).resolve().parents[1] / "docs"
-SITE = json.loads((PUBLISH / "upstream-revision.json").read_text())
-BASE = SITE["base"]
-NUMBERS = [f"{i:03}" for i in range(1, 501)]
+ROOT = Path(__file__).resolve().parents[1]
+PUBLISH = ROOT / 'docs'
+SITE = json.loads((PUBLISH / 'upstream-revision.json').read_text())
+BASE = SITE['base']
+NUMBERS = [f'{i:03}' for i in range(1, 501)]
 
 
 class LocalLinks(HTMLParser):
@@ -23,7 +24,7 @@ class LocalLinks(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, href in attrs:
-            if name in ("href", "src", "srcset") and href:
+            if name in ('href', 'src', 'srcset') and href:
                 url = urlsplit(href)
                 if not url.scheme and not url.netloc and url.path:
                     self.links.append(unquote(url.path))
@@ -33,64 +34,94 @@ def check_links(page):
     parser = LocalLinks()
     parser.feed(page.read_text())
     for href in parser.links:
-        if href.startswith("/"):
-            assert href.startswith(BASE + "/"), (page, href)
-            target = PUBLISH / href.removeprefix(BASE).lstrip("/")
+        if href.startswith('/'):
+            assert href.startswith(BASE + '/'), (page, href)
+            target = PUBLISH / href.removeprefix(BASE).lstrip('/')
         else:
             target = page.parent / href
         if target.is_dir():
-            target /= "index.html"
+            target /= 'index.html'
         assert target.is_file(), (page, href)
 
 
-def verify(require_all):
-    assert not (PUBLISH / "CNAME").exists()
-    assert (PUBLISH / "index.html").is_file() and (PUBLISH / ".nojekyll").is_file()
-    gallery = PUBLISH / "concepts"
-    asset = PUBLISH / "assets/concepts/questions"
-    manifest = json.loads((gallery / "images.json").read_text())
-    image_paths = sorted(asset.glob("*.webp"))
-    actual = [path.stem for path in image_paths]
-    assert manifest == {"total": 500, "illustrated": len(actual), "images": actual}
-    assert set(actual) <= set(NUMBERS)
-    assert not require_all or actual == NUMBERS, f"{len(actual)} of 500 images present"
-    assert len(list((gallery / "questions").glob("*/index.html"))) == 500
-    topics = sorted((gallery / "topics").glob("*/index.html"))
+def verify_menu(prefix, expected):
+    gallery = PUBLISH / (prefix.lstrip('/') + '/concepts').lstrip('/')
+    learn_root = BASE + prefix + '/concepts/'
+    other_root = BASE + ('/concepts/' if prefix else '/en/concepts/')
+    topics = sorted((gallery / 'topics').glob('*/index.html'))
     assert len(topics) == 25
-    menu = (gallery / "index.html").read_text()
+    menu = (gallery / 'index.html').read_text()
     assert menu.count('class="concept-settings-section"') == 5
-    assert all(copy not in menu for copy in ('题库', '学习阶段', '只看已配图'))
+    assert all(copy not in menu for copy in ('题库', '学习阶段', '只看已配图', 'Quiz bank'))
+    assert f'class="language-link" href="{other_root}"' in menu
+    help_root = BASE + prefix + '/help/'
+    for section in ('/', '/help/', '/concepts/'):
+        page = PUBLISH / (prefix + section).lstrip('/') / 'index.html'
+        nav = page.read_text().split('<nav class="site-nav"', 1)[1].split('</nav>', 1)[0]
+        assert nav.index(f'href="{help_root}"') < nav.index(f'href="{learn_root}"'), page
     listed = []
     for page in topics:
-        assert f'href="topics/{page.parent.name}/"' in menu, page
-        subjects = re.findall(r'data-concept-id="(\d{3})"', page.read_text())
-        assert len(subjects) == 20, page
+        name = page.parent.name
+        assert f'href="topics/{name}/"' in menu, page
+        content = page.read_text()
+        assert f'class="language-link" href="{other_root}topics/{name}/"' in content, page
+        subjects = re.findall(r'data-concept-id="(\d{3})"', content)
+        assert len(subjects) <= 20, page
         listed.extend(subjects)
-    assert sorted(listed) == NUMBERS
+    assert sorted(listed) == expected
+    return gallery
+
+
+def verify_art(gallery, prefix, expected):
+    art = PUBLISH / 'assets/concepts' / prefix.lstrip('/') / 'questions'
+    images = sorted(art.glob('*.webp'))
+    actual = [image.stem for image in images]
+    manifest = json.loads((gallery / 'images.json').read_text())
+    assert manifest == {'total': 500, 'illustrated': len(actual), 'images': actual}
+    assert set(actual) <= set(expected)
     digests = set()
-    for file in image_paths:
+    for file in images:
         image = file.read_bytes()
-        assert image[:4] == b"RIFF" and image[8:12] == b"WEBP" and len(image) > 10_000, file
+        assert image[:4] == b'RIFF' and image[8:12] == b'WEBP' and len(image) > 10_000, file
         digests.add(hashlib.sha256(image).hexdigest())
-    assert len(digests) == len(image_paths)
+    assert len(digests) == len(images)
     for number in NUMBERS:
-        page = gallery / f"questions/{number}/index.html"
+        page = gallery / f'questions/{number}/index.html'
         content = page.read_text()
         assert ('class="concept-art"' in content) == (number in actual), page
-    for page in gallery.rglob("*.html"):
+        if prefix:
+            assert ('content="noindex"' not in content) == (number in expected), page
+    for episode in ('q-why-sandbox', 'q-e2b-sandbox'):
+        page = gallery / episode / 'index.html'
+        comic = page.read_text()
+        assert 'class="concept-art"' in comic and 'aria-describedby="comic-dialogue"' in comic, page
+        assert '阅读完整文字' not in comic and '<details' not in comic, page
+        other = '' if prefix else '/en'
+        assert f'class="language-link" href="{BASE}{other}/concepts/{episode}/"' in comic, page
+    for page in gallery.rglob('*.html'):
         check_links(page)
-    for episode in ("q-why-sandbox", "q-e2b-sandbox"):
-        comic = (gallery / episode / "index.html").read_text()
-        assert 'class="concept-art"' in comic and 'aria-describedby="comic-dialogue"' in comic, episode
-        assert "阅读完整文字" not in comic and "<details" not in comic, episode
-    for page in (PUBLISH / "index.html", PUBLISH / "en/index.html", PUBLISH / "help/index.html", gallery / "index.html"):
-        nav = page.read_text().split('<nav class="site-nav"', 1)[1].split('</nav>', 1)[0]
-        help_root = f'{BASE}/en/help/' if page.relative_to(PUBLISH).parts[0] == 'en' else f'{BASE}/help/'
-        assert nav.index(f'href="{help_root}"') < nav.index(f'href="{BASE}/concepts/"'), page
-    print(f"Verified 500 question pages and {len(actual)} illustrated answers")
+    return actual
 
 
-if __name__ == "__main__":
+def verify(require_all):
+    assert not (PUBLISH / 'CNAME').exists()
+    assert (PUBLISH / 'index.html').is_file() and (PUBLISH / '.nojekyll').is_file()
+    translations = sorted(number for file in (ROOT / 'data/english').glob('*.json') for number in json.loads(file.read_text()))
+    assert len(translations) == len(set(translations)) and set(translations) <= set(NUMBERS)
+    zh = verify_menu('', NUMBERS)
+    en = verify_menu('/en', translations)
+    for gallery in (zh, en):
+        assert len(list((gallery / 'questions').glob('*/index.html'))) == 500
+    original = verify_art(zh, '', NUMBERS)
+    localized = verify_art(en, '/en', translations)
+    assert set(localized) <= set(original)
+    if require_all:
+        assert translations == NUMBERS, f'{len(translations)} of 500 concepts translated'
+        assert original == localized == NUMBERS, f'{len(original)} originals, {len(localized)} English versions of 500 images'
+    print(f'Verified 500 Chinese concepts, {len(translations)} English texts, {len(original)} original and {len(localized)} English images')
+
+
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--complete", action="store_true", help="Require all 500 images")
+    parser.add_argument('--complete', action='store_true', help='Require all 500 localized texts and illustrations')
     verify(parser.parse_args().complete)

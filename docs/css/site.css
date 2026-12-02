@@ -278,3 +278,29 @@ kbd {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 .arrow { display: inline-block; flex: none; width: .95em; height: .95em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 30rem) {
+  html[lang="en"] { --header: 5.35rem; }
+  html[lang="en"] .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 0;
+    padding-block: .3rem 0;
+  }
+  html[lang="en"] .site-header .brand { grid-area: 1 / 1; justify-self: start; }
+  html[lang="en"] .site-header .header-actions { grid-area: 1 / 2; }
+  html[lang="en"] .site-header .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  html[lang="en"] .page-home .site-nav { justify-content: space-between; }
+  html[lang="en"] .site-header .site-nav a {
+    min-width: 0;
+    padding-block: .38rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+}

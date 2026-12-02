@@ -7,6 +7,7 @@
   <title>看到沙箱一直占着容量名额没释放，怎么按「后端是 Docker/K8s 还是 E2B」「是否开了保持运行」「有没有挂着本地 IDE SSH 连接」三步解释原因？ · Grasp</title>
   <meta name="description" content="先确认是 Docker/K8s 的持续运行还是 E2B 的暂停策略，再看保活是否打开、有无经 Grasp 的 IDE 活跃连接。最后结合任务队列核对真正的空闲起点。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/458/">
+  <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/458/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -35,18 +36,21 @@
     <span>搜索文档</span>
     <kbd aria-hidden="true">/</kbd>
   </button>
-        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="language-link" href="/grasp-site/en/concepts/questions/458/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
         <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
       </div>
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav>
-      <h1>看到沙箱一直占着容量名额没释放，怎么按「后端是 Docker/K8s 还是 E2B」「是否开了保持运行」「有没有挂着本地 IDE SSH 连接」三步解释原因？</h1><p class="concept-answer">先确认是 Docker/K8s 的持续运行还是 E2B 的暂停策略，再看保活是否打开、有无经 Grasp 的 IDE 活跃连接。最后结合任务队列核对真正的空闲起点。</p>
-      <nav class="concept-reading__pager" aria-label="相邻题目"><a href="../457/">上一个概念</a><a href="../459/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>看到沙箱一直占着容量名额没释放，怎么按「后端是 Docker/K8s 还是 E2B」「是否开了保持运行」「有没有挂着本地 IDE SSH 连接」三步解释原因？</h1><p class="concept-answer">先确认是 Docker/K8s 的持续运行还是 E2B 的暂停策略，再看保活是否打开、有无经 Grasp 的 IDE 活跃连接。最后结合任务队列核对真正的空闲起点。</p>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../457/">上一个概念</a><a href="../459/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+    <nav aria-label="相关链接">
+      <a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a>
+      <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
+      <a href="/grasp-site/concepts/credits/">角色与图源</a>
+    </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
     data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
