@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>把工作区归档切到 S3 兼容对象存储（AWS S3、MinIO、COS、OSS）需要开哪 4 个最小权限？MinIO 为什么要开 path_style: true？</h1><p class="concept-answer">对指定桶前缀给 <code>PutObject</code>、<code>GetObject</code>、<code>DeleteObject</code> 和 <code>AbortMultipartUpload</code>，分别用于写、读、清理旧点和中止分片。自建 MinIO 没有桶子域名时，路径式访问把桶名放进 URL 路径，避免依赖桶名 DNS。</p>
-      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../389/">上一个概念</a><a href="../391/">下一个概念</a></nav>
+      <a class="concept-art" href="/grasp-site/assets/concepts/questions/390.webp"><img src="/grasp-site/assets/concepts/questions/390.webp" alt="把工作区归档切到 S3 兼容对象存储（AWS S3、MinIO、COS、OSS）需要开哪 4 个最小权限？MinIO 为什么要开 path_style: true？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../389/">上一个概念</a><a href="../391/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

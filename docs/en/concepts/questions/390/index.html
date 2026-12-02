@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What S3 permissions are needed for workspace backups, and why might MinIO need path_style?</h1><p class="concept-answer">Grant <code>PutObject</code>, <code>GetObject</code>, <code>DeleteObject</code>, and <code>AbortMultipartUpload</code> on the intended bucket prefix. These cover writes, reads, cleanup, and canceling incomplete multipart uploads. <code>path_style: true</code> puts the bucket in the URL path for MinIO deployments without bucket subdomain DNS.</p>
-      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../389/">Previous concept</a><a href="../391/">Next concept</a></nav>
+      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/390.webp"><img src="/grasp-site/assets/concepts/en/questions/390.webp" alt="What S3 permissions are needed for workspace backups, and why might MinIO need path_style?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../389/">Previous concept</a><a href="../391/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
