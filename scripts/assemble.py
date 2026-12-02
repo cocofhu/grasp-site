@@ -191,9 +191,8 @@ def credits(base, site_url):
 def install_upstream(source, revision, base):
     assert (source / "index.html").is_file(), source
     shutil.copytree(source, PUBLISH, dirs_exist_ok=True, ignore=shutil.ignore_patterns("CNAME"))
-    for file in PUBLISH.rglob("*.html"):
-        if file.relative_to(PUBLISH).parts[0] == "concepts":
-            continue
+    for original in source.rglob("*.html"):
+        file = PUBLISH / original.relative_to(source)
         doc = file.read_text()
         english = file.relative_to(PUBLISH).parts[0] == "en"
         label = "Concept Comics" if english else "概念图解"
