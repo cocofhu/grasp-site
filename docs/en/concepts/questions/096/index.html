@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Sandboxes and workspaces · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>Why do Docker or Kubernetes usually need services restarted after recovery, while E2B can resume running processes? · Grasp</title>
+  <meta name="description" content="Standard Docker or Kubernetes recovery rebuilds a container and restores workspace files. The previous processes and memory are gone. E2B&#x27;s in-memory pause or a suitable snapshot can preserve process state. Existing external connections still have to be reestablished.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/096/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/096/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/096/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Sandboxes and workspaces</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/096/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Why do Docker or Kubernetes usually need services restarted after recovery, while E2B can resume running processes?</h1><p class="concept-answer">Standard Docker or Kubernetes recovery rebuilds a container and restores workspace files. The previous processes and memory are gone. E2B&#x27;s in-memory pause or a suitable snapshot can preserve process state. Existing external connections still have to be reestablished.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../095/">Previous concept</a><a href="../097/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>
