@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Kubernetes and Tencent Cloud AGS · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>How does browser preview work when Kubernetes sandboxes have no public load balancer? · Grasp</title>
+  <meta name="description" content="With `enableLoadBalancer` off and `gateway_transport: gateway`, sandboxes retain internal ClusterIP addresses. A browser opens the authenticated Grasp preview entry point, and the gateway forwards to the internal sandbox port.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/367/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/367/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/367/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Kubernetes and Tencent Cloud AGS</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/367/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How does browser preview work when Kubernetes sandboxes have no public load balancer?</h1><p class="concept-answer">With <code>enableLoadBalancer</code> off and <code>gateway_transport: gateway</code>, sandboxes retain internal ClusterIP addresses. A browser opens the authenticated Grasp preview entry point, and the gateway forwards to the internal sandbox port.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../366/">Previous concept</a><a href="../368/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent Studio · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>Which values belong in Agent environment variables, and why are API keys handled separately? · Grasp</title>
+  <meta name="description" content="Use ordinary parameters such as working paths or environment labels, including values referenced as `${vars.xxx}`. Store authentication secrets in credential management. Grasp rejects protected variables such as `OPENAI_API_KEY` or `GITHUB_TOKEN` through the ordinary environment editor.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/293/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/293/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/293/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Agent Studio</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/293/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Which values belong in Agent environment variables, and why are API keys handled separately?</h1><p class="concept-answer">Use ordinary parameters such as working paths or environment labels, including values referenced as <code>${vars.xxx}</code>. Store authentication secrets in credential management. Grasp rejects protected variables such as <code>OPENAI_API_KEY</code> or <code>GITHUB_TOKEN</code> through the ordinary environment editor.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../292/">Previous concept</a><a href="../294/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>

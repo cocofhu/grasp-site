@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>System architecture · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>How does gateway transport reach a sandbox on another network? · Grasp</title>
+  <meta name="description" content="An authenticated v2 data channel carries the connection from Grasp to the gateway. The gateway then connects to the sandbox service port. Any reverse proxy on the data-channel route must handle WebSocket upgrades and long-lived connections.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/315/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/315/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/315/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>System architecture</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/315/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How does gateway transport reach a sandbox on another network?</h1><p class="concept-answer">An authenticated v2 data channel carries the connection from Grasp to the gateway. The gateway then connects to the sandbox service port. Any reverse proxy on the data-channel route must handle WebSocket upgrades and long-lived connections.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../314/">Previous concept</a><a href="../316/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>

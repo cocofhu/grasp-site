@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Capacity, archiving, and recovery · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>When can Grasp generate secrets.key, and when do I need to set GRASP_SECRETS_KEY? · Grasp</title>
+  <meta name="description" content="Some nonproduction SQLite setups generate a local `secrets.key`. A production deployment requires an explicitly configured stable master key. Whatever its source, back it up securely alongside the matching database.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/397/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/397/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/397/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Capacity, archiving, and recovery</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/397/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>When can Grasp generate secrets.key, and when do I need to set GRASP_SECRETS_KEY?</h1><p class="concept-answer">Some nonproduction SQLite setups generate a local <code>secrets.key</code>. A production deployment requires an explicitly configured stable master key. Whatever its source, back it up securely alongside the matching database.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../396/">Previous concept</a><a href="../398/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>

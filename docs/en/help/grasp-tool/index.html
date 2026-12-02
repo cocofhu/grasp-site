@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Built-in MCP tools in grasp-tool · Grasp</title>
+  <meta name="description" content="Find the artifact, conversation, preview, and workflow tools provided by grasp-tool in workflows and Solo.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/grasp-tool/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/grasp-tool/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/grasp-tool/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/grasp-tool/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+        <a href="/grasp-site/en/concepts/">Concept Comics</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/grasp-tool/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/grasp-tool/" aria-current="page">Built-in MCP tools</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/grasp-tool/" aria-current="page">Built-in MCP tools</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#use">Use Grasp</a></nav>
+      <header class="doc-title"><h1>Built-in MCP tools in grasp-tool</h1><p>Find the artifact, conversation, preview, and workflow tools provided by grasp-tool in workflows and Solo.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#workflow-artifacts">Structured workflow artifacts</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li><li class="outline-level-2"><a href="#node-completion">Completing a workflow node</a></li></ul></details>
+      <article class="doc-content"><p><code>grasp-tool</code> is Grasp's built-in MCP server. Each workflow run and Solo session gets its own endpoint and token. New agents include the preset by default, and Grasp fills in the endpoint and token at runtime. To restore the preset, use <strong>Quick add</strong> on the MCP tab in Agent Studio. <a href="/grasp-site/en/help/agent-studio/#mcp">MCP configuration in Agent Studio</a></p>
+<p>The tools an agent can use depend on whether it is in a workflow or Solo, its current phase, and its granted capabilities. A <code>?</code> marks an optional argument below. The MCP <code>tools/list</code> response for the current session provides the full argument schemas.</p>
+<h2 id="artifacts">Artifacts and file delivery</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>write_artifact(name, content, kind?)</code></td>
+<td>Saves a text artifact and returns its <code>artifact_id</code>. When omitted, <code>kind</code> comes from the file extension.</td>
+</tr>
+<tr>
+<td><code>read_artifact(name)</code></td>
+<td>Reads an artifact by name when it is accessible in the current run.</td>
+</tr>
+<tr>
+<td><code>list_artifacts()</code></td>
+<td>Lists the artifacts visible to the agent in the current run.</td>
+</tr>
+<tr>
+<td><code>upload_file_artifact(path, name?)</code></td>
+<td>Imports a file from the sandbox workspace into artifact storage and returns its ID and revision.</td>
+</tr>
+<tr>
+<td><code>send_file(path, name?, caption?)</code></td>
+<td>Sends a file from the sandbox workspace as an attachment in the current conversation.</td>
+</tr>
+<tr>
+<td><code>send_artifact(artifact_id, revision?, caption?)</code></td>
+<td>Sends an existing artifact at a pinned revision. Defaults to the current revision.</td>
+</tr>
+</tbody>
+</table></div>
+<p>To include test screenshots, upload them with <code>artifact-upload</code> in the sandbox and use the resulting artifact names in <code>set_test_result</code> under <code>screenshots[].artifact</code>.</p>
+<h2 id="conversation">Conversation, references, and history</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask_question(questions)</code></td>
+<td>Presents single- or multiple-choice questions in a supported conversation, with optional recommended choices.</td>
+</tr>
+<tr>
+<td><code>ask_form(fields, title?)</code></td>
+<td>Collects text or URLs when the agent has the form capability. Preflight nodes also call <code>set_preflight</code> to save their conclusions.</td>
+</tr>
+<tr>
+<td><code>get_history(view?, cursor?, limit?)</code></td>
+<td>Reads a summary or paginated message snapshot of the current Solo session.</td>
+</tr>
+<tr>
+<td><code>read_reference(ref, view?, cursor?, limit?)</code></td>
+<td>Reads conversation snapshots or pinned artifact revisions explicitly referenced by the user. GitHub references return commands for reading the linked content.</td>
+</tr>
+<tr>
+<td><code>list_run_history(all?, only_feedback?, node_id?)</code></td>
+<td>Lists workflow execution history, focusing on the active phase and human feedback by default.</td>
+</tr>
+<tr>
+<td><code>get_history_detail(node_id, iteration?, include_log?)</code></td>
+<td>Retrieves details of a specific node execution or gate.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="workflow-artifacts">Structured workflow artifacts</h2>
+<p>The agent's capability declaration determines which structured artifacts it can write and which upstream artifacts it can read. With the corresponding tool grant, the agent can call <code>update_plan_status(id, status)</code> to update a plan item's progress. <a href="/grasp-site/en/help/agent-studio/#capabilities">Agent capabilities</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Write tool</th>
+<th>Read tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clarified requirements <code>clarified_requirement.json</code></td>
+<td><code>set_clarified_requirement</code></td>
+<td><code>get_clarified_requirement</code></td>
+</tr>
+<tr>
+<td>Preflight checklist <code>preflight.json</code></td>
+<td><code>set_preflight</code></td>
+<td><code>get_preflight</code></td>
+</tr>
+<tr>
+<td>Research findings <code>research.json</code></td>
+<td><code>set_research</code></td>
+<td><code>get_research</code></td>
+</tr>
+<tr>
+<td>Root cause <code>root_cause.json</code></td>
+<td><code>set_root_cause</code></td>
+<td><code>get_root_cause</code></td>
+</tr>
+<tr>
+<td>Two-level plan and design <code>plan.json</code></td>
+<td><code>set_plan</code></td>
+<td><code>get_plan</code></td>
+</tr>
+<tr>
+<td>Implementation results <code>implementation_result.json</code></td>
+<td><code>set_implementation_result</code></td>
+<td><code>get_implementation_result</code></td>
+</tr>
+<tr>
+<td>Test report <code>test_result.json</code></td>
+<td><code>set_test_result</code></td>
+<td><code>get_test_result</code></td>
+</tr>
+<tr>
+<td>Review verdict <code>review.json</code></td>
+<td><code>set_review</code></td>
+<td><code>get_review</code></td>
+</tr>
+<tr>
+<td>Merge requests <code>merge_request.json</code></td>
+<td><code>set_merge_request</code></td>
+<td><code>get_merge_request</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="preview">Previews</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_preview(port?, url?, label?)</code></td>
+<td>Registers a preview. Supply exactly one of <code>port</code> for a sandbox app or <code>url</code> for an external HTTP(S) page.</td>
+</tr>
+<tr>
+<td><code>set_artifact_preview(name)</code></td>
+<td>Pins a saved artifact to the preview in the current session or workflow conversation.</td>
+</tr>
+<tr>
+<td><code>page_state(session_id)</code></td>
+<td>Reads visible content and numbered interactive elements in the current preview.</td>
+</tr>
+<tr>
+<td><code>page_click(session_id, index, state_id)</code></td>
+<td>Clicks the specified element in the preview.</td>
+</tr>
+<tr>
+<td><code>page_input(session_id, index, state_id, text)</code></td>
+<td>Fills the specified input in the preview.</td>
+</tr>
+<tr>
+<td><code>page_select(session_id, index, state_id, option)</code></td>
+<td>Selects a dropdown option by its displayed text.</td>
+</tr>
+<tr>
+<td><code>page_scroll(session_id, down?, pages?, index?, state_id?)</code></td>
+<td>Scrolls the preview or a specified area. Passing <code>index</code> requires <code>state_id</code>.</td>
+</tr>
+<tr>
+<td><code>live_update(session_id, state, …)</code></td>
+<td>Reports progress and outcomes for Live variants in supported clarification and review conversations.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>page_*</code> tools are available in workflow clarification and review conversations with a direct preview and <strong>Let the agent operate this page</strong> enabled in the chat drawer. Every call uses the <code>session_id</code> supplied for the current turn. Actions targeting an element use its number and the latest returned <code>stateId</code>, passed as <code>state_id</code>. <a href="/grasp-site/en/help/preview/">App preview and Live</a></p>
+<h2 id="node-completion">Completing a workflow node</h2>
+<p>After writing the node's required artifacts, the agent calls <code>node_complete(status, summary?, error?, handoff?, outputs?, checks?)</code>. Nodes with downstream steps must include <code>handoff</code>. In a clarification dialogue, the tool becomes available after the user confirms to continue.</p>
+<p>Completed testing or review nodes report <code>success</code> and record any failing verdict in the corresponding artifact so the workflow can follow the appropriate branch. Use <code>failed</code> when the node cannot complete its work. Grasp runs the platform checks first, followed by any configured business validation.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/grasp-tool.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/agent-studio/"><span>Previous</span><strong>Agent Studio</strong></a><a href="/grasp-site/en/help/repositories/"><span>Next</span><strong>Repositories and Git access</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#artifacts">Artifacts and file delivery</a></li><li class="outline-level-2"><a href="#conversation">Conversation, references, and history</a></li><li class="outline-level-2"><a href="#workflow-artifacts">Structured workflow artifacts</a></li><li class="outline-level-2"><a href="#preview">Previews</a></li><li class="outline-level-2"><a href="#node-completion">Completing a workflow node</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

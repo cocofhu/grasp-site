@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Runs and handover · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>How can a rollback carry last_error back to implementation? · Grasp</title>
+  <meta name="description" content="A failure writes its reason to `last_error`. Add that variable to Carry on the rollback connection and have the destination node&#x27;s prompt read it. Include the failure report or actual output so implementation has the evidence.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/254/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/254/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/254/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>Runs and handover</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/254/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How can a rollback carry last_error back to implementation?</h1><p class="concept-answer">A failure writes its reason to <code>last_error</code>. Add that variable to Carry on the rollback connection and have the destination node&#x27;s prompt read it. Include the failure report or actual output so implementation has the evidence.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../253/">Previous concept</a><a href="../255/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>

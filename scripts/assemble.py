@@ -300,7 +300,7 @@ def install_upstream(source, revision, base):
         anchor = r'(<nav class="site-nav"[^>]*>[\s\S]*?<a href="' + help_link + r'"(?: aria-current="true")?>[^<]+</a>)'
         doc, count = re.subn(anchor, r'\g<1>\n        ' + item, doc, count=1)
         assert count == 1, file
-        write(file, doc)
+        write(file, re.sub(r'(?m)^[ \t]+$', '', doc))
     write(PUBLISH / 'LICENSE-grasp.txt', (DATA / 'upstream-LICENSE').read_text())
     write(PUBLISH / 'upstream-revision.json', json.dumps({'repository': 'https://github.com/cocofhu/grasp', 'revision': revision, 'base': base}, indent=2) + '\n')
 

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Kubernetes and Tencent Cloud AGS · Grasp</title>
-  <meta name="description" content="This concept is currently available in Chinese.">
+  <title>Why does the Kubernetes example separate grasp-system from grasp-sandboxes? · Grasp</title>
+  <meta name="description" content="Separate namespaces let you manage control-plane and task permissions, network policies, and quotas independently. The management services can have a different access boundary from project workloads.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/362/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/362/">
-  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/362/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
@@ -42,8 +42,10 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-reading"><nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Kubernetes and Tencent Cloud AGS</h1>
-          <p class="concept-answer">This concept is currently available in Chinese. <a href="/grasp-site/concepts/questions/362/" hreflang="zh-CN">Read in Chinese</a></p></main>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why does the Kubernetes example separate grasp-system from grasp-sandboxes?</h1><p class="concept-answer">Separate namespaces let you manage control-plane and task permissions, network policies, and quotas independently. The management services can have a different access boundary from project workloads.</p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../361/">Previous concept</a><a href="../363/">Next concept</a></nav>
+    </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">
       <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>
