@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>连接沙箱网关 · Grasp</title>
+  <meta name="description" content="配置沙箱网关连接、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/gateway/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/gateway/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/gateway/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/gateway/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/grasp-site/help/configuration/">配置</a>
+        <a href="/grasp-site/concepts/">概念图解</a>
+        <a href="/grasp-site/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/help/gateway/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/" aria-current="page">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/" aria-current="page">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/grasp-site/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/grasp-site/help/#deploy">部署与配置</a></nav>
+      <header class="doc-title"><h1>连接沙箱网关</h1><p>配置沙箱网关连接、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#connect">连接 Grasp 与沙箱网关</a></li><li class="outline-level-2"><a href="#cloud">接入公有云沙箱</a></li><li class="outline-level-2"><a href="#preview">配置应用预览</a></li><li class="outline-level-2"><a href="#network">核对网络可达性</a></li><li class="outline-level-2"><a href="#diagnose">排查创建与恢复异常</a></li></ul></details>
+      <article class="doc-content"><h2 id="connect">连接 Grasp 与沙箱网关</h2>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/transport-zh.mp4" poster="/grasp-site/assets/help/video/transport-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：direct 模式下 Grasp 直连沙箱端点；gateway 模式下所有数据经网关的 v2 认证通道。" title="动画：direct 模式下 Grasp 直连沙箱端点；gateway 模式下所有数据经网关的 v2 认证通道。"></video></p>
+<ol>
+<li>按 <a href="/grasp-site/help/deploy-docker/">Docker</a>、<a href="/grasp-site/help/deploy-kubernetes/">Kubernetes</a> 或 <a href="/grasp-site/help/deploy-e2b/">E2B</a> 部署教程部署并配置沙箱网关；容器镜像、模板与资源配额均由网关侧统一管理。</li>
+<li>在 Grasp 中配置 <code>sandbox.gateway_url</code> 及与网关一致的 API Key，随后请求网关 <code>/healthz</code> 确认服务就绪。</li>
+<li>配置传输模式 <code>sandbox.gateway_transport</code>：默认 <code>direct</code> 要求调用方能直连沙箱端点；<code>gateway</code> 将全部数据流量经由鉴权网关转发，适用于沙箱端点仅对服务端内网可达的部署。配置多个命名网关连接时，新沙箱默认使用 <code>sandbox.default_gateway</code> 指定的连接，已有沙箱继续沿用创建时的连接。</li>
+</ol>
+<p>完整连接参数、资源配额与后端字段见<a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">部署参数参考</a>与<a href="https://github.com/cocofhu/grasp/blob/main/GATEWAY.md">网关契约</a>。</p>
+<h2 id="cloud">接入公有云沙箱</h2>
+<p>Grasp 以命名网关的方式接入执行环境：每个网关实例运行一种驱动，单个 Grasp 服务可同时登记多个网关。E2B Cloud 及兼容 E2B 协议的服务（如<a href="/grasp-site/help/deploy-ags/">腾讯云 Agent Sandbox</a>）可直接使用 <a href="/grasp-site/help/deploy-e2b/">E2B 驱动</a>；其他云厂商的沙箱 API 可通过实现最小网关契约的适配网关接入，详见<a href="/grasp-site/help/deploy-cloud/">接入公有云沙箱</a>。</p>
+<h2 id="preview">配置应用预览</h2>
+<p>此项配置决定沙箱内的应用预览如何暴露给浏览器；Agent 登记预览、点选标注与分享链接的使用方式见<a href="/grasp-site/help/preview/">应用预览与标注</a>。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto</code>（默认）</td>
+<td>公网可达的直连环境采用直连模式；私有端点或经网关鉴权传输的环境在配置了子域名基址时采用子域名模式，未配置则隐藏该预览入口。</td>
+</tr>
+<tr>
+<td><code>subdomain</code></td>
+<td>基于 <code>preview.expose.subdomain.base_url</code> 与泛域名解析为每个预览分配独立子域名。</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>关闭该预览暴露方式。</td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td>仅在采用直连传输的命名网关连接中单独配置。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <code>production</code> 模式下启用子域名预览时，必须使用 HTTPS 且配置与平台不同的根域，防止预览页跨站读取平台 Cookie；预览链接本身应视作访问凭证妥善保管。CDP 与 noVNC 始终经由平台代理访问，原始端口仅保留在内网服务侧，不直接对外暴露。如需从桌面 IDE 连接沙箱，见<a href="/grasp-site/help/local-ide/">本地 IDE</a>。</p>
+<h2 id="network">核对网络可达性</h2>
+<p>排查连通性时需分别验证「Grasp → 沙箱」与「沙箱 → Grasp」两个方向：Docker 环境重点核查容器 DNS、宿主机端口转发与防火墙规则；Kubernetes 环境重点核查 Pod DNS、NetworkPolicy 与出口访问控制；E2B 环境采用独立的内网访问策略，按 <a href="/grasp-site/help/deploy-e2b/#internal-network">E2B 部署</a>配置允许访问的目标网段。</p>
+<h2 id="diagnose">排查创建与恢复异常</h2>
+<p>先查看运行详情或 Solo 沙箱信息面板中的状态提示，再对照沙箱网关日志定位原因。模板缺失、资源规格不匹配、仓库授权失败以及等待容量配额均可能导致沙箱无法就绪；修改配置后建议新建一个测试沙箱验证。空闲回收与恢复机制见<a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a>，常见故障排查步骤见<a href="/grasp-site/help/troubleshooting/">常见问题</a>。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/gateway.md">在 GitHub 上编辑此页</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/grasp-site/help/configuration-reference/"><span>上一篇</span><strong>配置项索引</strong></a><a href="/grasp-site/help/gateway-reference/"><span>下一篇</span><strong>网关参数</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#connect">连接 Grasp 与沙箱网关</a></li><li class="outline-level-2"><a href="#cloud">接入公有云沙箱</a></li><li class="outline-level-2"><a href="#preview">配置应用预览</a></li><li class="outline-level-2"><a href="#network">核对网络可达性</a></li><li class="outline-level-2"><a href="#diagnose">排查创建与恢复异常</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/guide/quick-start/">快速开始</a>
+        <a href="/grasp-site/help/configuration-reference/">配置项索引</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

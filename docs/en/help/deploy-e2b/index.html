@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Deploy with E2B · Grasp</title>
+  <meta name="description" content="Build an E2B template from a pinned image, deploy the E2B sandbox gateway alongside Grasp, configure internal egress, pause and resume, and verify the stack. Also covers Tencent Cloud Agent Sandbox.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/deploy-e2b/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/deploy-e2b/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/deploy-e2b/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/deploy-e2b/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/deploy-e2b/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/" aria-current="page">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/" aria-current="page">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Deploy with E2B</h1><p>Build an E2B template from a pinned image, deploy the E2B sandbox gateway alongside Grasp, configure internal egress, pause and resume, and verify the stack. Also covers Tencent Cloud Agent Sandbox.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#boundary">Deployment boundary</a></li><li class="outline-level-2"><a href="#template">1. Build a template from a pinned image</a></li><li class="outline-level-2"><a href="#start">2. Configure and start</a></li><li class="outline-level-2"><a href="#internal-network">3. Internal network access</a></li><li class="outline-level-2"><a href="#lifecycle">4. Pause, resume, and reclaim</a></li><li class="outline-level-2"><a href="#verify">5. Verify the deployment</a></li><li class="outline-level-2"><a href="#ags">Tencent Cloud Agent Sandbox (AGS)</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/grasp-site/assets/help/video/deploy-e2b-en.mp4" poster="/grasp-site/assets/help/video/deploy-e2b-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: the gateway YAML points at E2B and lists templates by name. A template is built from an @sha256-pinned image, a temporary probe guest checks dependencies and space, and compose.e2b.yaml starts the stack. Grasp and the gateway share host networking and guest ports become host loopback ports. Finally create, pause and resume, and every connection are checked." title="Animation: the gateway YAML points at E2B and lists templates by name. A template is built from an @sha256-pinned image, a temporary probe guest checks dependencies and space, and compose.e2b.yaml starts the stack. Grasp and the gateway share host networking and guest ports become host loopback ports. Finally create, pause and resume, and every connection are checked."></video></p>
+<p>The E2B driver connects to E2B Cloud, self-hosted E2B / Embed, and Tencent Cloud Agent Sandbox (AGS; see <a href="/grasp-site/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a>). Unlike Docker and Kubernetes, E2B sandboxes can <strong>pause and resume with memory intact</strong>, and automatic idle reclaim applies exclusively to E2B. Full end-to-end verification targets self-hosted E2B / Embed; run the same product checks below when connecting to E2B Cloud.</p>
+<h2 id="boundary">Deployment boundary</h2>
+<ul>
+<li>A Linux amd64 host matching the template architecture.</li>
+<li>Grasp and the sandbox gateway <strong>must share host networking on the same machine</strong> (<code>network_mode: host</code>). The gateway forwards each guest's SSH, session, IDE, CDP, noVNC, and app ports onto host <code>127.0.0.1</code> ports, so they cannot be split across hosts.</li>
+<li>The E2B API key and guest access credentials stay strictly inside the gateway; browsers reach previews only through Grasp's <code>/preview/...</code> proxy.</li>
+<li>The guest callback endpoint into Grasp must forward only <code>/mcp/</code>, <code>/sandbox-inject/</code>, and <code>GET /embed-api/origin/&lt;runID&gt;</code>—never <code>/api/</code> or the web UI. Configure user-facing and callback addresses separately.</li>
+<li>Keep the gateway control plane on loopback only; never expose E2B admin ports, relays, CDP, or dynamic ports to the internet.</li>
+</ul>
+<h2 id="template">1. Build a template from a pinned image</h2>
+<p>Build templates from the Grasp environment OCI image pinned by <code>@sha256:</code> digest. The template bundles only system packages, agent CLIs, SSH, code-server, Chromium, and the bootstrap script; Grasp sends its runtime logic at sandbox creation, so runtime updates do not require rebuilding templates.</p>
+<p>Run from the repository root. Pass the API key via environment variables rather than command-line flags or output files; self-hosted deployments also set <code>E2B_API_URL</code> and <code>E2B_SANDBOX_URL</code>:</p>
+<pre><code class="language-bash">python3 -m venv /tmp/grasp-e2b-builder
+/tmp/grasp-e2b-builder/bin/python -m pip install -r sandbox-gateway/deploy/e2b/requirements-build.txt
+/tmp/grasp-e2b-builder/bin/python sandbox-gateway/deploy/e2b/prepare-template.py \
+  --image &quot;${SANDBOX_OCI_IMAGE:?Set an immutable OCI image with sha256 digest}&quot; \
+  --alias grasp-production-v1 \
+  --name standard \
+  --cpu-count 2 \
+  --memory-mb 3072 \
+  --minimum-workspace-gib 20 \
+  --output /tmp/grasp-e2b-template.json
+</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--image</code></td>
+<td>Immutable OCI image reference pinned by digest</td>
+</tr>
+<tr>
+<td><code>--alias</code></td>
+<td>Build alias in E2B; use a new version each release so other deployments are unaffected</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>Template key inside the gateway YAML, also used as <code>profile</code> in Grasp named connections</td>
+</tr>
+<tr>
+<td><code>--minimum-workspace-gib</code></td>
+<td>Minimum free space required in <code>/root/workspace</code> at creation (not a hard disk quota)</td>
+</tr>
+</tbody>
+</table></div>
+<p>After building, the script launches a <strong>probe guest</strong> from the returned <code>templateID</code> with public ingress/egress disabled and a 300-second expiry. It validates CPU, memory, bootstrap digest, <code>IMAGE_LEVEL</code>, every agent CLI, and actual free space before deleting the guest. A passing result emits a ready-to-copy <code>gatewayTemplates</code> block; pass <code>--dry-run</code> to validate arguments only.</p>
+<p>For desktop sandboxes, build a second template from the desktop image digest with <code>--desktop</code> (at least <code>4</code> CPU, <code>8192</code> MiB RAM, <code>30</code> GiB free space), and reference it via <code>profile: desktop</code> in a named connection.</p>
+<p>Tencent Cloud Agent Sandbox (AGS) skips this template build and publishes sandbox tools instead; see <a href="/grasp-site/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a>.</p>
+<h2 id="start">2. Configure and start</h2>
+<p>Copy <code>gatewayTemplates</code> under <code>e2b.templates</code> in the gateway YAML:</p>
+<pre><code class="language-yaml">driver: e2b
+e2b:
+  apiURL: https://api.e2b.example.com
+  sandboxURL: https://sandbox.e2b.example.com
+  stateDir: /data/e2b
+  templates:
+    standard:
+      templateID: replace-with-resolved-template-id
+      cpuCores: 2
+      memoryMB: 3072
+      diskGi: 20
+</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Self-hosted E2B / Embed</th>
+<th>E2B Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e2b.apiURL</code></td>
+<td>Your control API origin</td>
+<td>Explicitly set <code>https://api.e2b.app</code></td>
+</tr>
+<tr>
+<td><code>e2b.sandboxURL</code></td>
+<td>Your sandbox traffic proxy origin</td>
+<td>Usually blank</td>
+</tr>
+<tr>
+<td><code>e2b.apiKey</code></td>
+<td>Key issued by your deployment</td>
+<td>Your E2B Cloud key</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single template becomes the default automatically; when configuring multiple templates, set <code>defaultTemplate</code>. Leave Grasp's <code>image</code> unset and <code>sandbox_memory_mb: 0</code> so compute resources follow the selected template.</p>
+<p>Store a permission-restricted env file outside the repository (for example <code>/absolute/private/grasp-e2b.env</code>):</p>
+<pre><code class="language-dotenv">GRASP_CONFIG=/absolute/private/grasp.yaml
+E2B_GATEWAY_CONFIG=/absolute/private/gateway.e2b.yaml
+E2B_API_KEY=replace-with-provider-key
+SANDBOX_GATEWAY_API_KEY=replace-with-shared-gateway-key
+GRASP_SECRETS_KEY=replace-with-stable-encryption-key
+GRASP_PUBLIC_ADVERTISE=https://grasp.example.com
+GRASP_MCP_ADVERTISE=https://grasp.example.com
+</code></pre>
+<p>Keep the two keys distinct: <code>E2B_API_KEY</code> authenticates the gateway to E2B, whereas <code>SANDBOX_GATEWAY_API_KEY</code> is shared between Grasp and the gateway.</p>
+<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml config --quiet
+docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml up -d --build
+</code></pre>
+<p>Once Grasp is ready, issue an installation code using the same env file and create the initial admin on the web login page:</p>
+<pre><code class="language-bash">docker compose --env-file /absolute/private/grasp-e2b.env -f compose.e2b.yaml exec -T server /app/grasp-server setup-code
+</code></pre>
+<p>A fresh deployment expects empty volumes; the gateway tracks E2B resource ownership in its own database. By default the gateway listens on <code>127.0.0.1:8899</code> and Grasp listens on <code>8080</code>.</p>
+<h2 id="internal-network">3. Internal network access</h2>
+<p>Guest egress rules are enforced independently of the host: host reachability to internal Git, model endpoints, or Grasp callbacks does not grant guest access. E2B blocks <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code> by default.</p>
+<p>On supported self-hosted versions, configure allowlist exceptions in the <strong>E2B orchestrator process environment</strong> (not in gateway YAML, Grasp config, or guest env):</p>
+<pre><code class="language-yaml">services:
+  orchestrator:
+    environment:
+      ALLOW_SANDBOX_INTERNAL_CIDRS: &quot;10.20.30.10/32,10.20.30.11/32&quot;
+</code></pre>
+<ul>
+<li>Exceptions apply to every sandbox on the node. Scope entries to <code>/32</code> per target while preserving existing entries; if you use internal DNS, allow the DNS servers as well.</li>
+<li>Recreate the orchestrator container to apply changes (<code>docker compose up -d --no-deps orchestrator</code>), since <code>restart</code> does not reload environment variables; schedule a maintenance window.</li>
+<li>Verify from <strong>inside a guest</strong> with <code>getent</code> and <code>curl</code>, confirming actual HTTP or TLS responses from each target.</li>
+<li>E2B Cloud networking is provider-managed and does not support this setting.</li>
+</ul>
+<h2 id="lifecycle">4. Pause, resume, and reclaim</h2>
+<ul>
+<li>Idle reclaim and manual <strong>Stop environment</strong> follow the same save path; <code>sandbox.idle_ttl_minutes</code> (default <code>360</code>) applies only to E2B.</li>
+<li>With <code>solo_backup.keep: 1</code>, native memory pause is used and resume reconnects to the original guest; with <code>keep &gt; 1</code>, named memory snapshots are created and the latest <code>N</code> are retained.</li>
+<li>Ten minutes after a model turn finishes, Grasp drops guest page cache and compacts memory to return free blocks to the host without stopping the guest.</li>
+<li>Memory snapshots do not preserve open sockets: terminals, model requests, and agent control channels reconnect automatically after resume.</li>
+<li>The gateway data volume stores guest resume credentials (mode <code>0700</code> directory, <code>0600</code> files). Back it up alongside secrets and never remove it with <code>docker compose down -v</code>.</li>
+</ul>
+<p>See <a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a> for complete behavior.</p>
+<h2 id="verify">5. Verify the deployment</h2>
+<p>The template probe does not replace live verification. Create a session in Grasp against the target provider and verify:</p>
+<ul>
+<li>guest creation succeeds, and pausing then resuming reconnects to the original guest;</li>
+<li>SSH, file I/O, and agent-to-MCP round trips succeed;</li>
+<li>browser IDE, app preview, CDP, and noVNC desktop all work.</li>
+</ul>
+<p>The provider console showing <code>running</code> is not sufficient on its own.</p>
+<h2 id="ags">Tencent Cloud Agent Sandbox (AGS)</h2>
+<p>AGS exposes E2B-compatible APIs and uses the same E2B gateway driver with <code>e2b.dialect: tencent-ags</code>. Instead of building E2B templates, add <code>envd</code> via <code>ags.Dockerfile</code> and run <code>prepare-ags-template.py</code> to precache the image, publish an AGS sandbox tool, and run the probe. Disk tiers max out at <code>20 GiB</code> (maximum <code>diskGi: 19</code>), and desktop templates require <code>10 GiB</code> of workspace free space.</p>
+<p>For registry, CAM role, permission, publishing, configuration, verification, and troubleshooting steps, see <a href="/grasp-site/en/help/deploy-ags/">Connect Tencent Cloud Agent Sandbox</a>.</p>
+<p>See the repository's full <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B deployment guide</a>.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/deploy-e2b.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/deploy-kubernetes/"><span>Previous</span><strong>Kubernetes deployment</strong></a><a href="/grasp-site/en/help/deploy-ags/"><span>Next</span><strong>Tencent Cloud AGS</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#boundary">Deployment boundary</a></li><li class="outline-level-2"><a href="#template">1. Build a template from a pinned image</a></li><li class="outline-level-2"><a href="#start">2. Configure and start</a></li><li class="outline-level-2"><a href="#internal-network">3. Internal network access</a></li><li class="outline-level-2"><a href="#lifecycle">4. Pause, resume, and reclaim</a></li><li class="outline-level-2"><a href="#verify">5. Verify the deployment</a></li><li class="outline-level-2"><a href="#ags">Tencent Cloud Agent Sandbox (AGS)</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

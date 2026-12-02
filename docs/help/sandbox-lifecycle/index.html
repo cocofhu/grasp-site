@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>沙箱保存、回收与恢复 · Grasp</title>
+  <meta name="description" content="比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/sandbox-lifecycle/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/sandbox-lifecycle/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/sandbox-lifecycle/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/sandbox-lifecycle/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/grasp-site/help/configuration/">配置</a>
+        <a href="/grasp-site/concepts/">概念图解</a>
+        <a href="/grasp-site/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/help/sandbox-lifecycle/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/" aria-current="page">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/" aria-current="page">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/grasp-site/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/grasp-site/help/#deploy">部署与配置</a></nav>
+      <header class="doc-title"><h1>沙箱保存、回收与恢复</h1><p>比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#active-work">等待人工与正在执行的任务</a></li><li class="outline-level-2"><a href="#memory-trim">E2B 空闲内存归还</a></li><li class="outline-level-2"><a href="#restore-points">恢复点数量与失败处理</a></li><li class="outline-level-2"><a href="#upgrade">升级与运维</a></li></ul></details>
+      <article class="doc-content"><p>「设置 → 常规」统一管理一个沙箱空闲回收时长和一个全局容量上限。空闲时长仅对 E2B 生效，默认在完整模型回合结束 <strong>6 小时（360 分钟）</strong> 后自动保存并回收；Docker 与 Kubernetes 沙箱不会因空闲被回收，进程会持续运行，直至手动停止、关闭会话或取消运行。全局容量上限作用于所有后端与用途，默认最多同时运行 <strong>15 个</strong>沙箱，该数值同时作为工作流并发上限。</p>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/lifecycle-zh.mp4" poster="/grasp-site/assets/help/video/lifecycle-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。" title="动画：Docker / Kubernetes 停止时保存归档并删除容器，再次使用时重建恢复；E2B 空闲到期后快照暂停，恢复时保留内存。"></video></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>行为</th>
+<th>Docker</th>
+<th>Kubernetes</th>
+<th>E2B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空闲到期</td>
+<td>不回收，容器与进程持续运行</td>
+<td>同左</td>
+<td>完整模型回合结束且无排队请求时开始计时；普通终端、后台进程与页面访问不续期，通过 Grasp SSH 网关连接的本地 IDE 会暂停计时。到期后调用原生快照暂停</td>
+</tr>
+<tr>
+<td>停止环境</td>
+<td>保存并校验工作区归档，随后删除容器</td>
+<td>保存并校验工作区归档，随后删除 Deployment、Pod、PVC 及专属资源</td>
+<td>调用原生快照暂停；保留多份恢复点时创建独立快照后释放沙箱实例，不做重复文件归档</td>
+</tr>
+<tr>
+<td>再次使用</td>
+<td>重建容器、恢复最新成功归档并重连</td>
+<td>同左</td>
+<td>从最新成功快照恢复并重连</td>
+</tr>
+<tr>
+<td>运行中周期备份</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>取消运行或关闭会话</td>
+<td>删除当前环境及全部恢复点</td>
+<td>同左</td>
+<td>删除沙箱实例与全部恢复点，底层磁盘空间由 E2B 服务商回收</td>
+</tr>
+</tbody>
+</table></div>
+<p>文件归档保存完整工作区，自动排除可重建的 <code>node_modules</code>、<code>.venv</code>、<code>__pycache__</code>、<code>.cache</code> 和 <code>.pnpm-store</code>。Docker / Kubernetes 恢复不保留进程内存，工作区外的临时文件也不在归档内；E2B 恢复可保留进程内存，但既有 TCP 连接与进行中的外部请求仍会断开。宿主机共享 bind mount 不会随 Docker 沙箱一并删除；Kubernetes 底层卷的物理回收遵循对应 StorageClass 与 CSI 的 ReclaimPolicy。</p>
+<h2 id="active-work">等待人工与正在执行的任务</h2>
+<p>以下空闲计时与「永不自动回收」机制仅适用于 E2B。空闲计时从完整模型回合结束且队列无待执行请求时起算；尚未发起过对话的新沙箱从就绪时刻起算。模型生成、思考、执行工具及等待工具返回期间均不会触发回收，每轮新对话结束后重新计时。计时状态持久化在数据库中，平台重启后继续生效。页面轮询、WebSocket、IDE / 预览访问及普通终端活动均不会延长计时，因此回合结束后遗留的开发服务器、下载任务或后台进程会在到期后随环境一并保存并暂停。唯一例外是通过 <a href="/grasp-site/help/local-ide/">SSH 网关</a>连接的本地 IDE：连接保持期间不会自动回收，最后一个连接断开后重新开始计时。</p>
+<p>如需长期保活，可在侧栏「正在执行」的会话或运行条目上右键勾选「永不自动回收」。该标记持久化在会话或运行记录上，平台重启、环境恢复或重建后依然生效；取消勾选后将重新获得完整空闲时长。处于保活状态的沙箱仍计入同时运行上限，也不影响手动停止、取消运行和关闭会话。Docker 与 Kubernetes 环境本身不会被自动回收，因此菜单不显示该选项。</p>
+<p>工作流处于等待人工状态且当前回合已结束时，E2B 沙箱会按统一空闲时长保存并回收，工作流继续保持等待；Docker 与 Kubernetes 环境则在等待期间保持运行。用户提交回复后，系统先恢复沙箱再继续执行节点。多个节点共享同一沙箱时，只要任一节点仍在执行，就不会触发空闲回收。</p>
+<p>手动停止与空闲回收共用同一套保存路径；若当前仍有活动回合或排队请求，系统会拒绝强制停止。取消运行是终止执行并清理资源的独立操作：对话与流程历史会被保留，但该运行的沙箱恢复点会被一并清理。</p>
+<h2 id="memory-trim">E2B 空闲内存归还</h2>
+<p>E2B 沙箱读取过的文件会滞留在沙箱内核的页面缓存（page cache）中，空闲内存也会逐渐碎片化，导致宿主机大页池难以回收内存，严重时可能使新沙箱因大页池空间不足而创建失败。完整模型回合结束 10 分钟后，Grasp 会在沙箱内执行刷盘、释放页面缓存与内存整理，将整块空闲内存归还宿主机；此后若持续空闲，每 30 分钟检查一次，仅在缓存超过 <code>1 GiB</code> 时再次清理（开启「永不自动回收」的环境同样执行）。该操作不会丢失数据或中断进程，仅会使下一次编译或读取大项目时重新读盘，首次稍慢。Docker 与 Kubernetes 容器共享宿主机内核，无需执行此流程。</p>
+<pre><code class="language-yaml">sandbox:
+  idle_ttl_minutes: 360
+  memory_trim_idle_minutes: 10 # 负数关闭
+  memory_trim_interval_minutes: 30
+  memory_trim_min_cache_mb: 1024
+  max_sandboxes: 15
+solo_backup:
+  keep: 1
+</code></pre>
+<h2 id="restore-points">恢复点数量与失败处理</h2>
+<p><code>solo_backup.keep</code> 同时控制文件归档与 E2B 成功恢复点的保留数量，默认 <code>1</code>，可调大为任意正整数（沿用原有配置名，对全部沙箱生效）。仅当新一次保存成功后才淘汰旧版本；恢复始终选取最新成功版本，不提供历史版本选择，也不会在最新归档损坏时静默回退到旧版本。存量归档会保留引用并纳入统一管理，不会被当作无用历史删除。文件归档默认写入本地目录，切换至 S3 兼容对象存储的方法见<a href="/grasp-site/help/storage/#s3">存储与备份</a>。</p>
+<p>E2B 在 <code>keep: 1</code> 时采用原生暂停/恢复；当 <code>keep &gt; 1</code> 时，通过 E2B 官方独立快照接口保存恢复点，提交完成后释放源沙箱实例并按上限清理超出数量的旧快照。恢复时优先连接原暂停实例，仅当确认原实例已不存在时才从最新独立快照拉起新实例（服务商侧实例 ID 会变更，Grasp 侧沙箱身份保持不变）。提高保留份数会增加存储占用与保存耗时，不会额外引入运行中周期备份。</p>
+<p>若文件归档或校验失败，原工作负载不会被删除。E2B 的快照保存遵循服务商标准的暂停与快照语义：保存失败时不淘汰已有恢复点；底层存储故障监控与物理空间回收由 E2B 服务商负责，未持久化的内存状态不保证能抵御宿主机掉电。</p>
+<p>清理失败时会持久化待重试记录并异步重试。由于 E2B 快照可能共享底层镜像层，仍被活跃快照、模板或运行中实例引用的层不会被立即回收，因此 <code>keep: 1</code> 并不等同于磁盘上仅存单个物理文件。确认虚拟机释放后即不再占用并发运行配额，剩余磁盘回收由后台持续跟踪；排查磁盘空间时不能仅凭控制台不再显示实例便假定物理存储已立即释放。</p>
+<h2 id="upgrade">升级与运维</h2>
+<p>配置文件建议统一使用上述字段，界面「设置 → 常规」保存的值优先于 YAML 默认值。调低并发上限不会驱逐正在运行的沙箱，仅阻止超出配额的新建与恢复请求。</p>
+<p>标准 E2B 接入无需私有扩展或定制控制台。将 <code>solo_backup.keep</code> 调至大于 <code>1</code> 之前，请先确认目标 E2B 服务商支持官方独立快照接口；若不支持，保存将明确报错，不会静默降级为单份保留。自托管 E2B 集群升级时，请先升级负责存储回收追踪的 API 与数据库迁移，再依次升级沙箱网关与 Grasp 服务端；单节点编排器升级应安排在无业务任务的维护窗口进行。验证回收逻辑请使用独立测试沙箱，切勿直接停止或删除业务沙箱。完整部署与接口要求见 <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B 部署说明</a>。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/sandbox-lifecycle.md">在 GitHub 上编辑此页</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/grasp-site/help/gateway-reference/"><span>上一篇</span><strong>网关参数</strong></a><a href="/grasp-site/help/troubleshooting/"><span>下一篇</span><strong>常见问题</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#active-work">等待人工与正在执行的任务</a></li><li class="outline-level-2"><a href="#memory-trim">E2B 空闲内存归还</a></li><li class="outline-level-2"><a href="#restore-points">恢复点数量与失败处理</a></li><li class="outline-level-2"><a href="#upgrade">升级与运维</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/guide/quick-start/">快速开始</a>
+        <a href="/grasp-site/help/configuration-reference/">配置项索引</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

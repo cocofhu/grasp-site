@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Databases, file storage, and backups · Grasp</title>
+  <meta name="description" content="Choose SQLite, MySQL, or PostgreSQL, configure attachment storage and S3 workspace backups, and plan consistent backup and restore procedures.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/storage/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/storage/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/storage/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/storage/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/storage/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/" aria-current="page">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/" aria-current="page">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Databases, file storage, and backups</h1><p>Choose SQLite, MySQL, or PostgreSQL, configure attachment storage and S3 workspace backups, and plan consistent backup and restore procedures.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#database">Database</a></li><li class="outline-level-2"><a href="#secrets-key">Credential encryption master key</a></li><li class="outline-level-2"><a href="#files">Attachment and artifact files</a></li><li class="outline-level-2"><a href="#workspace-archives">Workspace archives: local directory or S3</a></li><li class="outline-level-3"><a href="#s3">Configure S3</a></li><li class="outline-level-2"><a href="#backup">Backup and restore</a></li></ul></details>
+      <article class="doc-content"><p>Grasp stores persistent data in four places: the <strong>database</strong>, <strong>attachment and artifact files</strong>, <strong>sandbox workspace archives</strong>, and the <strong>credential encryption master key</strong>. Keep all four on persistent volumes or managed services and back them up as a unit. The sandbox gateway maintains its own separate database for sandbox state and creation specs.</p>
+<h2 id="database">Database</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>When to use</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqlite</code> (default)</td>
+<td>Single-instance deployments and local evaluation</td>
+<td><code>database.path</code> / <code>GRASP_DB</code>, default <code>grasp.db</code>; containers typically mount <code>/data/grasp.db</code> on a persistent volume</td>
+</tr>
+<tr>
+<td><code>mysql</code></td>
+<td>Existing MySQL service</td>
+<td><code>database.driver: mysql</code> and <code>database.dsn</code> / <code>GRASP_DB_DSN</code></td>
+</tr>
+<tr>
+<td><code>postgres</code></td>
+<td>Existing PostgreSQL service</td>
+<td><code>database.driver: postgres</code> and <code>database.dsn</code> / <code>GRASP_DB_DSN</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>When no driver is explicitly specified, a DSN beginning with <code>postgresql://</code> selects <code>postgres</code>, while any other non-empty DSN selects <code>mysql</code>. Tables are created automatically on first start.</p>
+<pre><code class="language-dotenv"># MySQL: Grasp passes the DSN as-is, so include charset and time parsing parameters
+GRASP_DB_DRIVER=mysql
+GRASP_DB_DSN='grasp:PASSWORD@tcp(db.example.com:3306)/grasp?charset=utf8mb4&amp;parseTime=True&amp;loc=Local'
+
+# PostgreSQL: use verify-full in production to verify TLS certificates
+GRASP_DB_DRIVER=postgres
+GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=verify-full&amp;connect_timeout=10'
+</code></pre>
+<p>Configure the gateway database independently (<code>SBGW_DB_DRIVER</code>, <code>SBGW_DB_DSN</code>). Because Grasp and the gateway define different <code>sandboxes</code> table schemas, give each service its own database when sharing one server instance, and grant each account privileges to create tables and indexes and read/write its own schema. A MySQL gateway also supports split <code>database.host</code>, <code>port</code>, <code>user</code>, <code>password</code>, and <code>name</code> fields, appending <code>charset=utf8mb4&amp;parseTime=True&amp;loc=Local</code> when parameters are omitted.</p>
+<h2 id="secrets-key">Credential encryption master key</h2>
+<p>Workspace credentials (API keys, Git tokens, SSH keys) are encrypted in the database using a 32-byte random key supplied as Base64 via <code>security.secrets_key</code> or <code>GRASP_SECRETS_KEY</code>:</p>
+<pre><code class="language-bash">head -c 32 /dev/urandom | base64
+</code></pre>
+<ul>
+<li><strong>Do not rotate</strong>: changing the master key renders previously encrypted credentials unreadable.</li>
+<li><strong>Set explicitly in production</strong>: Grasp auto-generates <code>secrets.key</code> next to the database only in non-<code>production</code> mode with SQLite. With MySQL, PostgreSQL, or <code>production</code> mode, nothing is generated and saving credentials fails until a key is provided. <code>./start.sh</code> generates one into <code>.env</code>.</li>
+<li>Inject the key via a secret manager or environment variable, never commit it to Git, and store it alongside your database backups.</li>
+</ul>
+<h2 id="files">Attachment and artifact files</h2>
+<p>Attachments, artifact bodies, file revisions, and conversation payloads are stored on disk while the database holds references.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>storage.blobs_root</code> / <code>GRASP_BLOBS_ROOT</code></td>
+<td><code>data/blobs</code></td>
+<td>Root storage directory; artifact and message payloads live under <code>payloads/sha256/</code></td>
+</tr>
+<tr>
+<td><code>storage.max_file_bytes</code> / <code>GRASP_MAX_FILE_BYTES</code></td>
+<td><code>134217728</code> (128 MiB)</td>
+<td>Maximum size for a single agent file import; read at startup</td>
+</tr>
+<tr>
+<td><code>storage.driver</code> / <code>GRASP_STORAGE_DRIVER</code></td>
+<td><code>local</code></td>
+<td>Only local filesystem storage is currently implemented</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mount this entire directory on a persistent volume. Multiple Grasp replicas sharing one database must mount the <strong>same</strong> shared directory backed by a filesystem supporting atomic rename and <code>fsync</code>; ephemeral container storage or per-instance disks will corrupt references. Attachment storage does not yet support object storage—S3 applies only to workspace archives below.</p>
+<h2 id="workspace-archives">Workspace archives: local directory or S3</h2>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/s3backup-en.mp4" poster="/grasp-site/assets/help/video/s3backup-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: on stop the workspace becomes a gzip archive that skips dependency and cache folders, uploads to S3 in 8 MiB parts, the old restore point is pruned only after the new one verifies, and the latest archive is downloaded on restore." title="Animation: on stop the workspace becomes a gzip archive that skips dependency and cache folders, uploads to S3 in 8 MiB parts, the old restore point is pruned only after the new one verifies, and the latest archive is downloaded on restore."></video></p>
+<p>Before stopping a Docker or Kubernetes sandbox, Grasp archives and verifies the workspace as gzip and only releases the container once verification succeeds; the next start restores the latest valid archive. Archives exclude regenerable directories (<code>node_modules</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.cache</code>, and <code>.pnpm-store</code>). E2B uses native snapshots instead. See <a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a> for full details.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solo_backup.local_dir</code> / <code>GRASP_SOLO_BACKUP_DIR</code></td>
+<td><code>data/solo-backups</code></td>
+<td>Local archive directory when S3 is not configured</td>
+</tr>
+<tr>
+<td><code>solo_backup.max_bytes</code> / <code>GRASP_SOLO_BACKUP_MAX_BYTES</code></td>
+<td><code>4294967296</code> (4 GiB)</td>
+<td>Size limit per compressed archive; oversized workspaces refuse to stop</td>
+</tr>
+<tr>
+<td><code>solo_backup.keep</code> / <code>GRASP_SOLO_BACKUP_KEEP</code></td>
+<td><code>1</code></td>
+<td>Successful restore points kept per sandbox (shared with E2B snapshots); older points are pruned only after a new save succeeds</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3">Configure S3</h3>
+<p>Setting <code>solo_backup.s3.bucket</code> switches workspace archives to S3; leaving it unset uses the local directory. AWS S3 and S3-compatible services such as MinIO, Ceph RGW, and cloud S3 endpoints are supported.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>YAML</th>
+<th>Environment variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solo_backup.s3.bucket</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_BUCKET</code></td>
+<td>empty</td>
+<td>Bucket name; enables S3 when set</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.region</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_REGION</code></td>
+<td><code>us-east-1</code></td>
+<td>Region</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.endpoint</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_ENDPOINT</code></td>
+<td>empty</td>
+<td>Compatible service endpoint (such as <code>https://minio.example.com:9000</code>); blank uses the AWS endpoint for the region</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.prefix</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_PREFIX</code></td>
+<td>empty</td>
+<td>Relative object key prefix (for example <code>prod/solo</code>)</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.access_key_id</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_ACCESS_KEY_ID</code></td>
+<td>empty</td>
+<td>Access key ID</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.secret_access_key</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_SECRET_ACCESS_KEY</code></td>
+<td>empty</td>
+<td>Secret access key</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.path_style</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_PATH_STYLE</code></td>
+<td><code>false</code></td>
+<td>Path-style bucket addressing; typically required for MinIO and self-hosted object stores</td>
+</tr>
+</tbody>
+</table></div>
+<p>AWS S3 example:</p>
+<pre><code class="language-yaml">solo_backup:
+  keep: 1
+  s3:
+    bucket: grasp-backups
+    region: ap-northeast-1
+    prefix: prod/solo
+</code></pre>
+<p>MinIO example with environment credentials:</p>
+<pre><code class="language-dotenv">GRASP_SOLO_BACKUP_S3_BUCKET=grasp-backups
+GRASP_SOLO_BACKUP_S3_ENDPOINT=https://minio.example.com:9000
+GRASP_SOLO_BACKUP_S3_PATH_STYLE=true
+GRASP_SOLO_BACKUP_S3_ACCESS_KEY_ID=grasp
+GRASP_SOLO_BACKUP_S3_SECRET_ACCESS_KEY=CHANGE_ME
+</code></pre>
+<p>Grant the key minimum IAM permissions on <code>bucket/prefix/*</code>: <code>s3:PutObject</code>, <code>s3:GetObject</code>, <code>s3:DeleteObject</code>, and <code>s3:AbortMultipartUpload</code>. Grasp uploads in <code>8 MiB</code> parts and never lists the bucket. Provision the bucket beforehand; manage bucket versioning or lifecycle rules in your object store while Grasp prunes its own older restore points according to <code>keep</code>.</p>
+<p>Restart Grasp after saving configuration. To verify, stop a Solo session on Docker or Kubernetes, confirm a new object appears under <code>prefix/</code>, then restore the session and verify workspace files are intact. Access-denied errors usually point to endpoint, region, <code>path_style</code>, or credential mismatches.</p>
+<h2 id="backup">Backup and restore</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Back up</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grasp database</td>
+<td>SQLite file, or MySQL / PostgreSQL database</td>
+</tr>
+<tr>
+<td>Attachment and artifact files</td>
+<td>Entire <code>storage.blobs_root</code> directory</td>
+</tr>
+<tr>
+<td>Workspace archives</td>
+<td><code>solo_backup.local_dir</code>, or the S3 bucket</td>
+</tr>
+<tr>
+<td>Credential encryption master key</td>
+<td><code>GRASP_SECRETS_KEY</code>, plus the auto-generated <code>secrets.key</code> in non-<code>production</code> mode</td>
+</tr>
+<tr>
+<td>Agent profiles</td>
+<td><code>engine.profiles_root</code> (default <code>data/profiles</code>)</td>
+</tr>
+<tr>
+<td>Gateway database</td>
+<td><code>gateway.db</code> in the Docker example</td>
+</tr>
+<tr>
+<td>Deployment configuration</td>
+<td>Grasp and gateway YAML files and <code>.env</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The safest backup procedure pauses writes and snapshots the database and file directory together. For online backups, snapshot the database first, then copy the file directory while retaining every file referenced during the window. Always restore the database and file directory from the same backup set; images rendering as <code>blob:</code> or returning <code>404</code> indicate mismatched backup timestamps. See <a href="/grasp-site/en/guide/quick-start/#backup">Quick start</a> for the release stack's directory layout.</p>
+<p>After an upgrade, older inline payloads migrate to file references in the background. To verify completion manually, run <code>go run ./cmd/migrate-files -config /path/to/config.yaml</code> inside <code>server/</code>; migration is complete only when the summary reports zero failures and <code>deferred=0</code>. Older server versions cannot read a migrated database, so rollbacks must restore both the pre-upgrade database and file directory together.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/storage.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/configuration/"><span>Previous</span><strong>Deployment configuration</strong></a><a href="/grasp-site/en/help/security/"><span>Next</span><strong>Accounts and security</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#database">Database</a></li><li class="outline-level-2"><a href="#secrets-key">Credential encryption master key</a></li><li class="outline-level-2"><a href="#files">Attachment and artifact files</a></li><li class="outline-level-2"><a href="#workspace-archives">Workspace archives: local directory or S3</a></li><li class="outline-level-3"><a href="#s3">Configure S3</a></li><li class="outline-level-2"><a href="#backup">Backup and restore</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

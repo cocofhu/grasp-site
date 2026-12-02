@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Grasp Help Center</title>
+  <meta name="description" content="Deploy the self-hosted control plane and sandbox gateways, configure coding tools and workflows, and troubleshoot runtime issues.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-hub" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+      <section class="help-hero">
+        <div class="help-hero__inner">
+          <div class="help-hero__copy">
+            <h1>Grasp Help Center</h1>
+            <p>Deploy the self-hosted control plane and sandbox gateways, configure coding tools and workflows, and troubleshoot runtime issues.</p>
+            <button type="button" class="search-trigger search-trigger--hero" data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Find a feature, setting, or error</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+            <nav class="help-shortcuts" aria-label="Quick links">
+              <a href="/grasp-site/en/help/agents-models/#model-groups">Model groups &amp; credentials</a><a href="/grasp-site/en/help/settings/#sandbox-capacity">Sandbox capacity &amp; reclaim</a><a href="/grasp-site/en/help/local-ide/">Local IDE over SSH</a>
+            </nav>
+          </div>
+          <nav class="guide-index" aria-label="Recommended paths">
+    <p class="guide-index__label">Recommended paths</p>
+    <ul class="guide-index__list">
+      <li><a class="guide-index__item" href="/grasp-site/en/guide/quick-start/">
+        <span class="guide-index__text"><strong>Quick start</strong><span>Launch the Docker Compose stack and create the first admin</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li><li><a class="guide-index__item" href="/grasp-site/en/guide/architecture/">
+        <span class="guide-index__text"><strong>System architecture</strong><span>Control plane, sandbox gateway, runtimes, and network boundaries</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li><li><a class="guide-index__item" href="/grasp-site/en/help/configuration-reference/">
+        <span class="guide-index__text"><strong>Configuration index</strong><span>Server environment variables, YAML keys, types, and defaults</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li><li><a class="guide-index__item" href="/grasp-site/en/help/troubleshooting/">
+        <span class="guide-index__text"><strong>Troubleshooting</strong><span>Diagnose credentials, clones, capacity, and preview issues</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li>
+    </ul>
+  </nav>
+        </div>
+      </section>
+      <div class="help-grid">
+        <section class="help-group" aria-labelledby="start">
+          <h2 id="start"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-3-2.4-7-2.4-10-1v14c3-1.4 7-1.4 10 1 3-2.4 7-2.4 10-1V5c-3-1.4-7-1.4-10 1Zm0 0v14"/></svg>Get started</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/en/guide/quick-start/">
+            <h3>Quick start</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Install Grasp with Docker Compose and create the first administrator.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/guide/first-run/">
+            <h3>First run</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Add credentials, create a model group, bind agents, and verify Solo or the default workflow.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/guide/concepts/">
+            <h3>Core concepts</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/guide/architecture/">
+            <h3>Architecture</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>What the control plane, sandbox gateway, sandboxes and browser each do, and how data moves between them.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/guide/modules/">
+            <h3>Module architecture</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.</p>
+          </a></li></ul>
+        </section><section class="help-group" aria-labelledby="use">
+          <h2 id="use"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Use Grasp</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/en/guide/solo/">
+            <h3>Solo sessions</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Open a persistent sandbox session, switch models or tools, inspect previews, and resume stopped environments.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/guide/workflows/">
+            <h3>Workflows</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Connect agent nodes and human gates on the canvas, publish a version, and review runs and artifacts.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/api/">
+            <h3>Workflow API</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Create API keys for a published workflow, then start runs, check status, download artifacts, and cancel runs from external systems.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/agents-models/">
+            <h3>Model groups and agents</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Understand how accounts, coding tools, model groups, and agents fit together, and verify which model a turn used.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/agent-studio/">
+            <h3>Agent Studio</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Manage an agent's working directory, rules and skills, MCP, environment, and capabilities, test it in chat, and import or export agents and teams.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/repositories/">
+            <h3>Repositories and Git access</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Register repositories, configure private clone and push access, and verify branches and commit identity.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/preview/">
+            <h3>App preview and annotation</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>How an agent registers a preview, and how you pick elements to send feedback, let the agent operate the page, compare Live candidates, and share with guests.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/settings/">
+            <h3>General settings</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Look up the defaults, scope, effective timing, and verification method for each field in General settings.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/tracking/">
+            <h3>Tracking and audit</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Follow active work on the run board, check notifications and artifacts, analyze tokens and cost by model, and query or export the audit log.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/local-ide/">
+            <h3>Local IDE</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Enable the SSH gateway, register a public key, and connect from a desktop IDE or terminal.</p>
+          </a></li></ul>
+        </section><section class="help-group" aria-labelledby="deploy">
+          <h2 id="deploy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h11m4 0h3M3 17h4m4 0h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>Deploy and configure</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/en/help/configuration/">
+            <h3>Deployment configuration</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Choose Docker, Kubernetes, or E2B, and understand where settings live, which value takes precedence, and when changes take effect.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/storage/">
+            <h3>Storage and backups</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Choose SQLite, MySQL, or PostgreSQL, configure attachment storage and S3 workspace backups, and plan consistent backup and restore procedures.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/security/">
+            <h3>Accounts and security</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Configure login accounts and admins, deployment mode, browser and sandbox addresses, page embedding, and the security boundary of preview and share links.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/deploy-docker/">
+            <h3>Docker deployment</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Run Grasp and the Docker sandbox gateway with Compose on a single Linux host, covering configuration, startup, networking, and verification.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/deploy-kubernetes/">
+            <h3>Kubernetes deployment</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Deploy Grasp and the Kubernetes sandbox gateway in a cluster with sandboxes isolated in a dedicated namespace, covering RBAC, secrets, ingress, networking, and verification.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/deploy-e2b/">
+            <h3>E2B deployment</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Build an E2B template from a pinned image, deploy the E2B sandbox gateway alongside Grasp, configure internal egress, pause and resume, and verify the stack. Also covers Tencent Cloud Agent Sandbox.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/deploy-ags/">
+            <h3>Tencent Cloud AGS</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Deploy and run Grasp sandboxes on Tencent Cloud Agent Sandbox (AGS)—prepare the registry and IAM permissions, publish a sandbox tool, configure the E2B gateway, and verify or troubleshoot the stack.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/deploy-cloud/">
+            <h3>Public cloud sandboxes</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Integrate cloud vendor sandboxes via an E2B-compatible service or a custom adapter gateway, covering the minimum gateway contract, runtime bootstrap, v2 data channel, and named gateways.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/configuration-reference/">
+            <h3>Configuration index</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Find Grasp environment variables, YAML keys, defaults, and what each setting controls.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/gateway/">
+            <h3>Gateway and previews</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Configure gateway transport, backend drivers, and preview exposure policies, and diagnose sandbox startup issues.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/gateway-reference/">
+            <h3>Gateway options</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Look up defaults and effects for sandbox gateway, Docker, Kubernetes, E2B, and sandbox runtime settings.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/sandbox-lifecycle/">
+            <h3>Sandbox lifecycle</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Compare idle reclaim, stop, restore, capacity, and cleanup behavior across Docker, Kubernetes, and E2B backends.</p>
+          </a></li></ul>
+        </section><section class="help-group" aria-labelledby="support">
+          <h2 id="support"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.7"/><path d="m5 5 3.7 3.7M15.3 15.3 19 19m0-14-3.7 3.7M8.7 15.3 5 19"/></svg>Troubleshoot and contribute</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/en/help/troubleshooting/">
+            <h3>Troubleshooting</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Diagnose credential, clone, capacity, preview, and configuration issues at the stage that failed.</p>
+          </a></li><li><a class="help-card" href="/grasp-site/en/help/contributing/">
+            <h3>Contributing</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>Contribute to Grasp, build the documentation site locally, and run the required module checks.</p>
+          </a></li></ul>
+        </section>
+      </div>
+    </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

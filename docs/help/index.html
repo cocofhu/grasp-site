@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Grasp 帮助中心</title>
+  <meta name="description" content="部署自托管控制面与沙箱网关，配置编码工具与工作流，按阶段排查运行问题。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-hub" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/grasp-site/help/configuration/">配置</a>
+        <a href="/grasp-site/concepts/">概念图解</a>
+        <a href="/grasp-site/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/help/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+      <section class="help-hero">
+        <div class="help-hero__inner">
+          <div class="help-hero__copy">
+            <h1>Grasp 帮助中心</h1>
+            <p>部署自托管控制面与沙箱网关，配置编码工具与工作流，按阶段排查运行问题。</p>
+            <button type="button" class="search-trigger search-trigger--hero" data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索功能、配置项或错误信息</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+            <nav class="help-shortcuts" aria-label="常用入口">
+              <a href="/grasp-site/help/agents-models/#model-groups">模型组与凭据</a><a href="/grasp-site/help/settings/#sandbox-capacity">沙箱容量与回收</a><a href="/grasp-site/help/local-ide/">本地 IDE 连接</a>
+            </nav>
+          </div>
+          <nav class="guide-index" aria-label="推荐阅读">
+    <p class="guide-index__label">推荐阅读</p>
+    <ul class="guide-index__list">
+      <li><a class="guide-index__item" href="/grasp-site/guide/quick-start/">
+        <span class="guide-index__text"><strong>快速开始</strong><span>通过 Docker Compose 启动服务并创建首位管理员</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li><li><a class="guide-index__item" href="/grasp-site/guide/architecture/">
+        <span class="guide-index__text"><strong>系统架构</strong><span>控制面、沙箱网关、沙箱运行时与网络边界</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li><li><a class="guide-index__item" href="/grasp-site/help/configuration-reference/">
+        <span class="guide-index__text"><strong>配置项索引</strong><span>服务端环境变量、YAML 路径、类型与默认值</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li><li><a class="guide-index__item" href="/grasp-site/help/troubleshooting/">
+        <span class="guide-index__text"><strong>常见问题</strong><span>按失败阶段排查凭据、克隆、容量与预览问题</span></span>
+        <span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a></li>
+    </ul>
+  </nav>
+        </div>
+      </section>
+      <div class="help-grid">
+        <section class="help-group" aria-labelledby="start">
+          <h2 id="start"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-3-2.4-7-2.4-10-1v14c3-1.4 7-1.4 10 1 3-2.4 7-2.4 10-1V5c-3-1.4-7-1.4-10 1Zm0 0v14"/></svg>开始使用</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/guide/quick-start/">
+            <h3>快速开始</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>通过 Docker Compose 安装 Grasp 并创建首位管理员。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/guide/first-run/">
+            <h3>首次运行</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>配置凭据与模型组，绑定 Agent，并验证 Solo 会话或默认工作流。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/guide/concepts/">
+            <h3>核心概念</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>理解 Agent、模型组、工作流、人工门禁、沙箱、工作区改动与 @ 引用的关系。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/guide/architecture/">
+            <h3>系统架构</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>控制面、沙箱网关、沙箱和浏览器各自负责什么，数据怎样在它们之间流动。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/guide/modules/">
+            <h3>模块架构</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>按代码模块拆解 Web 前端、服务端各层、sandbox-gateway 和沙箱内 backend 的职责与依赖方向。</p>
+          </a></li></ul>
+        </section><section class="help-group" aria-labelledby="use">
+          <h2 id="use"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>使用 Grasp</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/guide/solo/">
+            <h3>Solo 会话</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/guide/workflows/">
+            <h3>工作流</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>在画布上连接 Agent 节点与人工门禁，发布版本后发起运行、处理待办并验收产物。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/api/">
+            <h3>工作流 API</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>为已发布的工作流创建 API Key，从外部系统启动运行、查询状态、下载产物和取消运行。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/agents-models/">
+            <h3>模型组与智能体</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>了解账号、编码工具、模型组和 Agent 的绑定关系，核对单轮对话实际使用的模型。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/agent-studio/">
+            <h3>Agent Studio</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>管理 Agent 的工作目录、规则与 skill、MCP、环境变量和能力声明，测试对话，导入导出 Agent 与团队。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/repositories/">
+            <h3>仓库与 Git 授权</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>登记仓库，为私有克隆和推送配置授权，并核对运行采用的分支与提交身份。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/preview/">
+            <h3>应用预览与标注</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>了解 Agent 如何登记预览，如何在预览中点选元素提交反馈、授权 Agent 操作页面、通过 Live 比较候选方案以及分享给访客。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/settings/">
+            <h3>常规设置</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>查看常规设置中每个字段的默认值、影响范围、生效时机与验证方式。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/tracking/">
+            <h3>追踪与审计</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>用运行看板跟进进行中的工作，查看通知和产物，按模型统计 Token 与费用，查询和导出审计日志。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/local-ide/">
+            <h3>本地 IDE</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>启用 SSH 网关，登记公钥并从桌面 IDE 或终端连接。</p>
+          </a></li></ul>
+        </section><section class="help-group" aria-labelledby="deploy">
+          <h2 id="deploy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h11m4 0h3M3 17h4m4 0h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>部署与配置</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/help/configuration/">
+            <h3>部署配置</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>选择 Docker、Kubernetes 或 E2B 后端，掌握配置入口、覆盖顺序与生效时机。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/storage/">
+            <h3>存储与备份</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>选择 SQLite、MySQL 或 PostgreSQL，配置附件目录和 S3 工作区备份，规划一致的备份与恢复流程。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/security/">
+            <h3>账号与安全</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>配置登录账号与管理员、部署模式、浏览器与沙箱访问地址、页面嵌入和预览链接的安全边界。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/deploy-docker/">
+            <h3>Docker 部署</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>在单台 Linux 主机上通过 Compose 运行 Grasp 与 Docker 驱动沙箱网关，完成配置、启动、网络配置与部署验证。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/deploy-kubernetes/">
+            <h3>Kubernetes 部署</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>在 Kubernetes 集群中部署 Grasp 与沙箱网关，在独立命名空间运行沙箱，涵盖 RBAC、密钥、入口、网络策略与验证。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/deploy-e2b/">
+            <h3>E2B 部署</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>从固定摘要镜像构建 E2B 模板，将 E2B 沙箱网关与 Grasp 同机部署，配置内网例外、暂停恢复并完成验证；同样适用于腾讯云 Agent Sandbox。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/deploy-ags/">
+            <h3>腾讯云 AGS</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>在腾讯云 Agent Sandbox（AGS）上部署并运行 Grasp 沙箱：准备镜像仓库与权限、发布沙箱工具、配置 E2B 网关并完成验证与排障。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/deploy-cloud/">
+            <h3>公有云沙箱</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>通过 E2B 兼容服务或自定义适配网关接入云厂商沙箱，了解最小网关契约、运行时引导、v2 数据通道与多网关登记。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/configuration-reference/">
+            <h3>配置项索引</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>按配置名查找 Grasp 环境变量、YAML 键、默认值与用途。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/gateway/">
+            <h3>网关与预览</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>配置沙箱网关连接、后端驱动与预览暴露策略，并排查沙箱启动与网络连通性问题。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/gateway-reference/">
+            <h3>网关参数</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>查询沙箱网关公共字段、Docker、Kubernetes、E2B 及沙箱运行时变量的默认值与说明。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/sandbox-lifecycle/">
+            <h3>沙箱生命周期</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>比较 Docker、Kubernetes 与 E2B 三种后端的空闲回收、停止保存、恢复、容量与清理行为。</p>
+          </a></li></ul>
+        </section><section class="help-group" aria-labelledby="support">
+          <h2 id="support"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.7"/><path d="m5 5 3.7 3.7M15.3 15.3 19 19m0-14-3.7 3.7M8.7 15.3 5 19"/></svg>排查与贡献</h2>
+          <ul class="help-group__items"><li><a class="help-card" href="/grasp-site/help/troubleshooting/">
+            <h3>常见问题</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>按失败阶段排查凭据、仓库克隆、沙箱容量、应用预览与配置未生效等问题。</p>
+          </a></li><li><a class="help-card" href="/grasp-site/help/contributing/">
+            <h3>贡献</h3><span class="link-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            <p>参与 Grasp 项目开发、本地构建文档站并运行对应模块检查。</p>
+          </a></li></ul>
+        </section>
+      </div>
+    </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/guide/quick-start/">快速开始</a>
+        <a href="/grasp-site/help/configuration-reference/">配置项索引</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

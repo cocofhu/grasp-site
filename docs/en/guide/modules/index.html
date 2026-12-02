@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Grasp module architecture</title>
+  <meta name="description" content="Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/guide/modules/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/modules/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/modules/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/modules/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/guide/modules/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/" aria-current="page">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/" aria-current="page">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#start">Get started</a></nav>
+      <header class="doc-title"><h1>Grasp module architecture</h1><p>Responsibilities and dependency direction of the web front end, each server layer, sandbox-gateway and the in-sandbox backend, module by module.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#rules">Dependency rules</a></li><li class="outline-level-2"><a href="#web">Web front end</a></li><li class="outline-level-2"><a href="#server">Server</a></li><li class="outline-level-3"><a href="#server-entry">Entry and access</a></li><li class="outline-level-3"><a href="#server-orchestration">Orchestration and sessions</a></li><li class="outline-level-3"><a href="#server-sandbox">Sandbox and workspace</a></li><li class="outline-level-3"><a href="#server-foundation">Data and foundation</a></li><li class="outline-level-3"><a href="#server-commands">Commands</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">In-sandbox backend and runtime</a></li></ul></details>
+      <article class="doc-content"><p>This page walks through Grasp by code module. For the overall split and connection directions, see <a href="/grasp-site/en/guide/architecture/">Architecture</a>. The diagram runs left to right from the web front end through the four server layers to sandbox-gateway and the in-sandbox backend. Solid lines show calls and dependencies; the dashed line shows sandboxes calling back to the control plane.</p>
+<p><img src="/grasp-site/assets/help/modules-en.svg" alt="Grasp module architecture: web/src calls the server entry layer over HTTP. server/internal is layered top to bottom as entry and access, orchestration and sessions, sandbox and workspace, and data and foundation. The sandbox layer calls the sandbox-gateway api, service, driver and store, and reaches the in-sandbox router, handler, service, agents, provider and acp chain over WSP/1 and SSH, which drives the agent CLI. Sandboxes call back to the orchestration layer's MCP." width="1280" height="920"></p>
+<h2 id="rules">Dependency rules</h2>
+<ul>
+<li>Server layers depend downward. The entry layer only parses requests and authenticates; business rules live in the orchestration layer and <code>services</code>. Only the sandbox and workspace layer talks to gateways and sandboxes.</li>
+<li>Node types are defined once, in Go, by <code>nodereg</code>. <code>cmd/gen-nodereg</code> generates <code>web/src/data/nodeManifest.generated.json</code>, and the canvas reads that manifest instead of a second copy.</li>
+<li>The server owns dialogue state. The front end draws what <code>chatsession</code> pushes and rebuilds from the server after reconnecting; pages do not guess turn outcomes.</li>
+<li>The sandbox backend is layered too: <code>handler</code> holds no queue, <code>service</code> does not know CLI protocols, and a new agent transport only touches <code>provider</code>.</li>
+</ul>
+<h2 id="web">Web front end</h2>
+<p>The code lives in <code>web/</code>, built with Vue 3, Vue Router, Pinia, vue-i18n, Vue Flow and ECharts.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/views/</code></td>
+<td>Pages behind each route: home, Solo, workflow list and editor, run detail and live view, gate inbox, artifacts, Agent Studio, sandbox console, token analytics, settings, plus public approval pages and embedded views</td>
+</tr>
+<tr>
+<td><code>src/components/</code></td>
+<td>Components by domain, such as <code>canvas</code> (workflow canvas), <code>run</code>, <code>solo</code>, <code>chat</code>, <code>agent</code>, <code>sandbox</code>, <code>changes</code>, <code>settings</code>, <code>shell</code> (frame and navigation) and shared <code>ui</code></td>
+</tr>
+<tr>
+<td><code>src/lib/</code></td>
+<td>Non-view logic: <code>api</code> wraps backend requests; <code>run</code>, <code>inbox</code>, <code>chat</code>, <code>solo</code>, <code>agent</code>, <code>workspace</code> and others hold state and transforms per domain; <code>composables</code> holds reusable composition functions</td>
+</tr>
+<tr>
+<td><code>src/data/</code></td>
+<td>Static data such as the node manifest, sidebar and settings navigation, and MCP presets</td>
+</tr>
+<tr>
+<td><code>src/liveoverlay/</code>, <code>src/pagecontrol/</code></td>
+<td>Scripts injected into app previews: the live-variant overlay and the executor that runs agent page operations once the user allows it</td>
+</tr>
+<tr>
+<td><code>src/router/</code></td>
+<td>Route table. Public approval pages and embedded views are marked as not requiring a login</td>
+</tr>
+<tr>
+<td><code>src/locales/</code></td>
+<td><code>zh-CN</code> and <code>en</code> copy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="server">Server</h2>
+<p>The code lives in <code>server/</code>: a Go service using Gin for HTTP and GORM for data access. Code under <code>server/internal/</code> is organized into the four layers below.</p>
+<h3 id="server-entry">Entry and access</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>router</code></td>
+<td>Registers every HTTP route: the <code>/api</code> session API, the external <code>/v1</code> API, <code>/mcp/runs/:runId</code>, sandbox proxies and public approval routes</td>
+</tr>
+<tr>
+<td><code>handlers</code></td>
+<td>REST and WebSocket handlers that bind services and the workflow engine to HTTP. Response shapes mirror the front-end types</td>
+</tr>
+<tr>
+<td><code>auth</code>, <code>auth/apikey</code></td>
+<td>Database accounts, installation codes and server-side sessions; workflow API key authentication for <code>/v1</code></td>
+</tr>
+<tr>
+<td><code>gateshare</code></td>
+<td>Public share links for gates: permission presets (reply, cancel, decide, live), one-time nonces, preview tickets and public event streams</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>Credentials for the preview-page chat drawer: short-lived, single-use tickets redeemable only from the Grasp origin for a session bound to one run node</td>
+</tr>
+<tr>
+<td><code>sshgateway</code></td>
+<td>SSH entry for local IDEs. The <code>sbx-&lt;id&gt;</code> user name selects the sandbox and registered public keys authenticate</td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td>Sandbox desktop preview: dials the sandbox CDP (<code>9222</code>) for pick and navigate, and streams websockify (<code>6080</code>) to the UI through noVNC</td>
+</tr>
+<tr>
+<td><code>previewexpose</code></td>
+<td>Decides per gateway connection how app previews reach browsers: direct, wildcard-subdomain reverse proxy, or off</td>
+</tr>
+<tr>
+<td><code>pagebridge</code></td>
+<td>Relays agent page operations to the preview drawer the user opened and carries results back. Commands only go to the user who started that turn</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="server-orchestration">Orchestration and sessions</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>engine</code></td>
+<td>Workflow finite-state machine: runs nodes, evaluates <code>when</code> guards, persists each node's execution and the run trace, and rolls back to a checkpoint with error context on failure</td>
+</tr>
+<tr>
+<td><code>nodereg</code></td>
+<td>Single source of truth for node types and agent artifact schemas: how each node executes, how each artifact renders, and which artifacts carry a pass/fail verdict</td>
+</tr>
+<tr>
+<td><code>chatsession</code></td>
+<td>Controller shared by every agent conversation: one queue of pending turns, a single worker, cancellation, and the control frames clients use to rebuild dialogue state after reconnecting. A browser disconnect never fails a turn</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td>Hands a saved dialogue to a new agent session after a lost native session, an invalid resume pointer or a compacted context. Bounded by a token budget; whatever does not fit is named explicitly</td>
+</tr>
+<tr>
+<td><code>chatcmd</code></td>
+<td>Platform agent chat commands</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>Runs agent nodes: picks the backend from the agent's <code>acpBackend</code>; all backends share one ACP execution path</td>
+</tr>
+<tr>
+<td><code>modelrouting</code></td>
+<td>Tool-independent model connections and bindings. It does not store secrets or run CLIs</td>
+</tr>
+<tr>
+<td><code>clicatalog</code>, <code>opencodecatalog</code>, <code>codexoauth</code></td>
+<td>Model selection helpers: common model lists per CLI, the OpenCode catalog from models.dev, and ChatGPT sign-in and refresh for Codex</td>
+</tr>
+<tr>
+<td><code>mcp</code></td>
+<td>The built-in <code>grasp-tool</code> MCP server. Each run or session gets its own endpoint and token, and every read and write stays inside that run's namespace</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="server-sandbox">Sandbox and workspace</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sandbox</code></td>
+<td>Every interaction between the control plane and sandboxes; see the next table</td>
+</tr>
+<tr>
+<td><code>workspacechanges</code></td>
+<td>Read-only view of Solo and run workspaces behind the Changes panel's branches, line counts and per-file diffs</td>
+</tr>
+<tr>
+<td><code>solobackup</code></td>
+<td>Workspace archive storage for stopped sandboxes: an S3-compatible bucket when configured, otherwise a local directory</td>
+</tr>
+</tbody>
+</table></div>
+<p>Main parts of the <code>sandbox</code> package:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manager.go</code></td>
+<td><code>Manager</code> creates and destroys sandboxes through sandbox-gateway and defines sandbox specs, repositories and Git credentials</td>
+</tr>
+<tr>
+<td><code>gateway.go</code>, <code>gateway_connections.go</code></td>
+<td>Gateway client and named connections. Existing sandbox IDs record their connection, so changing the default gateway leaves them bound where they were</td>
+</tr>
+<tr>
+<td><code>gateway_bridge.go</code></td>
+<td>Local listeners for the <code>gateway</code> transport, so existing HTTP, WebSocket and SSH callers reach sandboxes over the gateway's v2 channel</td>
+</tr>
+<tr>
+<td><code>acp*.go</code></td>
+<td>WSP/1 session client: starts turns, steers messages into a running turn, reattaches to in-flight turns after a restart, and detects dropped connections and unresponsive agents</td>
+</tr>
+<tr>
+<td><code>ssh.go</code>, <code>runtime_ensure.go</code></td>
+<td>SSH connections; checks the runtime bundle version of running sandboxes and pushes updates, restarting services as needed</td>
+</tr>
+<tr>
+<td><code>confighome*.go</code>, <code>inject_bundle.go</code></td>
+<td>Builds the selected CLI's configuration home (MCP, rules, skills and more) and publishes it as a short-lived bundle injected at sandbox start</td>
+</tr>
+<tr>
+<td><code>workspace_archive.go</code></td>
+<td>Streams workspace archives and restores as gzip tar, excluding regenerable dependency and cache directories</td>
+</tr>
+<tr>
+<td><code>idle_activity.go</code>, <code>memory_trim.go</code></td>
+<td>Tells whether a model turn is still running in the sandbox, for idle reclaim; returns idle memory on E2B</td>
+</tr>
+<tr>
+<td><code>reprime.go</code></td>
+<td>Re-initializes a running shared sandbox for a new spec</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="server-foundation">Data and foundation</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services</code></td>
+<td>Query and persistence helpers between handlers, the database, and the engine, organized by domain (sandboxes, Solo, workflows, and related areas)</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>GORM data models: agent profiles, workflow graphs, dialogues, artifact delivery, gate share links, model connections, SSH keys, token usage and more</td>
+</tr>
+<tr>
+<td><code>database</code></td>
+<td>Opens the configured database (SQLite, MySQL or PostgreSQL), runs migrations and seeds the single workspace</td>
+</tr>
+<tr>
+<td><code>filestore</code>, <code>blob</code></td>
+<td>File storage outside the database. <code>filestore</code> owns content-addressed references; <code>blob</code> stores attachments behind <code>blob:{id}</code> references. A reference is never an authorization credential</td>
+</tr>
+<tr>
+<td><code>crypto</code>, <code>envauth</code></td>
+<td>Encrypted credential storage keyed by <code>security.secrets_key</code>; the credential environment variable names for each coding tool</td>
+</tr>
+<tr>
+<td><code>tokenledger</code></td>
+<td>Append-only token usage ledger read by analytics, the board and the top bar</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Single YAML configuration file with hot reload. Precedence: environment, then file, then code defaults</td>
+</tr>
+<tr>
+<td><code>logging</code>, <code>shutdown</code>, <code>textutil</code>, <code>version</code></td>
+<td>Single-line JSON logs; drain state for Kubernetes SIGTERM; redaction and truncation; the version string</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="server-commands">Commands</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd/server</code></td>
+<td>Main service</td>
+</tr>
+<tr>
+<td><code>cmd/doctor</code></td>
+<td>Health check, used by the release stack's container health check</td>
+</tr>
+<tr>
+<td><code>cmd/migrate-files</code></td>
+<td>Moves legacy file payloads out of the database and verifies them; resumable</td>
+</tr>
+<tr>
+<td><code>cmd/gen-configdoc</code></td>
+<td>Generates <code>CONFIGURATION.md</code> from the configuration definitions; CI checks it is in sync</td>
+</tr>
+<tr>
+<td><code>cmd/gen-nodereg</code></td>
+<td>Generates the front-end node manifest from <code>nodereg</code></td>
+</tr>
+<tr>
+<td><code>cmd/acpsmoke</code></td>
+<td>Manual smoke test for the sandbox ACP client</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gateway">sandbox-gateway</h2>
+<p>The code lives in <code>sandbox-gateway/gateway/</code>: a separate Go service, also built on Gin and GORM. Each deployment loads one driver.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api</code></td>
+<td>Routes, bearer-key middleware and handlers. <code>connect.go</code> implements the authenticated v2 TCP data channel</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Sandbox lifecycle: create, stop, start, reinstall and destroy. Reconciles existing sandboxes on startup and resolves current endpoints for each data connection instead of trusting stored addresses</td>
+</tr>
+<tr>
+<td><code>driver</code></td>
+<td>The <code>Driver</code> interface (create, start, stop, destroy, reinstall, get and more) with <code>docker</code>, <code>kubernetes</code> and <code>e2b</code> implementations, plus <code>fake</code> for tests</td>
+</tr>
+<tr>
+<td><code>store</code>, <code>database</code>, <code>models</code></td>
+<td>Sandbox records and creation specs. SQLite by default, with MySQL and PostgreSQL supported</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Configuration file, environment variables, resource defaults and validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>For settings, see <a href="/grasp-site/en/help/gateway-reference/">Gateway options</a>; for the interface, see the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/gateway/docs/API.md">Sandbox Gateway API</a>.</p>
+<h2 id="sandbox">In-sandbox backend and runtime</h2>
+<p>The code lives in <code>sandbox-gateway/sandbox/</code>. Its Go programs ship with the runtime bundle. <code>cmd/backend</code> is the ACP bridge listening on <code>8765</code>, <code>cmd/preview-inject</code> is the HTML injection process for direct previews, and <code>cmd/desktop</code> serves the desktop image.</p>
+<p>The <code>backend</code> call chain, top to bottom:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>router</code></td>
+<td>Registers routes, static assets and middleware; handles startup and graceful shutdown</td>
+</tr>
+<tr>
+<td><code>handler</code></td>
+<td>HTTP and WebSocket adapter: parses requests, calls <code>service</code>, writes responses</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Application layer: turn queue, broadcast, permission requests and user timeline</td>
+</tr>
+<tr>
+<td><code>agents</code></td>
+<td>Resolves the active coding tool from <code>AGENT_PROVIDER</code>; the only place that selection happens</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>Transport-neutral agent session abstraction: long-running CLIs use JSON-RPC over stdio, others start a process per turn and resume</td>
+</tr>
+<tr>
+<td><code>acp</code></td>
+<td>ACP communication with the agent process, terminals and built-in handlers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Supporting packages:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth</code></td>
+<td>Session password and login cookie</td>
+</tr>
+<tr>
+<td><code>previewinject</code></td>
+<td>Rewrites preview HTML to load the pick script without changing the app</td>
+</tr>
+<tr>
+<td><code>desktop</code></td>
+<td>Desktop-image mode detection, app catalog, control state, launcher and desktop MCP</td>
+</tr>
+<tr>
+<td><code>vncws</code></td>
+<td>The desktop image's WebSocket front on <code>6080</code>, relaying VNC frames and audio</td>
+</tr>
+</tbody>
+</table></div>
+<p>Startup scripts live in <code>scripts/</code>. <code>grasp-bootstrap.sh</code> is baked into the image and downloads and installs the runtime bundle; <code>startup.sh</code>, <code>services.sh</code>, <code>vnc-preview.sh</code> and the rest ship in the bundle and inject configuration, clone repositories and start and stop services. For how the image and bundle split, see <a href="/grasp-site/en/guide/architecture/#runtime-bundle">Architecture</a>.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/modules.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/guide/architecture/"><span>Previous</span><strong>Architecture</strong></a><a href="/grasp-site/en/guide/solo/"><span>Next</span><strong>Solo sessions</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#rules">Dependency rules</a></li><li class="outline-level-2"><a href="#web">Web front end</a></li><li class="outline-level-2"><a href="#server">Server</a></li><li class="outline-level-3"><a href="#server-entry">Entry and access</a></li><li class="outline-level-3"><a href="#server-orchestration">Orchestration and sessions</a></li><li class="outline-level-3"><a href="#server-sandbox">Sandbox and workspace</a></li><li class="outline-level-3"><a href="#server-foundation">Data and foundation</a></li><li class="outline-level-3"><a href="#server-commands">Commands</a></li><li class="outline-level-2"><a href="#gateway">sandbox-gateway</a></li><li class="outline-level-2"><a href="#sandbox">In-sandbox backend and runtime</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

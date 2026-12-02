@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf7">
+  <title>切到 S3 存工作区归档后，为什么历史消息附件和产物文件（storage.blobs_root）并不存在 S3 里，仍需单独做持久化备份？ · Grasp</title>
+  <meta name="description" content="S3 配置只接收工作区归档。历史附件和产物文件仍在应用配置的 `storage.blobs_root`，需要用持久卷和数据库一起备份。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/391/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+</head>
+<body class="concept-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><div class="site-header__inner">
+    <a class="brand" href="/grasp-site/"><img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      <a href="/grasp-site/help/">帮助中心</a>
+    </nav>
+  </div></header>
+  <main id="main" class="concept-shell concept-reading">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../?stage=4#library">部署架构、沙箱环境与数据恢复</a></nav>
+      <p class="concept-kicker">391 · 容量规划、工作区归档与灾难恢复</p>
+      <h1>切到 S3 存工作区归档后，为什么历史消息附件和产物文件（storage.blobs_root）并不存在 S3 里，仍需单独做持久化备份？</h1><p class="concept-answer">S3 配置只接收工作区归档。历史附件和产物文件仍在应用配置的 <code>storage.blobs_root</code>，需要用持久卷和数据库一起备份。</p>
+      <p class="concept-pending">这题的插图正在制作中。</p><nav class="concept-reading__pager" aria-label="相邻题目"><a href="../390/">上一题 · 390</a><a href="../392/">下一题 · 392</a></nav>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+</body>
+</html>

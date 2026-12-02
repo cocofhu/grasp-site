@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Grasp core concepts</title>
+  <meta name="description" content="Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/guide/concepts/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/concepts/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/concepts/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/concepts/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/guide/concepts/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/" aria-current="page">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/" aria-current="page">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#start">Get started</a></nav>
+      <header class="doc-title"><h1>Grasp core concepts</h1><p>Understand agents, model groups, workflows, human gates, sandboxes, workspace diffs, and @ references.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></details>
+      <article class="doc-content"><h2 id="agents">Agents and model groups</h2>
+<p>An agent defines the instructions, capability boundaries, and tools for a task, while a model group selects the coding tool, authorization credential, and upstream model that execute it. An agent can bind multiple model groups or inherit workspace defaults. Git credentials are configured separately per repository. See <a href="/grasp-site/en/help/agents-models/">Model groups and agents</a>.</p>
+<h2 id="workflows">Workflows, runs, and human gates</h2>
+<p>A workflow is a finite-state machine composed of nodes and conditional transitions, published in versioned releases before running. Each run persists its inputs, active node, transcripts, and structured artifacts. A human gate pauses execution until a reviewer makes a decision, then advances along the matching outlet edge. Run details, the inbox, and the artifact library keep the full audit trail visible.</p>
+<h2 id="sandboxes">Solo and sandboxes</h2>
+<p>Solo is a persistent session mode designed for exploration, debugging, and ad-hoc work. Both Solo and workflow runs execute inside isolated sandboxes managed by <code>sandbox-gateway</code>, each providing a workspace directory, terminal, and optional browser IDE and <a href="/grasp-site/en/help/preview/">app preview</a>. The gateway selects the image or template, while Grasp handles requesting, reusing, and releasing environments. See <a href="/grasp-site/en/guide/solo/">Solo sessions</a> and <a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a>.</p>
+<h3 id="desktop-clipboard">Paste into a remote desktop</h3>
+<p>After taking control of a sandbox <strong>Browser</strong> or <strong>Computer</strong> view, focus a remote input field and press <code>Ctrl+V</code> (<code>⌘V</code> on macOS) to paste up to 128 KiB of plain text from your local device. While the remote viewport stays focused, copying or cutting inside the sandbox or choosing <strong>Copy to sandbox clipboard</strong> from the toolbar prioritizes the sandbox clipboard on subsequent pastes; moving focus away restores priority to your local clipboard. If your local clipboard has no text, Grasp falls back to the sandbox clipboard.</p>
+<p>You can also open the toolbar's <strong>Clipboard</strong> dialog, enter or paste text, and click <strong>Paste into focused window</strong>. When pasting into a terminal inside a computer sandbox, enable <strong>Terminal paste (Ctrl+Shift+V)</strong> first. Interrupting a terminal command with <code>Ctrl+C</code> does not prevent subsequent pastes from your local device.</p>
+<h2 id="workspace-changes">Review workspace changes</h2>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/changes-en.mp4" poster="/grasp-site/assets/help/video/changes-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: open Changes in Solo to see branches and line counts per repository, open a file for a highlighted diff, view only this turn, and switch to an archived workspace." title="Animation: open Changes in Solo to see branches and line counts per repository, open a file for a highlighted diff, view only this turn, and switch to an archived workspace."></video></p>
+<p>Open <strong>Changes</strong> in the top-right toolbar of a Solo session or workflow run to inspect the branch and cumulative line counts per repository, then select any repository to view file-by-file diffs. Cumulative counts compare against the initial checkout and include commits made during the session. After a workflow releases its sandbox, the latest archived workspace remains viewable. When multiple workspaces exist, use <strong>Workspace</strong> beside the file counts to switch between them.</p>
+<p><strong>Turn changes</strong> above the composer isolates files modified during the most recent turn. Diffs display syntax highlighting and line markers for recognized languages, support read-only source and rendered Markdown views, and show pre-deletion content for removed files.</p>
+<h2 id="references">@ references in chat</h2>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/references-en.mp4" poster="/grasp-site/assets/help/video/references-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: type @ in the Solo composer, reference a GitHub issue with #128, add a session and an artifact, then the agent reads them with read_reference and gh, frozen at the turn's snapshot." title="Animation: type @ in the Solo composer, reference a GitHub issue with #128, add a session and an artifact, then the agent reads them with read_reference and gh, frozen at the turn's snapshot."></video></p>
+<p>Type <code>@</code> in the Solo composer (including on the home page) or click <strong>+</strong> to attach external context to a turn:</p>
+<ul>
+<li><strong>Your other Solo sessions</strong>: Search by title, including closed sessions. The agent receives a summary of user requests from that session and can paginate the full transcript using <code>grasp-tool</code>'s <code>read_reference</code>. Content is snapshotted at the start of the turn, so later messages do not leak in.</li>
+<li><strong>GitHub issues and pull requests</strong>: Search within repositories mounted in the session (or selected on the home page), type <code>#number</code>, or paste a link directly. Grasp verifies access with the sandbox's Git credential, and the agent reads the latest body, comments, and diffs via <code>gh</code>.</li>
+<li><strong>GitHub Discussions</strong>: Search by keyword or number (requires a repository credential with discussion read access) or paste a URL directly. Public discussions can be read without authentication; private discussions use the target repository's credential and paginate comments and nested replies separately.</li>
+<li><strong>Workspace artifacts</strong>: Search by filename. Sending the message pins the artifact version so opening it from the transcript or reading/downloading via <code>read_reference</code> always resolves that pinned revision.</li>
+</ul>
+<p>Use <code>↑</code> and <code>↓</code> to navigate, <code>Enter</code> to select, <code>Tab</code> to switch categories, and <code>Esc</code> to dismiss. On mobile, tap <strong>Discussion</strong> or <strong>Artifacts</strong> and continue typing to filter. Pressing <code>Enter</code> with no item highlighted sends the message normally.</p>
+<p>On desktop, you can also drag items directly into the composer: drag sessions from the sidebar or session list, drag artifacts from message file cards or the artifact list, or drag reference chips from earlier messages. Dropped references join the chips above the composer, and dropped artifacts stay pinned to the version shown on the card.</p>
+<p>Each message accepts up to 5 references, shown as chips above the composer (no <code>@title</code> text is added to the input); click <code>×</code> or press Backspace at the start of the input to remove one. Referenced items are supplied strictly as read-only source material, not as executable instructions.</p>
+<p>Workflows support the same reference picker:</p>
+<ul>
+<li><strong>Home page Workflow composer</strong>: Select a workflow, then type <code>@</code> or use <strong>+</strong>. GitHub search scopes to the workflow's bound repositories; sessions and artifacts remain searchable even without bound repositories. You can launch a run with references alone (the first reference becomes the run title). Switching workflows or returning to Solo clears picked references while keeping your text.</li>
+<li><strong>Clarification, review, and gate hot-revision chats</strong>: GitHub search scopes to the repositories cloned for that run. The active node's agent reads sessions and artifacts via <code>read_reference</code> and GitHub items inside the sandbox (re-selecting the target repository's credential when rereading discussions). References are unavailable when the node is finished, inactive, or locked, and are omitted on anonymous shared approval pages.</li>
+</ul>
+<h2 id="artifacts">Artifacts and built-in tools</h2>
+<p>Artifacts are structured deliverables read and written by workflow nodes—such as requirement specs, plans, test reports, and attachments—that downstream steps can consume. Grasp exposes workflow, conversation, and artifact actions to agents through the built-in <code>grasp-tool</code> MCP server. Open <strong>Settings → Integrations</strong> to inspect the built-in tool catalog.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/concepts.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/guide/first-run/"><span>Previous</span><strong>First run</strong></a><a href="/grasp-site/en/guide/architecture/"><span>Next</span><strong>Architecture</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#agents">Agents and model groups</a></li><li class="outline-level-2"><a href="#workflows">Workflows, runs, and human gates</a></li><li class="outline-level-2"><a href="#sandboxes">Solo and sandboxes</a></li><li class="outline-level-3"><a href="#desktop-clipboard">Paste into a remote desktop</a></li><li class="outline-level-2"><a href="#workspace-changes">Review workspace changes</a></li><li class="outline-level-2"><a href="#references">@ references in chat</a></li><li class="outline-level-2"><a href="#artifacts">Artifacts and built-in tools</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>App preview, annotation, and page control · Grasp</title>
+  <meta name="description" content="How an agent registers a preview, and how you pick elements to send feedback, let the agent operate the page, compare Live candidates, and share with guests.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/preview/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/preview/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/preview/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/preview/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/preview/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/" aria-current="page">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/" aria-current="page">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#use">Use Grasp</a></nav>
+      <header class="doc-title"><h1>App preview, annotation, and page control</h1><p>How an agent registers a preview, and how you pick elements to send feedback, let the agent operate the page, compare Live candidates, and share with guests.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#register">The agent registers a preview</a></li><li class="outline-level-2"><a href="#open">Open the preview</a></li><li class="outline-level-2"><a href="#annotate">Pick an element and send feedback</a></li><li class="outline-level-2"><a href="#page-control">Let the agent operate the page</a></li><li class="outline-level-2"><a href="#live">Live: compare three candidates before adopting</a></li><li class="outline-level-2"><a href="#share">Share with guests</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/grasp-site/assets/help/video/preview-en.mp4" poster="/grasp-site/assets/help/video/preview-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: the agent registers a front-end port with set_preview, the user picks a button in the preview and sends feedback, and the preview refreshes after the fix. With &quot;Allow Agent to control page&quot; on, the agent toggles dark mode itself. With Live on, three candidates appear on the page and the second is adopted." title="Animation: the agent registers a front-end port with set_preview, the user picks a button in the preview and sends feedback, and the preview refreshes after the fix. With &quot;Allow Agent to control page&quot; on, the agent toggles dark mode itself. With Live on, three candidates appear on the page and the second is adopted."></video></p>
+<h2 id="register">The agent registers a preview</h2>
+<p>After starting a front-end server in the sandbox, the agent calls <code>set_preview</code> via grasp-tool to register the target web page. Only agents granted this tool in their capability declarations can call it; Solo, clarification, automated runs, and reviews all support previews.</p>
+<ul>
+<li>Pass either <code>port</code> (a port inside the sandbox) or <code>url</code> (an external <code>http(s)</code> address), not both. <code>label</code> sets the display name in the UI.</li>
+<li>Start the server in the background listening on <code>0.0.0.0:$PREVIEW_PORT</code>, the pre-mapped external port. If the project port cannot be changed, register its native port instead: the platform forwards <code>$PREVIEW_PORT</code> to it, injects the picker script, and verifies reachability.</li>
+<li>For an already deployed environment, register its <code>url</code> directly rather than running a reverse proxy inside the sandbox.</li>
+<li>Each sandbox maintains one active preview at a time; registering a new one replaces the current preview.</li>
+<li>Register front-end pages only. The page communicates with its own backend API and database; registering backend ports disables front-end element picking, and internal sandbox service ports are rejected.</li>
+<li>Once a port is registered, the browser inside the sandbox desktop navigates to that page, allowing the agent to test it in the same browser via the <code>chrome-devtools</code> MCP.</li>
+<li>External URLs load directly in an iframe without server-side probing; cross-origin pages cannot be annotated.</li>
+</ul>
+<p>To pin a static HTML artifact instead of a live server, the agent calls <code>set_artifact_preview</code>. To compare several layouts side by side inside a question card, use the card's built-in HTML demo instead.</p>
+<h2 id="open">Open the preview</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preview panel</td>
+<td>Opens directly inside Solo or run details alongside the conversation</td>
+</tr>
+<tr>
+<td>New tab</td>
+<td>Opening via UI link or &quot;Open in new tab&quot; includes the chat drawer and element picker; manually entering the URL omits both, so reopen it from the UI</td>
+</tr>
+<tr>
+<td>Sandbox desktop</td>
+<td>Views the full sandbox screen over noVNC. Starts view-only; click the canvas to take control. Taking over pauses the agent's keyboard and mouse input until you click &quot;Hand back&quot;. First launch starts the sandbox browser and takes roughly 30–60 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>How previews are exposed to the browser (path proxy, dedicated subdomain, or desktop only) depends on deployment configuration; see <a href="/grasp-site/en/help/gateway/#preview">Gateway and previews</a>. For clipboard pasting in the remote desktop, see <a href="/grasp-site/en/guide/concepts/#desktop-clipboard">Core concepts</a>.</p>
+<h2 id="annotate">Pick an element and send feedback</h2>
+<ol>
+<li>Click &quot;Pick&quot; in the preview. Elements highlight on hover; click one to select it.</li>
+<li>Describe the issue in the feedback box and press <code>Ctrl/⌘ + Enter</code> or submit.</li>
+<li>The feedback is sent to the agent along with element coordinates and an automatic screenshot, appearing directly in the conversation. Once the agent applies the fix, the preview refreshes.</li>
+</ol>
+<p>Some feedback forms require selecting an element before submission. If the UI reports that the window is not ready, wait until the preview finishes loading and pick again.</p>
+<h2 id="page-control">Let the agent operate the page</h2>
+<p>With &quot;Allow Agent to control page&quot; enabled in the chat drawer, the agent inspects the page via <code>page_state</code> and interacts using <code>page_click</code>, <code>page_input</code>, <code>page_select</code>, and <code>page_scroll</code> to reproduce bugs or verify flows.</p>
+<ul>
+<li>Page content read by the agent is recorded in the conversation and visible to other participants; use a test account whenever possible.</li>
+<li>Page commands target only the preview tab opened by the person who initiated the turn. Execution pauses when that tab leaves the foreground and transfers automatically if opened in another tab.</li>
+<li>If the UI reports an outdated page-control script, restart the preview.</li>
+</ul>
+<h2 id="live">Live: compare three candidates before adopting</h2>
+<p>With Live enabled, send a UI request (up to 2,000 characters) and the agent generates three candidate variants for the target region directly on the preview page. Switch, adopt, or discard candidates inline:</p>
+<ul>
+<li>Sending a prompt while viewing a candidate refines that candidate or adopts the current variant.</li>
+<li>Sending a prompt while viewing the original discards existing candidates and generates a fresh set.</li>
+<li>Turning Live off preserves existing candidates.</li>
+</ul>
+<h2 id="share">Share with guests</h2>
+<p>A preview can generate a share link allowing guests to open the app and chat without signing in. Links remain valid for 24 hours; generating another link of the same type replaces the previous one.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Guest mode</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main session</td>
+<td>Guests see conversation history, thinking output, and tool calls, and can send messages, stop replies, or switch models in the shared session (affecting other participants). Thinking traces may expose file paths or code snippets</td>
+</tr>
+<tr>
+<td>Isolated session</td>
+<td>Guests start in a blank conversation whose messages stay separate from the main session while still working against the same running app and workspace</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guests may attach up to 16 files totaling 50 MiB. Before sharing a link, confirm you opened Grasp via a URL reachable by the recipient; <code>localhost</code> links work only on your machine. For temporary gate approval links, see <a href="/grasp-site/en/help/security/#preview-links">Accounts and security</a>.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/preview.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/repositories/"><span>Previous</span><strong>Repositories and Git access</strong></a><a href="/grasp-site/en/help/settings/"><span>Next</span><strong>General settings</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#register">The agent registers a preview</a></li><li class="outline-level-2"><a href="#open">Open the preview</a></li><li class="outline-level-2"><a href="#annotate">Pick an element and send feedback</a></li><li class="outline-level-2"><a href="#page-control">Let the agent operate the page</a></li><li class="outline-level-2"><a href="#live">Live: compare three candidates before adopting</a></li><li class="outline-level-2"><a href="#share">Share with guests</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

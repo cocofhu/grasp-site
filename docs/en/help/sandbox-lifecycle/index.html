@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Save, reclaim, and restore sandboxes · Grasp</title>
+  <meta name="description" content="Compare idle reclaim, stop, restore, capacity, and cleanup behavior across Docker, Kubernetes, and E2B backends.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/sandbox-lifecycle/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/sandbox-lifecycle/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/sandbox-lifecycle/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/sandbox-lifecycle/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/sandbox-lifecycle/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/" aria-current="page">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/" aria-current="page">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Save, reclaim, and restore sandboxes</h1><p>Compare idle reclaim, stop, restore, capacity, and cleanup behavior across Docker, Kubernetes, and E2B backends.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#active-work">Waiting for humans and active work</a></li><li class="outline-level-2"><a href="#memory-trim">E2B idle memory return</a></li><li class="outline-level-2"><a href="#restore-points">Recovery points and failure handling</a></li><li class="outline-level-2"><a href="#upgrade">Upgrades and operations</a></li></ul></details>
+      <article class="doc-content"><p>Settings → General exposes one idle timeout and one global capacity limit. The idle timeout applies to E2B only and defaults to <strong>6 hours (360 minutes)</strong> after the last completed model turn. Docker and Kubernetes sandboxes are never saved or reclaimed for inactivity; their processes continue running until stopped manually, closed, or cancelled. The capacity limit spans every backend and workload and defaults to <strong>15 active sandboxes</strong>, which also serves as the workflow concurrency cap.</p>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/lifecycle-en.mp4" poster="/grasp-site/assets/help/video/lifecycle-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: Docker / Kubernetes save an archive and delete the container on stop, then rebuild and restore; E2B pauses with a snapshot on idle expiry and resumes with memory." title="Animation: Docker / Kubernetes save an archive and delete the container on stop, then rebuild and restore; E2B pauses with a snapshot on idle expiry and resumes with memory."></video></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Behavior</th>
+<th>Docker</th>
+<th>Kubernetes</th>
+<th>E2B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle expiry</td>
+<td>Never reclaimed; container and processes keep running</td>
+<td>Same</td>
+<td>Countdown starts once a model turn completes with an empty queue; regular terminal sessions, background processes, and web views do not reset it. An active local IDE over the Grasp SSH gateway pauses the timer. Native snapshot pause triggers on expiry</td>
+</tr>
+<tr>
+<td>Stop environment</td>
+<td>Save and verify a workspace archive, then delete the container</td>
+<td>Save and verify a workspace archive, then delete Deployment, Pods, PVC, and dedicated resources</td>
+<td>Native snapshot pause; when keeping multiple recovery points, saves an independent snapshot and releases the guest without duplicate file archives</td>
+</tr>
+<tr>
+<td>Next use</td>
+<td>Recreate environment, restore newest successful archive, reconnect</td>
+<td>Same</td>
+<td>Restore newest successful snapshot and reconnect</td>
+</tr>
+<tr>
+<td>Periodic backup while running</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Cancel run or close session</td>
+<td>Delete environment and all recovery points</td>
+<td>Same</td>
+<td>Delete guest and recovery points; physical disk reclamation is handled by the E2B provider</td>
+</tr>
+</tbody>
+</table></div>
+<p>File archives preserve the workspace while excluding regenerable directories (<code>node_modules</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.cache</code>, and <code>.pnpm-store</code>). Docker and Kubernetes restores do not preserve process memory or temporary files outside the workspace; E2B preserves process memory, though open TCP connections and in-flight external requests must reconnect. Host bind mounts are not removed with Docker sandboxes; physical volume deletion on Kubernetes follows the configured StorageClass and CSI reclaim policies.</p>
+<h2 id="active-work">Waiting for humans and active work</h2>
+<p>The idle countdown and <strong>Never auto-reclaim</strong> controls apply to E2B only. The timer starts when a complete model turn finishes with no queued requests (or when a fresh sandbox becomes ready). Generating, thinking, running tools, and awaiting tool results never count as idle, and each completed turn resets the countdown. Timers persist in the database across Grasp restarts. Page polling, WebSockets, IDE/preview views, and ordinary terminal activity do not extend the countdown, so dev servers, downloads, or background commands left behind after a turn are saved and paused with the sandbox on expiry. The sole exception is a local IDE connected through the <a href="/grasp-site/en/help/local-ide/">SSH gateway</a>: while any IDE connection remains active, reclaim is deferred until the last connection closes, at which point a full interval starts again.</p>
+<p>To keep a sandbox active indefinitely, right-click the session or run under <strong>Running</strong> in the sidebar and enable <strong>Never auto-reclaim</strong>. The flag is persisted on the session or run and survives restarts, restores, and rebuilds; clearing it grants a fresh idle interval. Exempt sandboxes still consume active capacity slots and remain subject to manual Stop, Cancel, and Close. Docker and Kubernetes sandboxes are never auto-reclaimed, so this menu item is hidden for them.</p>
+<p>When a workflow waits for human input after a model turn finishes, its E2B sandbox can be saved and reclaimed on the standard schedule while the workflow remains waiting; Docker and Kubernetes sandboxes remain up while waiting. Submitting a reply restores the sandbox before resuming the node. When multiple nodes share a sandbox, any active node prevents idle reclaim.</p>
+<p>Manual Stop follows the same save path and refuses while an active turn or queued request exists. Cancelling a run is a separate terminal action: conversation and workflow history are preserved, while the run's sandbox recovery points are removed.</p>
+<h2 id="memory-trim">E2B idle memory return</h2>
+<p>Files read inside an E2B microVM remain cached in its guest page cache while free memory fragments over time, preventing the host hugepage pool from reclaiming memory and potentially causing new sandbox launches to fail. Ten minutes after a model turn ends, Grasp flushes disk writes, drops guest file cache, and compacts memory so contiguous blocks return to the host. While the sandbox stays idle, Grasp rechecks every 30 minutes and trims only when cached pages exceed <code>1 GiB</code>—including sandboxes marked <strong>Never auto-reclaim</strong>. No data is lost and no process is interrupted; only the first subsequent build or large project scan reads from disk again. Docker and Kubernetes containers share the host kernel and do not run memory trimming.</p>
+<pre><code class="language-yaml">sandbox:
+  idle_ttl_minutes: 360
+  memory_trim_idle_minutes: 10 # negative disables
+  memory_trim_interval_minutes: 30
+  memory_trim_min_cache_mb: 1024
+  max_sandboxes: 15
+solo_backup:
+  keep: 1
+</code></pre>
+<h2 id="restore-points">Recovery points and failure handling</h2>
+<p><code>solo_backup.keep</code> controls the number of successful recovery points retained for both file archives and E2B snapshots (default <code>1</code>, accepts any positive integer; the legacy key name applies to all sandboxes). Older recovery points are pruned only after a new save succeeds. Restore always selects the latest successful recovery point without a manual version picker and never silently falls back if the newest archive is corrupt. Existing archives retain their references under unified tracking rather than being pruned as orphaned history. File archives write to a local directory by default; see <a href="/grasp-site/en/help/storage/#s3">Storage and backups</a> to store them on S3-compatible object storage.</p>
+<p>With <code>keep: 1</code>, E2B uses native pause and resume. Larger counts commit independent snapshots via the official E2B snapshot API, release the source guest afterwards, and prune older checkpoints once the new save succeeds. Restore prefers the paused guest and falls back to launching from the latest committed snapshot only when the guest is confirmed absent (the provider guest ID changes while the Grasp sandbox identity remains stable). Retaining multiple points increases storage consumption and save duration without adding periodic backups while running.</p>
+<p>If archiving or verification fails, the live workload is left intact. E2B saves follow the provider's standard pause/snapshot durability contract: failed saves never prune prior points, while underlying storage health and physical GC remain the provider's responsibility and unsaved memory is not guaranteed across host power loss.</p>
+<p>Failed deletions persist retry intent and retry asynchronously. Because E2B snapshots can share ancestor layers, layers referenced by active snapshots, templates, or live guests are not immediately deleted—so <code>keep: 1</code> does not imply a single physical file on disk. Once a VM is confirmed released, it frees its concurrency slot immediately while remaining disk reclamation is tracked in the background.</p>
+<h2 id="upgrade">Upgrades and operations</h2>
+<p>Configure the keys above in YAML or Settings → General (saved UI values override YAML defaults). Lowering the capacity cap never evicts running sandboxes; it only blocks new creations and restores until usage drops below the cap.</p>
+<p>Standard E2B requires no proprietary extensions or custom console. Before raising <code>solo_backup.keep</code> above <code>1</code>, verify that your E2B provider supports the official independent snapshot API; unsupported providers fail explicitly rather than silently falling back to a single point. When upgrading self-hosted E2B stacks, apply storage-reclamation API and database migrations before upgrading the sandbox gateway and Grasp server. Schedule single-node orchestrator upgrades during maintenance windows with no active workloads, and test reclamation against isolated test sandboxes rather than production sessions. See the <a href="https://github.com/cocofhu/grasp/blob/main/sandbox-gateway/deploy/e2b/README.md">E2B deployment notes</a> for detailed requirements.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/sandbox-lifecycle.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/gateway-reference/"><span>Previous</span><strong>Gateway options</strong></a><a href="/grasp-site/en/help/troubleshooting/"><span>Next</span><strong>Troubleshooting</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#active-work">Waiting for humans and active work</a></li><li class="outline-level-2"><a href="#memory-trim">E2B idle memory return</a></li><li class="outline-level-2"><a href="#restore-points">Recovery points and failure handling</a></li><li class="outline-level-2"><a href="#upgrade">Upgrades and operations</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

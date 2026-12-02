@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Build, run, and review a workflow · Grasp</title>
+  <meta name="description" content="Connect agent nodes and human gates on the canvas, publish a version, and review runs and artifacts.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/guide/workflows/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/workflows/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/workflows/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/workflows/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/guide/workflows/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/" aria-current="page">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/" aria-current="page">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#use">Use Grasp</a></nav>
+      <header class="doc-title"><h1>Build, run, and review a workflow</h1><p>Connect agent nodes and human gates on the canvas, publish a version, and review runs and artifacts.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#canvas">Define delivery steps on the canvas</a></li><li class="outline-level-2"><a href="#nodes">Node types</a></li><li class="outline-level-2"><a href="#edges">Edges, outlets, and conditions</a></li><li class="outline-level-2"><a href="#failure">Failure, rollback, and retry</a></li><li class="outline-level-2"><a href="#variables">Variables and node limits</a></li><li class="outline-level-2"><a href="#run">Start a run</a></li><li class="outline-level-2"><a href="#review">Review a human gate</a></li><li class="outline-level-2"><a href="#artifacts">Verify the outputs</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/grasp-site/assets/help/video/workflow-en.mp4" poster="/grasp-site/assets/help/video/workflow-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: a workflow run moves from request through clarify, spec review, implement and test to delivery, returning to implement on the failure edge." title="Animation: a workflow run moves from request through clarify, spec review, implement and test to delivery, returning to implement on the failure edge."></video></p>
+<h2 id="canvas">Define delivery steps on the canvas</h2>
+<p>Open an existing workflow or create one matching your team's delivery stages: use input nodes to declare requirements and launch parameters, agent nodes to configure roles and objectives, branch nodes to route test verdicts, and output nodes to collect final deliverables.</p>
+<p>Insert a human gate wherever human sign-off is required. Define what reviewers inspect and which actions they can take, then reference upstream inputs or artifacts inside node instructions. Workflow-level variables are accessible across supported nodes. Save, validate the canvas, and publish a version before running it with your team.</p>
+<h2 id="nodes">Node types</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Entry point of a run. Workflow variables marked <strong>Ask</strong> are filled in at launch or supplied under <code>inputs</code> via the API</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Runs an agent inside the sandbox; permitted actions come from its <a href="/grasp-site/en/help/agent-studio/#capabilities">capabilities</a></td>
+</tr>
+<tr>
+<td>Human gate</td>
+<td>Pauses execution until a reviewer inspects artifacts and submits an action such as approve or send back</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>Routes execution to an outlet based on conditional expressions</td>
+</tr>
+<tr>
+<td>Set variable</td>
+<td>Writes or updates variables used by downstream conditions and prompts</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Exit point of a run, collecting final deliverables</td>
+</tr>
+</tbody>
+</table></div>
+<p>A run executes one active node at a time, and all nodes share one sandbox so the working directory and uncommitted edits carry forward across stages.</p>
+<h2 id="edges">Edges, outlets, and conditions</h2>
+<p>Edges come in three types: <strong>success</strong> (default), <strong>failure</strong>, and <strong>rollback</strong>. Branch cases, pass/fail verdicts from structured artifacts, and human gate actions are <strong>named outlets</strong> on a node. When a node finishes, the selected outlet is written to <code>outputs.action</code>, and the engine follows the matching edge.</p>
+<p>Each outlet allows at most one unconditional <code>success</code> edge; the engine follows a single path per transition and never forks implicitly.</p>
+<p>Edges accept optional <code>when</code> expressions. An empty condition or <code>default</code> always evaluates to true, whereas malformed syntax or missing references evaluate to <strong>false</strong> to prevent unintended routing. Supported forms:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparison and logic</td>
+<td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>+</code>, <code>-</code>, parentheses</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td><code>vars.priority == &quot;high&quot;</code>, or the bare variable name</td>
+</tr>
+<tr>
+<td>Upstream outputs</td>
+<td><code>nodes.test.outputs.failed &gt; 0</code></td>
+</tr>
+<tr>
+<td>Gate action</td>
+<td><code>action == &quot;approve&quot;</code></td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td><code>exists(&quot;spec.md&quot;)</code>, <code>json(&quot;report.json&quot;).coverage &gt;= 80</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="failure">Failure, rollback, and retry</h2>
+<p>When a node fails, the error message is stored in <code>last_error</code> and handled in this order:</p>
+<ol>
+<li>If a <strong>rollback</strong> edge exists, execution returns to the target node. Each rollback counts against the edge's maximum attempts limit. If the target node is marked as a <strong>checkpoint</strong>, Grasp restores the variable snapshot saved upon entry and carries forward any listed variables (such as <code>last_error</code>) so the next pass has failure context.</li>
+<li>Without an eligible rollback edge, the engine follows the <strong>failure</strong> edge.</li>
+<li>With neither edge configured, retryable faults retry in place up to <code>engine.node_auto_retry_max</code> times (default <code>3</code>).</li>
+<li>If the fault persists, the run fails.</li>
+</ol>
+<h2 id="variables">Variables and node limits</h2>
+<ul>
+<li>Workflow variables are global to the run: variables marked <strong>Ask</strong> are collected at launch, while remaining variables act as mutable state updated by set-variable nodes or agents.</li>
+<li>Agent nodes accept a per-node time limit in minutes. Leaving it empty falls back to <code>sandbox.agent_node_hard_cap_hours</code> (<code>24</code> hours by default).</li>
+<li>If an agent finishes without submitting required artifacts or a plan, the node issues follow-up prompts up to a configurable limit (<code>0</code>–<code>10</code>, or the default when empty).</li>
+<li>When a turn produces no output or process activity for the configured <strong>Agent inactivity timeout</strong>, Grasp attempts one recovery before ending the turn. See <a href="/grasp-site/en/help/settings/#agent-idle">General settings</a>.</li>
+</ul>
+<h2 id="run">Start a run</h2>
+<p>Click <strong>Run</strong>, enter the request, and confirm which repositories and branches to clone. Repository selection, order, and branches are locked at launch; add new repositories under <a href="/grasp-site/en/help/repositories/">Repositories and Git access</a>. To trigger runs from CI or external tooling, see <a href="/grasp-site/en/help/api/">Workflow API</a>.</p>
+<p>Run details display live node status, inputs, and artifacts. Runs queue when sandbox capacity is full; reaching a time limit, manual cancellation, or takeover records the corresponding reason in run details.</p>
+<h2 id="review">Review a human gate</h2>
+<p>Open the pending item in the inbox to review the agent conversation, app preview, and artifacts, then submit a decision or continue the conversation to advance or return the step. Verify recipients and expiry before sharing a temporary approval link.</p>
+<p>Runs stay suspended while waiting for human input. An eligible E2B sandbox can save and release compute resources during the wait and resume automatically once a decision arrives, whereas Docker and Kubernetes environments stay running until explicitly stopped or cleaned up. See <a href="/grasp-site/en/help/sandbox-lifecycle/#active-work">Sandbox lifecycle</a>.</p>
+<h2 id="artifacts">Verify the outputs</h2>
+<p>After completion, inspect the output node and artifact library to confirm that test reports belong to this run and verify the final diffs and target branch. To adjust the flow for future runs, edit the canvas, save, and publish a new version.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/guide/workflows.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/guide/solo/"><span>Previous</span><strong>Solo sessions</strong></a><a href="/grasp-site/en/help/api/"><span>Next</span><strong>Workflow API</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#canvas">Define delivery steps on the canvas</a></li><li class="outline-level-2"><a href="#nodes">Node types</a></li><li class="outline-level-2"><a href="#edges">Edges, outlets, and conditions</a></li><li class="outline-level-2"><a href="#failure">Failure, rollback, and retry</a></li><li class="outline-level-2"><a href="#variables">Variables and node limits</a></li><li class="outline-level-2"><a href="#run">Start a run</a></li><li class="outline-level-2"><a href="#review">Review a human gate</a></li><li class="outline-level-2"><a href="#artifacts">Verify the outputs</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

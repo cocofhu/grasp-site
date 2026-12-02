@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>数据库、文件存储与备份 · Grasp</title>
+  <meta name="description" content="选择 SQLite、MySQL 或 PostgreSQL，配置附件目录和 S3 工作区备份，规划一致的备份与恢复流程。">
+  <link rel="canonical" href="https://www.approving-ai.com/help/storage/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/storage/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/storage/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/storage/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/grasp-site/help/configuration/">配置</a>
+        <a href="/grasp-site/concepts/">概念图解</a>
+        <a href="/grasp-site/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/help/storage/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/" aria-current="page">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/" aria-current="page">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/grasp-site/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/grasp-site/help/#deploy">部署与配置</a></nav>
+      <header class="doc-title"><h1>数据库、文件存储与备份</h1><p>选择 SQLite、MySQL 或 PostgreSQL，配置附件目录和 S3 工作区备份，规划一致的备份与恢复流程。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#database">数据库</a></li><li class="outline-level-2"><a href="#secrets-key">凭据加密主密钥</a></li><li class="outline-level-2"><a href="#files">附件与产物文件</a></li><li class="outline-level-2"><a href="#workspace-archives">工作区归档：本地目录或 S3</a></li><li class="outline-level-3"><a href="#s3">配置 S3</a></li><li class="outline-level-2"><a href="#backup">备份与恢复</a></li></ul></details>
+      <article class="doc-content"><p>Grasp 的持久化数据由四部分组成：<strong>数据库</strong>、<strong>附件与产物文件</strong>、<strong>沙箱工作区归档</strong>以及<strong>凭据加密主密钥</strong>。四者均应落在持久卷或独立外部服务中，并纳入同一备份策略。沙箱网关另行维护独立数据库，用于记录沙箱状态与创建规格。</p>
+<h2 id="database">数据库</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>驱动</th>
+<th>适用场景</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqlite</code>（默认）</td>
+<td>单实例部署、本机演示</td>
+<td><code>database.path</code> / <code>GRASP_DB</code>，默认 <code>grasp.db</code>；容器部署通常设为 <code>/data/grasp.db</code> 并挂载持久卷</td>
+</tr>
+<tr>
+<td><code>mysql</code></td>
+<td>复用现有 MySQL 服务</td>
+<td><code>database.driver: mysql</code>，<code>database.dsn</code> / <code>GRASP_DB_DSN</code></td>
+</tr>
+<tr>
+<td><code>postgres</code></td>
+<td>复用现有 PostgreSQL 服务</td>
+<td><code>database.driver: postgres</code>，<code>database.dsn</code> / <code>GRASP_DB_DSN</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>未显式指定驱动时，以 <code>postgresql://</code> 开头的 DSN 会自动识别为 <code>postgres</code>，其余非空 DSN 自动识别为 <code>mysql</code>。首次启动时自动创建表结构。</p>
+<pre><code class="language-dotenv"># MySQL：Grasp 原样使用 DSN，请显式指定字符集与时间解析参数
+GRASP_DB_DRIVER=mysql
+GRASP_DB_DSN='grasp:PASSWORD@tcp(db.example.com:3306)/grasp?charset=utf8mb4&amp;parseTime=True&amp;loc=Local'
+
+# PostgreSQL：生产环境建议启用 verify-full 校验证书
+GRASP_DB_DRIVER=postgres
+GRASP_DB_DSN='postgresql://grasp:PASSWORD@db.example.com:5432/grasp?sslmode=verify-full&amp;connect_timeout=10'
+</code></pre>
+<p>沙箱网关的数据库需单独配置（<code>SBGW_DB_DRIVER</code>、<code>SBGW_DB_DSN</code>）。两端的 <code>sandboxes</code> 表结构不同，共用同一数据库实例时须各自创建独立库，并为各自账号授予本库的建表、建索引及读写权限。MySQL 网关亦支持通过 <code>database.host</code>、<code>port</code>、<code>user</code>、<code>password</code>、<code>name</code> 分项配置，未传额外参数时自动附加 <code>charset=utf8mb4&amp;parseTime=True&amp;loc=Local</code>。</p>
+<h2 id="secrets-key">凭据加密主密钥</h2>
+<p>工作区凭据（API Key、Git Token 等）在数据库中加密存储，主密钥由 <code>security.secrets_key</code> 或 <code>GRASP_SECRETS_KEY</code> 提供，格式为 Base64 编码的 32 字节随机值：</p>
+<pre><code class="language-bash">head -c 32 /dev/urandom | base64
+</code></pre>
+<ul>
+<li><strong>禁止轮换</strong>：更换主密钥后，已加密保存的历史凭据将无法解密。</li>
+<li><strong>生产环境须显式配置</strong>：仅在非 <code>production</code> 模式且使用 SQLite 文件时，Grasp 才会在数据库同级目录自动生成 <code>secrets.key</code>；使用 MySQL、PostgreSQL 或处于 <code>production</code> 模式时均不自动生成，未配置则无法保存凭据。<code>./start.sh</code> 会自动生成一份并写入 <code>.env</code>。</li>
+<li>主密钥应通过 Secret 或环境变量注入，切勿提交至代码仓库，并须与数据库一并备份。</li>
+</ul>
+<h2 id="files">附件与产物文件</h2>
+<p>用户附件、产物正文、历史版本与对话负载均以文件形式存储，数据库仅记录引用路径。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>storage.blobs_root</code> / <code>GRASP_BLOBS_ROOT</code></td>
+<td><code>data/blobs</code></td>
+<td>文件存储根目录，产物与消息负载存放于 <code>payloads/sha256/</code> 下</td>
+</tr>
+<tr>
+<td><code>storage.max_file_bytes</code> / <code>GRASP_MAX_FILE_BYTES</code></td>
+<td><code>134217728</code>（128 MiB）</td>
+<td>Agent 单次导入文件大小上限，启动时生效</td>
+</tr>
+<tr>
+<td><code>storage.driver</code> / <code>GRASP_STORAGE_DRIVER</code></td>
+<td><code>local</code></td>
+<td>当前仅支持本地文件系统</td>
+</tr>
+</tbody>
+</table></div>
+<p>整个目录须挂载在持久卷上。多个 Grasp 实例共用同一数据库时，必须挂载<strong>同一个</strong>共享目录，且底层文件系统须支持原子重命名与 <code>fsync</code>，不能使用容器临时存储或各实例独立磁盘。附件目录目前不支持对象存储，S3 仅用于下文的工作区归档。</p>
+<h2 id="workspace-archives">工作区归档：本地目录或 S3</h2>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/s3backup-zh.mp4" poster="/grasp-site/assets/help/video/s3backup-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：停止沙箱时工作区打成 gzip 归档并跳过依赖和缓存目录，按 8 MiB 分片上传到 S3，新恢复点校验成功后再淘汰旧点，再次使用时下载最新归档恢复。" title="动画：停止沙箱时工作区打成 gzip 归档并跳过依赖和缓存目录，按 8 MiB 分片上传到 S3，新恢复点校验成功后再淘汰旧点，再次使用时下载最新归档恢复。"></video></p>
+<p>Docker 与 Kubernetes 沙箱停止前，Grasp 会将工作区打包为 gzip 归档并完成校验，确认无误后再释放容器；再次使用时自动下载并恢复最新成功归档。归档会排除可重建目录（<code>node_modules</code>、<code>.venv</code>、<code>__pycache__</code>、<code>.cache</code>、<code>.pnpm-store</code>）。E2B 使用原生快照机制，不经由此路径。完整生命周期见<a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solo_backup.local_dir</code> / <code>GRASP_SOLO_BACKUP_DIR</code></td>
+<td><code>data/solo-backups</code></td>
+<td>未配置 S3 时的本地归档目录</td>
+</tr>
+<tr>
+<td><code>solo_backup.max_bytes</code> / <code>GRASP_SOLO_BACKUP_MAX_BYTES</code></td>
+<td><code>4294967296</code>（4 GiB）</td>
+<td>单个压缩归档的大小上限，超限时沙箱将拒绝停止</td>
+</tr>
+<tr>
+<td><code>solo_backup.keep</code> / <code>GRASP_SOLO_BACKUP_KEEP</code></td>
+<td><code>1</code></td>
+<td>每个沙箱保留的成功恢复点数量（归档与 E2B 快照共用）；新点校验成功后才删除旧点</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3">配置 S3</h3>
+<p>配置 <code>solo_backup.s3.bucket</code> 后即切换至 S3 存储，否则使用本地目录。支持 AWS S3 及各类 S3 兼容服务（如 MinIO、Ceph RGW 与公有云 S3 兼容端点）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>YAML</th>
+<th>环境变量</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solo_backup.s3.bucket</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_BUCKET</code></td>
+<td>空</td>
+<td>存储桶名称，设置后启用 S3</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.region</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_REGION</code></td>
+<td><code>us-east-1</code></td>
+<td>区域</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.endpoint</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_ENDPOINT</code></td>
+<td>空</td>
+<td>S3 兼容服务端点（如 <code>https://minio.example.com:9000</code>）；留空使用对应区域的 AWS 端点</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.prefix</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_PREFIX</code></td>
+<td>空</td>
+<td>对象键前缀，须为相对路径（如 <code>prod/solo</code>）</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.access_key_id</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_ACCESS_KEY_ID</code></td>
+<td>空</td>
+<td>访问密钥 ID</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.secret_access_key</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_SECRET_ACCESS_KEY</code></td>
+<td>空</td>
+<td>访问密钥</td>
+</tr>
+<tr>
+<td><code>solo_backup.s3.path_style</code></td>
+<td><code>GRASP_SOLO_BACKUP_S3_PATH_STYLE</code></td>
+<td><code>false</code></td>
+<td>路径式寻址，MinIO 等自建对象存储通常需开启</td>
+</tr>
+</tbody>
+</table></div>
+<p>AWS S3 配置示例：</p>
+<pre><code class="language-yaml">solo_backup:
+  keep: 1
+  s3:
+    bucket: grasp-backups
+    region: ap-northeast-1
+    prefix: prod/solo
+</code></pre>
+<p>MinIO 配置示例（通过环境变量注入密钥）：</p>
+<pre><code class="language-dotenv">GRASP_SOLO_BACKUP_S3_BUCKET=grasp-backups
+GRASP_SOLO_BACKUP_S3_ENDPOINT=https://minio.example.com:9000
+GRASP_SOLO_BACKUP_S3_PATH_STYLE=true
+GRASP_SOLO_BACKUP_S3_ACCESS_KEY_ID=grasp
+GRASP_SOLO_BACKUP_S3_SECRET_ACCESS_KEY=CHANGE_ME
+</code></pre>
+<p>为该组密钥分配最小权限即可：仅需对 <code>bucket/prefix/*</code> 授予 <code>s3:PutObject</code>、<code>s3:GetObject</code>、<code>s3:DeleteObject</code> 和 <code>s3:AbortMultipartUpload</code>。Grasp 采用 <code>8 MiB</code> 分片上传，不需要列举存储桶权限。存储桶需预先创建；如需版本控制或对象生命周期策略请在存储服务侧配置，Grasp 仅按 <code>keep</code> 上限清理自身写入的旧恢复点。</p>
+<p>修改配置后重启 Grasp。验证方式：在 Docker 或 Kubernetes 后端停止一个 Solo 会话，确认存储桶 <code>prefix/</code> 下生成了新对象，随后恢复该会话并核对工作区文件完好。如遇鉴权报错，请优先检查端点、区域、<code>path_style</code> 与密钥。</p>
+<h2 id="backup">备份与恢复</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>备份对象</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grasp 数据库</td>
+<td>SQLite 文件，或 MySQL / PostgreSQL 库</td>
+</tr>
+<tr>
+<td>附件与产物文件</td>
+<td>完整的 <code>storage.blobs_root</code> 目录</td>
+</tr>
+<tr>
+<td>工作区归档</td>
+<td><code>solo_backup.local_dir</code> 目录，或 S3 存储桶</td>
+</tr>
+<tr>
+<td>凭据加密主密钥</td>
+<td><code>GRASP_SECRETS_KEY</code>，以及非 <code>production</code> 模式自动生成的 <code>secrets.key</code></td>
+</tr>
+<tr>
+<td>智能体配置</td>
+<td><code>engine.profiles_root</code>（默认 <code>data/profiles</code>）</td>
+</tr>
+<tr>
+<td>网关数据库</td>
+<td>如 Docker 示例中的 <code>gateway.db</code></td>
+</tr>
+<tr>
+<td>部署配置</td>
+<td>Grasp 与沙箱网关的 YAML、<code>.env</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>最稳妥的做法是在停写窗口内同步备份数据库与文件目录。执行在线备份时，应先获取数据库一致性快照，再复制文件目录并保留快照时间点前后被引用的全部文件。恢复时数据库与文件目录必须来自同一次完整备份；若历史图片显示 <code>blob:</code> 或返回 <code>404</code>，通常说明数据库与附件目录的备份版本不一致。发布栈各卷目录对应关系见<a href="/grasp-site/guide/quick-start/#backup">快速开始</a>。</p>
+<p>升级后，旧版数据会在后台自动迁移为文件引用。如需手动确认迁移进度，可在 <code>server/</code> 目录下执行 <code>go run ./cmd/migrate-files -config /path/to/config.yaml</code>，当输出无失败条目且 <code>deferred=0</code> 时表示全部完成。已完成迁移的数据库无法被旧版本直接读取，如需回滚，须同时恢复升级前的数据库与文件目录备份。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/help/storage.md">在 GitHub 上编辑此页</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/grasp-site/help/configuration/"><span>上一篇</span><strong>部署配置</strong></a><a href="/grasp-site/help/security/"><span>下一篇</span><strong>账号与安全</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#database">数据库</a></li><li class="outline-level-2"><a href="#secrets-key">凭据加密主密钥</a></li><li class="outline-level-2"><a href="#files">附件与产物文件</a></li><li class="outline-level-2"><a href="#workspace-archives">工作区归档：本地目录或 S3</a></li><li class="outline-level-3"><a href="#s3">配置 S3</a></li><li class="outline-level-2"><a href="#backup">备份与恢复</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/guide/quick-start/">快速开始</a>
+        <a href="/grasp-site/help/configuration-reference/">配置项索引</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

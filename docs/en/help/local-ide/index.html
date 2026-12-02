@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Open sandboxes from a local IDE · Grasp</title>
+  <meta name="description" content="Enable the SSH gateway, register a public key, and connect from a desktop IDE or terminal.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/local-ide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/local-ide/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/local-ide/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/local-ide/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/local-ide/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/" aria-current="page">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/" aria-current="page">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#use">Use Grasp</a></nav>
+      <header class="doc-title"><h1>Open sandboxes from a local IDE</h1><p>Enable the SSH gateway, register a public key, and connect from a desktop IDE or terminal.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#admin">Admins: enable the gateway</a></li><li class="outline-level-2"><a href="#security">Security notes</a></li><li class="outline-level-2"><a href="#first-connection">Users: first connection</a></li><li class="outline-level-2"><a href="#sandbox-state">Connections and sandbox state</a></li><li class="outline-level-2"><a href="#resources">Resource use</a></li></ul></details>
+      <article class="doc-content"><p>With the built-in SSH gateway enabled, you can connect to any sandbox—whether E2B, Docker, or Kubernetes—directly from VS Code, Cursor (Remote-SSH), or a local terminal. Only the IDE and the OS built-in OpenSSH client are required.</p>
+<p><video class="doc-motion" src="/grasp-site/assets/help/video/ssh-en.mp4" poster="/grasp-site/assets/help/video/ssh-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: a local IDE connects to the SSH gateway as sbx-&lt;id&gt;; the gateway checks the registered key and logs into the sandbox sshd as root." title="Animation: a local IDE connects to the SSH gateway as sbx-&lt;id&gt;; the gateway checks the registered key and logs into the sandbox sshd as root."></video></p>
+<p>The SSH username identifies the target sandbox: <code>sbx-&lt;sandbox-id&gt;</code>. The gateway authenticates the public key registered in Grasp and then opens a <code>root</code> session into the sandbox. Public keys remain in Grasp and are never written into sandboxes; deleting a key immediately terminates active connections using it.</p>
+<h2 id="admin">Admins: enable the gateway</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Environment variable</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh_gateway.enabled</code></td>
+<td><code>GRASP_SSH_GATEWAY_ENABLED</code></td>
+<td>Set to <code>true</code> to enable; disabled by default</td>
+</tr>
+<tr>
+<td><code>ssh_gateway.listen</code></td>
+<td><code>GRASP_SSH_GATEWAY_LISTEN</code></td>
+<td>Listen address; defaults to <code>:2222</code></td>
+</tr>
+<tr>
+<td><code>ssh_gateway.public_host</code></td>
+<td><code>GRASP_SSH_GATEWAY_PUBLIC_HOST</code></td>
+<td>Hostname clients connect to; defaults to the browser hostname if unset</td>
+</tr>
+<tr>
+<td><code>ssh_gateway.public_port</code></td>
+<td><code>GRASP_SSH_GATEWAY_PUBLIC_PORT</code></td>
+<td>Port clients connect to; set when a port mapping or load balancer translates ports</td>
+</tr>
+<tr>
+<td><code>ssh_gateway.host_key_path</code></td>
+<td><code>GRASP_SSH_GATEWAY_HOST_KEY_PATH</code></td>
+<td>Gateway host private key path; generated automatically on first start</td>
+</tr>
+<tr>
+<td><code>ssh_gateway.max_conns</code> / <code>ssh_gateway.max_conns_per_sandbox</code></td>
+<td><code>GRASP_SSH_GATEWAY_MAX_CONNS</code> / <code>GRASP_SSH_GATEWAY_MAX_CONNS_PER_SANDBOX</code></td>
+<td>Global and per-sandbox connection limits; defaults to <code>200</code> / <code>10</code></td>
+</tr>
+<tr>
+<td><code>ssh_gateway.admins_only</code></td>
+<td><code>GRASP_SSH_GATEWAY_ADMINS_ONLY</code></td>
+<td>Restrict connections to administrator accounts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deployment notes:</p>
+<ul>
+<li><strong>Expose the TCP port</strong>: Docker Compose examples use host networking, so opening the port in the host firewall is sufficient. A Kubernetes Ingress forwards HTTP only; create a <code>LoadBalancer</code> or <code>NodePort</code> Service such as the commented <code>grasp-ssh</code> manifest at the end of <code>sandbox-gateway/deploy/k8s/stack.example.yaml</code>. Corporate networks restricted to port 443 may block direct SSH traffic.</li>
+<li><strong>Persist the host key</strong>: All sandboxes share this single host key so rebuilt or resumed sandboxes never trigger &quot;host key changed&quot; warnings. Store it on a persistent volume (examples use <code>/data</code>) and share it across replicas; otherwise clients warn after every redeploy.</li>
+<li><strong>Startup-only configuration</strong>: Restart Grasp after modifying any SSH gateway setting.</li>
+</ul>
+<h2 id="security">Security notes</h2>
+<ul>
+<li>Access is enforced per account: Solo session owners may connect to their own session sandboxes, and admins may connect to any sandbox. Unowned sandboxes (workflows, test runs) are admin-only. Missing and unauthorized sandboxes return identical errors. Active connections close within one minute when a session is deleted or reassigned or when an account is removed, and immediately when a key is deleted. Setting <code>admins_only</code> restricts all access to admins.</li>
+<li>The gateway terminates and re-establishes the SSH connection, so plaintext session traffic traverses Grasp. Because the platform already holds <code>root</code> privileges on every sandbox, the trust boundary does not change.</li>
+<li>Only public-key authentication is accepted. Source IPs failing authentication 20 times within 5 minutes are temporarily rate-limited; unauthenticated handshakes are capped separately (64 total, 8 per source) and never consume authenticated slots.</li>
+<li>Remote forwarding (<code>-R</code>), agent forwarding, and X11 forwarding are disabled. Local forwarding (<code>-L</code>), SFTP, and the channels required by VS Code and Cursor are supported.</li>
+<li>Restarting Grasp drops active connections; desktop IDEs reconnect automatically.</li>
+</ul>
+<h2 id="first-connection">Users: first connection</h2>
+<ol>
+<li>Generate a key pair if you do not already have one: <code>ssh-keygen -t ed25519</code>.</li>
+<li>Open <strong>SSH keys</strong> from the bottom-left account menu and paste the contents of <code>~/.ssh/id_ed25519.pub</code> (ed25519, ECDSA, and RSA of at least 2048 bits are supported).</li>
+<li>Inside a Solo session, click the top-right <strong>info icon</strong>, open <strong>SSH connection</strong>, and select your local IDE. Supported entries include VS Code, Cursor, CodeBuddy, CodeBuddy China, Trae, Trae China, Antigravity, and Codex; the picker remembers your last choice.</li>
+<li>Accept the browser prompt to launch the desktop app and the IDE's initial remote folder confirmation. The IDE connects to <code>sbx-12@grasp.example.com:2222</code> and opens <code>/root/workspace</code> directly without modifying <code>~/.ssh/config</code>.</li>
+</ol>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>IDE</th>
+<th>How it opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code</td>
+<td>Requires the Remote - SSH extension</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>Install Cursor's Remote SSH extension when prompted on first use</td>
+</tr>
+<tr>
+<td>CodeBuddy / Trae</td>
+<td>Built-in Remote-SSH; International and China editions are distinct apps listed separately</td>
+</tr>
+<tr>
+<td>Antigravity / Codex</td>
+<td>Opens <code>/root/workspace</code> through each app's Remote-SSH link</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SSH connection details</strong> at the bottom of the menu displays the username, host, port, workspace path, and a ready-to-run terminal command (such as <code>ssh -p 2222 sbx-12@grasp.example.com</code>). To use a short alias like <code>ssh grasp</code>, append the optional snippet from the dialog to <code>~/.ssh/config</code>:</p>
+<pre><code>Host grasp
+  HostName grasp.example.com
+  Port 2222
+  ServerAliveInterval 30
+</code></pre>
+<p>One workstation can attach to multiple sandboxes concurrently in separate IDE windows.</p>
+<h2 id="sandbox-state">Connections and sandbox state</h2>
+<ul>
+<li><strong>Paused E2B sandboxes</strong> wake automatically on SSH connect, which can take tens of seconds. VS Code defaults to a 15-second timeout; raise <code>remote.SSH.connectTimeout</code> to <code>60</code> if connections time out while waking.</li>
+<li><strong>Manually stopped or closed sessions</strong> are not woken over SSH. The terminal prints the reason (for example that the session was stopped manually); resume the session in Grasp first.</li>
+<li><strong>Active IDE connections pause the idle countdown</strong>: An E2B sandbox stays awake with its memory cache intact while any local IDE connection remains open. The Auto-pause row displays &quot;Timer paused&quot; along with the active connection count, and restarts once the last connection closes.</li>
+<li>The info panel displays the environment type, idle countdown, and latest save timestamp, along with <strong>Save and stop</strong>, <strong>Wake</strong>, <strong>Resume</strong>, and <strong>Keep running</strong> controls. Expand <strong>Details</strong> to inspect recent model activity and workspace path.</li>
+</ul>
+<h2 id="resources">Resource use</h2>
+<p>VS Code and Cursor launch a remote server inside the sandbox consuming roughly 0.5–1.5 GB of RAM (around 2–4 GB for JetBrains), which can compete with the agent for memory on small sandbox templates. When a Docker or Kubernetes sandbox stops, <code>~/.vscode-server</code> and <code>~/.cursor-server</code> are excluded from the workspace archive and re-download on the next connection.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/local-ide.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/tracking/"><span>Previous</span><strong>Tracking and audit</strong></a><a href="/grasp-site/en/help/configuration/"><span>Next</span><strong>Deployment configuration</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#admin">Admins: enable the gateway</a></li><li class="outline-level-2"><a href="#security">Security notes</a></li><li class="outline-level-2"><a href="#first-connection">Users: first connection</a></li><li class="outline-level-2"><a href="#sandbox-state">Connections and sandbox state</a></li><li class="outline-level-2"><a href="#resources">Resource use</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

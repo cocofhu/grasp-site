@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>在 Solo 中工作 · Grasp</title>
+  <meta name="description" content="创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。">
+  <link rel="canonical" href="https://www.approving-ai.com/guide/solo/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/guide/solo/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/guide/solo/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/guide/solo/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" href="/grasp-site/help/configuration/">配置</a>
+        <a href="/grasp-site/concepts/">概念图解</a>
+        <a href="/grasp-site/help/" aria-current="true">帮助中心</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/guide/solo/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/" aria-current="page">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>文档目录</summary>
+      <nav aria-label="文档目录"><section class="docs-nav__group">
+    <h2>开始使用</h2>
+    <ul><li><a href="/grasp-site/guide/quick-start/">快速开始</a></li><li><a href="/grasp-site/guide/first-run/">首次运行</a></li><li><a href="/grasp-site/guide/concepts/">核心概念</a></li><li><a href="/grasp-site/guide/architecture/">系统架构</a></li><li><a href="/grasp-site/guide/modules/">模块架构</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>使用 Grasp</h2>
+    <ul><li><a href="/grasp-site/guide/solo/" aria-current="page">Solo 会话</a></li><li><a href="/grasp-site/guide/workflows/">工作流</a></li><li><a href="/grasp-site/help/api/">工作流 API</a></li><li><a href="/grasp-site/help/agents-models/">模型组与智能体</a></li><li><a href="/grasp-site/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></li><li><a href="/grasp-site/help/preview/">应用预览与标注</a></li><li><a href="/grasp-site/help/settings/">常规设置</a></li><li><a href="/grasp-site/help/tracking/">追踪与审计</a></li><li><a href="/grasp-site/help/local-ide/">本地 IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>部署与配置</h2>
+    <ul><li><a href="/grasp-site/help/configuration/">部署配置</a></li><li><a href="/grasp-site/help/storage/">存储与备份</a></li><li><a href="/grasp-site/help/security/">账号与安全</a></li><li><a href="/grasp-site/help/deploy-docker/">Docker 部署</a></li><li><a href="/grasp-site/help/deploy-kubernetes/">Kubernetes 部署</a></li><li><a href="/grasp-site/help/deploy-e2b/">E2B 部署</a></li><li><a href="/grasp-site/help/deploy-ags/">腾讯云 AGS</a></li><li><a href="/grasp-site/help/deploy-cloud/">公有云沙箱</a></li><li><a href="/grasp-site/help/configuration-reference/">配置项索引</a></li><li><a href="/grasp-site/help/gateway/">网关与预览</a></li><li><a href="/grasp-site/help/gateway-reference/">网关参数</a></li><li><a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>排查与贡献</h2>
+    <ul><li><a href="/grasp-site/help/troubleshooting/">常见问题</a></li><li><a href="/grasp-site/help/contributing/">贡献</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="文档目录"><a href="/grasp-site/help/">帮助中心</a><span aria-hidden="true">/</span><a href="/grasp-site/help/#use">使用 Grasp</a></nav>
+      <header class="doc-title"><h1>在 Solo 中工作</h1><p>创建持久化沙箱会话、切换编码工具与模型、查看预览，并在停止后按需恢复环境。</p></header>
+      <details class="mobile-outline"><summary>本页目录</summary><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/grasp-site/assets/help/video/solo-zh.mp4" poster="/grasp-site/assets/help/video/solo-zh.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="动画：Solo 会话中发送消息、Agent 在沙箱里工作、用卡片提问、检查预览与改动、下一轮切换模型。" title="动画：Solo 会话中发送消息、Agent 在沙箱里工作、用卡片提问、检查预览与改动、下一轮切换模型。"></video></p>
+<h2 id="create">创建会话</h2>
+<p>在首页选择 Solo，指定 Agent、模型以及任务所需的仓库后即可发送首条消息；未关联仓库也可正常对话。首次使用时请先<a href="/grasp-site/guide/first-run/#model">配置模型组</a>。</p>
+<p>会话默认使用持久化的沙箱工作目录。如需确认 Agent 实际调用的工具与模型，可展开回复旁的运行信息与工具记录；也可随时从会话打开终端、浏览器 IDE 或应用预览来核对代码改动。应用出现在预览前，需在沙箱内启动对应服务并完成预览登记，具体访问路径取决于部署时的<a href="/grasp-site/help/gateway/#preview">预览暴露策略</a>。</p>
+<h2 id="switch-model">切换模型和工具</h2>
+<p>模型选择器会列出 Agent 已绑定的全部模型组及其主模型、辅助模型，默认选中默认组的主模型。所选模型组决定本轮执行的编码工具、授权凭据与推理配置。</p>
+<p>进行中的回合会沿用原选择直到结束，新选择自下一轮生效。切换至其他编码工具时，Grasp 会保留当前工作目录与未提交改动，并将平台记录的对话上下文移交新工具；如需更早历史，Agent 可通过内置工具分页回查。若变更涉及专用沙箱镜像或仓库凭据更新，界面会提示重新打开会话。</p>
+<h2 id="tools">打开终端、预览和 IDE</h2>
+<ul>
+<li><strong>终端</strong>：在沙箱内直接执行命令，检查文件系统与运行中的进程。</li>
+<li><strong>预览</strong>：访问 Agent 已登记的应用服务，代理与子域名能力取决于<a href="/grasp-site/help/gateway/#preview">网关与预览</a>。</li>
+<li><strong>本地 IDE</strong>：管理员开启 SSH 网关且你已登记公钥后，可按<a href="/grasp-site/help/local-ide/">本地 IDE</a>直连沙箱工作区。</li>
+<li><strong>附件</strong>：支持拖拽或粘贴到输入框，单文件上限 50 MiB；工作流对话与 Agent 测试共用同一套附件机制。</li>
+</ul>
+<p>输入 <code>@</code> 可引用其他会话、GitHub Issue / PR / Discussion 或工作区产物，见<a href="/grasp-site/guide/concepts/#references">@ 引用</a>；点击右上角「更改」可查看工作区差异，见<a href="/grasp-site/guide/concepts/#workspace-changes">查看工作区改动</a>。</p>
+<h2 id="commands">对话命令</h2>
+<p>在输入框中单独发送以下命令即可触发上下文或技能控制：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/new</code></td>
+<td>开启新的模型上下文，后续回合不再携带历史对话；原有聊天记录仍保留在页面中，工作目录与文件不受影响</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>压缩上下文，下一轮重开编码工具会话并仅注入平台整理的近期对话摘录，适用于长对话上下文膨胀时</td>
+</tr>
+<tr>
+<td><code>/skill &lt;名称&gt; [本轮任务]</code></td>
+<td>本轮加载 Agent 工作目录下 <code>skills/&lt;名称&gt;/SKILL.md</code> 定义的技能，名称后可附带本轮任务说明</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/new</code> 和 <code>/compact</code> 需单独发送，不能同时携带附件、引用或标注；命令会在下一轮开始时生效，该轮完成前状态显示为「待生效」。外部分享给访客的预览对话不支持重置上下文。若指定的技能不存在，系统会返回提示；可用技能在<a href="/grasp-site/help/agent-studio/#files">Agent Studio</a>中维护。</p>
+<h2 id="lifecycle">停止、恢复与关闭</h2>
+<p>在会话顶栏的沙箱信息面板可查看当前环境类型与运行状态。暂时离开时可点击「停止」保存工作区并释放沙箱配额，后续随时点击「恢复」继续工作。文件归档与 E2B 快照保留的状态范围不同，详见<a href="/grasp-site/help/sandbox-lifecycle/">沙箱生命周期</a>。</p>
+<p>关闭会话会一并删除其沙箱环境与所有恢复点，需要保留的代码请先提交至远程仓库或自行导出。沙箱配额已满时，可先检查哪些会话仍占用运行配额，再决定停止或恢复目标会话。</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/guide/solo.md">在 GitHub 上编辑此页</a></p>
+      <nav class="doc-next" aria-label="文档目录">
+    <a href="/grasp-site/guide/modules/"><span>上一篇</span><strong>模块架构</strong></a><a href="/grasp-site/guide/workflows/"><span>下一篇</span><strong>工作流</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="本页目录"><p>本页目录</p><ul><li class="outline-level-2"><a href="#create">创建会话</a></li><li class="outline-level-2"><a href="#switch-model">切换模型和工具</a></li><li class="outline-level-2"><a href="#tools">打开终端、预览和 IDE</a></li><li class="outline-level-2"><a href="#commands">对话命令</a></li><li class="outline-level-2"><a href="#lifecycle">停止、恢复与关闭</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>开源软件 · MIT 许可证</p></div>
+      <nav aria-label="帮助中心">
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/guide/quick-start/">快速开始</a>
+        <a href="/grasp-site/help/configuration-reference/">配置项索引</a>
+        
+        <a href="https://github.com/cocofhu/grasp">源码</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

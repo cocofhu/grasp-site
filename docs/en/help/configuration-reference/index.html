@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Configuration index · Grasp</title>
+  <meta name="description" content="Find Grasp environment variables, YAML keys, defaults, and what each setting controls.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/configuration-reference/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/configuration-reference/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/configuration-reference/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/configuration-reference/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/configuration-reference/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/" aria-current="page">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/" aria-current="page">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#deploy">Deploy and configure</a></nav>
+      <header class="doc-title"><h1>Configuration index</h1><p>Find Grasp environment variables, YAML keys, defaults, and what each setting controls.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#gateway">Gateway, templates, and sandbox runtime</a></li><li class="outline-level-2"><a href="#platform">Grasp server options</a></li></ul></details>
+      <article class="doc-content"><p><a href="/grasp-site/en/help/configuration/">Deployment configuration</a> explains where each setting belongs, how values take effect, and how to verify them. <a href="/grasp-site/en/help/settings/">General settings</a> documents fields editable in the UI, including capacity and idle reclaim, which are configured through YAML and General settings rather than environment variables.</p>
+<h2 id="gateway">Gateway, templates, and sandbox runtime</h2>
+<p>Browse <a href="/grasp-site/en/help/gateway-reference/">Gateway options</a> by backend, or inspect the <a href="https://github.com/cocofhu/grasp/blob/main/CONFIGURATION.md">full deployment reference</a> for Docker, Kubernetes, E2B, gateway, and sandbox runtime parameters. See <a href="/grasp-site/en/help/gateway/">Gateway and previews</a> to choose transport and preview policies.</p>
+<h2 id="platform">Grasp server options</h2>
+<p>This table is imported from the server-generated configuration reference. Compose overrides, saved UI settings, and gateway defaults can affect live runtime values; see <a href="/grasp-site/en/help/configuration/#precedence">Configuration precedence</a> to determine which value wins.</p>
+<div class="table-scroll" tabindex="0"><table class="reference-table" role="table">
+<thead>
+<tr>
+<th scope="col">Environment variable</th>
+<th scope="col">YAML path</th>
+<th scope="col">Type</th>
+<th scope="col">Default</th>
+<th scope="col">Property</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr id="option-platform-grasp-port">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PORT</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.port</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>8080</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>HTTP listen port</span></td>
+</tr>
+<tr id="option-platform-grasp-trusted-proxies">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_TRUSTED_PROXIES</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.trusted_proxies</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>IP/CIDR list</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>127.0.0.1, ::1</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Proxy IPs or CIDRs trusted to forward client IPs. Separate environment values with commas. An empty YAML list disables forwarded client IP headers</span></td>
+</tr>
+<tr id="option-platform-grasp-deployment-mode">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DEPLOYMENT_MODE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.deployment_mode</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>development</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Deployment trust boundary; local-demo is loopback-only</span></td>
+</tr>
+<tr id="option-platform-grasp-mcp-advertise">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_MCP_ADVERTISE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.mcp_advertise</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>derived</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>API base URL used by sandboxes for grasp-tool MCP</span></td>
+</tr>
+<tr id="option-platform-grasp-public-advertise">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PUBLIC_ADVERTISE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.public_advertise</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>derived</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Public base URL for the browser preview proxy (not used to mint gate share URLs)</span></td>
+</tr>
+<tr id="option-platform-grasp-frame-ancestors">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_FRAME_ANCESTORS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>server.frame_ancestors</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>origin list</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Origins allowed to embed workspace pages in an iframe (space or comma separated, e.g. <a href="https://portal.example.com">https://portal.example.com</a>); empty forbids embedding</span></td>
+</tr>
+<tr id="option-platform-grasp-preview-expose-strategy">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PREVIEW_EXPOSE_STRATEGY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>preview.expose.strategy</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>enum</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>auto</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Global default preview exposure strategy: auto, subdomain, or none (direct is connection-level only in YAML)</span></td>
+</tr>
+<tr id="option-platform-grasp-preview-expose-subdomain-base-url">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PREVIEW_EXPOSE_SUBDOMAIN_BASE_URL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>preview.expose.subdomain.base_url</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Wildcard subdomain preview base origin (HTTP(S) DNS hostname, no IP literals; production requires https and a separate registrable site)</span></td>
+</tr>
+<tr id="option-platform-grasp-db">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DB</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>database.path</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>grasp.db</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>SQLite database file</span></td>
+</tr>
+<tr id="option-platform-grasp-db-driver">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DB_DRIVER</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>database.driver</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>enum</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>sqlite</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Database driver: sqlite, mysql, or postgres</span></td>
+</tr>
+<tr id="option-platform-grasp-db-dsn">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_DB_DSN</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>database.dsn</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>MySQL or PostgreSQL connection string</span></td>
+</tr>
+<tr id="option-platform-grasp-profiles-root">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_PROFILES_ROOT</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>engine.profiles_root</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>data/profiles</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Agent profile root</span></td>
+</tr>
+<tr id="option-platform-grasp-node-auto-retry">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_NODE_AUTO_RETRY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>engine.node_auto_retry_max</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>3</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Node automatic retry limit</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-image">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_IMAGE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.image</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>image</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Deprecated and ignored (including sandbox.images.* and GRASP_SANDBOX_IMAGE_*): sandbox-gateway owns the image (docker/kubernetes image or profiles, E2B defaultTemplate or templates); Grasp reads it from GET /api/v1/capabilities</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-gateway-url">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_GATEWAY_URL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.gateway_url</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>http://127.0.0.1:8899</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>sandbox-gateway control-plane URL</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-gateway-api-key">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_GATEWAY_API_KEY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.gateway_api_key</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Gateway bearer token</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-gateway-transport">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_GATEWAY_TRANSPORT</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.gateway_transport</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>enum</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>direct</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Sandbox transport: direct or authenticated gateway; gateway requires an API key and exposes previews according to preview.expose / per-connection preview_expose</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-default-gateway">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_DEFAULT_GATEWAY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.default_gateway</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Named gateway for new sandboxes; existing sandboxes retain their binding</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-private-endpoints">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_PRIVATE_ENDPOINTS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.private_endpoints</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Explicitly marks sandbox endpoints as server-only; affects auto preview exposure expansion and legacy private startup waits without being overwritten by gateway transport</span></td>
+</tr>
+<tr id="option-platform-grasp-opencode-catalog-url">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_OPENCODE_CATALOG_URL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.opencode_catalog_url</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>https://models.dev/api.json</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>OpenCode model catalog URL; point at a mirror when egress is restricted</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-env">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_ENV</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.env</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>key-value list</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Generic environment injected into every sandbox</span></td>
+</tr>
+<tr id="option-platform-grasp-chat-idle-sec">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_CHAT_IDLE_SEC</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.chat_idle_timeout_seconds</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>1200</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Agent no-activity limit in seconds: after this long with no output, CPU or IO the turn is resumed once, then stopped; locks the settings page value</span></td>
+</tr>
+<tr id="option-platform-grasp-agent-node-hard-cap-hours">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AGENT_NODE_HARD_CAP_HOURS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.agent_node_hard_cap_hours</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>24</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Total limit in hours for an Agent node whose canvas time limit is empty</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-max-attempts">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_MAX_ATTEMPTS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.sandbox_max_attempts</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>3</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Maximum attempts for retryable sandbox faults</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-retry-backoff-sec">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_RETRY_BACKOFF_SEC</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.sandbox_retry_backoff_seconds</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>2</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Base sandbox retry backoff in seconds</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-create-timeout-sec">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_CREATE_TIMEOUT_SEC</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.sandbox_create_timeout_seconds</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>1200</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Timeout waiting for sandbox readiness in seconds</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-memory-trim-idle-min">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_MEMORY_TRIM_IDLE_MIN</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.memory_trim_idle_minutes</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>10</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Minutes after the last model turn before an E2B guest's page cache is first dropped and its memory compacted, returning it to the host; negative disables</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-memory-trim-interval-min">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_MEMORY_TRIM_INTERVAL_MIN</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.memory_trim_interval_minutes</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>30</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Minutes between later trims while an E2B guest stays idle</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-memory-trim-min-cache-mb">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_MEMORY_TRIM_MIN_CACHE_MB</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.memory_trim_min_cache_mb</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>1024</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Skip a trim while the guest page cache is below this many MiB</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-memory-mb">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_MEMORY_MB</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.sandbox_memory_mb</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>0</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Sandbox memory override in MiB; 0 follows the gateway/template, otherwise at least 1024 and E2B must match its template; env overrides and locks the settings page</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-work-dir">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_WORK_DIR</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.work_dir</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Host work directory for ConfigHome</span></td>
+</tr>
+<tr id="option-platform-grasp-sandbox-runtime-bundle">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SANDBOX_RUNTIME_BUNDLE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>sandbox.runtime_bundle</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>/app/sandbox-runtime/sandbox-runtime.tgz</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Runtime bundle served to sandboxes (built by scripts/build-sandbox-runtime.sh)</span></td>
+</tr>
+<tr id="option-platform-grasp-auth-session-ttl">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_AUTH_SESSION_TTL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>auth.session_ttl</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>168h</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Session lifetime</span></td>
+</tr>
+<tr id="option-platform-grasp-secrets-key">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SECRETS_KEY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>security.secrets_key</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Master AES key for encrypting credentials at rest (base64 32 bytes); treat as a fixed salt, do not rotate. When unset, non-production modes generate secrets.key next to the SQLite database</span></td>
+</tr>
+<tr id="option-platform-grasp-storage-driver">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_STORAGE_DRIVER</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>storage.driver</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>enum</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>local</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Attachment storage driver: local (cos reserved)</span></td>
+</tr>
+<tr id="option-platform-grasp-max-file-bytes">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_MAX_FILE_BYTES</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>storage.max_file_bytes</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>int</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>134217728</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Maximum bytes per Agent file import</span></td>
+</tr>
+<tr id="option-platform-grasp-blobs-root">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_BLOBS_ROOT</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>storage.blobs_root</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>data/blobs</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Local attachment blob root directory</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-dir">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_DIR</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.local_dir</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>data/solo-backups</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Directory for reclaimed sandbox workspace archives when S3 is not configured</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-max-bytes">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_MAX_BYTES</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.max_bytes</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>int</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>4294967296</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Maximum bytes of one compressed sandbox workspace archive; larger workspaces cannot stop</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-keep">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_KEEP</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.keep</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>int</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>1</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Successful restore points kept per sandbox, shared by file archives and E2B snapshots; older points are removed only after a new save succeeds</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-endpoint">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_ENDPOINT</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.endpoint</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>S3-compatible endpoint origin; empty uses the AWS endpoint for the region</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-region">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_REGION</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.region</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>us-east-1</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>S3 region</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-bucket">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_BUCKET</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.bucket</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>When set, sandbox workspace archives go to this S3 bucket instead of the local directory</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-prefix">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_PREFIX</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.prefix</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>S3 object key prefix</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-access-key-id">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_ACCESS_KEY_ID</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.access_key_id</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>S3 access key ID</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-secret-access-key">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_SECRET_ACCESS_KEY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.secret_access_key</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>S3 secret access key</span></td>
+</tr>
+<tr id="option-platform-grasp-solo-backup-s3-path-style">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SOLO_BACKUP_S3_PATH_STYLE</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>solo_backup.s3.path_style</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Use path-style bucket addressing (usually required by MinIO and other self-hosted servers)</span></td>
+</tr>
+<tr id="option-platform-grasp-github-oauth-client-id">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_GITHUB_OAUTH_CLIENT_ID</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>github.oauth_client_id</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Client ID of a GitHub OAuth App with Enable Device Flow checked; enables &quot;Sign in with GitHub&quot; for <a href="http://github.com">github.com</a> workspace credentials (no client secret needed)</span></td>
+</tr>
+<tr id="option-platform-grasp-codex-login-refresh-lead">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_CODEX_LOGIN_REFRESH_LEAD</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>codex_login.refresh_lead</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>96h</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>How long before the access token expires the platform renews a Codex ChatGPT login</span></td>
+</tr>
+<tr id="option-platform-grasp-codex-login-check-interval">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_CODEX_LOGIN_CHECK_INTERVAL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>codex_login.check_interval</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>duration</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>10m</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>How often the platform checks whether Codex logins need renewal</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-enabled">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_ENABLED</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.enabled</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Enable the built-in SSH gateway so local IDEs (VS Code, Cursor) open sandboxes over Remote-SSH (user sbx-&lt;sandbox id&gt;, keys registered in Settings)</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-listen">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_LISTEN</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.listen</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>host:port</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>:2222</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>SSH gateway listen address; expose this TCP port in the deployment</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-public-host">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_PUBLIC_HOST</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.public_host</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>string</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>Not set</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Gateway host name users put in ~/.ssh/config; empty uses the host name the browser opened Grasp with</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-public-port">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_PUBLIC_PORT</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.public_port</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>listen port</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Gateway port users connect to (set when a port mapping or load balancer changes it)</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-host-key-path">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_HOST_KEY_PATH</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.host_key_path</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>path</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>data/ssh-gateway/host_ed25519_key</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Sensitive</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Gateway host private key, generated on first start; keep it on a persistent volume shared by all replicas or clients will warn that the host key changed</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-max-conns">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_MAX_CONNS</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.max_conns</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>200</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Maximum concurrent gateway connections</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-max-conns-per-sandbox">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_MAX_CONNS_PER_SANDBOX</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.max_conns_per_sandbox</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>integer</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>10</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Maximum concurrent connections per sandbox</span></td>
+</tr>
+<tr id="option-platform-grasp-ssh-gateway-admins-only">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_SSH_GATEWAY_ADMINS_ONLY</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>ssh_gateway.admins_only</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>boolean</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>false</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>Allow only admin accounts through the SSH gateway; when off, Solo session owners may enter their own sandboxes and other sandboxes (workflows) stay admin-only</span></td>
+</tr>
+<tr id="option-platform-grasp-codex-login-auth-base-url">
+<td><span class="reference-label" aria-hidden="true">Environment variable</span><span><code>GRASP_CODEX_LOGIN_AUTH_BASE_URL</code></span></td>
+<td><span class="reference-label" aria-hidden="true">YAML path</span><span><code>codex_login.auth_base_url</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Type</span><span>URL</span></td>
+<td><span class="reference-label" aria-hidden="true">Default</span><span><code>https://auth.openai.com</code></span></td>
+<td><span class="reference-label" aria-hidden="true">Property</span><span>Public</span></td>
+<td><span class="reference-label" aria-hidden="true">Description</span><span>OpenAI auth server for Codex login renewal and device-code sign-in; requests honor HTTPS_PROXY</span></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/configuration-reference.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/deploy-cloud/"><span>Previous</span><strong>Public cloud sandboxes</strong></a><a href="/grasp-site/en/help/gateway/"><span>Next</span><strong>Gateway and previews</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#gateway">Gateway, templates, and sandbox runtime</a></li><li class="outline-level-2"><a href="#platform">Grasp server options</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>

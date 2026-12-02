@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Configure credentials, model groups, and agents · Grasp</title>
+  <meta name="description" content="Understand how accounts, coding tools, model groups, and agents fit together, and verify which model a turn used.">
+  <link rel="canonical" href="https://www.approving-ai.com/en/help/agents-models/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.approving-ai.com/help/agents-models/">
+  <link rel="alternate" hreflang="en" href="https://www.approving-ai.com/en/help/agents-models/">
+  <link rel="alternate" hreflang="x-default" href="https://www.approving-ai.com/help/agents-models/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/grasp-site/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/page.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+  
+</head>
+<body class="page-doc" data-copy="Copy" data-copied="Copied" data-copy-error="Clipboard unavailable. Select the snippet to copy it manually.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/en/#solo">How it works</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/en/#sandbox">Runtimes</a>
+        <a class="header-secondary" href="/grasp-site/en/help/configuration/">Configuration</a>
+        <a href="/grasp-site/concepts/" hreflang="zh-CN">Concept Comics</a>
+        <a href="/grasp-site/en/help/" aria-current="true">Help Center</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>Search docs</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/help/agents-models/" lang="zh-CN" data-locale-set="zh-CN" aria-label="Change language · 中文">中文</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="docs-layout">
+    <aside class="docs-nav"><nav class="docs-nav__desktop" aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/" aria-current="page">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav>
+    <details class="docs-nav__mobile"><summary>Documentation</summary>
+      <nav aria-label="Documentation"><section class="docs-nav__group">
+    <h2>Get started</h2>
+    <ul><li><a href="/grasp-site/en/guide/quick-start/">Quick start</a></li><li><a href="/grasp-site/en/guide/first-run/">First run</a></li><li><a href="/grasp-site/en/guide/concepts/">Core concepts</a></li><li><a href="/grasp-site/en/guide/architecture/">Architecture</a></li><li><a href="/grasp-site/en/guide/modules/">Module architecture</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Use Grasp</h2>
+    <ul><li><a href="/grasp-site/en/guide/solo/">Solo sessions</a></li><li><a href="/grasp-site/en/guide/workflows/">Workflows</a></li><li><a href="/grasp-site/en/help/api/">Workflow API</a></li><li><a href="/grasp-site/en/help/agents-models/" aria-current="page">Model groups and agents</a></li><li><a href="/grasp-site/en/help/agent-studio/">Agent Studio</a></li><li><a href="/grasp-site/en/help/repositories/">Repositories and Git access</a></li><li><a href="/grasp-site/en/help/preview/">App preview and annotation</a></li><li><a href="/grasp-site/en/help/settings/">General settings</a></li><li><a href="/grasp-site/en/help/tracking/">Tracking and audit</a></li><li><a href="/grasp-site/en/help/local-ide/">Local IDE</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Deploy and configure</h2>
+    <ul><li><a href="/grasp-site/en/help/configuration/">Deployment configuration</a></li><li><a href="/grasp-site/en/help/storage/">Storage and backups</a></li><li><a href="/grasp-site/en/help/security/">Accounts and security</a></li><li><a href="/grasp-site/en/help/deploy-docker/">Docker deployment</a></li><li><a href="/grasp-site/en/help/deploy-kubernetes/">Kubernetes deployment</a></li><li><a href="/grasp-site/en/help/deploy-e2b/">E2B deployment</a></li><li><a href="/grasp-site/en/help/deploy-ags/">Tencent Cloud AGS</a></li><li><a href="/grasp-site/en/help/deploy-cloud/">Public cloud sandboxes</a></li><li><a href="/grasp-site/en/help/configuration-reference/">Configuration index</a></li><li><a href="/grasp-site/en/help/gateway/">Gateway and previews</a></li><li><a href="/grasp-site/en/help/gateway-reference/">Gateway options</a></li><li><a href="/grasp-site/en/help/sandbox-lifecycle/">Sandbox lifecycle</a></li></ul>
+  </section><section class="docs-nav__group">
+    <h2>Troubleshoot and contribute</h2>
+    <ul><li><a href="/grasp-site/en/help/troubleshooting/">Troubleshooting</a></li><li><a href="/grasp-site/en/help/contributing/">Contributing</a></li></ul>
+  </section></nav></details></aside>
+    <main id="main" class="doc-main">
+      <nav class="doc-crumbs" aria-label="Documentation"><a href="/grasp-site/en/help/">Help Center</a><span aria-hidden="true">/</span><a href="/grasp-site/en/help/#use">Use Grasp</a></nav>
+      <header class="doc-title"><h1>Configure credentials, model groups, and agents</h1><p>Understand how accounts, coding tools, model groups, and agents fit together, and verify which model a turn used.</p></header>
+      <details class="mobile-outline"><summary>On this page</summary><ul><li class="outline-level-2"><a href="#credentials">Add an account</a></li><li class="outline-level-2"><a href="#model-groups">Save a model group</a></li><li class="outline-level-2"><a href="#binding">Bind the group to an agent</a></li><li class="outline-level-2"><a href="#resolution">Which model a turn actually uses</a></li></ul></details>
+      <article class="doc-content"><p><video class="doc-motion" src="/grasp-site/assets/help/video/modelchain-en.mp4" poster="/grasp-site/assets/help/video/modelchain-en.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animation: an account is added in Credentials, then a tool, account, main model, auxiliary models and reasoning are saved as a model group. An agent either inherits the defaults or picks several groups with one marked as default. At run time this chain decides the actual model, and the run information beside the reply records the tool, model and usage." title="Animation: an account is added in Credentials, then a tool, account, main model, auxiliary models and reasoning are saved as a model group. An agent either inherits the defaults or picks several groups with one marked as default. At run time this chain decides the actual model, and the run information beside the reply records the tool, model and usage."></video></p>
+<h2 id="credentials">Add an account</h2>
+<p>Open Settings → Credentials to add a tool authorization or an API account. Some tools rely on vendor sign-in, while tools supporting compatible protocols can also connect to custom model endpoints. Selecting a coding tool updates the form with its supported options.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API account name</td>
+<td>A name identifying the service or environment</td>
+<td>Identifies the account in pickers.</td>
+</tr>
+<tr>
+<td>API key or token</td>
+<td>A credential issued by the provider</td>
+<td>Authenticates upstream requests.</td>
+</tr>
+<tr>
+<td>API Base URL</td>
+<td>The provider's API base URL</td>
+<td>Sets the endpoint for model requests.</td>
+</tr>
+<tr>
+<td>Protocol and authentication</td>
+<td>The provider's supported protocol and header scheme</td>
+<td>Controls tool compatibility and request format. Add custom headers only when required by the provider.</td>
+</tr>
+<tr>
+<td>Model ID</td>
+<td>The provider's full model identifier</td>
+<td>Selects the target model. Retry catalog loading or enter the ID manually if lookup fails.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Store secrets in the credentials form; agent profiles hold only references to credentials or model groups. When a tool authorization expires, update the existing account in place so all bound model groups and agents pick up the refreshed credential automatically.</p>
+<h2 id="model-groups">Save a model group</h2>
+<p>Open Settings → Credentials → Model groups. A model group bundles a <strong>coding tool, account, models, and reasoning settings</strong> into a reusable profile.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model group name</td>
+<td>Identifies the group in pickers and run metadata, distinguishing models that share a name across providers or tools.</td>
+</tr>
+<tr>
+<td>Coding tool</td>
+<td>Determines which agent CLI runs in the sandbox. Create a separate group to use a different tool.</td>
+</tr>
+<tr>
+<td>Model source</td>
+<td>Selects either a tool authorization or a compatible API account and sets the outbound route.</td>
+</tr>
+<tr>
+<td>Main model</td>
+<td>Default model for the group. Supported tools can leave this unset to use their built-in default.</td>
+</tr>
+<tr>
+<td>Auxiliary models</td>
+<td>Configures tool-specific secondary roles or adds extra models to the selectable list. Available roles depend on the coding tool.</td>
+</tr>
+<tr>
+<td>Reasoning options</td>
+<td>Configures supported reasoning parameters for the tool and model; settings apply alongside the group.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="binding">Bind the group to an agent</h2>
+<p>Open Settings → Agent studio and configure the agent's model settings (shared defaults sit at the top of the list):</p>
+<ul>
+<li><strong>Inherit defaults</strong>: uses the model groups and default group bound on the defaults entry.</li>
+<li><strong>Choose groups</strong>: binds a specific subset of groups or all active groups. When multiple groups are bound, designate a default group; automated workflow runs use the default group's main model.</li>
+</ul>
+<p>Disabling or deleting a model group invalidates bindings that reference it. Update affected agents to an active group before starting a new run.</p>
+<p>Saving a model group refreshes pickers in other tabs of the same browser; switching groups mid-session takes effect on the next turn. To audit what ran, inspect the run metadata beside each reply for the coding tool, model, reasoning effort, and token usage.</p>
+<h2 id="resolution">Which model a turn actually uses</h2>
+<ol>
+<li>When an agent inherits defaults, Grasp resolves the model groups and default group from the defaults entry first.</li>
+<li>Automated workflow runs use the default group's main model and reasoning settings.</li>
+<li>In Solo and interactive chats, you can switch model groups, models, and reasoning effort within the agent's allowed scope starting on the next turn.</li>
+</ol>
+<p>Changing the model or reasoning effort within the same group updates chat settings only. Switching to another model group—especially one with a different coding tool—updates the tool configuration and environment inside the same sandbox and restarts the agent process. The workspace, uncommitted changes, and Git credentials remain intact without re-cloning; if switching fails, the previous configuration is restored automatically.</p>
+</article>
+      <p class="doc-edit"><a href="https://github.com/cocofhu/grasp/edit/main/docs/content/en/help/agents-models.md">Edit this page on GitHub</a></p>
+      <nav class="doc-next" aria-label="Documentation">
+    <a href="/grasp-site/en/help/api/"><span>Previous</span><strong>Workflow API</strong></a><a href="/grasp-site/en/help/agent-studio/"><span>Next</span><strong>Agent Studio</strong></a>
+  </nav>
+    </main>
+    <nav class="doc-outline" aria-label="On this page"><p>On this page</p><ul><li class="outline-level-2"><a href="#credentials">Add an account</a></li><li class="outline-level-2"><a href="#model-groups">Save a model group</a></li><li class="outline-level-2"><a href="#binding">Bind the group to an agent</a></li><li class="outline-level-2"><a href="#resolution">Which model a turn actually uses</a></li></ul></nav>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div><a class="brand" href="/grasp-site/en/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a><p>Open source · MIT license</p></div>
+      <nav aria-label="Help Center">
+        <a href="/grasp-site/en/help/">Help Center</a>
+        <a href="/grasp-site/en/guide/quick-start/">Quick start</a>
+        <a href="/grasp-site/en/help/configuration-reference/">Configuration index</a>
+        
+        <a href="https://github.com/cocofhu/grasp">Source code</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/en/help/search-index.json" data-empty="No matches found. Try a shorter term or a configuration key." data-error="Search is temporarily unavailable. Use the sidebar to browse documentation.">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">Search docs</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="Find a feature, setting, or error">
+      <button class="key-button" type="button" data-search-close aria-label="Close">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="Search docs"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>↵</kbd> Open</div>
+  </dialog>
+</body>
+</html>
