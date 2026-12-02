@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>给腾讯云 AGS 构建镜像时，为什么要套一层 ags.Dockerfile 注入腾讯版 envd 并用探针校验 envd &gt;= 0.3.0？</h1><p class="concept-answer">AGS 依赖镜像里能运行的 <code>envd</code>，网关需要它做实例初始化与操作。把合适版本装进镜像，按发布探针验证实际可执行版本，再正式用这份工具。</p>
-      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../374/">上一个概念</a><a href="../376/">下一个概念</a></nav>
+      <a class="concept-art" href="/grasp-site/assets/concepts/questions/375.webp"><img src="/grasp-site/assets/concepts/questions/375.webp" alt="给腾讯云 AGS 构建镜像时，为什么要套一层 ags.Dockerfile 注入腾讯版 envd 并用探针校验 envd &gt;= 0.3.0？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../374/">上一个概念</a><a href="../376/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>Grasp 内置了防暴破登录限流（每来源 IP 10 次/分、同 IP+账号 5 次/分），挂在反向代理后面时为什么要正确配 GRASP_TRUSTED_PROXIES（K8s 填 Ingress Pod 网段而非 /32）？</h1><p class="concept-answer">限流既按来源 IP，也按同一来源和账号。如果 Grasp 误把代理当成每个人的客户端，所有用户就会共用一个额度。只信任实际代理来源，K8s 代理用正确范围。</p>
-      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../408/">上一个概念</a><a href="../410/">下一个概念</a></nav>
+      <a class="concept-art" href="/grasp-site/assets/concepts/questions/409.webp"><img src="/grasp-site/assets/concepts/questions/409.webp" alt="Grasp 内置了防暴破登录限流（每来源 IP 10 次/分、同 IP+账号 5 次/分），挂在反向代理后面时为什么要正确配 GRASP_TRUSTED_PROXIES（K8s 填 Ingress Pod 网段而非 /32）？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../408/">上一个概念</a><a href="../410/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">
