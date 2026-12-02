@@ -55,10 +55,6 @@
 .concept-art img { display: block; width: 100%; }
 .concept-reading__pager { margin-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; }
 .concept-reading__pager a, .concept-breadcrumb a, .concept-footer a { text-underline-offset: .23em; }
-.comic-transcript { margin-top: 1.2rem; padding: .8rem 1rem; border-radius: .75rem; border: 1px solid var(--concept-line); background: #fff; }
-.comic-transcript summary { cursor: pointer; color: var(--concept-accent); }
-.comic-transcript h2 { font-size: 1.1rem; margin: 1rem 0 .3rem; }
-.comic-transcript p { margin: .25rem 0 .75rem; }
 .concept-footer { border-top: 1px solid var(--concept-line); padding-block: 1.35rem; }
 .concept-footer nav { display: flex; gap: .6rem 1rem; flex-wrap: wrap; }
 @media (max-width: 48rem) {

@@ -79,6 +79,10 @@ def verify(require_all):
         assert ('class="concept-art"' in content) == (number in actual), page
     for page in gallery.rglob("*.html"):
         check_links(page)
+    for episode in ("q-why-sandbox", "q-e2b-sandbox"):
+        comic = (gallery / episode / "index.html").read_text()
+        assert 'class="concept-art"' in comic and 'aria-describedby="comic-dialogue"' in comic, episode
+        assert "阅读完整文字" not in comic and "<details" not in comic, episode
     for page in (PUBLISH / "index.html", PUBLISH / "en/index.html", PUBLISH / "help/index.html", gallery / "index.html"):
         nav = page.read_text().split('<nav class="site-nav"', 1)[1].split('</nav>', 1)[0]
         help_root = f'{BASE}/en/help/' if page.relative_to(PUBLISH).parts[0] == 'en' else f'{BASE}/help/'

@@ -8,7 +8,6 @@ import shutil
 from functools import lru_cache
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,8 +44,8 @@ def comic_text():
         title, body = sections[i * 2:i * 2 + 2]
         parts = re.findall(r"^\*\*(.+)\*\*\n\n([^\n]+)", body, flags=re.M)
         assert len(parts) == 5, title
-        links = re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", body)
-        yield slug, title, summaries[i], parts, links
+        dialogue = " ".join(text for _, text in parts[1:4])
+        yield slug, title, summaries[i], dialogue
 
 
 @lru_cache(maxsize=1)
@@ -113,7 +112,7 @@ def catalog(base, site_url):
     title = "概念图解"
     description = "按主题查看 Grasp 的工作方式、运行环境和部署说明。"
     comics = [settings_row(f"{slug}/", name, summary, f'<img src="{base}/assets/concepts/{slug}-panels.webp" alt="" width="1110" height="370" decoding="async">')
-              for slug, name, summary, _, _ in comic_text()]
+              for slug, name, summary, _ in comic_text()]
     sections = []
     for slug, group, summary, members in TOPICS["groups"]:
         rows = list(comics) if slug == "environment" else []
@@ -165,20 +164,13 @@ def details(base, site_url, question, prev, following, ready):
     return html_page(base, site_url, route, title, question["answer"], body)
 
 
-def story(base, site_url, slug, title, description, parts, links):
-    text = ''.join(f'<div><h2>{escape(label)}</h2><p>{inline(body)}</p></div>' for label, body in parts)
-    references = []
-    for name, url in links:
-        location = urlsplit(url)
-        if location.hostname in {"approving-ai.com", "www.approving-ai.com"}:
-            url = urlunsplit(("", "", base + location.path, location.query, location.fragment))
-        references.append(f'<a href="{escape(url)}">{escape(name)}</a>')
+def story(base, site_url, slug, title, description, dialogue):
     image = f"{base}/assets/concepts/{slug}.png"
     body = f'''<main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span> / </span>沙箱漫画</nav>
       <h1>{escape(title)}</h1><p class="concept-answer">{description}</p>
-      <a class="concept-art" href="{image}"><img src="{image}" alt="{escape(title)}三格漫画" width="1500" height="1140" decoding="async"></a>
-      <details class="comic-transcript"><summary>阅读完整文字</summary>{text}<p>{' · '.join(references)}</p></details>
+      <a class="concept-art" href="{image}" aria-label="打开漫画原图"><img src="{image}" alt="{escape(title)}三格漫画" aria-describedby="comic-dialogue" width="1500" height="1140" decoding="async"></a>
+      <p class="sr-only" id="comic-dialogue">{escape(dialogue)}</p>
     </main>'''
     return html_page(base, site_url, f"/concepts/{slug}/", title, description, body)
 

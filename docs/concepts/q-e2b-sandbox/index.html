@@ -43,8 +43,8 @@
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span> / </span>沙箱漫画</nav>
       <h1>E2B 沙箱是什么？</h1><p class="concept-answer">AI 在一台隔离的 Linux 微虚拟机里运行。你用自己的浏览器打开预览。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/q-e2b-sandbox.png"><img src="/grasp-site/assets/concepts/q-e2b-sandbox.png" alt="E2B 沙箱是什么？三格漫画" width="1500" height="1140" decoding="async"></a>
-      <details class="comic-transcript"><summary>阅读完整文字</summary><div><h2>导语</h2><p>E2B 提供按需启动的隔离 Linux 微虚拟机，可以把它理解成一台专给任务用的小电脑。选用 E2B 后，Grasp 通过网关按模板启动这台机器。模板准备好常用工具，Agent 在机器里拉代码、改文件和跑测试。用户通过 Grasp 看进度、打开预览并验收。</p></div><div><h2>第一格 · 大肥鱼</h2><p>「Grasp 已经把导出任务派出去了。真正跑代码的是哪台电脑？」</p></div><div><h2>第二格 · Claude 大小姐</h2><p>「选用 E2B 时，Grasp 按模板给我开一台隔离的小电脑。我从那里拉项目、装依赖，再用它跑导出测试。」</p></div><div><h2>第三格 · 大肥鱼</h2><p>「应用跑在那台小电脑上。我用自己的浏览器打开 Grasp 预览，点一次导出，核对 CSV 里的订单。」</p></div><div><h2>暂停与恢复</h2><p>Grasp 可以按配置让空闲的 E2B 沙箱先保存状态再暂停，把正在占用的运行资源让出来。回来可以接续已保存的文件和进程状态，外部网络连接需要重新建立。</p></div><p><a href="/grasp-site/help/deploy-e2b/">查看 E2B 部署指南</a> · <a href="https://docs.e2b.dev/sandbox">E2B 沙箱生命周期</a></p></details>
+      <a class="concept-art" href="/grasp-site/assets/concepts/q-e2b-sandbox.png" aria-label="打开漫画原图"><img src="/grasp-site/assets/concepts/q-e2b-sandbox.png" alt="E2B 沙箱是什么？三格漫画" aria-describedby="comic-dialogue" width="1500" height="1140" decoding="async"></a>
+      <p class="sr-only" id="comic-dialogue">「Grasp 已经把导出任务派出去了。真正跑代码的是哪台电脑？」 「选用 E2B 时，Grasp 按模板给我开一台隔离的小电脑。我从那里拉项目、装依赖，再用它跑导出测试。」 「应用跑在那台小电脑上。我用自己的浏览器打开 Grasp 预览，点一次导出，核对 CSV 里的订单。」</p>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
