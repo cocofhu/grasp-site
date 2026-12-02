@@ -41,10 +41,9 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../?stage=4#library">部署架构、沙箱环境与数据恢复</a></nav>
-      <p class="concept-kicker">367 · Kubernetes 集群与腾讯云 AGS / 兼容云接入</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav>
       <h1>为什么 K8s 指南推荐关闭 enableLoadBalancer、开启 gateway_transport: gateway？这样不用给每个沙箱开公网负载均衡，浏览器是怎么访问沙箱的？</h1><p class="concept-answer">给沙箱保留 ClusterIP，浏览器通过 Grasp 的预览入口访问，由网关转发内部沙箱端口。这样外部流量可以从控制入口统一受鉴权。</p>
-      <p class="concept-pending">这题的插图正在制作中。</p><nav class="concept-reading__pager" aria-label="相邻题目"><a href="../366/">上一题 · 366</a><a href="../368/">下一题 · 368</a></nav>
+      <nav class="concept-reading__pager" aria-label="相邻题目"><a href="../366/">上一个概念</a><a href="../368/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>

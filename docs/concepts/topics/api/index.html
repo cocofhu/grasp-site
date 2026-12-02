@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>工作流 API · Grasp</title>
+  <meta name="description" content="从外部系统触发工作流，读取状态和结果。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/topics/api/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+</head>
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>工作流 API</h1><p>从外部系统触发工作流，读取状态和结果。</p></div></div>
+      <ul class="concept-settings-section concept-settings-rows" aria-label="工作流 API下的概念"><li class="concept-settings-row" data-concept-id="461">
+      <a href="../../questions/461/"><div class="concept-settings-copy"><strong>哪些典型业务场景适合让 CI/CD、工单系统（Jira/飞书/GitHub Actions）或内部研发平台自动调 Grasp 跑工作流？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="462">
+      <a href="../../questions/462/"><div class="concept-settings-copy"><strong>为什么外部系统调 /v1/... 必须用「工作流 API Key」，而不能复用网页登录 Cookie，且不支持跨所有工作流的全局超级 Key？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="463">
+      <a href="../../questions/463/"><div class="concept-settings-copy"><strong>发布好一条工作流后，去哪儿查看它对外暴露的参数格式，并生成专属的工作流 API Key？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="464">
+      <a href="../../questions/464/"><div class="concept-settings-copy"><strong>为什么建议给不同调用方（如 GitHub Actions、客服工单机器人）各建一把独立命名的 Key？创建时明文只展示一次，丢了怎么办？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="465">
+      <a href="../../questions/465/"><div class="concept-settings-copy"><strong>某条旧流水线不用了，怎样只吊销它那一把 Key，而不影响其他调用方继续触发同一条工作流？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="466">
+      <a href="../../questions/466/"><div class="concept-settings-copy"><strong>调 POST /v1/workflows/{id}/runs 时，请求体里的 inputs 字段是怎样对应到画布输入节点里勾选了「询问」的变量的？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="467">
+      <a href="../../questions/467/"><div class="concept-settings-copy"><strong>请求里的 trigger 和 tags 怎么配合使用，才能把一次 Grasp 运行和外部工单号、PR 号或构建编号绑死在一起？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="468">
+      <a href="../../questions/468/"><div class="concept-settings-copy"><strong>外部系统需要给本次运行传入一条临时环境变量（如测试环境令牌），什么时候该标 secret: true？它受不受禁止覆盖认证密钥的约束？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="469">
+      <a href="../../questions/469/"><div class="concept-settings-copy"><strong>发起接口返回 run_id 和 queued 后，调用方系统至少应该持久化存下哪几个字段以便后续追踪？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="470">
+      <a href="../../questions/470/"><div class="concept-settings-copy"><strong>轮询 GET /v1/runs/{id} 会遇到哪 6 种运行状态（queued、running、waiting_human、completed、failed、cancelled），分别该怎么处理？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="471">
+      <a href="../../questions/471/"><div class="concept-settings-copy"><strong>CI 轮询发现运行进入 waiting_human（等待人工门禁）时，怎么通过消息通知把审批负责人直接带到 Grasp 对应页面？为什么外部 API 故意不支持绕过界面直接调接口批准？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="472">
+      <a href="../../questions/472/"><div class="concept-settings-copy"><strong>调用启动接口时遇到网络超时没收到响应，怎么先排查是否已经创建了运行，避免重试触发两条重复任务？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="473">
+      <a href="../../questions/473/"><div class="concept-settings-copy"><strong>调用 /v1 接口收到 401 和 404 分别意味什么？（注意：Key 不属于该工作流也会返回 404 防止探测！）</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="474">
+      <a href="../../questions/474/"><div class="concept-settings-copy"><strong>运行进入 completed 后，怎么依次调 GET /v1/runs/{id}/artifacts 和 GET /v1/artifacts/{id}/download 拉回测试报告或产物原件？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="475">
+      <a href="../../questions/475/"><div class="concept-settings-copy"><strong>在 CI 门禁脚本里，除了判断运行状态为 completed，还应该检查哪些产物字段再决定放行后续发布？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="476">
+      <a href="../../questions/476/"><div class="concept-settings-copy"><strong>外部流水线被人工取消或超时放弃时，怎么调 POST /v1/runs/{id}/cancel 及时叫停对应的 Grasp 运行、省下沙箱和 Token？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="477">
+      <a href="../../questions/477/"><div class="concept-settings-copy"><strong>当前 /v1 API 明确不支持 Webhook 回调和 SSE 推送，外部调用方应该怎样设计带退避间隔和总超时上限的轮询策略？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="478">
+      <a href="../../questions/478/"><div class="concept-settings-copy"><strong>Grasp 审计日志记下了这次运行来自「用户 API Key」，外部系统自己还应留存哪些关联日志以便端到端追责？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="479">
+      <a href="../../questions/479/"><div class="concept-settings-copy"><strong>「工作流 /v1 API（外部系统调用 Grasp）」和「MCP 工具（沙箱里的 Agent 调用外部/平台能力）」分别打通的是哪一层的自动化？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="480">
+      <a href="../../questions/480/"><div class="concept-settings-copy"><strong>把「订单导出交付」正式接进公司 CI 前，怎样设计一次覆盖「API 触发 → 等待人工批准 → 下载报告 → 取消测试」全流程的演练？</strong></div></a>
+    </li></ul>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

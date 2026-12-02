@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>改动与产物 · Grasp</title>
+  <meta name="description" content="核对文件差异、测试报告和下载产物。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/topics/changes/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+</head>
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>改动与产物</h1><p>核对文件差异、测试报告和下载产物。</p></div></div>
+      <ul class="concept-settings-section concept-settings-rows" aria-label="改动与产物下的概念"><li class="concept-settings-row" data-concept-id="141">
+      <a href="../../questions/141/"><div class="concept-settings-copy"><strong>点开右上角的「更改（分支图标）」后，上面的分支名和 +N / -M 增删行数各代表什么？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="142">
+      <a href="../../questions/142/"><div class="concept-settings-copy"><strong>「更改」面板看的是整个会话/运行的累计改动，输入框上方的「本轮改动」又看什么？两者怎么配合用？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="143">
+      <a href="../../questions/143/"><div class="concept-settings-copy"><strong>为什么 AI 已经执行了 git commit 提交代码，「更改」面板里的累计统计里依然显示这些文件？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="144">
+      <a href="../../questions/144/"><div class="concept-settings-copy"><strong>一次任务同时改了前端和后端两个仓库，怎么在「更改」面板里切仓库或切「工作区」分别核对？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="145">
+      <a href="../../questions/145/"><div class="concept-settings-copy"><strong>点进具体文件查看逐行差异（Diff）时，颜色高亮有什么规律？文件特别大（超过 3500 行）时显示会有什么变化？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="146">
+      <a href="../../questions/146/"><div class="concept-settings-copy"><strong>验收「订单 CSV 导出」时，怎样靠文件差异快速定位按钮出现在哪、导出字段逻辑改在哪？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="147">
+      <a href="../../questions/147/"><div class="concept-settings-copy"><strong>如果 AI 在这一轮删掉了一个旧文件，我在「更改」面板里还能看到它被删之前的原始内容吗？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="148">
+      <a href="../../questions/148/"><div class="concept-settings-copy"><strong>审查 Markdown 文档或规格说明改动时，什么时候看「源码/差异」，什么时候切到「预览」视图？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="149">
+      <a href="../../questions/149/"><div class="concept-settings-copy"><strong>工作流的沙箱已经释放删掉了，我还能在「更改」面板里回看当时留下的最后一份代码改动吗？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="150">
+      <a href="../../questions/150/"><div class="concept-settings-copy"><strong>底层上，Grasp 的「更改」面板是怎么算出来文件差异的（经 SSH 在沙箱跑 git），为什么沙箱断联时会刷不出来？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="151">
+      <a href="../../questions/151/"><div class="concept-settings-copy"><strong>Grasp 里常说的「产物（Artifact）」到底指什么，它和沙箱里普通的代码文件有什么区别？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="152">
+      <a href="../../questions/152/"><div class="concept-settings-copy"><strong>为什么说一份独立的测试报告产物，比 AI 在聊天里随口回复一句「我已经测过了」靠谱得多？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="153">
+      <a href="../../questions/153/"><div class="concept-settings-copy"><strong>在侧栏「产物」页里，怎么按任务或会话筛选出本次刚生成的样例 CSV 和规格文档？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="154">
+      <a href="../../questions/154/"><div class="concept-settings-copy"><strong>同一个工作流跑过很多次，都生成了 test_result 或 page.html，怎样避免误看上一次运行的旧产物？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="155">
+      <a href="../../questions/155/"><div class="concept-settings-copy"><strong>同一次运行里一份产物反复修改产生了多个版本（v1、v2、v3），怎么回看并对比历史版本？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="156">
+      <a href="../../questions/156/"><div class="concept-settings-copy"><strong>在浏览器里，产物页可以直接在线预览哪些常见格式（Markdown、HTML 原型、图片、PDF、JSON 等）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="157">
+      <a href="../../questions/157/"><div class="concept-settings-copy"><strong>怎样把生成的 CSV 原件下载到自己电脑上，用 Excel 或 WPS 检查中文会不会乱码、列有没有错位？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="158">
+      <a href="../../questions/158/"><div class="concept-settings-copy"><strong>一份合格的测试报告产物最好写清哪几项信息（测试输入、实际输出、通过/失败明细），同事才好复核？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="159">
+      <a href="../../questions/159/"><div class="concept-settings-copy"><strong>核对测试结果产物时，如何一眼揪出「其实被跳过了（skipped）」却伪装成没报错的用例？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="160">
+      <a href="../../questions/160/"><div class="concept-settings-copy"><strong>把成果交给产品或测试同事验收时，预览地址、文件差异和产物包这三样分别帮对方确认什么？</strong></div></a>
+    </li></ul>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

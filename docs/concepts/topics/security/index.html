@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>账号与权限 · Grasp</title>
+  <meta name="description" content="梳理用户、秘密、网络和外部访问的权限边界。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/topics/security/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+</head>
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>账号与权限</h1><p>梳理用户、秘密、网络和外部访问的权限边界。</p></div></div>
+      <ul class="concept-settings-section concept-settings-rows" aria-label="账号与权限下的概念"><li class="concept-settings-row" data-concept-id="401">
+      <a href="../../questions/401/"><div class="concept-settings-copy"><strong>部署模式 server.deployment_mode 的三档（development、local-demo、production）各自触发哪些安全收紧？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="402">
+      <a href="../../questions/402/"><div class="concept-settings-copy"><strong>把本机试用的 Grasp 放到公司内网或公网给团队用之前，反向代理和 HTTPS 至少要满足哪三个条件（含保留带端口的原始 Host 头）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="403">
+      <a href="../../questions/403/"><div class="concept-settings-copy"><strong>首次安装码超过 30 分钟过期了，或者在部署脚本里没抄下来，怎么安全地重新生成安装码？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="404">
+      <a href="../../questions/404/"><div class="concept-settings-copy"><strong>当前 Grasp 的「管理员」和「普通成员」真实权限边界是什么？为什么普通成员也能建工作流、看审计，而哪 5 项操作严格限定管理员？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="405">
+      <a href="../../questions/405/"><div class="concept-settings-copy"><strong>给新同事开通账号时，按什么标准决定给普通成员还是管理员，并要求设置 12 字符以上密码？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="406">
+      <a href="../../questions/406/"><div class="concept-settings-copy"><strong>调整团队管理员角色时，为什么系统会阻止停用或降级最后一位活跃管理员？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="407">
+      <a href="../../questions/407/"><div class="concept-settings-copy"><strong>网页登录会话默认有效期多久（7 天）？修改密码、停用账号或变更角色后，旧设备上的登录态会不会立刻失效？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="408">
+      <a href="../../questions/408/"><div class="concept-settings-copy"><strong>同事离职或离开项目时，管理员应该按什么顺序做收尾（停用账号 → 删 SSH 公钥 → 查他建的审批/预览链接与工作流 API Key）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="409">
+      <a href="../../questions/409/"><div class="concept-settings-copy"><strong>Grasp 内置了防暴破登录限流（每来源 IP 10 次/分、同 IP+账号 5 次/分），挂在反向代理后面时为什么要正确配 GRASP_TRUSTED_PROXIES（K8s 填 Ingress Pod 网段而非 /32）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="410">
+      <a href="../../questions/410/"><div class="concept-settings-copy"><strong>模型凭据、Git 凭据、网关通信 API Key 和 GRASP_SECRETS_KEY 这四类机密，各自存放在哪一层、谁能碰？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="411">
+      <a href="../../questions/411/"><div class="concept-settings-copy"><strong>需要让沙箱访问公司内网测试接口或制品库时，怎样按最小必要原则收窄网络出口，而不是把整个内网敞开？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="412">
+      <a href="../../questions/412/"><div class="concept-settings-copy"><strong>开启通配子域名预览（subdomain）时，为什么 production 模式强制要求 HTTPS 且必须使用与主站不同的根域名？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="413">
+      <a href="../../questions/413/"><div class="concept-settings-copy"><strong>预览链接本身就是访问凭证——为什么通配子域名预览链接不会跟着访客分享链接 24 小时后自动失效，必须靠什么方式彻底作废？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="414">
+      <a href="../../questions/414/"><div class="concept-settings-copy"><strong>想把 Grasp 嵌进公司内部研发门户的 iframe 里，为什么默认被浏览器拦下，应该怎么用 GRASP_FRAME_ANCESTORS 放行受信任门户？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="415">
+      <a href="../../questions/415/"><div class="concept-settings-copy"><strong>把应用预览分享给外部访客时，「主会话（共享历史/工具调用且可操作）」和「独立会话（空白对话但共用工作区）」在信息暴露上差多少？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="416">
+      <a href="../../questions/416/"><div class="concept-settings-copy"><strong>访客预览分享链接有效期（24 小时）和上传附件限制（最多 16 个、总计 ≤ 50 MiB）是怎样的？重新生成同类型链接时旧链接会怎样？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="417">
+      <a href="../../questions/417/"><div class="concept-settings-copy"><strong>为什么文档特别警告：绝不能把沙箱里的 CDP（9222）或 noVNC（6080）端口直接暴露到公网，必须走 Grasp 鉴权代理？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="418">
+      <a href="../../questions/418/"><div class="concept-settings-copy"><strong>启用内置 SSH 网关（默认 :2222）后，普通成员和管理员各自能连进哪些沙箱？开启 ssh_gateway.admins_only 会变成什么样？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="419">
+      <a href="../../questions/419/"><div class="concept-settings-copy"><strong>内置 SSH 网关默认支持端口转发 -L 和 SFTP，却强制禁用了 -R、SSH Agent 转发和 X11 转发，这是在防什么风险？删除一把公钥后现有连接多久断开？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="420">
+      <a href="../../questions/420/"><div class="concept-settings-copy"><strong>如果怀疑发现了凭据泄露、越权访问等安全漏洞，为什么不能直接发公开 GitHub Issue，应该走哪个私密披露渠道？</strong></div></a>
+    </li></ul>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLISH = ROOT / "docs"
 BANK = json.loads((ROOT / "data/questions.json").read_text())
 QUESTIONS = BANK["questions"]
-STAGES = BANK["stages"]
+TOPICS = json.loads((ROOT / "data/topics.json").read_text())
+CHAPTERS = TOPICS["chapters"]
 NUMBERS = [f"{i:03}" for i in range(1, 501)]
 
 
@@ -57,9 +58,8 @@ def chrome(base):
     return header, search
 
 
-def html_page(base, site_url, route, title, description, content, script=False):
+def html_page(base, site_url, route, title, description, content):
     library = f"{base}/concepts/"
-    javascript = f'\n  <script src="{base}/js/concept-library.js" defer></script>' if script else ""
     header, search = chrome(base)
     return f'''<!doctype html>
 <html lang="zh-CN">
@@ -73,7 +73,7 @@ def html_page(base, site_url, route, title, description, content, script=False):
   <link rel="icon" href="{base}/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{base}/css/tokens.css">
   <link rel="stylesheet" href="{base}/css/site.css">
-  <link rel="stylesheet" href="{base}/css/concept-library.css">{javascript}
+  <link rel="stylesheet" href="{base}/css/concept-library.css">
   <noscript><style>[data-search-open] {{ display: none; }}</style></noscript>
   <script src="{base}/js/locale.js" defer></script>
   <script src="{base}/js/docs.js" defer></script>
@@ -95,66 +95,69 @@ def thumbnail(base, number, alt=""):
     return f'<img src="{base}/assets/concepts/thumbs/{number}.webp" alt="{escape(alt)}" width="280" height="170" loading="lazy" decoding="async">'
 
 
-def catalog(base, site_url, ready):
-    episodes = []
-    for slug, title, summary, _, _ in comic_text():
-        episodes.append(f'''<article class="comic-preview">
-          <a href="{slug}/" aria-labelledby="{slug}-title">
-            <div class="comic-preview__copy"><h3 id="{slug}-title">{title}</h3><p class="comic-preview__summary">{summary}</p><span class="comic-preview__read">读三格漫画</span></div>
-            <picture class="comic-preview__art">
-              <source media="(min-width: 37rem) and (max-width: 60rem)" srcset="{base}/assets/concepts/{slug}-panels.webp">
-              <img src="{base}/assets/concepts/{slug}-preview.webp" alt="" width="544" height="448" decoding="async">
-            </picture>
-          </a>
-        </article>''')
-    options = ''.join(f'<option value="{i}">{i} · {escape(stage)}</option>' for i, stage in enumerate(STAGES, start=1))
-    cards = []
-    for question in QUESTIONS:
-        number = question['id']
-        image = thumbnail(base, number) if number in ready else ""
-        cards.append(f'''<li class="question-preview" data-number="{number}" data-stage="{question['stage']}" data-ready="{int(number in ready)}" data-topic="{escape(question['topic'])}">
-          <a href="questions/{number}/">{image}<span><small>{number} · {escape(question['topic'])}</small><strong>{inline(question['question'])}</strong></span></a>
-        </li>''')
-    content = f'''<main id="main">
-      <div class="concept-opening"><div class="concept-shell">
-        <div class="concept-masthead">
-          <div><h1>用漫画读懂 Grasp</h1><p class="concept-lead">从订单导出入门，理解沙箱、工作流和部署。</p></div>
-          <a class="concept-quicklink" href="#library">查阅 500 道题</a>
-        </div>
-        <section aria-labelledby="opening-title">
-          <div class="concept-section__heading"><h2 id="opening-title">先看懂沙箱</h2></div>
-          <div class="comic-grid">{''.join(episodes)}</div>
-        </section>
-      </div></div>
-      <section class="concept-shell concept-section concept-library" id="library" aria-labelledby="library-title">
-        <div class="concept-section__heading"><h2 id="library-title">题库</h2><p>{len(ready)} / 500 题已配图</p></div>
-        <div class="library-controls" hidden>
-          <label>查问题<input id="query" type="search" placeholder="输入 沙箱、CSV、001 …" autocomplete="off"></label>
-          <label>学习阶段<select id="stage"><option value="">全部阶段</option>{options}</select></label>
-          <label class="ready-filter"><input type="checkbox" id="ready-only">只看已配图</label>
-        </div>
-        <p id="result-summary" class="result-summary" aria-live="polite" hidden></p>
-        <ol class="question-grid">{''.join(cards)}</ol>
-        <nav class="pagination" aria-label="题库分页" hidden><button type="button" id="previous">上一页</button><span id="page-label" aria-live="off"></span><button type="button" id="next">下一页</button></nav>
-      </section>
+def settings_heading(title, description):
+    return f'''<div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>{escape(title)}</h1><p>{escape(description)}</p></div></div>'''
+
+
+def settings_row(href, title, description="", art="", number=None):
+    text = f"<p>{escape(description)}</p>" if description else ""
+    mark = f' data-concept-id="{number}"' if number else ""
+    return f'''<li class="concept-settings-row"{mark}>
+      <a href="{href}"><div class="concept-settings-copy"><strong>{inline(title)}</strong>{text}</div>{art}</a>
+    </li>'''
+
+
+def catalog(base, site_url):
+    title = "概念图解"
+    description = "按主题查看 Grasp 的工作方式、运行环境和部署说明。"
+    comics = [settings_row(f"{slug}/", name, summary, f'<img src="{base}/assets/concepts/{slug}-panels.webp" alt="" width="1110" height="370" decoding="async">')
+              for slug, name, summary, _, _ in comic_text()]
+    sections = []
+    for slug, group, summary, members in TOPICS["groups"]:
+        rows = list(comics) if slug == "environment" else []
+        for chapter in members:
+            topic, name, detail = CHAPTERS[chapter - 1]
+            rows.append(settings_row(f"topics/{topic}/", name, detail))
+        sections.append(f'''<section class="concept-settings-section" id="{slug}" aria-labelledby="title-{slug}">
+          <header><h2 id="title-{slug}">{escape(group)}</h2><p>{escape(summary)}</p></header>
+          <ul class="concept-settings-rows">{''.join(rows)}</ul>
+        </section>''')
+    content = f'''<main id="main" class="concept-shell concept-settings">
+      {settings_heading(title, description)}
+      {''.join(sections)}
     </main>'''
-    return html_page(base, site_url, "/concepts/", "概念图解", "用 500 个问题和 Q 版漫画学习 Grasp，从第一次提需求走到部署和运维。", content, script=True)
+    return html_page(base, site_url, "/concepts/", title, description, content)
+
+
+def topic_page(base, site_url, chapter, items, ready):
+    slug, title, description = chapter
+    rows = []
+    for item in items:
+        number = item["id"]
+        art = thumbnail(base, number) if number in ready else ""
+        rows.append(settings_row(f"../../questions/{number}/", item["question"], art=art, number=number))
+    content = f'''<main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      {settings_heading(title, description)}
+      <ul class="concept-settings-section concept-settings-rows" aria-label="{escape(title)}下的概念">{''.join(rows)}</ul>
+    </main>'''
+    return html_page(base, site_url, f"/concepts/topics/{slug}/", title, description, content)
 
 
 def details(base, site_url, question, prev, following, ready):
     number, title = question["id"], question["question"]
     route = f"/concepts/questions/{number}/"
+    topic, topic_name, _ = CHAPTERS[question["chapter"] - 1]
     art = (
         f'<a class="concept-art" href="{base}/assets/concepts/questions/{number}.webp">'
-        f'<img src="{base}/assets/concepts/questions/{number}.webp" alt="第 {number} 题图解" width="1200" decoding="async"></a>'
-        if number in ready else '<p class="concept-pending">这题的插图正在制作中。</p>'
+        f'<img src="{base}/assets/concepts/questions/{number}.webp" alt="{escape(title)}的图解" width="1200" decoding="async"></a>'
+        if number in ready else ""
     )
-    previous = f'<a href="../{prev}/">上一题 · {prev}</a>' if prev else '<span></span>'
-    next_item = f'<a href="../{following}/">下一题 · {following}</a>' if following else '<span></span>'
-    stage = question["stage"]
+    previous = f'<a href="../{prev}/">上一个概念</a>' if prev else '<span></span>'
+    next_item = f'<a href="../{following}/">下一个概念</a>' if following else '<span></span>'
     body = f'''<main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../?stage={stage}#library">{escape(STAGES[stage - 1])}</a></nav>
-      <p class="concept-kicker">{number} · {escape(question['topic'])}</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../topics/{topic}/">{escape(topic_name)}</a></nav>
       <h1>{inline(title)}</h1><p class="concept-answer">{inline(question['answer'])}</p>
       {art}<nav class="concept-reading__pager" aria-label="相邻题目">{previous}{next_item}</nav>
     </main>'''
@@ -223,7 +226,7 @@ def main():
     gallery = PUBLISH / "assets/concepts"
     art = gallery / "questions"
     generated = args.assets / ".build/site-assets"
-    for name in ("q-why-sandbox-preview.webp", "q-e2b-sandbox-preview.webp", "q-why-sandbox-panels.webp", "q-e2b-sandbox-panels.webp", "concept-chinese.woff2"):
+    for name in ("q-why-sandbox-panels.webp", "q-e2b-sandbox-panels.webp", "concept-chinese.woff2"):
         copy_asset(generated / name, gallery / name)
     for slug, *_ in comic_text():
         copy_asset(sources / f"{slug}.png", gallery / f"{slug}.png")
@@ -235,16 +238,20 @@ def main():
     ready = {number for number in NUMBERS if (art / f"{number}.webp").is_file()}
     index = {"total": len(QUESTIONS), "illustrated": len(ready), "images": [number for number in NUMBERS if number in ready]}
     put(PUBLISH / "concepts/images.json", json.dumps(index, separators=(',', ':')) + "\n")
-    put(PUBLISH / "concepts/index.html", catalog(base, site_url, ready))
-    for i, question in enumerate(QUESTIONS):
-        prev = NUMBERS[i - 1] if i else None
-        following = NUMBERS[i + 1] if i + 1 < len(NUMBERS) else None
-        put(PUBLISH / f"concepts/questions/{question['id']}/index.html", details(base, site_url, question, prev, following, ready))
+    put(PUBLISH / "concepts/index.html", catalog(base, site_url))
+    assert sorted(chapter for _, _, _, members in TOPICS["groups"] for chapter in members) == list(range(1, 26))
+    for chapter_number, chapter in enumerate(CHAPTERS, start=1):
+        items = [item for item in QUESTIONS if item["chapter"] == chapter_number]
+        assert len(items) == 20
+        put(PUBLISH / f"concepts/topics/{chapter[0]}/index.html", topic_page(base, site_url, chapter, items, ready))
+        for i, item in enumerate(items):
+            prev = items[i - 1]["id"] if i else None
+            following = items[i + 1]["id"] if i + 1 < len(items) else None
+            put(PUBLISH / f"concepts/questions/{item['id']}/index.html", details(base, site_url, item, prev, following, ready))
     for item in comic_text():
         put(PUBLISH / f"concepts/{item[0]}/index.html", story(base, site_url, *item))
     put(PUBLISH / "concepts/credits/index.html", credits(base, site_url))
-    for folder, name in (("css", "concept-library.css"), ("js", "concept-library.js")):
-        copy_asset(ROOT / "site" / name, PUBLISH / folder / name)
+    copy_asset(ROOT / "site/concept-library.css", PUBLISH / "css/concept-library.css")
     print(f"{len(QUESTIONS)} questions, {len(ready)} illustrated, base {base or '/'}")
 
 

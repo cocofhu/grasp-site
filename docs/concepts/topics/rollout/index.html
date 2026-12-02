@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>试点、升级与贡献 · Grasp</title>
+  <meta name="description" content="在团队试用、安排升级并参与开源开发。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/topics/rollout/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+</head>
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>试点、升级与贡献</h1><p>在团队试用、安排升级并参与开源开发。</p></div></div>
+      <ul class="concept-settings-section concept-settings-rows" aria-label="试点、升级与贡献下的概念"><li class="concept-settings-row" data-concept-id="481">
+      <a href="../../questions/481/"><div class="concept-settings-copy"><strong>团队第一次试点 Grasp，怎么挑第一条「风险低、易重跑、人眼 2 分钟能验收」的真实业务场景，而不是一上来啃核心交易重构？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="482">
+      <a href="../../questions/482/"><div class="concept-settings-copy"><strong>拿「订单页 CSV 导出」做试点演练时，怎么故意设计一个会踩坑的边界用例，专门验证「测试失败 → 自动退回实现返工」闭环？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="483">
+      <a href="../../questions/483/"><div class="concept-settings-copy"><strong>怎样用一个测试仓库同时发起两条任务，现场向团队演示「两间沙箱未提交代码彼此完全隔离」？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="484">
+      <a href="../../questions/484/"><div class="concept-settings-copy"><strong>小范围灰度试用阶段，怎样约定哪些任务必须停在人工门禁、谁做审批人、多长时间响应，避免体验卡顿？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="485">
+      <a href="../../questions/485/"><div class="concept-settings-copy"><strong>试点跑满两周后，拿哪几项可量化数据（一次通过率、人工返工轮次、从需求到 PR 耗时、单任务 Token 成本）评估投入产出比？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="486">
+      <a href="../../questions/486/"><div class="concept-settings-copy"><strong>团队里前端、后端、数据分析仓库的构建与验收差异很大，怎么判断哪些流程节点该做成公共基线、哪些该拆成独立工作流？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="487">
+      <a href="../../questions/487/"><div class="concept-settings-copy"><strong>正式向全员开放前，怎么找一位完全没参与搭建的普通成员，不看提示从头走一遍「登录 → 提需求 → 验收 → 交付」来找体验断点？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="488">
+      <a href="../../questions/488/"><div class="concept-settings-copy"><strong>手头跑着旧版 Grasp 想升级时，去哪确认目标版本是支持原地升级，还是要求空库全新安装（以及旧附件迁移校验工具 cmd/migrate-files）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="489">
+      <a href="../../questions/489/"><div class="concept-settings-copy"><strong>制定升级计划时，为什么要核对 Grasp 服务端、Gateway、沙箱环境镜像三个组件的版本，并严格遵守「先升 Grasp 服务端，再升沙箱镜像」铁律？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="490">
+      <a href="../../questions/490/"><div class="concept-settings-copy"><strong>沙箱启动报「镜像能力等级（IMAGE_LEVEL）不足（退出码 4）」时，说明什么？为什么平时改沙箱逻辑不用重打镜像、只有升了 IMAGE_LEVEL 才必须换新镜像？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="491">
+      <a href="../../questions/491/"><div class="concept-settings-copy"><strong>升级完成后，为什么不能只看健康检查变绿，还要分别在「新建沙箱」和「升级前已存在的旧会话」上验收恢复、对话与预览？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="492">
+      <a href="../../questions/492/"><div class="concept-settings-copy"><strong>仓库里的发布镜像干净环境冒烟测试（release-smoke.sh），和按修改目录触发的模块检查（ci-server / ci-web / ci-gateway / ci-sandbox / ci-agent-e2e）分别守住什么防线？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="493">
+      <a href="../../questions/493/"><div class="concept-settings-copy"><strong>想改 Grasp 的首页、Solo 或工作流画布界面，应该从源码 web/src/ 的哪些目录（views/、components/、composables/）入手？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="494">
+      <a href="../../questions/494/"><div class="concept-settings-copy"><strong>阅读对话代码时，为什么必须坚持「前端只渲染服务端 dialogue_state、不自己猜回合失败」，只有极少数短时乐观层允许存在？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="495">
+      <a href="../../questions/495/"><div class="concept-settings-copy"><strong>想弄懂画布上的 6 种节点怎样在前后端保持完全一致，应该从哪份 Go 源码定义（server/internal/nodereg）和自动生成文件（web/src/data/nodeManifest.generated.json）读起？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="496">
+      <a href="../../questions/496/"><div class="concept-settings-copy"><strong>追踪一次 Agent 回合的底层源码时，Grasp 服务端连向沙箱 8765 的 WSP 会话连接，和沙箱内连接各家 CLI 的 ACP / 原生适配层各自位于哪一侧？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="497">
+      <a href="../../questions/497/"><div class="concept-settings-copy"><strong>想给 Grasp 新增一个「沙箱提供方（Gateway 驱动）」，或者新增一个「产品级 Coding Agent 后端（同步更新 tool-capabilities 与 agent-e2e-matrix.json）」，各自要读哪份架构与门禁契约？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="498">
+      <a href="../../questions/498/"><div class="concept-settings-copy"><strong>想给新手补一篇帮助文档或修错别字，怎么在本地 docs/ 目录运行构建、预览渲染效果并过一遍安全审计检查（npm run audit:check）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="499">
+      <a href="../../questions/499/"><div class="concept-settings-copy"><strong>在本地复现了一个奇怪现象后，怎么判断该提「帮助文档补充」「缺陷报告（Bug）」还是「功能建议（Feature Request）」？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="500">
+      <a href="../../questions/500/"><div class="concept-settings-copy"><strong>读完这 500 问后，试着用三句话向一位刚入职的新同事讲清楚：在 Grasp 里「任务在哪里跑」「结果怎么验」「最后由谁决定交付」？</strong></div></a>
+    </li></ul>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

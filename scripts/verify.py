@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
@@ -54,7 +55,18 @@ def verify(require_all):
     assert set(actual) <= set(NUMBERS)
     assert not require_all or actual == NUMBERS, f"{len(actual)} of 500 images present"
     assert len(list((gallery / "questions").glob("*/index.html"))) == 500
-    assert (gallery / "index.html").read_text().count('data-number="') == 500
+    topics = sorted((gallery / "topics").glob("*/index.html"))
+    assert len(topics) == 25
+    menu = (gallery / "index.html").read_text()
+    assert menu.count('class="concept-settings-section"') == 5
+    assert all(copy not in menu for copy in ('题库', '学习阶段', '只看已配图'))
+    listed = []
+    for page in topics:
+        assert f'href="topics/{page.parent.name}/"' in menu, page
+        subjects = re.findall(r'data-concept-id="(\d{3})"', page.read_text())
+        assert len(subjects) == 20, page
+        listed.extend(subjects)
+    assert sorted(listed) == NUMBERS
     digests = set()
     for file in image_paths:
         image = file.read_bytes()
@@ -65,7 +77,6 @@ def verify(require_all):
         page = gallery / f"questions/{number}/index.html"
         content = page.read_text()
         assert ('class="concept-art"' in content) == (number in actual), page
-        assert ('class="concept-pending"' in content) == (number not in actual), page
     for page in gallery.rglob("*.html"):
         check_links(page)
     for page in (PUBLISH / "index.html", PUBLISH / "en/index.html", PUBLISH / "help/index.html", gallery / "index.html"):

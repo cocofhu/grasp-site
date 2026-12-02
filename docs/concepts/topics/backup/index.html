@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>资源、归档与恢复 · Grasp</title>
+  <meta name="description" content="规划容量和保留策略，验证工作区能够恢复。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/topics/backup/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+</head>
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>资源、归档与恢复</h1><p>规划容量和保留策略，验证工作区能够恢复。</p></div></div>
+      <ul class="concept-settings-section concept-settings-rows" aria-label="资源、归档与恢复下的概念"><li class="concept-settings-row" data-concept-id="381">
+      <a href="../../questions/381/"><div class="concept-settings-copy"><strong>全局沙箱上限（max_sandboxes）同时统计哪些东西？Solo、工作流和 Agent 对话测试共用这一个池子吗？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="382">
+      <a href="../../questions/382/"><div class="concept-settings-copy"><strong>为什么一个还在「创建中」或「释放中」的沙箱就已经占着名额，会导致新任务排队？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="383">
+      <a href="../../questions/383/"><div class="concept-settings-copy"><strong>在 Docker / K8s 上因为不会自动空闲回收，或者在 E2B 上勾了「永不自动回收」，做团队容量规划时要怎么算并发余量？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="384">
+      <a href="../../questions/384/"><div class="concept-settings-copy"><strong>把全局容量上限调低后，已经在跑的沙箱会被强杀吗？对新发起和待恢复的任务有什么影响？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="385">
+      <a href="../../questions/385/"><div class="concept-settings-copy"><strong>沙箱里同时跑着 Coding Agent、前端构建和 Chromium 浏览器，怎么按项目体量预估每张工作台要分多少内存？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="386">
+      <a href="../../questions/386/"><div class="concept-settings-copy"><strong>Docker 和 K8s 沙箱堆满容量上限时，管理员和成员能用哪些常规手段安全腾出名额？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="387">
+      <a href="../../questions/387/"><div class="concept-settings-copy"><strong>Docker / K8s 沙箱执行「保存并停止」时，文件归档具体打包了什么？为什么自动排除 node_modules、.venv、__pycache__、.cache、.pnpm-store 这 5 个目录？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="388">
+      <a href="../../questions/388/"><div class="concept-settings-copy"><strong>冷停止归档后恢复时，哪些东西不会跟着回来（运行中的进程、内存、~/.vscode-server 等工作区外文件），需要提前记在复现说明里？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="389">
+      <a href="../../questions/389/"><div class="concept-settings-copy"><strong>单个工作区归档触发了大小上限（solo_backup.max_bytes 默认 4 GiB）或校验失败时，停止动作会直接删掉沙箱还是中止保护现场？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="390">
+      <a href="../../questions/390/"><div class="concept-settings-copy"><strong>把工作区归档切到 S3 兼容对象存储（AWS S3、MinIO、COS、OSS）需要开哪 4 个最小权限？MinIO 为什么要开 path_style: true？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="391">
+      <a href="../../questions/391/"><div class="concept-settings-copy"><strong>切到 S3 存工作区归档后，为什么历史消息附件和产物文件（storage.blobs_root）并不存在 S3 里，仍需单独做持久化备份？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="392">
+      <a href="../../questions/392/"><div class="concept-settings-copy"><strong>选底层数据库时，单机试用的 SQLite 和生产复用的 MySQL / PostgreSQL 该怎么挑？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="393">
+      <a href="../../questions/393/"><div class="concept-settings-copy"><strong>Grasp 服务端和 sandbox-gateway 如果共用同一台 MySQL / PostgreSQL 实例，为什么必须建两个独立数据库（因为两者的 sandboxes 表结构不同，绝不能混用同库）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="394">
+      <a href="../../questions/394/"><div class="concept-settings-copy"><strong>聊天附件的数据库记录和本地磁盘上的 blobs_root 文件分开存放，备份时怎样保证二者来自同一时间点，避免恢复后图片全裂？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="395">
+      <a href="../../questions/395/"><div class="concept-settings-copy"><strong>一套真正「拉得起来」的完整备份清单，除了数据库和附件，还缺不得哪四样东西（工作区归档、GRASP_SECRETS_KEY、engine.profiles_root、网关库与部署配置）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="396">
+      <a href="../../questions/396/"><div class="concept-settings-copy"><strong>为什么文档用红字强调主密钥 GRASP_SECRETS_KEY 绝不能随便轮换？丢了它恢复备份会发生什么？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="397">
+      <a href="../../questions/397/"><div class="concept-settings-copy"><strong>怎么区分「SQLite/非生产环境自动生成的 secrets.key」和「production 模式下必须显式配置的 GRASP_SECRETS_KEY」？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="398">
+      <a href="../../questions/398/"><div class="concept-settings-copy"><strong>备份恢复后发现网页能登进去，但历史图片全是 blob: 裂图或 404，怎么定位是哪一块漏恢复或时间点错位？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="399">
+      <a href="../../questions/399/"><div class="concept-settings-copy"><strong>把整套备份还原到一台全新的灾备环境后，应该按哪 5 步做恢复演练（登录 → 历史产物与图片 → 凭据解密 → 新建任务 → 沙箱恢复）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="400">
+      <a href="../../questions/400/"><div class="concept-settings-copy"><strong>机器计划维护重启之前，哪些临时成果只活在当前沙箱里，必须提前提交远端或手动停止归档？</strong></div></a>
+    </li></ul>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

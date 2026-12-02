@@ -13,13 +13,9 @@ async function main() {
   const output = path.join(workspace, '.build', 'site-assets');
   const thumbs = path.join(output, 'thumbs');
   await fs.mkdir(thumbs, { recursive: true });
-  const crops = JSON.parse(await fs.readFile(path.join(workspace, '.build', 'q-comic-crops.json'), 'utf8'));
-  const stories = [['q-why-sandbox', 1], ['q-e2b-sandbox', 2]];
-  for (const [name, frame] of stories) {
+  const stories = ['q-why-sandbox', 'q-e2b-sandbox'];
+  for (const name of stories) {
     const source = path.join(artwork, `${name}.png`);
-    await sharp(source).extract(crops[name][frame])
-      .resize(544, 448, {fit: 'contain', background: '#f6f0fa'}).webp({quality: 87})
-      .toFile(path.join(output, `${name}-preview.webp`));
     await thumbnail(source, path.join(output, `${name}-panels.webp`), 1110, 370);
   }
   const numbers = (await fs.readdir(path.join(workspace, 'images')))

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>会话与模型切换 · Grasp</title>
+  <meta name="description" content="暂停、重试、换模型和保留工作状态。">
+  <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/topics/sessions/">
+  <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/grasp-site/css/tokens.css">
+  <link rel="stylesheet" href="/grasp-site/css/site.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <noscript><style>[data-search-open] { display: none; }</style></noscript>
+  <script src="/grasp-site/js/locale.js" defer></script>
+  <script src="/grasp-site/js/docs.js" defer></script>
+</head>
+<body class="concept-page" data-copy="复制" data-copied="已复制" data-copy-error="无法访问剪贴板，请手动选择并复制。">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/grasp-site/">
+    <img src="/grasp-site/assets/logo-mark.svg" alt="" width="34" height="34">Grasp
+  </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="header-secondary" data-section="solo" href="/grasp-site/#solo">工作方式</a>
+        <a class="header-secondary" data-section="sandbox" href="/grasp-site/#sandbox">运行环境</a>
+        <a class="header-secondary" data-section="deploy" href="/grasp-site/#deploy">部署</a>
+        <a href="/grasp-site/help/">帮助中心</a>
+        <a href="/grasp-site/concepts/" aria-current="page">概念图解</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="search-trigger " data-search-open>
+    <span class="search-icon" aria-hidden="true"></span>
+    <span>搜索文档</span>
+    <kbd aria-hidden="true">/</kbd>
+  </button>
+        <a class="language-link" href="/grasp-site/en/" lang="en" data-locale-set="en" aria-label="切换语言 · English">EN</a>
+        <a class="source-link" href="https://github.com/cocofhu/grasp">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="concept-shell concept-settings">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a></nav>
+      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
+      <div><h1>会话与模型切换</h1><p>暂停、重试、换模型和保留工作状态。</p></div></div>
+      <ul class="concept-settings-section concept-settings-rows" aria-label="会话与模型切换下的概念"><li class="concept-settings-row" data-concept-id="181">
+      <a href="../../questions/181/"><div class="concept-settings-copy"><strong>Agent 正在思考或敲代码时，我又发了几条补充消息，它们会打断当前工作还是先排队？排队里的消息能编辑、删掉或拖拽调顺序吗？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="182">
+      <a href="../../questions/182/"><div class="concept-settings-copy"><strong>排队消息旁的「立即引导（Steer）」按钮用来解决什么着急情况？哪些编码工具支持原生并入当前回合（如 Codex、Claude Code、CodeBuddy、OpenCode、Cursor），不支持的工具会怎样？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="183">
+      <a href="../../questions/183/"><div class="concept-settings-copy"><strong>怎么确认我刚插队发出去的引导消息已经被 Agent 收到，还是正在等当前回合结束后再处理？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="184">
+      <a href="../../questions/184/"><div class="concept-settings-copy"><strong>聊到一半网络闪断或手滑刷新了网页，怎么确认服务器那边的 Agent 回合其实还在跑、没有丢？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="185">
+      <a href="../../questions/185/"><div class="concept-settings-copy"><strong>界面上的「停止当前回复」和顶栏里的「停止沙箱」分别停的是什么？按错了有什么区别？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="186">
+      <a href="../../questions/186/"><div class="concept-settings-copy"><strong>在 Solo 回合进行中临时切到另一个模型，这次改动是从当前这轮立刻生效，还是从下一轮开始？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="187">
+      <a href="../../questions/187/"><div class="concept-settings-copy"><strong>同一会话里跨「编码工具」切换（比如从 Claude Code 切到 Codex），工作区还没提交的代码和 Git 授权会丢吗？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="188">
+      <a href="../../questions/188/"><div class="concept-settings-copy"><strong>切换成新编码工具后，如果它需要查更早之前聊过的业务决定，Grasp 怎么把早期上下文交给它？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="189">
+      <a href="../../questions/189/"><div class="concept-settings-copy"><strong>如果切换工具因为凭据或环境原因失败了，Grasp 会把会话搞坏吗？在哪确认当前实际仍在使用的模型组？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="190">
+      <a href="../../questions/190/"><div class="concept-settings-copy"><strong>怎么利用推理强度（Reasoning Effort）或 Codex/Cursor 的 Fast 加速档位（闪电按钮）在速度和深度之间做取舍？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="191">
+      <a href="../../questions/191/"><div class="concept-settings-copy"><strong>对话很长、AI 开始遗忘早期约定或响应变慢时，发 /compact 会发生什么？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="192">
+      <a href="../../questions/192/"><div class="concept-settings-copy"><strong>发 /new 开启全新上下文以后，页面上还能看到旧聊天记录吗？沙箱里已经改好的代码还在吗？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="193">
+      <a href="../../questions/193/"><div class="concept-settings-copy"><strong>为什么发送 /new 和 /compact 时必须单独发一条，不能夹带文字、附件、引用或标注？为什么访客分享预览里禁用它们？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="194">
+      <a href="../../questions/194/"><div class="concept-settings-copy"><strong>/skill &lt;名称&gt; [本轮任务] 能把什么样的团队经验一键注入这一轮对话？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="195">
+      <a href="../../questions/195/"><div class="concept-settings-copy"><strong>输入 /skill 提示找不到这个 skill 时，应该去 Agent Studio 的哪个目录核对文件名（skills/&lt;名称&gt;/SKILL.md）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="196">
+      <a href="../../questions/196/"><div class="concept-settings-copy"><strong>下班或暂时离开时，点击「停止（保存并释放）」会怎样保护我的进度？什么时候该勾选「保持运行 / 永不自动回收」？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="197">
+      <a href="../../questions/197/"><div class="concept-settings-copy"><strong>展开顶栏「沙箱信息 → 基本信息」，能看到哪些对复盘有帮助的指标（累计 Token、估算价值、关联仓库与模型活动）？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="198">
+      <a href="../../questions/198/"><div class="concept-settings-copy"><strong>会话已经手动停止，第二天回来想直接用本地 IDE 连进去，为什么必须先在网页里点「恢复」？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="199">
+      <a href="../../questions/199/"><div class="concept-settings-copy"><strong>彻底「关闭会话」会清理掉哪些东西（环境与恢复点）？关闭前必须先做好哪两件事防丢成果？</strong></div></a>
+    </li><li class="concept-settings-row" data-concept-id="200">
+      <a href="../../questions/200/"><div class="concept-settings-copy"><strong>跨天未完成的任务要交接给同事接手，怎么利用分支、产物和摘要把现状说清，让对方少走弯路？</strong></div></a>
+    </li></ul>
+    </main>
+  <footer class="concept-footer"><div class="concept-shell">
+    <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
+  </div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-label"
+    data-index="/grasp-site/help/search-index.json" data-empty="没有找到匹配的内容，请尝试更短的关键词或配置项名称。" data-error="搜索暂时不可用，可通过左侧文档目录继续浏览。">
+    <div class="search-dialog__field">
+      <span class="search-icon" aria-hidden="true"></span>
+      <label class="sr-only" id="search-label" for="doc-search">搜索文档</label>
+      <input id="doc-search" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
+        placeholder="搜索功能、配置项或错误信息">
+      <button class="key-button" type="button" data-search-close aria-label="关闭">Esc</button>
+    </div>
+    <p class="search-dialog__status" data-search-status role="status" hidden></p>
+    <ul id="search-results" role="listbox" aria-label="搜索文档"></ul>
+    <div class="search-dialog__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</div>
+  </dialog>
+</body>
+</html>

@@ -41,10 +41,9 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../?stage=4#library">部署架构、沙箱环境与数据恢复</a></nav>
-      <p class="concept-kicker">311 · 系统架构：从浏览器到沙箱的完整链路</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span> / </span><a href="../../topics/architecture/">系统架构</a></nav>
       <h1>沙箱刚启动时，grasp-bootstrap.sh 会去 GRASP_RUNTIME_URL 拉什么？如果拉不到会怎样（为什么新版镜像不能脱离 Grasp 单独起）？</h1><p class="concept-answer">引导程序按 <code>GRASP_RUNTIME_URL</code> 获取并校验运行时包，然后注入配置、克隆项目并启动服务。获取或校验失败会使沙箱启动失败，留日志给运维定位。</p>
-      <p class="concept-pending">这题的插图正在制作中。</p><nav class="concept-reading__pager" aria-label="相邻题目"><a href="../310/">上一题 · 310</a><a href="../312/">下一题 · 312</a></nav>
+      <nav class="concept-reading__pager" aria-label="相邻题目"><a href="../310/">上一个概念</a><a href="../312/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接"><a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a><a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a><a href="/grasp-site/concepts/credits/">角色与图源</a></nav>
