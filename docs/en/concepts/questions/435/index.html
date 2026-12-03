@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does _unknown mean in Usage, and how can I group those tokens? · Grasp</title>
+  <title>Group unknown-model usage and trace the real model separately · Grasp</title>
   <meta name="description" content="Check the reply metadata, run record, or provider data to identify the actual model. `unknownModelDisplayName` can group unknown usage under a configured name for estimation. The original records still preserve that the model was unknown.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/435/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/435/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>What does _unknown mean in Usage, and how can I group those tokens?</h1><p class="concept-answer">Check the reply metadata, run record, or provider data to identify the actual model. <code>unknownModelDisplayName</code> can group unknown usage under a configured name for estimation. The original records still preserve that the model was unknown.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Group unknown-model usage and trace the real model separately</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/1.webp" width="900" height="600" alt="GLM finds an unknown-model label next to a completed turn that still has token counts" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>This entry has a token count but no model name. Can I group it in the report?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/2.webp" width="900" height="600" alt="ChatGPT compares reply details and provider records for the same request" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>To find the actual model, check the reply details, session records, and provider request data.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/3.webp" width="900" height="600" alt="GLM sets a reporting display name, groups unknown entries under it, and leaves the raw entries marked unknown" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The report can group them under a configured display name. The original turns are still recorded as unknown.</p></div><div class="concept-panel__evidence"><p>Configuration field</p><pre><code>unknownModelDisplayName</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/4.webp" width="900" height="600" alt="ChatGPT labels the group as an estimate and keeps the provider lookup evidence beside it" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The report can estimate cost using matching prices. Use verifiable records to identify the actual model.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../434/">Previous concept</a><a href="../436/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

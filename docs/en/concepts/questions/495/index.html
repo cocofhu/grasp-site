@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do frontend and backend keep the six workflow node types in sync? · Grasp</title>
+  <title>Trace a workflow node from its shared definition to the canvas · Grasp</title>
   <meta name="description" content="Start with the Go node registry and artifact definitions under `server/internal/nodereg`. Then look at how the canvas uses `web/src/data/nodeManifest.generated.json`. Add types through the shared definition and generation process.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/495/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/495/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>How do frontend and backend keep the six workflow node types in sync?</h1><p class="concept-answer">Start with the Go node registry and artifact definitions under <code>server/internal/nodereg</code>. Then look at how the canvas uses <code>web/src/data/nodeManifest.generated.json</code>. Add types through the shared definition and generation process.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Trace a workflow node from its shared definition to the canvas</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/1.webp" width="900" height="600" alt="Claude searches the canvas for a proposed node that isn&#x27;t available yet" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Should I start by adding a name to the canvas menu?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/2.webp" width="900" height="600" alt="DeepSeek feeds the Go node registry and artifact definitions into generation" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Start at the Go node registry and artifact definitions. Both sides work from the same definition.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/3.webp" width="900" height="600" alt="Claude checks the generated manifest and sees a matching new card in the canvas" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Update the definition and generate the frontend manifest. The canvas reads the generated result.</p></div><div class="concept-panel__evidence"><p>Generated manifest</p><pre><code>web/src/data/nodeManifest.generated.json</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/4.webp" width="900" height="600" alt="DeepSeek adds the new card to a test canvas and runs it to produce its artifact" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Add it, run it, and collect its artifact to verify both sides agree.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../494/">Previous concept</a><a href="../496/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

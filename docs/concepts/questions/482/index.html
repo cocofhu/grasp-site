@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>拿「订单页 CSV 导出」做试点演练时，怎么故意设计一个会踩坑的边界用例，专门验证「测试失败 → 自动退回实现返工」闭环？ · Grasp</title>
+  <title>故意导错一条，看流程会不会返工 · Grasp</title>
   <meta name="description" content="准备三条虚构订单并只筛两条，故意让第一版导出一条多余记录。测试报告应指出实际与预期，工作流须从失败出口回到实现并重新验证。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/482/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/482/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>拿「订单页 CSV 导出」做试点演练时，怎么故意设计一个会踩坑的边界用例，专门验证「测试失败 → 自动退回实现返工」闭环？</h1><p class="concept-answer">准备三条虚构订单并只筛两条，故意让第一版导出一条多余记录。测试报告应指出实际与预期，工作流须从失败出口回到实现并重新验证。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>故意导错一条，看流程会不会返工</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/482/1.webp" width="900" height="600" alt="大肥鱼摆出三张虚构订单卡，选中两张待发货后下载三条红框数据的 CSV" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我把第一版故意写错。只选两条待发货，CSV 却有三条。</p></div><div class="concept-panel__evidence"><p>失败报告示例</p><pre><code>预期：ORD-101、ORD-103
+实际：额外导出了 ORD-102</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/482/2.webp" width="900" height="600" alt="Claude 大小姐把测试失败卡插进画布红色出口，路径回到实现节点" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>报告说清预期和实际。现在看失败出口是否真的回到实现。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/482/3.webp" width="900" height="600" alt="大肥鱼修正代码后在同一项目用同样三张订单重新跑测试" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我只修导出用的筛选条件，再用原来的三条样例重跑。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/482/4.webp" width="900" height="600" alt="Claude 大小姐在同一运行时间线放上先红后绿的两份测试记录，文件中只有两条" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>新文件只有两条。把首次失败和复测通过都留在运行里，返工过程才看得见。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../481/">上一个概念</a><a href="../483/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

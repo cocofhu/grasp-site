@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>试跑时总在同一个节点踩坑，怎么区分是「需求验收条件没写清」「角色规则太松」还是「环境/超时配置不对」？ · Grasp</title>
+  <title>怎样决定该改验收规则、角色提示，还是查环境？ · Grasp</title>
   <meta name="description" content="先看第一处失败的证据。预期有歧义就改验收规则，已知规则被忽略就查角色提示与能力，连环境或超时先看网关、工具和运行配置。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/260/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/260/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>试跑时总在同一个节点踩坑，怎么区分是「需求验收条件没写清」「角色规则太松」还是「环境/超时配置不对」？</h1><p class="concept-answer">先看第一处失败的证据。预期有歧义就改验收规则，已知规则被忽略就查角色提示与能力，连环境或超时先看网关、工具和运行配置。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>怎样决定该改验收规则、角色提示，还是查环境？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/1.webp" width="900" height="600" alt="大肥鱼拿着一项失败，准备同时改好多处。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我该改需求、改 Agent 提示，还是重启环境？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/2.webp" width="900" height="600" alt="Claude 让她先展开最早的失败证据。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>从第一条失败看。预期本身有歧义，就把验收规则写清。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/3.webp" width="900" height="600" alt="她找到另一次实现忽略已明确规则的例子。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>规则已经明确但被忽略，我查角色提示、能力和输入材料。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/4.webp" width="900" height="600" alt="Claude 对连接异常打开网关和运行设置。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>连不通或超时，先看网关、工具和运行配置。每次只验证有证据的原因。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../259/">上一个概念</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

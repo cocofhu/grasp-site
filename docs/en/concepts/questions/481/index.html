@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What makes a good first Grasp pilot for a team? · Grasp</title>
+  <title>Pick a small, testable job for your first pilot · Grasp</title>
   <meta name="description" content="Pick a real change with a small scope, an easy retry, and an outcome a reviewer can check in about two minutes. Use a repository and data you can readily restore so you can evaluate the workflow and setup cost.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/481/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/481/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>What makes a good first Grasp pilot for a team?</h1><p class="concept-answer">Pick a real change with a small scope, an easy retry, and an outcome a reviewer can check in about two minutes. Use a repository and data you can readily restore so you can evaluate the workflow and setup cost.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Pick a small, testable job for your first pilot</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/1.webp" width="900" height="600" alt="DeepSeek puts a system rewrite and a small order-page change on the pilot desk" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>It&#x27;s our first time with Grasp. Should we start with an entire rewrite of the orders system?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/2.webp" width="900" height="600" alt="Claude chooses one narrowly scoped ticket with three fictional orders beside it" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Start with a small change. Export filtered test orders so the team can easily tell whether it works.</p></div><div class="concept-panel__evidence"><p>Pilot acceptance</p><pre><code>Input: 3 test orders
+Filter: 2 awaiting shipment
+Result: exactly 2 data rows in CSV</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/3.webp" width="900" height="600" alt="DeepSeek runs the pilot in a test workspace and sets the report beside the original sample data" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The test repository and data can both be reset. If it fails, we can rerun the same case.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/4.webp" width="900" height="600" alt="Claude has a reviewer compare the orders and downloaded file while recording setup time" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Check whether someone can verify the result from the preview and report, and record the time it took to set up.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../482/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

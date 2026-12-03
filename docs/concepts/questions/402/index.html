@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>把本机试用的 Grasp 放到公司内网或公网给团队用之前，反向代理和 HTTPS 至少要满足哪三个条件（含保留带端口的原始 Host 头）？ · Grasp</title>
+  <title>反代接通后，从同事的浏览器验收 · Grasp</title>
   <meta name="description" content="让用户只从受控的 HTTPS 入口访问，保留原始 Host 和非默认端口，支持 WebSocket 与长连接。限制控制面内网端口范围，并从目标浏览器实际验证登录和预览。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/402/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/402/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>把本机试用的 Grasp 放到公司内网或公网给团队用之前，反向代理和 HTTPS 至少要满足哪三个条件（含保留带端口的原始 Host 头）？</h1><p class="concept-answer">让用户只从受控的 HTTPS 入口访问，保留原始 Host 和非默认端口，支持 WebSocket 与长连接。限制控制面内网端口范围，并从目标浏览器实际验证登录和预览。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>反代接通后，从同事的浏览器验收</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/1.webp" width="900" height="600" alt="豆包在服务器旁访问本地端口成功，另一台用户笔记本还未连通" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>服务器上能开 Grasp。我要给团队使用，接下来验什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/2.webp" width="900" height="600" alt="Claude 大小姐把外部笔记本接到统一的 HTTPS 门口，后面只留内网控制面连线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用户只走受控的 HTTPS 入口。控制面的内部端口只在需要的网络范围开放。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/3.webp" width="900" height="600" alt="豆包核对浏览器送来的主机名与非默认端口标签，再打开终端看长连接保持" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>让代理传对原始 Host 和非默认端口，也测 WebSocket 和长连接。</p></div><div class="concept-panel__evidence"><p>入口验收</p><pre><code>HTTPS · Host 和端口 · WebSocket · 长连接</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/4.webp" width="900" height="600" alt="Claude 大小姐从同事的浏览器真实登录，打开带订单内容的应用预览" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>从目标浏览器登录，再打开这笔任务的预览。两步都通过，才移交入口。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../401/">上一个概念</a><a href="../403/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

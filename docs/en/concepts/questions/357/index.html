@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can an E2B sandbox restore its processes while still needing to reconnect to servers? · Grasp</title>
+  <title>Why can processes resume while old network connections fail? · Grasp</title>
   <meta name="description" content="The memory snapshot preserves process state inside the VM. Network connections also depend on peers and intermediaries, which may expire or drop them during the pause. The application reconnects when needed after restore.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/357/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/357/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why can an E2B sandbox restore its processes while still needing to reconnect to servers?</h1><p class="concept-answer">The memory snapshot preserves process state inside the VM. Network connections also depend on peers and intermediaries, which may expire or drop them during the pause. The application reconnects when needed after restore.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why can processes resume while old network connections fail?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/1.webp" width="900" height="600" alt="Grok sees the process resume while its data connection stays silent." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The app process resumed. Why isn&#x27;t its previous database connection working?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/2.webp" width="900" height="600" alt="Kimi shows the snapshot&#x27;s memory and the external server&#x27;s independent state." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A memory snapshot can preserve processes. The external connection also depends on its peer and the network path.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/3.webp" width="900" height="600" alt="Grok checks that the other endpoint closed the connection during the pause." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The peer session expired while paused. I&#x27;ll reconnect the app.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/4.webp" width="900" height="600" alt="Kimi verifies the app using the new connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Verify the process and connection separately. A new response confirms the path works.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../356/">Previous concept</a><a href="../358/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

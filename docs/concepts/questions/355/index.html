@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>E2B 沙箱特有的「空闲内存归还（memory_trim：10 分钟清缓存、每 30 分钟 &gt; 1 GiB 再清）」和宿主机页面缓存限制（memory-cap）有什么用？勾选了「永不自动回收」它还会执行吗？ · Grasp</title>
+  <title>E2B 还在保活，为什么会整理空闲内存？ · Grasp</title>
   <meta name="description" content="空闲整理在默认约 10 分钟后释放可回收页面缓存并整理内存，此后每 30 分钟检查，超过 1 GiB 的缓存才继续清理。内存限制管理运行期用量。保活会拦自动暂停，空闲整理仍按配置执行。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/355/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/355/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 沙箱特有的「空闲内存归还（memory_trim：10 分钟清缓存、每 30 分钟 &gt; 1 GiB 再清）」和宿主机页面缓存限制（memory-cap）有什么用？勾选了「永不自动回收」它还会执行吗？</h1><p class="concept-answer">空闲整理在默认约 10 分钟后释放可回收页面缓存并整理内存，此后每 30 分钟检查，超过 1 GiB 的缓存才继续清理。内存限制管理运行期用量。保活会拦自动暂停，空闲整理仍按配置执行。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 还在保活，为什么会整理空闲内存？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/1.webp" width="900" height="600" alt="大肥鱼为了保留后台服务开启保活。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>它没有暂停，但空闲内存整理还是触发了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/2.webp" width="900" height="600" alt="Claude 在计时器后展示可以回收的页面缓存。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>整理默认约 10 分钟后开始，之后每 30 分钟检查，缓存超 1 GiB 才继续清理。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/3.webp" width="900" height="600" alt="大肥鱼把保活开关与独立的运行期内存限制放好。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>保活拦自动暂停，整理仍按配置。运行期用量由内存限制管理。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/4.webp" width="900" height="600" alt="Claude 核对后台服务实际仍连得上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>在具体沙箱核对整理日志和应用响应，确认服务还正常。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../354/">上一个概念</a><a href="../356/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

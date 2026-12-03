@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should an external system log to connect its requests with Grasp Audit? · Grasp</title>
+  <title>Use the caller&#x27;s receipt to identify an API-triggered run · Grasp</title>
   <meta name="description" content="Record the external task ID, caller name, request time, workflow ID, and returned run ID. Join these with the calling method and run source in Grasp Audit to identify the originating system.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/478/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/478/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>What should an external system log to connect its requests with Grasp Audit?</h1><p class="concept-answer">Record the external task ID, caller name, request time, workflow ID, and returned run ID. Join these with the calling method and run source in Grasp Audit to identify the originating system.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Use the caller&#x27;s receipt to identify an API-triggered run</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/1.webp" width="900" height="600" alt="Grok finds an API launch in Grasp audit and several similar external jobs" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Audit says this was an API launch. I need to know which caller sent it and when.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/2.webp" width="900" height="600" alt="Kimi records the caller, external operation ID, and request time in the caller&#x27;s log" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Have the caller store its name, external job ID, request time, workflow ID, and the returned run ID.</p></div><div class="concept-panel__evidence"><p>Example receipt</p><pre><code>caller: orders-ci
+external_job: build-842
+workflow: orders-export
+run_id: run-73</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/3.webp" width="900" height="600" alt="Grok matches the common run ID between both records to identify the exact build" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The run IDs match. Order CI started it for build 842.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/4.webp" width="900" height="600" alt="Kimi follows the linked source diagram from Grasp&#x27;s action type to the detailed caller receipt" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Keep the link between both records. Grasp supplies the action type and source trail, and the caller&#x27;s receipt identifies the system.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../477/">Previous concept</a><a href="../479/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

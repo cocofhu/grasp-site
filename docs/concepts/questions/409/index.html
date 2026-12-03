@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp 内置了防暴破登录限流（每来源 IP 10 次/分、同 IP+账号 5 次/分），挂在反向代理后面时为什么要正确配 GRASP_TRUSTED_PROXIES（K8s 填 Ingress Pod 网段而非 /32）？ · Grasp</title>
+  <title>代理把不同用户看成同一个人怎么办 · Grasp</title>
   <meta name="description" content="限流既按来源 IP，也按同一来源和账号。如果 Grasp 误把代理当成每个人的客户端，所有用户就会共用一个额度。只信任实际代理来源，K8s 代理用正确范围。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/409/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/409/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>Grasp 内置了防暴破登录限流（每来源 IP 10 次/分、同 IP+账号 5 次/分），挂在反向代理后面时为什么要正确配 GRASP_TRUSTED_PROXIES（K8s 填 Ingress Pod 网段而非 /32）？</h1><p class="concept-answer">限流既按来源 IP，也按同一来源和账号。如果 Grasp 误把代理当成每个人的客户端，所有用户就会共用一个额度。只信任实际代理来源，K8s 代理用正确范围。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>代理把不同用户看成同一个人怎么办</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/1.webp" width="900" height="600" alt="豆包在两台不同电脑登录，却看到两条计数线都流向同一个代理来源格" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>两位同事从不同电脑尝试登录，都碰到同一个限流。为什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/2.webp" width="900" height="600" alt="Claude 大小姐查看入口日志，放大两条请求显示系统只看到了代理地址" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>限流同时考虑来源和账号。如果应用只看到代理地址，这些请求就会共享一部分额度。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/3.webp" width="900" height="600" alt="豆包将受控的实际代理来源写进信任范围，其他来源的转发标签掉在门外" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我只信任真实代理地址，K8s 上按代理实际来源范围填。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/4.webp" width="900" height="600" alt="Claude 大小姐从两台测试电脑重试，来源计数分别记录，同一来源和账号仍保留自己的计数" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>从两个入口实测，确认识别为独立来源，同时保留同来源和账号的限流。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../408/">上一个概念</a><a href="../410/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

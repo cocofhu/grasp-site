@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why configure GRASP_TRUSTED_PROXIES when using a reverse proxy? · Grasp</title>
+  <title>Why different users can share one rate-limit bucket · Grasp</title>
   <meta name="description" content="The login limiter uses the client source and the combination of client source and account. If Grasp sees the reverse proxy as every user&#x27;s source, they share a rate budget. Trust only your actual proxy addresses or the correct Ingress Pod range in Kubernetes.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/409/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/409/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Why configure GRASP_TRUSTED_PROXIES when using a reverse proxy?</h1><p class="concept-answer">The login limiter uses the client source and the combination of client source and account. If Grasp sees the reverse proxy as every user&#x27;s source, they share a rate budget. Trust only your actual proxy addresses or the correct Ingress Pod range in Kubernetes.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Why different users can share one rate-limit bucket</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/1.webp" width="900" height="600" alt="Doubao signs in from two computers and sees both counters routed into one proxy source bucket" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Two colleagues hit the same login rate limit from different computers. Why?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/2.webp" width="900" height="600" alt="Claude examines proxy logs and notices both requests appear to come from the proxy address" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Rate limiting considers source and account. If the app only sees the proxy address, requests can share one part of the limit.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/3.webp" width="900" height="600" alt="Doubao trusts the actual proxy source and leaves forwarded headers from other sources outside the gate" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll trust only the real proxy addresses and use the actual proxy source range on Kubernetes.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/409/4.webp" width="900" height="600" alt="Claude retests from two computers, confirms distinct source counters, and retains the per-source/account checks" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Test with two clients. Confirm separate source addresses and keep the per-source and account-based limits.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../408/">Previous concept</a><a href="../410/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

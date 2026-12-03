@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What pauses the E2B idle timer, and when does counting resume? · Grasp</title>
+  <title>Does the idle timer run while my local IDE stays connected? · Grasp</title>
   <meta name="description" content="An active local IDE connection through the Grasp SSH gateway pauses the timer. Counting resumes when the last such connection closes. Check the timer in Sandbox Info.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/354/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/354/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>What pauses the E2B idle timer, and when does counting resume?</h1><p class="concept-answer">An active local IDE connection through the Grasp SSH gateway pauses the timer. Counting resumes when the last such connection closes. Check the timer in Sandbox Info.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Does the idle timer run while my local IDE stays connected?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/354/1.webp" width="900" height="600" alt="Grok&#x27;s IDE is still connected long after the last web conversation." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I haven&#x27;t sent any messages. Why hasn&#x27;t E2B paused?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/354/2.webp" width="900" height="600" alt="Kimi finds an active connection through the Grasp SSH gateway." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A local IDE connection through the Grasp SSH gateway pauses the idle-reclaim timer.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/354/3.webp" width="900" height="600" alt="Grok disconnects the last IDE connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ve closed the last connection. Idle timing starts again now.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/354/4.webp" width="900" height="600" alt="Kimi verifies the connection and timer in the sandbox panel." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check the sandbox panel and compare the state with your idle configuration.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../353/">Previous concept</a><a href="../355/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

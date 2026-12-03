@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>仓库里的发布镜像干净环境冒烟测试（release-smoke.sh），和按修改目录触发的模块检查（ci-server / ci-web / ci-gateway / ci-sandbox / ci-agent-e2e）分别守住什么防线？ · Grasp</title>
+  <title>模块 CI 绿了，为什么仍做整套冒烟 · Grasp</title>
   <meta name="description" content="发布冒烟用干净环境拉产物并试整套启动交付。模块 CI 按改动路径跑相应的编译、检查、单测和端到端验证。两类证据分别覆盖集成与局部行为。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/492/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/492/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>仓库里的发布镜像干净环境冒烟测试（release-smoke.sh），和按修改目录触发的模块检查（ci-server / ci-web / ci-gateway / ci-sandbox / ci-agent-e2e）分别守住什么防线？</h1><p class="concept-answer">发布冒烟用干净环境拉产物并试整套启动交付。模块 CI 按改动路径跑相应的编译、检查、单测和端到端验证。两类证据分别覆盖集成与局部行为。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>模块 CI 绿了，为什么仍做整套冒烟</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/1.webp" width="900" height="600" alt="Claude 大小姐在服务器改动下看见编译和单元测试均通过" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>改到的模块已经通过 CI。发布还要验什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/2.webp" width="900" height="600" alt="大肥鱼沿改动目录找到对应编译、单测和端到端验证记录" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>模块 CI 只沿改动路径跑对应的编译、检查、单测和端到端验证。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/3.webp" width="900" height="600" alt="Claude 在干净试验台拉取发布镜像，把服务端、网关、沙箱逐个接起来，有一处版本告警" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>冒烟用实际发布产物，从启动跑到交付。这里刚发现网关和沙箱版本没配上。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/4.webp" width="900" height="600" alt="大肥鱼修正版本组合后走完一次交付，把整体验收和模块验证分别存档" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>整套接通了。把两份证据留好，分别能说明模块和发布组合通过。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../491/">上一个概念</a><a href="../493/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

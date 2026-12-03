@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why upgrade the Grasp server before the sandbox image? · Grasp</title>
+  <title>Why the server rolls out before the sandbox image · Grasp</title>
   <meta name="description" content="Verify the supported Grasp, gateway, and image versions and your rollback points. Deploy the Grasp server and a compatible gateway before the new sandbox image so the environment can receive its required runtime and bootstrap parameters.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/489/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/489/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Why upgrade the Grasp server before the sandbox image?</h1><p class="concept-answer">Verify the supported Grasp, gateway, and image versions and your rollback points. Deploy the Grasp server and a compatible gateway before the new sandbox image so the environment can receive its required runtime and bootstrap parameters.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Why the server rolls out before the sandbox image</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/1.webp" width="900" height="600" alt="DeepSeek brings the new environment image to a rollout table while the current server lacks a required runtime" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The new sandbox image is ready. Should I switch all workers to it first?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/2.webp" width="900" height="600" alt="Claude checks versions and rollback points, then updates Grasp and the compatible gateway first" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Check versions and rollback points, then deploy Grasp and the compatible gateway according to the rollout rules.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/3.webp" width="900" height="600" alt="DeepSeek sees the new runtime and bootstrap parameters ready on the server and the sandbox link become available" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The server now serves the new runtime and bootstrap parameters, so a fresh sandbox has a bundle to fetch.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/4.webp" width="900" height="600" alt="Claude rolls the new image onto a test worker and runs an end-to-end task to a passing report" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Now roll out the sandbox environment image and verify from startup through delivery.</p></div><div class="concept-panel__evidence"><p>Rollout order</p><pre><code>Server and compatible gateway → runtime available → sandbox image</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../488/">Previous concept</a><a href="../490/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

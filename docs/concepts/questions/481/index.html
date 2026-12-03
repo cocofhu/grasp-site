@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>团队第一次试点 Grasp，怎么挑第一条「风险低、易重跑、人眼 2 分钟能验收」的真实业务场景，而不是一上来啃核心交易重构？ · Grasp</title>
+  <title>第一次试点，选一件能验收的小事 · Grasp</title>
   <meta name="description" content="选一项范围小、失败可重跑、能人工看懂对错的真实改动。用于试点的仓库和数据应易于恢复，便于观察流程质量与前置成本。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/481/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/481/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>团队第一次试点 Grasp，怎么挑第一条「风险低、易重跑、人眼 2 分钟能验收」的真实业务场景，而不是一上来啃核心交易重构？</h1><p class="concept-answer">选一项范围小、失败可重跑、能人工看懂对错的真实改动。用于试点的仓库和数据应易于恢复，便于观察流程质量与前置成本。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>第一次试点，选一件能验收的小事</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/1.webp" width="900" height="600" alt="大肥鱼把大规模系统重写和一个订单页小改动两张卡放在试点桌" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我们第一次用 Grasp，直接把整个订单系统交给它重做？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/2.webp" width="900" height="600" alt="Claude 大小姐挑起一张范围单一的测试工单，旁边只有三条虚构订单" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先挑一处小改动。给测试订单加筛选导出，结果和对错一眼能看清。</p></div><div class="concept-panel__evidence"><p>试点验收</p><pre><code>输入：3 条测试订单
+筛选：待发货 2 条
+结果：CSV 恰好 2 条数据</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/3.webp" width="900" height="600" alt="大肥鱼在测试工作区执行第一次任务，将报告与原始测试数据放在一起" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这份仓库可以恢复，样例数据也能重置。失败时就按同样的条件重跑。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/481/4.webp" width="900" height="600" alt="Claude 大小姐让试点验收者对照订单和下载文件，顺带在表上记录配置耗时" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先看一人能否在预览和报告里核对结果，再记录要花多少配置时间。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../482/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

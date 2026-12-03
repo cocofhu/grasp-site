@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>冷停止归档后恢复时，哪些东西不会跟着回来（运行中的进程、内存、~/.vscode-server 等工作区外文件），需要提前记在复现说明里？ · Grasp</title>
+  <title>冷恢复能接回文件，进程要重开 · Grasp</title>
   <meta name="description" content="冷恢复重新建容器并恢复工作区。旧进程、内存和工作区外的远程 IDE 缓存需要重建。把系统版本、启动命令和依赖安装方式留在复现说明。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/388/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/388/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>冷停止归档后恢复时，哪些东西不会跟着回来（运行中的进程、内存、~/.vscode-server 等工作区外文件），需要提前记在复现说明里？</h1><p class="concept-answer">冷恢复重新建容器并恢复工作区。旧进程、内存和工作区外的远程 IDE 缓存需要重建。把系统版本、启动命令和依赖安装方式留在复现说明。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>冷恢复能接回文件，进程要重开</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/1.webp" width="900" height="600" alt="GLM 在旧沙箱打开预览服务器旁边写代码，随后将工作区保存" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我先保存，这个预览服务刚刚还开着。等会回来继续。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/2.webp" width="900" height="600" alt="Kimi 打开新沙箱工作台，项目文件可见，旧的进程指示和 IDE 缓存槽空着" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这是冷恢复。新容器接回归档的文件，旧进程、内存和工作区外的远程 IDE 缓存要重建。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/3.webp" width="900" height="600" alt="GLM 对照一张复现说明安装依赖，照着启动命令重开服务" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我照复现说明核对系统版本，重新装依赖，再启动预览。</p></div><div class="concept-panel__evidence"><p>复现卡示例</p><pre><code>Node 版本 · 安装命令 · 服务启动命令</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/4.webp" width="900" height="600" alt="Kimi 在新沙箱打开页面，对照保存前的最后一个界面变化并通过" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>页面回来了，刚才那行改动也在。把这张复现卡随项目留好。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../387/">上一个概念</a><a href="../389/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

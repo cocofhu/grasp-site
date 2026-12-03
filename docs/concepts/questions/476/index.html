@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>外部流水线被人工取消或超时放弃时，怎么调 POST /v1/runs/{id}/cancel 及时叫停对应的 Grasp 运行、省下沙箱和 Token？ · Grasp</title>
+  <title>取消后，继续查到取消终态 · Grasp</title>
   <meta name="description" content="用该工作流的授权和正确运行 ID 调取消接口，再查询是否进入取消终态。已有用量与资源清理可能有自己的记录与时序。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/476/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/476/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>外部流水线被人工取消或超时放弃时，怎么调 POST /v1/runs/{id}/cancel 及时叫停对应的 Grasp 运行、省下沙箱和 Token？</h1><p class="concept-answer">用该工作流的授权和正确运行 ID 调取消接口，再查询是否进入取消终态。已有用量与资源清理可能有自己的记录与时序。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>取消后，继续查到取消终态</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/1.webp" width="900" height="600" alt="Grok 发现一笔测试已不再需要，外部监控仍显示运行中" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这笔试跑不用继续。我已经拿到准确的运行 ID。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/2.webp" width="900" height="600" alt="Kimi 将该工作流的钥匙和运行回执放进取消申请槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用该工作流的授权和正确运行 ID 发取消请求。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/3.webp" width="900" height="600" alt="Grok 收到请求回执，保留查询直到运行卡进入灰色取消终态" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>请求收到以后我再查一次。出现取消终态才结束外部等待。</p></div><div class="concept-panel__evidence"><p>外部确认</p><pre><code>提交取消 → 查询运行 → 已取消</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/4.webp" width="900" height="600" alt="Kimi 在另一张记录上看到此前用量和仍在回收的沙箱，分别核对" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>已经发生的用量保留。沙箱清理还可能在继续，按资源记录核对。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../475/">上一个概念</a><a href="../477/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>容易混淆的 3 个工作流运行超时——「节点总时限（默认 24h）」「单轮无动作卡死时限（默认 20m，含 CPU/磁盘检测）」「等待人工门禁」——分别怎样影响运行？ · Grasp</title>
+  <title>节点总时限、无动作时限和等人工，怎么分辨？ · Grasp</title>
   <meta name="description" content="节点总时限限制整个步骤，单轮无动作时限观察过程有没有输出、CPU 或磁盘活动。等人工是暂停的流程状态，直到收到允许的操作再继续。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/255/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/255/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>容易混淆的 3 个工作流运行超时——「节点总时限（默认 24h）」「单轮无动作卡死时限（默认 20m，含 CPU/磁盘检测）」「等待人工门禁」——分别怎样影响运行？</h1><p class="concept-answer">节点总时限限制整个步骤，单轮无动作时限观察过程有没有输出、CPU 或磁盘活动。等人工是暂停的流程状态，直到收到允许的操作再继续。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>节点总时限、无动作时限和等人工，怎么分辨？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/1.webp" width="900" height="600" alt="豆包看到三个任务表面都像停了。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>三个任务都慢下来了。是不是都超时了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/2.webp" width="900" height="600" alt="Kimi 指向运行整个节点的计时器。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>节点总时限限制整步。即使过程还有活动，也看整体耗时。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/3.webp" width="900" height="600" alt="豆包查看当前回合有无输出和机器活动。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>无动作时限看有没有输出、CPU 或磁盘活动。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/4.webp" width="900" height="600" alt="Kimi 在人工门禁上看到它正等批准。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>等人工是明确的暂停状态。收到允许的操作后才继续。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../254/">上一个概念</a><a href="../256/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where should I look if restored Grasp sign-in works but old images return 404? · Grasp</title>
+  <title>Why login works while a historical attachment fails · Grasp</title>
   <meta name="description" content="Working sign-in means the account database is readable. Find a historical image&#x27;s database reference and check its file path, mounted storage, and backup timestamp. Verify that the attachment exists in the matching backup set.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/398/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/398/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Where should I look if restored Grasp sign-in works but old images return 404?</h1><p class="concept-answer">Working sign-in means the account database is readable. Find a historical image&#x27;s database reference and check its file path, mounted storage, and backup timestamp. Verify that the attachment exists in the matching backup set.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Why login works while a historical attachment fails</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/1.webp" width="900" height="600" alt="ChatGPT signs in successfully and sees a broken image in an old chat" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I could sign in, so I thought the restore passed. Yesterday&#x27;s screenshot is missing.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/2.webp" width="900" height="600" alt="Claude finds the historical attachment record and traces it to its file location" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Sign-in confirms the account database is readable. Look up this known attachment&#x27;s reference and check where its file should live.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/3.webp" width="900" height="600" alt="ChatGPT compares the storage path and mounted disk, seeing two different dates" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The directory is mounted, but the volume is a day older than the database snapshot. It doesn&#x27;t contain the referenced image.</p></div><div class="concept-panel__evidence"><p>Verification order</p><pre><code>Attachment reference → file path → mount → backup time</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/4.webp" width="900" height="600" alt="Claude remounts the matching backup and opens the historical order screenshot" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Mount the matching file backup and reopen the original attachment. The image now matches its record.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../397/">Previous concept</a><a href="../399/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

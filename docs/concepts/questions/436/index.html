@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>评估一套工作流真实成本时，为什么除了看 Token 账单，还要结合沙箱运行时长和云沙箱资源单价一起算？ · Grasp</title>
+  <title>模型费用和沙箱账单分别看 · Grasp</title>
   <meta name="description" content="把模型的 Token 用量与沙箱的算力、内存、存储和运行时长分别核对。保活、等待人工和大文件快照可能影响云资源账单。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/436/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/436/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>评估一套工作流真实成本时，为什么除了看 Token 账单，还要结合沙箱运行时长和云沙箱资源单价一起算？</h1><p class="concept-answer">把模型的 Token 用量与沙箱的算力、内存、存储和运行时长分别核对。保活、等待人工和大文件快照可能影响云资源账单。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>模型费用和沙箱账单分别看</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/1.webp" width="900" height="600" alt="ChatGPT 看见一份偏低的模型 Token 账和一份高于预期的云账单" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>这天模型没生成很多字，怎么云资源账还升高了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/2.webp" width="900" height="600" alt="GLM 将 Token 账与计算、内存、存储的云计量板彻底拆成两张" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>模型账看 Token。沙箱账看算力、内存、存储和运行时长。两张都要对。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/3.webp" width="900" height="600" alt="ChatGPT 在更长的云时间线上圈出保活的夜晚、等待人工的任务和一个大快照" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>这台等人工时还保活，附近又做了一个大快照。我去对云侧用量对应时段。</p></div><div class="concept-panel__evidence"><p>云侧核对项</p><pre><code>保活时段 · 等待时的资源状态 · 快照大小</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/4.webp" width="900" height="600" alt="GLM 把模型账和云账分别订回交付报告，两块计量表都能从原记录查到" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>找到各自来源后，才知道应该调整模型上下文，还是沙箱保活和归档策略。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../435/">上一个概念</a><a href="../437/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does Usage handle turns with unreported usage? · Grasp</title>
+  <title>Read usage totals when some turns were unreported · Grasp</title>
   <meta name="description" content="Grasp marks unreported usage as missing. Totals include the available records. If many records are missing, comparing totals across all tasks can be misleading.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/431/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/431/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>How does Usage handle turns with unreported usage?</h1><p class="concept-answer">Grasp marks unreported usage as missing. Totals include the available records. If many records are missing, comparing totals across all tasks can be misleading.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Read usage totals when some turns were unreported</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/1.webp" width="900" height="600" alt="GLM compares two runs and notices one turn has a blank usage cell" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>This turn has no number. Does that mean it used zero tokens?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/2.webp" width="900" height="600" alt="ChatGPT labels the blank as missing and shows a separate example that explicitly reports zero" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>An unreported turn is marked missing. A recorded zero requires the provider to actually report zero.</p></div><div class="concept-panel__evidence"><p>Turn comparison</p><pre><code>Reported 0: known value
+Unreported: missing</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/3.webp" width="900" height="600" alt="GLM totals only turns with numbers and keeps the missing markers on the sheet" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The total only covers recorded data. I&#x27;ll include the number of missing turns in the report.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/4.webp" width="900" height="600" alt="ChatGPT flags unequal reporting coverage on the comparison rather than ranking the two runs precisely" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>When a run has lots of missing entries, show the available coverage before deciding whether a precise comparison is possible.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../430/">Previous concept</a><a href="../432/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

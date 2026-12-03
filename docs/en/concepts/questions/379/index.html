@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does a minimal compatible sandbox gateway need to implement? · Grasp</title>
+  <title>The minimum operations a new sandbox provider needs · Grasp</title>
   <meta name="description" content="Provide health, create, get, list by tag, delete, and session readiness. Give logs a clear result or unsupported response. Add the optional v2 data channel if your deployment needs forwarding to private endpoints.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/379/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/379/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>What does a minimal compatible sandbox gateway need to implement?</h1><p class="concept-answer">Provide health, create, get, list by tag, delete, and session readiness. Give logs a clear result or unsupported response. Add the optional v2 data channel if your deployment needs forwarding to private endpoints.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>The minimum operations a new sandbox provider needs</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/1.webp" width="900" height="600" alt="MiniMax lights the power on an unintegrated worker and holds a short acceptance sheet" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The health check works. Is that enough for Grasp to start using the provider?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/2.webp" width="900" height="600" alt="Doubao creates an instance, looks it up, then uses a colored label to find it among two machines" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Run the full lifecycle first. Create, get, list by label, and delete all need verifiable results.</p></div><div class="concept-panel__evidence"><p>Minimum lifecycle</p><pre><code>health → create → get → list by label → delete</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/3.webp" width="900" height="600" alt="MiniMax opens a session for the instance and puts a log request into its own result slot" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>A session has to become ready too. Return logs when available, or an explicit unsupported result.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/4.webp" width="900" height="600" alt="Doubao deletes the test worker and verifies it disappears from label lookup, keeping private forwarding separate" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Query once more after deletion. If private forwarding is needed, implement its separate v2 channel according to the contract.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../378/">Previous concept</a><a href="../380/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why include sandbox running time when estimating workflow cost? · Grasp</title>
+  <title>Separate model usage from sandbox resource costs · Grasp</title>
   <meta name="description" content="Review model tokens separately from sandbox compute, memory, storage, and runtime charges. Keep-alive, approval wait time, and large snapshots can affect the cloud resource bill.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/436/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/436/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Why include sandbox running time when estimating workflow cost?</h1><p class="concept-answer">Review model tokens separately from sandbox compute, memory, storage, and runtime charges. Keep-alive, approval wait time, and large snapshots can affect the cloud resource bill.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Separate model usage from sandbox resource costs</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/1.webp" width="900" height="600" alt="ChatGPT compares a small token summary with a larger-than-expected cloud bill" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The model generated very little that day. Why did cloud resource charges go up?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/2.webp" width="900" height="600" alt="GLM puts token usage and cloud compute, memory, and storage on separate ledgers" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Model charges follow tokens. Sandbox charges follow compute, memory, storage, and time. Check both sets of records.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/3.webp" width="900" height="600" alt="ChatGPT circles overnight keepalive, a human wait, and a large snapshot on the cloud timeline" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>This sandbox stayed alive while waiting on a person and later took a large snapshot. I&#x27;ll check that time in the cloud report.</p></div><div class="concept-panel__evidence"><p>Cloud usage checks</p><pre><code>Keepalive time · resource state during waits · snapshot size</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/436/4.webp" width="900" height="600" alt="GLM files both ledgers with the run report and keeps links to both original usage records" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>With both sources identified, we can tell whether to adjust model context, sandbox keepalive, or archiving.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../435/">Previous concept</a><a href="../437/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

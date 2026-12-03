@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>团队已经有一套稳定的自测或提 MR 流程，怎么把它整理成 skills/&lt;名称&gt;/SKILL.md 给 Agent 复用？ · Grasp</title>
+  <title>团队的测试套路，怎样写成可复用 skill？ · Grasp</title>
   <meta name="description" content="选一个明确任务命名 skill，写触发场景、步骤、输入、通过条件和失败处理，保存在 `skills/&lt;名称&gt;/SKILL.md`。让角色用一次最小演练验证它。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/287/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/287/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>团队已经有一套稳定的自测或提 MR 流程，怎么把它整理成 skills/&lt;名称&gt;/SKILL.md 给 Agent 复用？</h1><p class="concept-answer">选一个明确任务命名 skill，写触发场景、步骤、输入、通过条件和失败处理，保存在 <code>skills/&lt;名称&gt;/SKILL.md</code>。让角色用一次最小演练验证它。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>团队的测试套路，怎样写成可复用 skill？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/287/1.webp" width="900" height="600" alt="豆包每次测试都按同样正反用例反复操作。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>导出测试每周都照这个套路跑。能固定下来吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/287/2.webp" width="900" height="600" alt="Kimi 确定一个明确的技能名称和触发情况。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用一个明确的任务命名，写触发场景、步骤、输入、通过和失败处理。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/287/3.webp" width="900" height="600" alt="豆包把规则放进对应技能目录。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我放在这个角色能读取的技能位置。</p></div><div class="concept-panel__evidence"><p>文件路径 · 示例</p><pre><code>skills/check-export/SKILL.md</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/287/4.webp" width="900" height="600" alt="Kimi 用两组订单样例验证技能不是只写在纸上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用一条最小演练检查角色确实加载了，并按通过与失败规则操作。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../286/">上一个概念</a><a href="../288/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

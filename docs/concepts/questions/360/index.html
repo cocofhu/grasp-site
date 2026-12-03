@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>上线 E2B 沙箱前，怎样设计一次「改文件 + 起后台服务 → 暂停 → 恢复 → 核对文件与进程」的完整演练？ · Grasp</title>
+  <title>怎样实测恢复后，文件、进程和服务都符合预期？ · Grasp</title>
   <meta name="description" content="用测试沙箱写一份未提交文件，启动一个能检查的后台服务。保存并停止后恢复，分别核对该文件、进程状态和重新连接后的应用响应。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/360/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/360/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>上线 E2B 沙箱前，怎样设计一次「改文件 + 起后台服务 → 暂停 → 恢复 → 核对文件与进程」的完整演练？</h1><p class="concept-answer">用测试沙箱写一份未提交文件，启动一个能检查的后台服务。保存并停止后恢复，分别核对该文件、进程状态和重新连接后的应用响应。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>怎样实测恢复后，文件、进程和服务都符合预期？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/360/1.webp" width="900" height="600" alt="大肥鱼在测试沙箱写一个未提交的文件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我留一份未提交文件，作为恢复后的检查样例。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/360/2.webp" width="900" height="600" alt="Claude 再起一个后台测试服务并记录当前响应。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>还启动一个可检查进程与响应的服务。记下保存前的状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/360/3.webp" width="900" height="600" alt="她保存停止，恢复后验证文件和进程两项。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>恢复以后，先看文件内容，再查对应的进程是否接上。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/360/4.webp" width="900" height="600" alt="Claude 重新建外部连接，验证应用实际响应。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>最后重新连接，检查应用能实际回应。三项都记录下来。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../359/">上一个概念</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

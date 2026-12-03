@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>给安全或运维同事提供一次事件的审计证据时，怎么按时间段、操作类型和调用方精准筛选并导出？ · Grasp</title>
+  <title>把事故审计缩到一条能复查的时间线 · Grasp</title>
   <meta name="description" content="先确定事件时间区间和运行标识，再筛操作类型、调用方与结果。导出相关条目并保留必要上下文，分享前做脱敏复查。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/440/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/440/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>给安全或运维同事提供一次事件的审计证据时，怎么按时间段、操作类型和调用方精准筛选并导出？</h1><p class="concept-answer">先确定事件时间区间和运行标识，再筛操作类型、调用方与结果。导出相关条目并保留必要上下文，分享前做脱敏复查。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>把事故审计缩到一条能复查的时间线</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/440/1.webp" width="900" height="600" alt="Grok 面对一长页审计事件，手上只拿着故障发生的一张运行卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>团队想找那次失败的根因，要不要把一天的审计全导出来？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/440/2.webp" width="900" height="600" alt="Kimi 在时间轴标明故障窗口并输入运行标识，列表缩短" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先锁定当时的时间区间和运行 ID。再筛操作类型、调用方与结果。</p></div><div class="concept-panel__evidence"><p>筛选次序</p><pre><code>时间范围 → 运行标识 → 操作、调用方和结果</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/440/3.webp" width="900" height="600" alt="Grok 把故障前后必要的一小段事件放进导出夹，每条事件仍可关联时间" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我留了失败前后的必要条目，能看出来哪次操作先发生。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/440/4.webp" width="900" height="600" alt="Kimi 检查副本里的用户和凭据细节，遮盖后在时间线上验证因果信息仍可追溯" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>分享前检查敏感字段。去掉它们后，保留足够的时间和运行上下文。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../439/">上一个概念</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

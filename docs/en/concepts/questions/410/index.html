@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where do model credentials, Git credentials, the gateway key, and GRASP_SECRETS_KEY belong? · Grasp</title>
+  <title>Store each credential where it is used · Grasp</title>
   <meta name="description" content="Model and Git credentials belong in Grasp&#x27;s controlled workspace credential store and are supplied as needed. Keep the gateway key on the Grasp-to-gateway link. The operator manages and separately backs up the database encryption key. Restrict access by role.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/410/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/410/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Where do model credentials, Git credentials, the gateway key, and GRASP_SECRETS_KEY belong?</h1><p class="concept-answer">Model and Git credentials belong in Grasp&#x27;s controlled workspace credential store and are supplied as needed. Keep the gateway key on the Grasp-to-gateway link. The operator manages and separately backs up the database encryption key. Restrict access by role.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Store each credential where it is used</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/410/1.webp" width="900" height="600" alt="Doubao puts model, Git, gateway and database encryption keys into a single shallow tray" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I have credentials for deployment and for the workspace. Should I store them all in the same place?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/410/2.webp" width="900" height="600" alt="Claude places model and Git credentials in the controlled workspace vault with on-demand injection slots" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Store model and Git credentials at the workspace layer for tasks to use when needed.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/410/3.webp" width="900" height="600" alt="Doubao connects a separate gateway key only between Grasp and its gateway" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>This gateway key goes only between the two control services. Workspace tasks don&#x27;t need it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/410/4.webp" width="900" height="600" alt="Claude secures the database encryption key in its own controlled vault and records its backup reference" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Keep a controlled, separate backup of the database encryption key with the deployment team. Check who can access each credential.</p></div><div class="concept-panel__evidence"><p>Ownership checklist</p><pre><code>Workspace: model and Git
+Grasp ↔ gateway: gateway key
+Deployment operator: encryption key</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../409/">Previous concept</a><a href="../411/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

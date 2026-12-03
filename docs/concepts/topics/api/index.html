@@ -57,7 +57,7 @@
     </li><li class="concept-settings-row" data-concept-id="465">
       <a href="../../questions/465/"><div class="concept-settings-copy"><strong>停用一条流水线的 Key</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="466">
-      <a href="../../questions/466/"><div class="concept-settings-copy"><strong>调 POST /v1/workflows/{id}/runs 时，请求体里的 inputs 字段是怎样对应到画布输入节点里勾选了「询问」的变量的？</strong></div></a>
+      <a href="../../questions/466/"><div class="concept-settings-copy"><strong>把启动参数填进 inputs</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="467">
       <a href="../../questions/467/"><div class="concept-settings-copy"><strong>给构建和运行贴上相同追踪号</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="468">
@@ -67,21 +67,21 @@
     </li><li class="concept-settings-row" data-concept-id="470">
       <a href="../../questions/470/"><div class="concept-settings-copy"><strong>不同运行状态，外部系统下一步做什么</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="471">
-      <a href="../../questions/471/"><div class="concept-settings-copy"><strong>CI 轮询发现运行进入 waiting_human（等待人工门禁）时，怎么通过消息通知把审批负责人直接带到 Grasp 对应页面？为什么外部 API 故意不支持绕过界面直接调接口批准？</strong></div></a>
+      <a href="../../questions/471/"><div class="concept-settings-copy"><strong>等到人工门禁，就把决定交给负责人</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="472">
-      <a href="../../questions/472/"><div class="concept-settings-copy"><strong>调用启动接口时遇到网络超时没收到响应，怎么先排查是否已经创建了运行，避免重试触发两条重复任务？</strong></div></a>
+      <a href="../../questions/472/"><div class="concept-settings-copy"><strong>启动请求超时，查清再重试</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="473">
-      <a href="../../questions/473/"><div class="concept-settings-copy"><strong>调用 /v1 接口收到 401 和 404 分别意味什么？（注意：Key 不属于该工作流也会返回 404 防止探测！）</strong></div></a>
+      <a href="../../questions/473/"><div class="concept-settings-copy"><strong>同一个接口里，401 和 404 各查什么</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="474">
       <a href="../../questions/474/"><div class="concept-settings-copy"><strong>运行进入 completed 后，怎么依次调 GET /v1/runs/{id}/artifacts 和 GET /v1/artifacts/{id}/download 拉回测试报告或产物原件？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="475">
-      <a href="../../questions/475/"><div class="concept-settings-copy"><strong>在 CI 门禁脚本里，除了判断运行状态为 completed，还应该检查哪些产物字段再决定放行后续发布？</strong></div></a>
+      <a href="../../questions/475/"><div class="concept-settings-copy"><strong>流程完成后，还要检查发布证据</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="476">
-      <a href="../../questions/476/"><div class="concept-settings-copy"><strong>外部流水线被人工取消或超时放弃时，怎么调 POST /v1/runs/{id}/cancel 及时叫停对应的 Grasp 运行、省下沙箱和 Token？</strong></div></a>
+      <a href="../../questions/476/"><div class="concept-settings-copy"><strong>取消后，继续查到取消终态</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="477">
-      <a href="../../questions/477/"><div class="concept-settings-copy"><strong>当前 /v1 API 明确不支持 Webhook 回调和 SSE 推送，外部调用方应该怎样设计带退避间隔和总超时上限的轮询策略？</strong></div></a>
+      <a href="../../questions/477/"><div class="concept-settings-copy"><strong>轮询逐步变慢，等人时发通知</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="478">
-      <a href="../../questions/478/"><div class="concept-settings-copy"><strong>Grasp 审计日志记下了这次运行来自「用户 API Key」，外部系统自己还应留存哪些关联日志以便端到端追责？</strong></div></a>
+      <a href="../../questions/478/"><div class="concept-settings-copy"><strong>一份外部回执，补齐运行的调用来路</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="479">
       <a href="../../questions/479/"><div class="concept-settings-copy"><strong>「工作流 /v1 API（外部系统调用 Grasp）」和「MCP 工具（沙箱里的 Agent 调用外部/平台能力）」分别打通的是哪一层的自动化？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="480">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does the conversation UI render server dialogue_state? · Grasp</title>
+  <title>Where conversations and their queues recover from · Grasp</title>
   <meta name="description" content="Server state records execution results and the queue. Rendering it reconstructs the same conversation after reconnect. Short-lived reversible UI updates cover immediate feedback for sending or stopping.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/494/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/494/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Why does the conversation UI render server dialogue_state?</h1><p class="concept-answer">Server state records execution results and the queue. Rendering it reconstructs the same conversation after reconnect. Short-lived reversible UI updates cover immediate feedback for sending or stopping.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Where conversations and their queues recover from</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/1.webp" width="900" height="600" alt="DeepSeek sends a message, sees a pending line immediately, and then loses the connection" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I lost the connection just after sending. What will I see after reconnecting?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/2.webp" width="900" height="600" alt="Claude retrieves the actual transcript and queue from the server while the temporary client line fades" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The frontend rebuilds from the server&#x27;s results and queue. It checks what actually reached the server.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/3.webp" width="900" height="600" alt="DeepSeek refreshes two browsers and sees the same turn and queue position on both" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Both views agree about the completed turn and what&#x27;s queued next.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/4.webp" width="900" height="600" alt="Claude demonstrates transient send feedback disappearing once the server responds" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Sending and stopping can show temporary feedback. When server state arrives, the interface follows it.</p></div><div class="concept-panel__evidence"><p>State ownership</p><pre><code>Actual results and queue → server
+Transient send or stop feedback → UI</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../493/">Previous concept</a><a href="../495/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Docker 驱动的网关挂载了 /var/run/docker.sock，且沙箱默认支持 DinD（特权容器），这对宿主机安全边界意味着什么？ · Grasp</title>
+  <title>为什么 Docker socket 和特权模式需要更小心？ · Grasp</title>
   <meta name="description" content="Docker socket 可控制宿主机容器，权限很高。特权沙箱也拥有更广的系统能力。要选受信任的任务与用户，保护控制接口，并把不互信的任务放进合适的边界。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/329/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/329/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker 驱动的网关挂载了 /var/run/docker.sock，且沙箱默认支持 DinD（特权容器），这对宿主机安全边界意味着什么？</h1><p class="concept-answer">Docker socket 可控制宿主机容器，权限很高。特权沙箱也拥有更广的系统能力。要选受信任的任务与用户，保护控制接口，并把不互信的任务放进合适的边界。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>为什么 Docker socket 和特权模式需要更小心？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/1.webp" width="900" height="600" alt="Grok 把一条普通任务拿到能管理所有容器的控制口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个 socket 能改宿主机上的容器。普通任务也要用吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/2.webp" width="900" height="600" alt="Kimi 将控制接口放回受限的管理位置。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Docker socket 权限很高。特权沙箱也能使用更广的系统能力。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/3.webp" width="900" height="600" alt="Grok 将获信任的任务和未知来源的任务分到不同环境。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我保护控制口，只让受信任的人和任务用这一套。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/4.webp" width="900" height="600" alt="Kimi 在独立环境验证另一类任务的实际权限。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>不互信的任务另选合适隔离边界，按部署实际检查权限。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../328/">上一个概念</a><a href="../330/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Docker「镜像（Image）」和正在跑的「容器（Container）」是什么关系？为什么删掉容器再建，持久化目录里的数据还在？ · Grasp</title>
+  <title>镜像、容器和持久数据，有什么区别？ · Grasp</title>
   <meta name="description" content="镜像是预先封装的软件环境，容器是用它启动的一次实例。挂在容器外的持久目录独立保存数据，替换容器时仍可把它重新挂进去。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/322/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/322/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker「镜像（Image）」和正在跑的「容器（Container）」是什么关系？为什么删掉容器再建，持久化目录里的数据还在？</h1><p class="concept-answer">镜像是预先封装的软件环境，容器是用它启动的一次实例。挂在容器外的持久目录独立保存数据，替换容器时仍可把它重新挂进去。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>镜像、容器和持久数据，有什么区别？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/1.webp" width="900" height="600" alt="豆包想替换旧应用容器，担心附件跟着没。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>换一个容器以后，之前上传的报告会丢吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/2.webp" width="900" height="600" alt="Kimi 从封好的基础镜像启动一个实例。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>镜像是预先封装的环境。容器是从它启动的一次实例。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/3.webp" width="900" height="600" alt="豆包看到附件独立保存在容器外挂载的磁盘。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>容器外的持久目录独立保存数据。确认报告在那个目录。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/4.webp" width="900" height="600" alt="Kimi 用新容器挂上同一个持久目录并打开原报告。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>新容器重新挂同一目录，再打开样例确认数据仍可读。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../321/">上一个概念</a><a href="../323/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

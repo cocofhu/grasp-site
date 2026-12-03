@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where is the frontend code for the homepage, Solo, and the workflow canvas? · Grasp</title>
+  <title>Find pages, components, and shared frontend logic · Grasp</title>
   <meta name="description" content="Start with `web/src/views/` for product pages and `web/src/components/` for canvas, Solo, and run components. Shared domain logic and composables live in the relevant directories under `web/src/lib/`.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/493/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/493/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Where is the frontend code for the homepage, Solo, and the workflow canvas?</h1><p class="concept-answer">Start with <code>web/src/views/</code> for product pages and <code>web/src/components/</code> for canvas, Solo, and run components. Shared domain logic and composables live in the relevant directories under <code>web/src/lib/</code>.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Find pages, components, and shared frontend logic</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/493/1.webp" width="900" height="600" alt="DeepSeek searches a large tree for the workflow page described on a bug note" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Where do I start looking for the workflow page?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/493/2.webp" width="900" height="600" alt="Claude expands the views directory and opens the actual product page" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Start with the product page under web/src/views/.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/493/3.webp" width="900" height="600" alt="DeepSeek follows imports from the page to a reusable canvas component and then to a shared business function" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Canvas, Solo and run components are under components. Shared business logic and composables are under lib.</p></div><div class="concept-panel__evidence"><p>Where to look</p><pre><code>web/src/views/
+web/src/components/
+web/src/lib/</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/493/4.webp" width="900" height="600" alt="Claude marks the actual call site next to the screenshot" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Follow the actual page&#x27;s components and functions to find where the behavior comes from.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../492/">Previous concept</a><a href="../494/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

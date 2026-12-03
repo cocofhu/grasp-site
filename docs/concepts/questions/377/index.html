@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>截至当前版本，腾讯云 AGS 上哪些特性已经跑通（含桌面与 Blender MCP），哪些尚未验收（沙箱内 Docker、多快照 keep &gt; 1、VPC 模式）？ · Grasp</title>
+  <title>把验证记录和待验能力分开看 · Grasp</title>
   <meta name="description" content="本仓库指南记录了标准启动、暂停恢复、浏览器与桌面访问，以及桌面和 Blender MCP 验证。沙箱内 Docker、多恢复点及 VPC 模式在这份验证记录里仍需目标环境验收。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/377/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/377/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>截至当前版本，腾讯云 AGS 上哪些特性已经跑通（含桌面与 Blender MCP），哪些尚未验收（沙箱内 Docker、多快照 keep &gt; 1、VPC 模式）？</h1><p class="concept-answer">本仓库指南记录了标准启动、暂停恢复、浏览器与桌面访问，以及桌面和 Blender MCP 验证。沙箱内 Docker、多恢复点及 VPC 模式在这份验证记录里仍需目标环境验收。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>把验证记录和待验能力分开看</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/377/1.webp" width="900" height="600" alt="MiniMax 在测试桌展开记录，桌面和浏览器的两台屏幕已有绿色对钩" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>记录里写了 AGS 验证成功。这里成功过哪些实际操作？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/377/2.webp" width="900" height="600" alt="豆包暂停再恢复测试实例，在浏览器打开桌面，并从 Blender 面板得到一个返回结果" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>标准启动、暂停恢复、浏览器和桌面访问都有记录，也验过桌面和 Blender 的 MCP。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/377/3.webp" width="900" height="600" alt="MiniMax 拿出 Docker 小箱、多个保存点卡片和一张私网拓扑，三项各有空的检查框" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我这边还需要沙箱内 Docker、多恢复点和 VPC。把它们单独列成验收项。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/377/4.webp" width="900" height="600" alt="豆包在真实目标环境旁放好空白验收表，保留已通过的原始测试记录" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>用你要正式部署的环境逐项跑，给每个结果留证据。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../376/">上一个概念</a><a href="../378/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

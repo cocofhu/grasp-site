@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>从 E2B 热暂停恢复后，内存里的进程状态回来了，但为什么原本连着的外部 TCP/HTTP 长连接还是需要重连？ · Grasp</title>
+  <title>为什么恢复了进程，原来的网络连接还要重建？ · Grasp</title>
   <meta name="description" content="内存快照能保存虚拟机内进程状态，网络连接还依赖对端与中间网络。暂停期间会话可能已过期或断开，恢复后应用需要重新建立连接。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/357/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/357/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>从 E2B 热暂停恢复后，内存里的进程状态回来了，但为什么原本连着的外部 TCP/HTTP 长连接还是需要重连？</h1><p class="concept-answer">内存快照能保存虚拟机内进程状态，网络连接还依赖对端与中间网络。暂停期间会话可能已过期或断开，恢复后应用需要重新建立连接。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>为什么恢复了进程，原来的网络连接还要重建？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/1.webp" width="900" height="600" alt="Grok 看到暂停前的进程恢复，数据连接却没响应。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>应用进程起来了，怎么还连不上原来的数据库连接？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/2.webp" width="900" height="600" alt="Kimi 指向快照里的内存状态与外部服务器的独立状态。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>内存快照能保存虚拟机的进程状态。外部网络还依赖对端和中间路径。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/3.webp" width="900" height="600" alt="Grok 查看另一端在暂停期间关闭了旧连接。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>暂停时对端会话已经过期。我让应用重连。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/357/4.webp" width="900" height="600" alt="Kimi 用新的连接检查实际应用响应。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>恢复后分别验进程和连接，能读到新响应才说明链路通。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../356/">上一个概念</a><a href="../358/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

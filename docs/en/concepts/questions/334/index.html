@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which setting wins across environment, the General settings page, YAML, and defaults? · Grasp</title>
+  <title>Which wins: environment, saved settings, or YAML? · Grasp</title>
   <meta name="description" content="Process environment takes priority over YAML and built-in defaults. Fields that support saved UI settings insert that stored value between the process environment and YAML. Check the source indicator next to the field.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/334/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/334/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Which setting wins across environment, the General settings page, YAML, and defaults?</h1><p class="concept-answer">Process environment takes priority over YAML and built-in defaults. Fields that support saved UI settings insert that stored value between the process environment and YAML. Check the source indicator next to the field.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Which wins: environment, saved settings, or YAML?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/1.webp" width="900" height="600" alt="Grok finds different values for the same setting in three places." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The UI, file, and environment disagree. Which value is active?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/2.webp" width="900" height="600" alt="Kimi places the process environment value at the highest priority." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check the process environment first. For a field saved in the UI, the saved value comes next.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/3.webp" width="900" height="600" alt="Grok checks YAML and the program default next." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>YAML follows, then the code default.</p></div><div class="concept-panel__evidence"><p>Priority order</p><pre><code>Process env → Saved UI value (where supported) → YAML → Default</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/4.webp" width="900" height="600" alt="Kimi opens the source field displayed in the interface." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check the source shown in the UI against what the process actually received.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../333/">Previous concept</a><a href="../335/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

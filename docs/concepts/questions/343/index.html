@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>哪些东西应该提前打进 E2B 模板里，哪些 Grasp 逻辑会在沙箱每次开机时通过运行时包动态下发？ · Grasp</title>
+  <title>E2B 模板预装什么，哪些要等 Grasp 下发？ · Grasp</title>
   <meta name="description" content="模板预装系统包、工具链、编码 CLI、SSH、浏览器或桌面组件和引导程序。Grasp 在启动后下发运行时包，再初始化任务配置与项目。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/343/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/343/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>哪些东西应该提前打进 E2B 模板里，哪些 Grasp 逻辑会在沙箱每次开机时通过运行时包动态下发？</h1><p class="concept-answer">模板预装系统包、工具链、编码 CLI、SSH、浏览器或桌面组件和引导程序。Grasp 在启动后下发运行时包，再初始化任务配置与项目。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 模板预装什么，哪些要等 Grasp 下发？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/343/1.webp" width="900" height="600" alt="大肥鱼展开刚构建好的模板。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我看到了工具和终端。项目和 Grasp 自己的运行逻辑在哪？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/343/2.webp" width="900" height="600" alt="Claude 用模板安装系统、CLI、浏览器、SSH 与引导程序。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>模板预装系统、工具链、编码 CLI、SSH、浏览器或桌面组件，以及引导程序。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/343/3.webp" width="900" height="600" alt="Grasp 下发单独的运行时包到已启动实例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>Grasp 启动后下发运行时包，再初始化任务配置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/343/4.webp" width="900" height="600" alt="Claude 直到启动对应任务才从该次仓库检出项目。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>项目随这次任务检出。用真实运行确认工具、配置和代码都到位。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../342/">上一个概念</a><a href="../344/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>统计里冒出「未知模型（_unknown）」记录时，怎么核对实际执行模型，又怎么通过 unknownModelDisplayName 归类计费？ · Grasp</title>
+  <title>把未知模型用量归组，再去找真实模型 · Grasp</title>
   <meta name="description" content="先从回复信息、会话记录或供应商数据确认真实模型。`unknownModelDisplayName` 可把未知用量用配置名归组，统计可按匹配价格估算，原始记录仍是未知。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/435/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/435/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>统计里冒出「未知模型（_unknown）」记录时，怎么核对实际执行模型，又怎么通过 unknownModelDisplayName 归类计费？</h1><p class="concept-answer">先从回复信息、会话记录或供应商数据确认真实模型。<code>unknownModelDisplayName</code> 可把未知用量用配置名归组，统计可按匹配价格估算，原始记录仍是未知。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>把未知模型用量归组，再去找真实模型</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/1.webp" width="900" height="600" alt="GLM 在一条完成回合旁找到未知模型标签，旁边仍有 Token 计量条" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这条记了 Token，但模型名是未知。统计时能放到一组吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/2.webp" width="900" height="600" alt="ChatGPT 打开回合信息和供应商记录并排查同一请求标识" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>要找真实模型，先查回复、会话记录和服务商侧的请求数据。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/3.webp" width="900" height="600" alt="GLM 将统计显示名填入设置，未知条目归到命名组，原始纸卡仍挂未知标签" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>报表可以用配置的显示名归组。原始回合还是记作未知。</p></div><div class="concept-panel__evidence"><p>配置字段</p><pre><code>unknownModelDisplayName</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/435/4.webp" width="900" height="600" alt="ChatGPT 给命名组标上估算说明，继续保留供应商核对记录" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>统计能按匹配价格估算。要说是哪台模型，仍以能核验的记录为准。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../434/">上一个概念</a><a href="../436/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

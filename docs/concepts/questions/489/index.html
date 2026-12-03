@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>制定升级计划时，为什么要核对 Grasp 服务端、Gateway、沙箱环境镜像三个组件的版本，并严格遵守「先升 Grasp 服务端，再升沙箱镜像」铁律？ · Grasp</title>
+  <title>发布顺序为什么是服务端在前 · Grasp</title>
   <meta name="description" content="先确认版本组合和回滚点，再按发布约定部署 Grasp 服务以及兼容网关，随后换沙箱环境镜像。服务端先准备好新运行时和引导参数，沙箱才有可用入口。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/489/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/489/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>制定升级计划时，为什么要核对 Grasp 服务端、Gateway、沙箱环境镜像三个组件的版本，并严格遵守「先升 Grasp 服务端，再升沙箱镜像」铁律？</h1><p class="concept-answer">先确认版本组合和回滚点，再按发布约定部署 Grasp 服务以及兼容网关，随后换沙箱环境镜像。服务端先准备好新运行时和引导参数，沙箱才有可用入口。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>发布顺序为什么是服务端在前</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/1.webp" width="900" height="600" alt="大肥鱼在发布台准备先推一只新环境镜像箱，旁边旧服务端的运行时货架空出一个槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>新的沙箱包好了。我先让工作台全换上新镜像？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/2.webp" width="900" height="600" alt="Claude 大小姐对照版本组合和回滚卡，先把兼容 Grasp 与网关装到控制台" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先确认版本组合和回滚点，按发布约定上 Grasp 服务和兼容网关。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/3.webp" width="900" height="600" alt="大肥鱼从服务端看到新运行时和引导参数已准备好，沙箱连线的另一端出现可用信号" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>服务端已经能给出新运行时和引导参数。新沙箱开机就有包可以取。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/489/4.webp" width="900" height="600" alt="Claude 大小姐把新镜像应用到测试沙箱，启动完整任务看到绿色报告" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>现在换沙箱环境镜像，再从启动到交付跑一遍。</p></div><div class="concept-panel__evidence"><p>发布顺序</p><pre><code>服务端与兼容网关 → 新运行时可取 → 沙箱镜像</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../488/">上一个概念</a><a href="../490/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

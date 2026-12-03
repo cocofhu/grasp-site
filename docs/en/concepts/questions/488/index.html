@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I tell whether a Grasp release supports upgrading in place? · Grasp</title>
+  <title>Read the release notes before reusing older data · Grasp</title>
   <meta name="description" content="Read the target release notes and migration instructions. The 5.0.0 guidance requires a new empty database for transitions from older release lines. Use `cmd/migrate-files` only for a migration scenario that explicitly supports it.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/488/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/488/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>How can I tell whether a Grasp release supports upgrading in place?</h1><p class="concept-answer">Read the target release notes and migration instructions. The 5.0.0 guidance requires a new empty database for transitions from older release lines. Use <code>cmd/migrate-files</code> only for a migration scenario that explicitly supports it.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Read the release notes before reusing older data</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/1.webp" width="900" height="600" alt="DeepSeek reaches to connect an older database to a new install while Claude offers the release notes" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;m moving from 4.x to 5.0.0. Should I attach the old database to the new installation?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/2.webp" width="900" height="600" alt="Claude underlines the fresh-install requirement and sets out separate empty storage for Grasp and its gateway" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The 5.0.0 release notes require a fresh install with separate empty databases and data volumes for Grasp and the gateway.</p></div><div class="concept-panel__evidence"><p>Version-specific requirement</p><pre><code>4.x → 5.0.0
+Grasp and Gateway: fresh install, each with an empty database and volume</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/3.webp" width="900" height="600" alt="DeepSeek secures the old database backup and sets the file migration tool next to its documented scope" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll keep a backup of the old data and use a migration tool only for scenarios its documentation explicitly supports.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/4.webp" width="900" height="600" alt="Claude creates the first admin on the fresh environment and verifies login and a short workflow" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Initialize and verify the new environment before switching. For future upgrades, read the notes for the target release.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../487/">Previous concept</a><a href="../489/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

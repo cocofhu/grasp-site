@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在 CI 门禁脚本里，除了判断运行状态为 completed，还应该检查哪些产物字段再决定放行后续发布？ · Grasp</title>
+  <title>流程完成后，还要检查发布证据 · Grasp</title>
   <meta name="description" content="完成状态说明流程已到终点。后续发布还要看约定的测试结论、必填报告或安全检查是否符合要求，并核对结果属于本次代码。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/475/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/475/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>在 CI 门禁脚本里，除了判断运行状态为 completed，还应该检查哪些产物字段再决定放行后续发布？</h1><p class="concept-answer">完成状态说明流程已到终点。后续发布还要看约定的测试结论、必填报告或安全检查是否符合要求，并核对结果属于本次代码。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>流程完成后，还要检查发布证据</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/1.webp" width="900" height="600" alt="Grok 在 CI 看见绿色完成标志，手伸向发布按钮，此时报告仍合着" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>流程完成了，是不是就能发布？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/2.webp" width="900" height="600" alt="Kimi 打开约定需要的测试和安全报告，圈出一份缺失的必填证据" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>完成说明走到了终点。发布还得验测试结论、必填报告或约定的安全检查。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/3.webp" width="900" height="600" alt="Grok 从报告里找到旧提交标签，与本次代码的标签形状不同" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这份报告还是上一版代码的，我要拿到当前提交对应的那份。</p></div><div class="concept-panel__evidence"><p>发布核验示例</p><pre><code>流程：已完成
+测试报告版本：与本次提交一致
+约定的检查：都已通过</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/4.webp" width="900" height="600" alt="Kimi 从当前产物架取出新报告，版本对齐后才亮起发布灯" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>把本次代码和全部交付条件对齐后，再走发布。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../474/">上一个概念</a><a href="../476/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

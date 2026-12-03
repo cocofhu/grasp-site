@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>想给 Grasp 新增一个「沙箱提供方（Gateway 驱动）」，或者新增一个「产品级 Coding Agent 后端（同步更新 tool-capabilities 与 agent-e2e-matrix.json）」，各自要读哪份架构与门禁契约？ · Grasp</title>
+  <title>接新运行环境还是新编码工具 · Grasp</title>
   <meta name="description" content="新执行环境从沙箱网关的驱动或兼容契约读起。新编码工具从沙箱桥接、运行时后端和产品能力清单读起，同时按仓库规则补 Agent 端到端矩阵。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/497/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/497/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>想给 Grasp 新增一个「沙箱提供方（Gateway 驱动）」，或者新增一个「产品级 Coding Agent 后端（同步更新 tool-capabilities 与 agent-e2e-matrix.json）」，各自要读哪份架构与门禁契约？</h1><p class="concept-answer">新执行环境从沙箱网关的驱动或兼容契约读起。新编码工具从沙箱桥接、运行时后端和产品能力清单读起，同时按仓库规则补 Agent 端到端矩阵。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>接新运行环境还是新编码工具</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/497/1.webp" width="900" height="600" alt="Claude 大小姐把新云沙箱和新命令行工具的两张需求单分开放在桌面" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>一份要接云沙箱，一份要多一种编码工具。两件事都读网关？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/497/2.webp" width="900" height="600" alt="大肥鱼将云沙箱插到网关驱动图，并试创建一个沙箱" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>接运行环境，从网关驱动或兼容契约读起。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/497/3.webp" width="900" height="600" alt="Claude 大小姐将 CLI 接到沙箱桥接图，旁边是运行时注册和产品能力表" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>接编码工具，读沙箱桥接、运行时后端和产品能力清单。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/497/4.webp" width="900" height="600" alt="大肥鱼在端到端测试矩阵加上工具，实测同一工作区回合和切换" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>新增编码工具按仓库约定补 Agent 端到端矩阵，再验证实际回合。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../496/">上一个概念</a><a href="../498/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What handles errors that occur while creating the sandbox before a node starts? · Grasp</title>
+  <title>Is a sandbox startup failure handled like a business-node failure? · Grasp</title>
   <meta name="description" content="Sandbox initialization errors use the sandbox creation retry and backoff policy. If that budget runs out, the error appears in the startup phase. A running node uses its own failure and retry routing.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/259/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/259/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What handles errors that occur while creating the sandbox before a node starts?</h1><p class="concept-answer">Sandbox initialization errors use the sandbox creation retry and backoff policy. If that budget runs out, the error appears in the startup phase. A running node uses its own failure and retry routing.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>Is a sandbox startup failure handled like a business-node failure?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/1.webp" width="900" height="600" alt="Doubao sees a capacity error before implementation even starts." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>This failed before reaching the node. Why didn&#x27;t it use the node&#x27;s failure route?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/2.webp" width="900" height="600" alt="Claude examines startup retry and backoff for sandbox creation." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The workflow first needs an environment. Creation errors use sandbox startup retry and backoff.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/3.webp" width="900" height="600" alt="Doubao sees startup report the failure after the creation budget is spent." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The budget ran out, and the timeline reports a startup failure.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/4.webp" width="900" height="600" alt="Claude checks a business failure in a run that has an environment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A node&#x27;s business-failure path applies after the run reaches that node.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../258/">Previous concept</a><a href="../260/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>刚启动运行却显示「排队中（queued）」，怎么判断它是不是正在等全局沙箱名额释放？ · Grasp</title>
+  <title>运行一直排队，是不是没有沙箱名额？ · Grasp</title>
   <meta name="description" content="看运行详情里的排队提示和顶栏沙箱占用。达到全局名额且存在创建或未释放的沙箱时，新运行通常仍在等资源。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/242/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/242/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>刚启动运行却显示「排队中（queued）」，怎么判断它是不是正在等全局沙箱名额释放？</h1><p class="concept-answer">看运行详情里的排队提示和顶栏沙箱占用。达到全局名额且存在创建或未释放的沙箱时，新运行通常仍在等资源。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>运行一直排队，是不是没有沙箱名额？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/242/1.webp" width="900" height="600" alt="Grok 打开一条久久没启动的运行。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>它一直排队。我该查工作流还是沙箱容量？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/242/2.webp" width="900" height="600" alt="Kimi 读运行详情的排队提示和顶栏占用。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先读运行详情的排队提示，再看顶栏已占名额。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/242/3.webp" width="900" height="600" alt="Grok 核对一个沙箱正在创建，其他占用还没释放。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>达到全局上限了。创建中和还未释放的沙箱都可能在占位。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/242/4.webp" width="900" height="600" alt="Kimi 在有容量后看到任务到达启动阶段。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>等资源释放后，再看这条运行是否进入启动。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../241/">上一个概念</a><a href="../243/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

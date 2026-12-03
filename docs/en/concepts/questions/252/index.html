@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What happens to changed files and Git commits when a workflow rolls back to a checkpoint? · Grasp</title>
+  <title>Does workflow rollback undo file edits or Git commits? · Grasp</title>
   <meta name="description" content="The engine restores the workflow position and the checkpoint&#x27;s runtime variables. The changed files and Git commits stay in the sandbox. Review the changes and use Git to revert code separately when needed.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/252/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/252/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What happens to changed files and Git commits when a workflow rolls back to a checkpoint?</h1><p class="concept-answer">The engine restores the workflow position and the checkpoint&#x27;s runtime variables. The changed files and Git commits stay in the sandbox. Review the changes and use Git to revert code separately when needed.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>Does workflow rollback undo file edits or Git commits?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/1.webp" width="900" height="600" alt="DeepSeek Whale sees the workflow return to implementation while the code stays on the desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The run returned to implementation. Were my file edits rolled back too?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/2.webp" width="900" height="600" alt="Claude compares the flow position with restored variables." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Rollback moves the flow position and can restore the variables covered by the checkpoint.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/3.webp" width="900" height="600" alt="DeepSeek Whale checks the sandbox and finds the files and commits still present." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I checked. The workspace files and existing commits are still there.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/4.webp" width="900" height="600" alt="Claude reviews code separately before deciding what to undo in Git." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>If code must be undone, review the diff and permissions, then handle it in Git separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../251/">Previous concept</a><a href="../253/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

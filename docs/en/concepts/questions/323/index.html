@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When should I use the release stack, the source development stack, or a production Compose override? · Grasp</title>
+  <title>When should I use the release, source, or production Compose setup? · Grasp</title>
   <meta name="description" content="Use `./start.sh -d` to evaluate prebuilt release images, and `./start.sh dev -d` for development with live changes. Use a production Compose override to set real domains, secrets, image versions, and persistence.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/323/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/323/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>When should I use the release stack, the source development stack, or a production Compose override?</h1><p class="concept-answer">Use <code>./start.sh -d</code> to evaluate prebuilt release images, and <code>./start.sh dev -d</code> for development with live changes. Use a production Compose override to set real domains, secrets, image versions, and persistence.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>When should I use the release, source, or production Compose setup?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/1.webp" width="900" height="600" alt="DeepSeek Whale compares three deployment files that look similar." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll try it first, then maybe develop it or deploy it for the team. Which file should I use?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/2.webp" width="900" height="600" alt="Claude starts a test deployment from release images." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use prebuilt release images for a quick trial.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/3.webp" width="900" height="600" alt="DeepSeek Whale opens source and live update tooling at a development desk." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>For development and live updates, use the source stack.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/4.webp" width="900" height="600" alt="Claude adds production overrides for the team deployment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>For production, specify domains, secrets, images, and persistent data in the Compose overrides.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../322/">Previous concept</a><a href="../324/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

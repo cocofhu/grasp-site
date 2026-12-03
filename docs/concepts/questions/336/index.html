@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么在服务端配置的 sandbox.image 或 GRASP_SANDBOX_IMAGE 不生效？（已废弃并忽略，镜像/模板只在 Gateway 配置） · Grasp</title>
+  <title>沙箱镜像或模板，为什么去网关设置？ · Grasp</title>
   <meta name="description" content="沙箱镜像和模板由网关选择。服务端旧的镜像字段已经弃用。Docker 部署在网关设容器镜像，E2B 等环境按后端配置模板。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/336/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/336/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>为什么在服务端配置的 sandbox.image 或 GRASP_SANDBOX_IMAGE 不生效？（已废弃并忽略，镜像/模板只在 Gateway 配置）</h1><p class="concept-answer">沙箱镜像和模板由网关选择。服务端旧的镜像字段已经弃用。Docker 部署在网关设容器镜像，E2B 等环境按后端配置模板。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>沙箱镜像或模板，为什么去网关设置？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/336/1.webp" width="900" height="600" alt="豆包修改旧的服务器镜像字段，实际沙箱没变。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>旧教程在服务端填沙箱镜像。我照做以后没生效。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/336/2.webp" width="900" height="600" alt="Kimi 从网关查看创建请求的实际选择。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>由网关选镜像和模板。服务端旧镜像字段已经弃用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/336/3.webp" width="900" height="600" alt="豆包分别找到 Docker 镜像和云后端模板配置。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>Docker 在网关配容器镜像，E2B 这类后端在其配置里选模板。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/336/4.webp" width="900" height="600" alt="Kimi 用新建沙箱核对实际标识。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>新建一次小任务，查实际镜像或模板是否是你选的那份。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../335/">上一个概念</a><a href="../337/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

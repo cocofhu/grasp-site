@@ -449,10 +449,16 @@
         "say": [
           [
             "grok",
-            "启动报端口占用。环境里可能已有另一个进程。",
-            "Startup says the port is in use. Another process might already be listening."
+            "第二套服务想用 8080，启动时报告端口占用。先查哪套在监听。",
+            "The second deployment tried to use 8080 and reported a port conflict. Let's see what's listening."
           ]
-        ]
+        ],
+        "evidence": {
+          "label": ["启动失败示例", "Example startup error"],
+          "lines": [
+            ["listen tcp :8080: bind: address already in use", "listen tcp :8080: bind: address already in use"]
+          ]
+        }
       },
       {
         "alt": [
@@ -475,10 +481,17 @@
         "say": [
           [
             "grok",
-            "我按部署配置调整到空闲端口。",
-            "I'll assign a free port in the deployment settings."
+            "8080 是现有服务在用。我核实 18080 空闲，只把这次部署换到这个端口。",
+            "The existing service uses 8080. I checked that 18080 is free and will assign it to this deployment."
           ]
-        ]
+        ],
+        "evidence": {
+          "label": ["本例的端口选择", "Port assignments in this example"],
+          "lines": [
+            ["现有部署：8080", "Existing deployment: 8080"],
+            ["本次部署：18080", "This deployment: 18080"]
+          ]
+        }
       },
       {
         "alt": [

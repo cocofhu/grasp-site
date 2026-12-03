@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do default_gateway and profile choose an environment for a new sandbox? · Grasp</title>
+  <title>What do default_gateway and a gateway profile control? · Grasp</title>
   <meta name="description" content="`default_gateway` selects the named connection used by default. That connection&#x27;s `profile` passes a template or sizing choice to the backend, such as the `desktop` profile for a remote desktop.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/318/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/318/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How do default_gateway and profile choose an environment for a new sandbox?</h1><p class="concept-answer"><code>default_gateway</code> selects the named connection used by default. That connection&#x27;s <code>profile</code> passes a template or sizing choice to the backend, such as the <code>desktop</code> profile for a remote desktop.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What do default_gateway and a gateway profile control?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/1.webp" width="900" height="600" alt="DeepSeek Whale starts a task that needs a desktop." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I want the next sandbox to use the cloud desktop template. Do I need the default connection and profile?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/2.webp" width="900" height="600" alt="Claude points to the default entry in the named connections." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>default_gateway selects the named connection new sandboxes use by default.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/3.webp" width="900" height="600" alt="DeepSeek Whale inspects the desktop profile settings on that connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The profile supplies backend parameters for its template or resources, such as desktop in a deployment that provides it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/4.webp" width="900" height="600" alt="Claude verifies the new task actually starts with a desktop." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Run a small task and verify both the connection and template before testing the desktop.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../317/">Previous concept</a><a href="../319/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

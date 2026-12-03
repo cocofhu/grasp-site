@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What needs to be recreated after restoring a cold workspace archive? · Grasp</title>
+  <title>A cold restore brings back files and restarts processes · Grasp</title>
   <meta name="description" content="Cold restore creates a new container and restores its workspace. Recreate the old running processes, in-memory state, and files outside the workspace such as the remote IDE cache. Record the system version, service startup, and dependency installation steps.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/388/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/388/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What needs to be recreated after restoring a cold workspace archive?</h1><p class="concept-answer">Cold restore creates a new container and restores its workspace. Recreate the old running processes, in-memory state, and files outside the workspace such as the remote IDE cache. Record the system version, service startup, and dependency installation steps.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>A cold restore brings back files and restarts processes</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/1.webp" width="900" height="600" alt="GLM edits code beside a running preview server and saves the workspace" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll save the workspace. The preview server was still running when I left.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/2.webp" width="900" height="600" alt="Kimi opens a new worker with the project present and the old process and IDE cache slots empty" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>This is a cold restore. The new container gets archived files back. Processes, memory and remote IDE caches outside the workspace have to be rebuilt.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/3.webp" width="900" height="600" alt="GLM checks a setup note, reinstalls dependencies and starts the preview server again" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll check the system version, reinstall dependencies, and start preview using the setup notes.</p></div><div class="concept-panel__evidence"><p>Example setup note</p><pre><code>Node version · install command · service start command</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/388/4.webp" width="900" height="600" alt="Kimi opens the page on the new worker and verifies the last UI change from before the save" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The page is back, and the last edit is there. Keep these setup notes with the project.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../387/">Previous concept</a><a href="../389/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

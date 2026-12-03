@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I demonstrate that uncommitted changes stay isolated between two runs? · Grasp</title>
+  <title>Run an isolation check with two independent workspaces · Grasp</title>
   <meta name="description" content="Start two separate runs from one test repository. Write an uncommitted marker file in the first sandbox, then check that the same path in the second is unchanged. Finally, demonstrate sharing intentionally through a controlled branch.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/483/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/483/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>How can I demonstrate that uncommitted changes stay isolated between two runs?</h1><p class="concept-answer">Start two separate runs from one test repository. Write an uncommitted marker file in the first sandbox, then check that the same path in the second is unchanged. Finally, demonstrate sharing intentionally through a controlled branch.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Run an isolation check with two independent workspaces</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/1.webp" width="900" height="600" alt="DeepSeek starts two separate workstations from the same test repository" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Let&#x27;s start two runs from the same repository and see whether an uncommitted edit crosses over.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/2.webp" width="900" height="600" alt="Claude saves a distinct marker file at the first workstation and sees it is uncommitted" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>I&#x27;ll write a test marker in workspace A and leave it uncommitted.</p></div><div class="concept-panel__evidence"><p>Example marker in A</p><pre><code>.isolation-demo
+Uncommitted</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/3.webp" width="900" height="600" alt="DeepSeek checks the same path from the second workstation and sees its tree unchanged" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The same path is unchanged in B. The edit stays in A.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/4.webp" width="900" height="600" alt="Claude publishes a controlled test branch and B sees the new commit only after choosing to fetch it" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>To share, publish the test branch through the approved flow. B sees that commit after it chooses to fetch it.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../482/">Previous concept</a><a href="../484/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

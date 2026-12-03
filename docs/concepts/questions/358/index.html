@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>solo_backup.keep 设为 1（E2B 原生暂停）和设为 &gt; 1（调用独立快照 API 保留多恢复点）在底层行为上有什么差别？ · Grasp</title>
+  <title>E2B 设置 keep 为 1 或更多，保存方式有什么变化？ · Grasp</title>
   <meta name="description" content="`keep: 1` 通常用原实例原生暂停与恢复。大于 1 时，Grasp 通过独立快照保留多份成功恢复点，保存成功后再清理超过上限的旧点。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/358/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/358/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>solo_backup.keep 设为 1（E2B 原生暂停）和设为 &gt; 1（调用独立快照 API 保留多恢复点）在底层行为上有什么差别？</h1><p class="concept-answer"><code>keep: 1</code> 通常用原实例原生暂停与恢复。大于 1 时，Grasp 通过独立快照保留多份成功恢复点，保存成功后再清理超过上限的旧点。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 设置 keep 为 1 或更多，保存方式有什么变化？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/1.webp" width="900" height="600" alt="大肥鱼准备保留多个恢复点，看到现有配置只留一份。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我想保留昨天和今天两份状态。keep 为 1 时怎么办？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/2.webp" width="900" height="600" alt="Claude 从同一个原实例展示原生暂停与恢复。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>keep 为 1 时通常使用原实例的原生暂停和恢复。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/3.webp" width="900" height="600" alt="大肥鱼在支持快照的后端保存了独立的两份成功点。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>大于 1 时，这个后端支持独立快照，能保留多份成功点。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/4.webp" width="900" height="600" alt="Claude 保留新快照确认成功后清掉超额的最早一份。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>新保存成功以后，才清理超过上限的旧点。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../357/">上一个概念</a><a href="../359/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

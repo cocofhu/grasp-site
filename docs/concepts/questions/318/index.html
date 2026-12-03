@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在多个网关连接上配置 profile（如普通环境 vs desktop 云桌面环境）和 default_gateway，怎样决定新沙箱落到哪里？ · Grasp</title>
+  <title>默认网关和 profile 分别控制什么？ · Grasp</title>
   <meta name="description" content="`default_gateway` 决定新沙箱默认用哪个命名连接。该连接的 `profile` 提供后端选择模板或规格的参数，例如为桌面任务选 `desktop`。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/318/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/318/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>在多个网关连接上配置 profile（如普通环境 vs desktop 云桌面环境）和 default_gateway，怎样决定新沙箱落到哪里？</h1><p class="concept-answer"><code>default_gateway</code> 决定新沙箱默认用哪个命名连接。该连接的 <code>profile</code> 提供后端选择模板或规格的参数，例如为桌面任务选 <code>desktop</code>。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>默认网关和 profile 分别控制什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/1.webp" width="900" height="600" alt="大肥鱼要新开一条带桌面的任务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我想让新沙箱走云端桌面模板。默认连接和 profile 都要看吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/2.webp" width="900" height="600" alt="Claude 在命名连接名单中指出默认项。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>default_gateway 决定未另选的新沙箱用哪个命名连接。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/3.webp" width="900" height="600" alt="大肥鱼在同一连接里核对后端选用的桌面规格。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>profile 给后端选模板或规格。桌面任务可以按部署设 desktop。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/318/4.webp" width="900" height="600" alt="Claude 检查新任务实际启用桌面环境。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>新建一次小任务，核对连接和模板都对，再开始桌面验收。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../317/">上一个概念</a><a href="../319/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

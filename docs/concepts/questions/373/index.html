@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>接入腾讯云 Agent Sandbox（AGS）时，平台里的「沙箱工具（sdt-xxxxxxxx）」和每次跑出来的「沙箱实例」是什么关系？ · Grasp</title>
+  <title>一个 AGS 工具能启动几台实例 · Grasp</title>
   <meta name="description" content="沙箱工具描述使用的镜像、资源和环境配置，实例是按工具实际启动的独立执行环境。一个工具可用于创建多台实例。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/373/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/373/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>接入腾讯云 Agent Sandbox（AGS）时，平台里的「沙箱工具（sdt-xxxxxxxx）」和每次跑出来的「沙箱实例」是什么关系？</h1><p class="concept-answer">沙箱工具描述使用的镜像、资源和环境配置，实例是按工具实际启动的独立执行环境。一个工具可用于创建多台实例。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>一个 AGS 工具能启动几台实例</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/1.webp" width="900" height="600" alt="豆包把一份镜像和资源设置收进同一张工具卡，然后从待办里取出订单任务" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>先配好一个 AGS 沙箱工具，告诉它用哪份镜像、多少资源、什么环境配置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/2.webp" width="900" height="600" alt="MiniMax 拿同一张工具卡在工作台点一下，订单任务获得一台电脑和一块独立磁盘" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>用工具卡启动的这台才是沙箱实例。我在里面改一份订单文件。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/3.webp" width="900" height="600" alt="豆包使用同一张工具卡再启动搜索任务，两台电脑的工作文件颜色不同" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我拿同一套设置再开搜索任务。它有另一台实例和自己的工作文件。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/4.webp" width="900" height="600" alt="MiniMax 关闭第一台电脑，第二台与工具模板仍保持亮起" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>关掉订单实例。搜索还在跑，工具也能继续用来开下一台。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../372/">上一个概念</a><a href="../374/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

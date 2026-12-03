@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should CI check in the artifacts before allowing a release? · Grasp</title>
+  <title>Check release evidence after a workflow completes · Grasp</title>
   <meta name="description" content="A completed status confirms the workflow reached its end. Check that the agreed test verdict, required reports, and security checks meet release criteria and correspond to the code in this run.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/475/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/475/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>What should CI check in the artifacts before allowing a release?</h1><p class="concept-answer">A completed status confirms the workflow reached its end. Check that the agreed test verdict, required reports, and security checks meet release criteria and correspond to the code in this run.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Check release evidence after a workflow completes</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/1.webp" width="900" height="600" alt="Grok sees a green completed status and reaches for Release while the report is still closed" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The workflow completed. Does that mean I can release the build?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/2.webp" width="900" height="600" alt="Kimi opens the required test and safety records and circles a missing mandatory item" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Completed tells you the run reached the end. Release depends on the required test results, reports, and safety checks.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/3.webp" width="900" height="600" alt="Grok finds an earlier revision in the report and compares it to the current code revision" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This report is for an older revision. I need evidence for the current one.</p></div><div class="concept-panel__evidence"><p>Example release check</p><pre><code>Run: completed
+Report revision: matches this commit
+Required checks: all passed</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/475/4.webp" width="900" height="600" alt="Kimi retrieves the current report and the release control lights once the revisions match" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Proceed with release once the exact revision meets all of the delivery criteria.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../474/">Previous concept</a><a href="../476/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

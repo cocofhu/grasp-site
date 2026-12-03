@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does production require HTTPS and a separate root domain for wildcard previews? · Grasp</title>
+  <title>Why app previews use a separate root domain · Grasp</title>
   <meta name="description" content="A separate root domain keeps sandbox applications and main-site cookies in separate boundaries. HTTPS protects traffic to the preview. Grasp enforces both for this production mode.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/412/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/412/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Why does production require HTTPS and a separate root domain for wildcard previews?</h1><p class="concept-answer">A separate root domain keeps sandbox applications and main-site cookies in separate boundaries. HTTPS protects traffic to the preview. Grasp enforces both for this production mode.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Why app previews use a separate root domain</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/412/1.webp" width="900" height="600" alt="Gemini opens the Grasp sign-in and a sandbox order page in neighboring browser windows" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Can I put the sandbox apps under the same root domain as the Grasp site?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/412/2.webp" width="900" height="600" alt="Kimi draws the main site&#x27;s session-cookie scope and sandbox preview on two separate boards" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Production wildcard previews need a separate root domain. That keeps the main site&#x27;s account cookies and sandbox apps in different browser boundaries.</p></div><div class="concept-panel__evidence"><p>Example hosts</p><pre><code>grasp.team.example
+orders.preview-team.example</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/412/3.webp" width="900" height="600" alt="Gemini adds HTTPS locks to both boards and sees the production preview configuration pass" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I&#x27;ll configure HTTPS as well. Grasp checks both conditions in production.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/412/4.webp" width="900" height="600" alt="Kimi opens the preview&#x27;s network panel and compares encrypted connections and request cookie scopes" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Open the preview in a user&#x27;s browser. Check that it&#x27;s HTTPS and that the request does not carry the main-site session cookie.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../411/">Previous concept</a><a href="../413/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What security boundary changes when the Docker gateway mounts the Docker socket and sandboxes use privileged DinD? · Grasp</title>
+  <title>Why are the Docker socket and privileged mode sensitive? · Grasp</title>
   <meta name="description" content="The Docker socket grants broad control over the host&#x27;s containers, and privileged sandboxes have wider system capabilities. Keep the management interface protected, run trusted tasks, and place mutually untrusted work behind a suitable isolation boundary.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/329/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/329/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>What security boundary changes when the Docker gateway mounts the Docker socket and sandboxes use privileged DinD?</h1><p class="concept-answer">The Docker socket grants broad control over the host&#x27;s containers, and privileged sandboxes have wider system capabilities. Keep the management interface protected, run trusted tasks, and place mutually untrusted work behind a suitable isolation boundary.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why are the Docker socket and privileged mode sensitive?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/1.webp" width="900" height="600" alt="Grok brings an ordinary task to a control port that can manage every container." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This socket controls containers on the host. Does an ordinary task need it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/2.webp" width="900" height="600" alt="Kimi restricts the control interface to a management station." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The Docker socket has broad access. Privileged sandboxes also get greater system capabilities.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/3.webp" width="900" height="600" alt="Grok separates trusted jobs from jobs submitted by unknown parties." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll restrict the control interface and keep this deployment for trusted people and workloads.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/329/4.webp" width="900" height="600" alt="Kimi checks access for that other workload in a separate environment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use a suitable separate boundary for workloads that don&#x27;t trust each other, and verify the actual permissions.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../328/">Previous concept</a><a href="../330/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

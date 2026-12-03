@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should an HTTPS reverse proxy preserve when Grasp moves beyond local testing? · Grasp</title>
+  <title>Test your reverse proxy from a team member&#x27;s browser · Grasp</title>
   <meta name="description" content="Serve users through a controlled HTTPS entry point. Preserve the original Host, including a nondefault port, and support WebSocket upgrades and long connections. Restrict internal control-plane ports and test login and preview from the intended browsers.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/402/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/402/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>What should an HTTPS reverse proxy preserve when Grasp moves beyond local testing?</h1><p class="concept-answer">Serve users through a controlled HTTPS entry point. Preserve the original Host, including a nondefault port, and support WebSocket upgrades and long connections. Restrict internal control-plane ports and test login and preview from the intended browsers.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Test your reverse proxy from a team member&#x27;s browser</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/1.webp" width="900" height="600" alt="Doubao reaches the app on a local server port while a user&#x27;s laptop still cannot connect" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I can open Grasp on the server. What should I verify before giving it to the team?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/2.webp" width="900" height="600" alt="Claude routes the user&#x27;s laptop through one HTTPS entry point while the control plane stays on internal links" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Give users one controlled HTTPS entry point. Keep control-plane ports within the required internal network.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/3.webp" width="900" height="600" alt="Doubao checks the original host and a non-default port, then keeps a terminal open to test the connection" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Preserve the original Host and non-default port. Check WebSocket upgrades and long-lived connections too.</p></div><div class="concept-panel__evidence"><p>Entry-point checks</p><pre><code>HTTPS · Host and port · WebSocket · long-lived connections</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/402/4.webp" width="900" height="600" alt="Claude signs in from a colleague&#x27;s browser and opens a preview containing real sample orders" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Sign in from the browser your users will use, then open a task preview. Hand it over after both pass.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../401/">Previous concept</a><a href="../403/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

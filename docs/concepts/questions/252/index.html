@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>破除最大误解：工作流回滚到检查点时，沙箱里已经修改过的代码文件和 Git 提交会被自动撤销吗，还是会保留？ · Grasp</title>
+  <title>工作流回滚以后，代码文件和提交会撤销吗？ · Grasp</title>
   <meta name="description" content="回滚只调整流程位置和检查点覆盖的运行变量，沙箱中的文件与 Git 提交仍保留。想撤销代码要另行通过审查与 Git 操作处理。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/252/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/252/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>破除最大误解：工作流回滚到检查点时，沙箱里已经修改过的代码文件和 Git 提交会被自动撤销吗，还是会保留？</h1><p class="concept-answer">回滚只调整流程位置和检查点覆盖的运行变量，沙箱中的文件与 Git 提交仍保留。想撤销代码要另行通过审查与 Git 操作处理。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>工作流回滚以后，代码文件和提交会撤销吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/1.webp" width="900" height="600" alt="大肥鱼看到工作流退回实现，原代码本仍放桌上。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>进度退回实现了。我刚写的文件也被撤销了吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/2.webp" width="900" height="600" alt="Claude 对照新的流程位置与恢复的变量。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>回滚改流程位置，也可以恢复检查点覆盖的运行变量。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/3.webp" width="900" height="600" alt="大肥鱼走到旧沙箱，看到文件和提交仍在。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我在工作区核对，文件和已做提交都还在。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/252/4.webp" width="900" height="600" alt="Claude 在确认范围后通过独立 Git 审查处理代码。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>如果需要撤销代码，另行核对差异和授权，再用 Git 处理。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../251/">上一个概念</a><a href="../253/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

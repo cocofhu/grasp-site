@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>发布启动脚本（./start.sh -d）、源码开发栈（./start.sh dev -d）和生产 Docker Compose 覆盖文件分别适合什么阶段？ · Grasp</title>
+  <title>发布栈、源码栈和生产覆盖文件各用在哪？ · Grasp</title>
   <meta name="description" content="发布栈适合用现成镜像快速试用，源码栈适合开发和热更新，生产 Compose 覆盖文件用于明确真实的域名、密钥、镜像与持久数据。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/323/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/323/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>发布启动脚本（./start.sh -d）、源码开发栈（./start.sh dev -d）和生产 Docker Compose 覆盖文件分别适合什么阶段？</h1><p class="concept-answer">发布栈适合用现成镜像快速试用，源码栈适合开发和热更新，生产 Compose 覆盖文件用于明确真实的域名、密钥、镜像与持久数据。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>发布栈、源码栈和生产覆盖文件各用在哪？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/1.webp" width="900" height="600" alt="大肥鱼在三份看起来相近的部署文件间选择。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我先试用，后面可能改代码或给团队正式用。要选哪个？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/2.webp" width="900" height="600" alt="Claude 用现成镜像从发布栈启一个测试站。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>试运行先用发布栈的现成镜像。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/3.webp" width="900" height="600" alt="大肥鱼在另一张开发桌打开源码与热更新工具。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我要改项目代码时，换源码栈做开发和热更新。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/323/4.webp" width="900" height="600" alt="Claude 在实际团队入口加生产覆盖配置。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>正式运行明确域名、密钥、镜像和持久目录，按需要加生产 Compose 覆盖。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../322/">上一个概念</a><a href="../324/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

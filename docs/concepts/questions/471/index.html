@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>CI 轮询发现运行进入 waiting_human（等待人工门禁）时，怎么通过消息通知把审批负责人直接带到 Grasp 对应页面？为什么外部 API 故意不支持绕过界面直接调接口批准？ · Grasp</title>
+  <title>等到人工门禁，就把决定交给负责人 · Grasp</title>
   <meta name="description" content="检测到 `waiting_human` 后，把运行地址、节点和所需决定发给有权限的负责人，让他在 Grasp 处理。对外 API 把人审批保留在显式的界面授权链路里。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/471/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/471/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>CI 轮询发现运行进入 waiting_human（等待人工门禁）时，怎么通过消息通知把审批负责人直接带到 Grasp 对应页面？为什么外部 API 故意不支持绕过界面直接调接口批准？</h1><p class="concept-answer">检测到 <code>waiting_human</code> 后，把运行地址、节点和所需决定发给有权限的负责人，让他在 Grasp 处理。对外 API 把人审批保留在显式的界面授权链路里。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>等到人工门禁，就把决定交给负责人</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/1.webp" width="900" height="600" alt="Grok 从外部看板看见运行停在人工标志前，用手停下自动推进按钮" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>轮询读到 waiting_human。要由流水线替人点通过吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/2.webp" width="900" height="600" alt="Kimi 把运行链接、当前节点和待决定内容收进一张给负责人的通知" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>通知有权限的负责人，给她运行地址、节点和需要判断的事。</p></div><div class="concept-panel__evidence"><p>通知信息</p><pre><code>运行链接
+节点：发布门禁
+需要确认：本次测试报告</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/3.webp" width="900" height="600" alt="Grok 打开 Grasp 在批准前翻开测试报告和代码差异，外部监控仍等" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>负责人在 Grasp 界面查证据，按自己的账号权限提交决定。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/4.webp" width="900" height="600" alt="Kimi 在外部系统看到运行状态再次前进，记录门禁处理时点" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>决定处理完，外部系统再从状态看到流程继续。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../470/">上一个概念</a><a href="../472/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

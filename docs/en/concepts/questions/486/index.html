@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which workflow steps should frontend, backend, and data teams share? · Grasp</title>
+  <title>Share delivery standards while tailoring workflows to repositories · Grasp</title>
   <meta name="description" content="Start with a shared baseline for clarification, review, and delivery evidence. Give each repository type its own workflow where build commands, required tests, or release rules differ substantially.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/486/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/486/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Which workflow steps should frontend, backend, and data teams share?</h1><p class="concept-answer">Start with a shared baseline for clarification, review, and delivery evidence. Give each repository type its own workflow where build commands, required tests, or release rules differ substantially.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Share delivery standards while tailoring workflows to repositories</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/486/1.webp" width="900" height="600" alt="DeepSeek tries to feed a web repo and Go service into one rigid build template" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Should one hardcoded build node handle both the web app and a Go service?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/486/2.webp" width="900" height="600" alt="Claude keeps clarification, review and delivery in a shared template with version history" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Make clarification, review, and delivery expectations the shared baseline.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/486/3.webp" width="900" height="600" alt="DeepSeek equips the web workflow with preview and frontend evidence, and Go with its own commands and test report" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Builds, evidence, and release rules differ. I&#x27;ll customize the implementation and testing steps for each.</p></div><div class="concept-panel__evidence"><p>Example workflows</p><pre><code>Web app: build + browser verification
+Go service: Go tests + test report</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/486/4.webp" width="900" height="600" alt="Claude checks two different result packages against a common delivery sheet" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use the common criteria to explain the change and how it was verified. Each repository supplies its own evidence.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../485/">Previous concept</a><a href="../487/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

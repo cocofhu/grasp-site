@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How are the total node timeout, inactivity timeout, and wait for human approval different? · Grasp</title>
+  <title>How do I distinguish a step timeout, idle timeout, and human wait? · Grasp</title>
   <meta name="description" content="The total timeout covers the whole node and defaults to 24 hours. The inactivity timeout watches for output, CPU, or disk activity during a turn and defaults to 20 minutes. A human approval gate pauses the run until it receives an allowed action.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/255/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/255/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How are the total node timeout, inactivity timeout, and wait for human approval different?</h1><p class="concept-answer">The total timeout covers the whole node and defaults to 24 hours. The inactivity timeout watches for output, CPU, or disk activity during a turn and defaults to 20 minutes. A human approval gate pauses the run until it receives an allowed action.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How do I distinguish a step timeout, idle timeout, and human wait?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/1.webp" width="900" height="600" alt="Doubao sees three tasks that look paused at first glance." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>All three slowed down. Did they all time out?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/2.webp" width="900" height="600" alt="Kimi points to the clock measuring the whole node." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A node deadline limits the entire step, including time while it remains active.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/3.webp" width="900" height="600" alt="Doubao checks the turn for output and machine activity." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The idle timeout looks for output, CPU usage, or disk activity.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/255/4.webp" width="900" height="600" alt="Kimi sees another task waiting for a human decision at its gate." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Waiting for a person is a paused workflow state. It proceeds after an allowed action.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../254/">Previous concept</a><a href="../256/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

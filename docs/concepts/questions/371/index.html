@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>K8s 示例里的沙箱 Pod 默认需要 privileged 特权以支持沙箱内 Docker，这对多租户信任边界有什么要求？ · Grasp</title>
+  <title>同一个集群，任务信任范围可以不同 · Grasp</title>
   <meta name="description" content="特权 Pod 的控制范围比普通 Pod 更广。示例适合有明确共享信任边界的团队，互不信任的任务应采用经安全评估的独立隔离方案。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/371/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/371/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>K8s 示例里的沙箱 Pod 默认需要 privileged 特权以支持沙箱内 Docker，这对多租户信任边界有什么要求？</h1><p class="concept-answer">特权 Pod 的控制范围比普通 Pod 更广。示例适合有明确共享信任边界的团队，互不信任的任务应采用经安全评估的独立隔离方案。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>同一个集群，任务信任范围可以不同</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/371/1.webp" width="900" height="600" alt="大肥鱼拿着任务清单，把自己团队和外部提交的代码都叠在同一张特权机器工单上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>先让团队任务和外部提交的程序都跑在这份特权 Pod 示例上？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/371/2.webp" width="900" height="600" alt="千问翻开侧板显示特权工作机可接触更广的设备区域，指向对比的一台普通工作机" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>特权 Pod 能接触的系统范围更广。先定清楚谁能提交代码、谁和谁共享环境。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/371/3.webp" width="900" height="600" alt="大肥鱼把自己团队确认可信的工单放进一边，外部提交留在另一边的评审台" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这份示例先给有明确信任边界的内部团队。外部提交留到隔离方案评估完。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/371/4.webp" width="900" height="600" alt="千问把外部任务的评审卡和独立环境方案铺在桌上，两边工作台物理分开" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>对互不信任的任务，验证独立环境和最小权限，再决定可以开放给谁。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../370/">上一个概念</a><a href="../372/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

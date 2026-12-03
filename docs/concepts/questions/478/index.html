@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp 审计日志记下了这次运行来自「用户 API Key」，外部系统自己还应留存哪些关联日志以便端到端追责？ · Grasp</title>
+  <title>一份外部回执，补齐运行的调用来路 · Grasp</title>
   <meta name="description" content="保存外部任务 ID、调用方名称、请求时间、工作流 ID 和返回的运行 ID。Grasp 审计提供 API 调用类型与运行来源，把两份记录关联才能追溯到具体系统。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/478/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/478/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>Grasp 审计日志记下了这次运行来自「用户 API Key」，外部系统自己还应留存哪些关联日志以便端到端追责？</h1><p class="concept-answer">保存外部任务 ID、调用方名称、请求时间、工作流 ID 和返回的运行 ID。Grasp 审计提供 API 调用类型与运行来源，把两份记录关联才能追溯到具体系统。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>一份外部回执，补齐运行的调用来路</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/1.webp" width="900" height="600" alt="Grok 在 Grasp 审计找到一条 API 启动，桌上有多个名字相似的外部任务" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>审计知道是 API 启动。我还需要知道具体是谁发、什么时候发。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/2.webp" width="900" height="600" alt="Kimi 将调用方、外部任务编号与请求时间填到外部系统记录" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>让外部系统保存调用方、外部任务 ID、请求时间、工作流和返回的运行 ID。</p></div><div class="concept-panel__evidence"><p>回执样例</p><pre><code>caller: orders-ci
+external_job: build-842
+workflow: orders-export
+run_id: run-73</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/3.webp" width="900" height="600" alt="Grok 沿两张记录上的同一运行编号关联到一次确切构建" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>两边运行 ID 对上了。这条是订单 CI 在构建 842 时发出的。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/478/4.webp" width="900" height="600" alt="Kimi 打开关联后的来源图，一边显示 Grasp 调用类型，一边显示外部系统详细回执" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>留住这份关联。Grasp 提供调用类型和来源线索，具体系统可到外部回执核对。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../477/">上一个概念</a><a href="../479/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

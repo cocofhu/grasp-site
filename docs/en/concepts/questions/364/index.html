@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why must an image pull secret be in the same namespace as its Pod? · Grasp</title>
+  <title>Keep image pull credentials with the Pod · Grasp</title>
   <meta name="description" content="A Pod can reference image pull credentials in its own namespace. Supply the required Secret in each namespace that pulls a private image and check the configured reference in the gateway.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/364/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/364/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why must an image pull secret be in the same namespace as its Pod?</h1><p class="concept-answer">A Pod can reference image pull credentials in its own namespace. Supply the required Secret in each namespace that pulls a private image and check the configured reference in the gateway.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Keep image pull credentials with the Pod</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/1.webp" width="900" height="600" alt="DeepSeek installs a credential in the control room while the image crate in the next room still has a red light" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The control plane can pull private images. Why does the sandbox stop at the pull step?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/2.webp" width="900" height="600" alt="Qwen compares the two namespace shelves: one has a credential card and the other has an empty slot" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>A sandbox Pod looks for image pull credentials in its own namespace. The Secret the gateway refers to is missing here.</p></div><div class="concept-panel__evidence"><p>Example Pod event</p><pre><code>FailedToRetrieveImagePullSecret</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/3.webp" width="900" height="600" alt="DeepSeek adds a credential card to the task-room shelf and matches it to the worker&#x27;s slot" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll configure a matching Secret in the task namespace and check the name the Pod references.</p></div><div class="concept-panel__evidence"><p>Example reference</p><pre><code>imagePullSecrets:
+  - name: task-registry</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/4.webp" width="900" height="600" alt="Qwen and DeepSeek watch the same worker&#x27;s light turn green as the image arrives" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>After retrying, look for a successful pull in the Pod events. This one is running now.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../363/">Previous concept</a><a href="../365/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

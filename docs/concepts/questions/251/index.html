@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>画布节点上勾选「检查点（Checkpoint）」到底保存了什么状态？ · Grasp</title>
+  <title>回滚检查点会保存什么？ · Grasp</title>
   <meta name="description" content="检查点保存进入目标节点时的运行变量快照。回滚时可把这些变量恢复，再带上为此次返工指定的上下文。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/251/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/251/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>画布节点上勾选「检查点（Checkpoint）」到底保存了什么状态？</h1><p class="concept-answer">检查点保存进入目标节点时的运行变量快照。回滚时可把这些变量恢复，再带上为此次返工指定的上下文。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>回滚检查点会保存什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/1.webp" width="900" height="600" alt="Grok 在实现节点入口看到一份变量记录。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>走进这个节点时，检查点记住了什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/2.webp" width="900" height="600" alt="Kimi 展开进入目标节点那一刻的运行变量。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>它保存进入这一步的运行变量快照。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/3.webp" width="900" height="600" alt="Grok 在失败回退后打开已还原的检查点变量。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>回滚时能恢复检查点里的值。我核对优先级和检查记号。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/4.webp" width="900" height="600" alt="Kimi 把本次返工的额外上下文交给目标节点。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>还可以带进这次返工指定的上下文。确认目标节点收到原因。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../250/">上一个概念</a><a href="../252/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

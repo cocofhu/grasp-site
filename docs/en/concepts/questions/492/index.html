@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What do release smoke tests and path-specific CI checks cover? · Grasp</title>
+  <title>Why run a release smoke test after module CI passes · Grasp</title>
   <meta name="description" content="Release smoke tests pull the built artifacts into a clean environment and try the full startup and delivery. Directory-specific CI runs the relevant build, lint, unit, and end-to-end checks for changed modules.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/492/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/492/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>What do release smoke tests and path-specific CI checks cover?</h1><p class="concept-answer">Release smoke tests pull the built artifacts into a clean environment and try the full startup and delivery. Directory-specific CI runs the relevant build, lint, unit, and end-to-end checks for changed modules.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Why run a release smoke test after module CI passes</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/1.webp" width="900" height="600" alt="Claude sees green compile and unit-test results under a server-only change" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The module I changed passed CI. What else does release need to check?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/2.webp" width="900" height="600" alt="DeepSeek follows changed paths to compilation, unit tests and applicable end-to-end checks" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Module CI follows changed paths and runs the appropriate build, checks, unit tests, and end-to-end tests.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/3.webp" width="900" height="600" alt="Claude pulls release images on a clean bench and connects server, gateway and sandbox until a version warning appears" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The smoke test uses real release artifacts from startup through delivery. It just found a gateway and sandbox version mismatch.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/492/4.webp" width="900" height="600" alt="DeepSeek finishes a delivery after fixing compatibility and records both sets of evidence" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The complete setup now works. Keep evidence for the module checks and the integrated release.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../491/">Previous concept</a><a href="../493/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

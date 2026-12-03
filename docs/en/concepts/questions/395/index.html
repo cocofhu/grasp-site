@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What belongs in a full backup that can actually be restored? · Grasp</title>
+  <title>What belongs on a complete recovery checklist · Grasp</title>
   <meta name="description" content="Include the application database and attachments, workspace archive or snapshot metadata, original encryption key, Agent profiles under `engine.profiles_root`, gateway database, and deployment configuration. Document which items must be restored together.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/395/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/395/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What belongs in a full backup that can actually be restored?</h1><p class="concept-answer">Include the application database and attachments, workspace archive or snapshot metadata, original encryption key, Agent profiles under <code>engine.profiles_root</code>, gateway database, and deployment configuration. Document which items must be restored together.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What belongs on a complete recovery checklist</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/1.webp" width="900" height="600" alt="ChatGPT loads the database and attachments onto a cart while workspace archives and the key vault remain behind" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I&#x27;m moving Grasp to another server. The database and attachments are ready. What else do I need?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/2.webp" width="900" height="600" alt="Claude gathers workspace archives, the gateway ledger and agent settings into separate recovery slots" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Add workspace archives or snapshot state, the gateway database, agent configuration, and deployment settings.</p></div><div class="concept-panel__evidence"><p>Recovery checklist</p><pre><code>Application database and attachments
+Workspace archives or snapshots
+Gateway database
+Agent and deployment settings</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/3.webp" width="900" height="600" alt="ChatGPT puts the encryption key in a separately locked case and records only its reference" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Store the original matching encryption key separately under access control. Document which backup set it matches.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/4.webp" width="900" height="600" alt="Claude opens a historical attachment and a restored workspace on the new system and marks both checks" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>After the move, run the checklist against a known historical artifact and workspace to verify the dependencies.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../394/">Previous concept</a><a href="../396/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

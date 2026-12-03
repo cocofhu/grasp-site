@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does a Tencent Cloud AGS sandbox tool relate to its instances? · Grasp</title>
+  <title>How one AGS tool starts multiple instances · Grasp</title>
   <meta name="description" content="The sandbox tool describes an image, resources, and environment settings. Each instance is one isolated environment started from that tool. One tool can produce several instances.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/373/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/373/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How does a Tencent Cloud AGS sandbox tool relate to its instances?</h1><p class="concept-answer">The sandbox tool describes an image, resources, and environment settings. Each instance is one isolated environment started from that tool. One tool can produce several instances.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How one AGS tool starts multiple instances</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/1.webp" width="900" height="600" alt="Doubao puts an image and resource settings onto a tool card, then picks up an order task" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>First configure an AGS sandbox tool with an image, resources, and environment settings.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/2.webp" width="900" height="600" alt="MiniMax uses the card to start a computer with its own workspace disk for the order task" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The computer started from the tool is the sandbox instance. I&#x27;ll edit an order file inside it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/3.webp" width="900" height="600" alt="Doubao uses the same card for search; the two machines display different workspace files" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>With the same settings I can start the search task. It has another instance and workspace.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/373/4.webp" width="900" height="600" alt="MiniMax turns off the first computer while the second remains running and the tool card stays in place" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Close the order instance. Search keeps running, and we can use the tool to start the next one.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../372/">Previous concept</a><a href="../374/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

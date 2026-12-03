@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎样用一个测试仓库同时发起两条任务，现场向团队演示「两间沙箱未提交代码彼此完全隔离」？ · Grasp</title>
+  <title>亲手测一次两个沙箱会不会互相改到 · Grasp</title>
   <meta name="description" content="在测试仓库上开两次独立运行。第一间写入一个未提交的标记文件，再检查第二间同一路径仍是原样。最后通过受控分支展示怎样选择性共享。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/483/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/483/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>怎样用一个测试仓库同时发起两条任务，现场向团队演示「两间沙箱未提交代码彼此完全隔离」？</h1><p class="concept-answer">在测试仓库上开两次独立运行。第一间写入一个未提交的标记文件，再检查第二间同一路径仍是原样。最后通过受控分支展示怎样选择性共享。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>亲手测一次两个沙箱会不会互相改到</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/1.webp" width="900" height="600" alt="大肥鱼从同一个测试仓库打开两台独立工作电脑，各有一份起始代码" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我们从同一个仓库开两次运行，试试未提交改动会不会跑到另一边。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/2.webp" width="900" height="600" alt="Claude 大小姐在第一台电脑的编辑器保存一张彩色标记文件，Git 显示未提交" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我在 A 的工作区写一个只供演练的文件，先留在本地。</p></div><div class="concept-panel__evidence"><p>A 的演练标记</p><pre><code>.isolation-demo
+未提交</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/3.webp" width="900" height="600" alt="大肥鱼去第二台电脑检查同一路径，这一侧的文件树保持原样" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>B 的同一路径还是原样。A 改过的文件留在 A。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/483/4.webp" width="900" height="600" alt="Claude 大小姐将测试分支提交发布到中央仓库，B 在选择拉取后才看到来稿" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>要分享时按已授权流程推测试分支。B 选择拉取那份提交后才会看到。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../482/">上一个概念</a><a href="../484/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

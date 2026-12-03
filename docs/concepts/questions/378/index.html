@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>想给 AGS 换一个新版工具 ID 时，怎样先拿新任务灰度试用，确认没问题再切全量并保留随时回退旧 ID 的路径？ · Grasp</title>
+  <title>换专用镜像，先给新任务试跑 · Grasp</title>
   <meta name="description" content="用新镜像与新工具 ID 配一个测试模板或网关，先只让新任务试跑。验证后再切默认去向，保留旧工具和原配置方便退回。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/378/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/378/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>想给 AGS 换一个新版工具 ID 时，怎样先拿新任务灰度试用，确认没问题再切全量并保留随时回退旧 ID 的路径？</h1><p class="concept-answer">用新镜像与新工具 ID 配一个测试模板或网关，先只让新任务试跑。验证后再切默认去向，保留旧工具和原配置方便退回。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>换专用镜像，先给新任务试跑</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/378/1.webp" width="900" height="600" alt="豆包把装有新镜像的测试箱抬到工作台，旧版本任务机继续工作" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>新镜像做好了，我让测试网关先认它，旧任务照常运行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/378/2.webp" width="900" height="600" alt="MiniMax 把新镜像配到一张独立的工具卡，提交一张小测试工单" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>给它新的工具 ID 和测试模板。我开一笔新任务，确认创建、恢复和预览都能走通。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/378/3.webp" width="900" height="600" alt="豆包在测试通过后拨动新任务的默认选择开关，并把旧工具卡放到可取用的槽中" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>验收通过，现在只切新任务的默认去向。旧工具和原配置都留着。</p></div><div class="concept-panel__evidence"><p>切换示例</p><pre><code>旧：desktop-v1
+验证完成 → 新任务默认 desktop-v2</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/378/4.webp" width="900" height="600" alt="MiniMax 用独立测试拨回旧默认再拨回新默认，已运行的旧机器始终亮灯" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我再演练一次切回。真遇到问题，可以让后续任务用原来的配置。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../377/">上一个概念</a><a href="../379/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

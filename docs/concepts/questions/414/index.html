@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>想把 Grasp 嵌进公司内部研发门户的 iframe 里，为什么默认被浏览器拦下，应该怎么用 GRASP_FRAME_ANCESTORS 放行受信任门户？ · Grasp</title>
+  <title>只允许指定门户嵌入 Grasp · Grasp</title>
   <meta name="description" content="页面默认禁止外部 iframe 嵌入。部署管理员在 `GRASP_FRAME_ANCESTORS` 列出确实拥有的门户来源，按配置要求重启后验证其他来源仍被拒绝。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/414/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/414/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>想把 Grasp 嵌进公司内部研发门户的 iframe 里，为什么默认被浏览器拦下，应该怎么用 GRASP_FRAME_ANCESTORS 放行受信任门户？</h1><p class="concept-answer">页面默认禁止外部 iframe 嵌入。部署管理员在 <code>GRASP_FRAME_ANCESTORS</code> 列出确实拥有的门户来源，按配置要求重启后验证其他来源仍被拒绝。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>只允许指定门户嵌入 Grasp</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/1.webp" width="900" height="600" alt="Gemini 在团队门户里加入一个窗口，Grasp 内嵌区域显示拦截" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>直接打开 Grasp 没问题，嵌进我们自己的门户就被浏览器拒绝了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/2.webp" width="900" height="600" alt="Kimi 在部署端打开配置文件，将自己门户的完整来源填写到一张允许卡上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>默认禁止外部 iframe 嵌入。确实需要时，让管理员配置自己拥有的门户来源。</p></div><div class="concept-panel__evidence"><p>部署配置示例</p><pre><code>GRASP_FRAME_ANCESTORS=https://portal.example.invalid</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/3.webp" width="900" height="600" alt="Gemini 让配置生效后刷新受控门户，原来空白的框中加载正常的 Grasp 页面" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>配置按指南重启后生效。我们门户里的框现在加载了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/4.webp" width="900" height="600" alt="Kimi 取另一受控测试来源做复查，内嵌区域仍被拦截" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>再用一条没配置的来源试，确认仍被浏览器拦下。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../413/">上一个概念</a><a href="../415/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

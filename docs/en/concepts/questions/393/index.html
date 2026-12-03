@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why give Grasp and the gateway separate databases on the same MySQL or PostgreSQL server? · Grasp</title>
+  <title>Share a database server with separate databases and users · Grasp</title>
   <meta name="description" content="They keep differently structured sandbox records. They can share a database server. Create separate logical databases and scoped accounts for Grasp and the gateway.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/393/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/393/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Why give Grasp and the gateway separate databases on the same MySQL or PostgreSQL server?</h1><p class="concept-answer">They keep differently structured sandbox records. They can share a database server. Create separate logical databases and scoped accounts for Grasp and the gateway.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Share a database server with separate databases and users</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/393/1.webp" width="900" height="600" alt="Claude pulls two differently shaped sandbox records from the Grasp and gateway ledgers" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Both logs show sandbox IDs. Can we point them at the same tables?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/393/2.webp" width="900" height="600" alt="ChatGPT divides one database server into two compartments with different records" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Grasp and the gateway maintain different record structures. They can share a server with a database each.</p></div><div class="concept-panel__evidence"><p>Example databases</p><pre><code>Same PostgreSQL instance
+grasp_app
+grasp_gateway</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/393/3.webp" width="900" height="600" alt="Claude hangs separate keys on both databases and tests the application user against the gateway database" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Now grant each user access to its own database. The Grasp user can&#x27;t read the gateway database.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/393/4.webp" width="900" height="600" alt="ChatGPT runs a sample task, sees each ledger receive its own record, and correlates them by ID" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The task starts, and both services can still look up their own record by sandbox ID.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../392/">Previous concept</a><a href="../394/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

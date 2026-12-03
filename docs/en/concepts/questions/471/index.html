@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How should CI notify the right reviewer when a run is waiting_human? · Grasp</title>
+  <title>Send human gates to the person who can decide · Grasp</title>
   <meta name="description" content="Send the run link, current node, and requested decision to the authorized reviewer. They can open Grasp and act within its approval permissions. The public workflow API keeps human approval within that explicit interface.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/471/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/471/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How should CI notify the right reviewer when a run is waiting_human?</h1><p class="concept-answer">Send the run link, current node, and requested decision to the authorized reviewer. They can open Grasp and act within its approval permissions. The public workflow API keeps human approval within that explicit interface.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Send human gates to the person who can decide</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/1.webp" width="900" height="600" alt="Grok sees a run stop at the human checkpoint and pauses an automatic continue button" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Polling returned waiting_human. Should the pipeline approve it automatically?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/2.webp" width="900" height="600" alt="Kimi prepares an alert with the run link, current node and exact decision for the assigned reviewer" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Notify the authorized reviewer with the run link, the node, and the decision it asks for.</p></div><div class="concept-panel__evidence"><p>Notification contents</p><pre><code>Run link
+Node: release gate
+Decision: review this run&#x27;s test report</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/3.webp" width="900" height="600" alt="Grok reviews the test report and code diff in Grasp while the external monitor waits" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The reviewer checks the evidence and submits the decision in Grasp using her own account.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/471/4.webp" width="900" height="600" alt="Kimi sees the run advance in the external monitor and records when the gate was resolved" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Once the decision is made, the caller sees the workflow continue through its status.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../470/">Previous concept</a><a href="../472/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

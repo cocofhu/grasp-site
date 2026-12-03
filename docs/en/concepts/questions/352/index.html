@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which three routes should the dedicated Grasp callback proxy allow? · Grasp</title>
+  <title>Which routes belong on the sandbox callback endpoint? · Grasp</title>
   <meta name="description" content="Limit the callback entry point to authorized requests for `/mcp/`, `/sandbox-inject/`, and `GET /embed-api/origin/&lt;runID&gt;`. These handle tool calls, runtime or configuration delivery, and embed-origin lookup. Keep sign-in and admin functions on a separate entry point.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/352/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/352/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Which three routes should the dedicated Grasp callback proxy allow?</h1><p class="concept-answer">Limit the callback entry point to authorized requests for <code>/mcp/</code>, <code>/sandbox-inject/</code>, and <code>GET /embed-api/origin/&lt;runID&gt;</code>. These handle tool calls, runtime or configuration delivery, and embed-origin lookup. Keep sign-in and admin functions on a separate entry point.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Which routes belong on the sandbox callback endpoint?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/352/1.webp" width="900" height="600" alt="DeepSeek Whale prepares an endpoint for a private sandbox to reach the service." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The sandbox needs runtime files and tools. Which functions should this endpoint expose?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/352/2.webp" width="900" height="600" alt="Claude configures limited routes for MCP and runtime or config injection." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Forward authorized calls to the MCP and sandbox-inject paths.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/352/3.webp" width="900" height="600" alt="DeepSeek Whale verifies the allowed query for an embed&#x27;s origin." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The embed origin has its own allowed GET query.</p></div><div class="concept-panel__evidence"><p>Callback routes</p><pre><code>/mcp/
+/sandbox-inject/
+GET /embed-api/origin/&lt;runID&gt;</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/352/4.webp" width="900" height="600" alt="Claude keeps sign-in and administration on their separate endpoint." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Keep user sign-in and administration on the other endpoint. Verify these three routes from a real sandbox.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../351/">Previous concept</a><a href="../353/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

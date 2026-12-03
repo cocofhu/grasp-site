@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>调用启动接口时遇到网络超时没收到响应，怎么先排查是否已经创建了运行，避免重试触发两条重复任务？ · Grasp</title>
+  <title>启动请求超时，查清再重试 · Grasp</title>
   <meta name="description" content="调用前记录唯一外部操作号，收到响应后保存运行 ID。超时先按编号、运行列表或审计排查已有任务，再决定是否重发。外部系统负责防止重复提交。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/472/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/472/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>调用启动接口时遇到网络超时没收到响应，怎么先排查是否已经创建了运行，避免重试触发两条重复任务？</h1><p class="concept-answer">调用前记录唯一外部操作号，收到响应后保存运行 ID。超时先按编号、运行列表或审计排查已有任务，再决定是否重发。外部系统负责防止重复提交。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>启动请求超时，查清再重试</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/472/1.webp" width="900" height="600" alt="Grok 发出一张已有独立外部编号的工单，看着回执等待超时" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>启动请求超时了。我不知道服务器到底有没有收到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/472/2.webp" width="900" height="600" alt="Kimi 用请求发送前登记的外部编号翻找运行列表和审计" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先用提前保存的外部操作号去查，结合同一时段运行列表和审计看。</p></div><div class="concept-panel__evidence"><p>查找示例</p><pre><code>外部操作号：EXPORT-842
+启动时间：10:06
+查运行标签与审计</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/472/3.webp" width="900" height="600" alt="Grok 找到一条对应运行，收下运行 ID，并将重复发送的手从按钮移开" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>找到了对应运行。我补记它的 run_id，就不用再发第二次。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/472/4.webp" width="900" height="600" alt="Kimi 在外部任务册给同编号加提交保护，下一次请求入队前先查旧记录" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>外部系统负责防重复。只有排查现有任务后，再按自己的规则决定是否重发。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../471/">上一个概念</a><a href="../473/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

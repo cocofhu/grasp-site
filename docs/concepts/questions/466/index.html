@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>调 POST /v1/workflows/{id}/runs 时，请求体里的 inputs 字段是怎样对应到画布输入节点里勾选了「询问」的变量的？ · Grasp</title>
+  <title>把启动参数填进 inputs · Grasp</title>
   <meta name="description" content="`inputs` 是这次启动提交给工作流的变量。字段名对应「访问 API」列出的输入，用与画布要求相符的类型与值。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/466/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/466/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>调 POST /v1/workflows/{id}/runs 时，请求体里的 inputs 字段是怎样对应到画布输入节点里勾选了「询问」的变量的？</h1><p class="concept-answer"><code>inputs</code> 是这次启动提交给工作流的变量。字段名对应「访问 API」列出的输入，用与画布要求相符的类型与值。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>把启动参数填进 inputs</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/1.webp" width="900" height="600" alt="MiniMax 从工单拿到一个编号和有勾的移动检查选项，准备填入调用请求" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我想让这一次跑工单 842，并检查移动端。请求用哪两个值？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/2.webp" width="900" height="600" alt="千问从访问 API 面板拿出输入节点生成的字段，放到相符的文字和开关槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>去「访问 API」对照字段。把工单号当字符串，移动端开关当布尔值。</p></div><div class="concept-panel__evidence"><p>启动请求节选</p><pre><code>{&quot;inputs&quot;:{&quot;ticket_id&quot;:&quot;ORD-842&quot;,&quot;check_mobile&quot;:true}}</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/3.webp" width="900" height="600" alt="MiniMax 发出请求，运行的输入节点纸卡中出现相同工单和开关状态" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>发起成功，运行里这两个值和我提交的一致。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/4.webp" width="900" height="600" alt="千问在分支检查板看移动端核验出口被激活，实际工单可见" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>再看后续节点有没有按这个开关走移动端测试。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../465/">上一个概念</a><a href="../467/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

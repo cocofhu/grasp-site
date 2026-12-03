@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does a backup need the original GRASP_SECRETS_KEY? · Grasp</title>
+  <title>Restore the encryption key that matches the backup · Grasp</title>
   <meta name="description" content="Grasp needs the original master key to decrypt stored credentials. Replacing it directly leaves older credentials unreadable. Restore the original key that matches the database backup.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/396/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/396/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Why does a backup need the original GRASP_SECRETS_KEY?</h1><p class="concept-answer">Grasp needs the original master key to decrypt stored credentials. Replacing it directly leaves older credentials unreadable. Restore the original key that matches the database backup.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Restore the encryption key that matches the backup</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/1.webp" width="900" height="600" alt="ChatGPT opens history on the new system, but the saved-credential lock stays shut with a new key" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I can sign in, but the model credential won&#x27;t open. I generated a new encryption key for this server.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/2.webp" width="900" height="600" alt="Claude compares the old record&#x27;s lock against its backup identifier and shows the new key does not match" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Old credentials were encrypted with the original key. Restore with the key that matches this database backup.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/3.webp" width="900" height="600" alt="ChatGPT retrieves the original key from controlled storage and configures it in the new service" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I found the matching key backup. I&#x27;ll restore it and check with a test credential in a controlled environment.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/4.webp" width="900" height="600" alt="Claude sees the test request pass, records the backup association and secures the key again" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The request passed. Record the key backup reference in the recovery checklist so it can be retrieved with this set.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../395/">Previous concept</a><a href="../397/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

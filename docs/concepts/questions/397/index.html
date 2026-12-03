@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎么区分「SQLite/非生产环境自动生成的 secrets.key」和「production 模式下必须显式配置的 GRASP_SECRETS_KEY」？ · Grasp</title>
+  <title>试用自动生成的密钥，迁移时也要找回来 · Grasp</title>
   <meta name="description" content="非生产 SQLite 的部分部署方式可在本地生成 `secrets.key`。生产配置显式提供稳定主密钥。无论来源都要随数据库独立受控地备份。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/397/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/397/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>怎么区分「SQLite/非生产环境自动生成的 secrets.key」和「production 模式下必须显式配置的 GRASP_SECRETS_KEY」？</h1><p class="concept-answer">非生产 SQLite 的部分部署方式可在本地生成 <code>secrets.key</code>。生产配置显式提供稳定主密钥。无论来源都要随数据库独立受控地备份。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>试用自动生成的密钥，迁移时也要找回来</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/1.webp" width="900" height="600" alt="Claude 大小姐在搬一份试用数据库时，ChatGPT 找到旁边一把小钥匙卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这套是本机试用，我从来没填过加密密钥。备份该去哪找？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/2.webp" width="900" height="600" alt="ChatGPT 指向试用文件目录的小钥匙，旁边的数据库盒有同一标记" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>部分非生产 SQLite 部署会在本地生成 <code>secrets.key</code>。找出实际使用的那份，和数据库配套。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/3.webp" width="900" height="600" alt="Claude 大小姐给生产机接上显式配置的独立密钥柜，同时旧试用密钥原封存档" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>生产部署明确提供稳定的主密钥。试用那套如果也要恢复，仍留它原来的密钥。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/4.webp" width="900" height="600" alt="ChatGPT 将两把密钥分别存入独立受控位置，再从备份编号找到对应的一把" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>两套分别留受控备份。演练时按数据库的备份编号取对应密钥。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../396/">上一个概念</a><a href="../398/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

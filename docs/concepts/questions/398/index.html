@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>备份恢复后发现网页能登进去，但历史图片全是 blob: 裂图或 404，怎么定位是哪一块漏恢复或时间点错位？ · Grasp</title>
+  <title>能登录，为什么历史附件打不开 · Grasp</title>
   <meta name="description" content="网页能登说明账号数据库可读。用同一备份中的历史图片定位数据库引用，再核对文件路径、挂载和备份时间，找出缺失的附件文件。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/398/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/398/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>备份恢复后发现网页能登进去，但历史图片全是 blob: 裂图或 404，怎么定位是哪一块漏恢复或时间点错位？</h1><p class="concept-answer">网页能登说明账号数据库可读。用同一备份中的历史图片定位数据库引用，再核对文件路径、挂载和备份时间，找出缺失的附件文件。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>能登录，为什么历史附件打不开</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/1.webp" width="900" height="600" alt="ChatGPT 登录成功，点开旧聊天的一张截图后出现断图" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我能登录，就以为恢复好了。昨天那张截图却显示找不到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/2.webp" width="900" height="600" alt="Claude 大小姐用已知附件编号找到历史记录，再沿箭头到文件存储路径" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>登录说明账号数据库能读。找这一张已知附件的数据库引用，再核对它该落在哪个文件目录。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/3.webp" width="900" height="600" alt="ChatGPT 对照文件存储路径和挂载盘，两块磁盘贴了不同日历标签" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>目录挂载上了，但这块盘比数据库快照早一天。引用的那张图不在里面。</p></div><div class="concept-panel__evidence"><p>核对顺序</p><pre><code>附件引用 → 文件路径 → 挂载 → 备份时间</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/398/4.webp" width="900" height="600" alt="Claude 大小姐换上配套磁盘，重新开图看到分辨得出的旧订单明细" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>换上配套的文件备份后，再点原来的附件。现在这条记录找得到对应图片。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../397/">上一个概念</a><a href="../399/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

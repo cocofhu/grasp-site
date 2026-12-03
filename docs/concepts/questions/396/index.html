@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么文档用红字强调主密钥 GRASP_SECRETS_KEY 绝不能随便轮换？丢了它恢复备份会发生什么？ · Grasp</title>
+  <title>原来的加密密钥也要跟着备份 · Grasp</title>
   <meta name="description" content="已经加密的凭据需要用原主密钥解密。直接换值会使旧凭据无法使用。恢复时应取回与数据库备份配套的原密钥。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/396/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/396/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>为什么文档用红字强调主密钥 GRASP_SECRETS_KEY 绝不能随便轮换？丢了它恢复备份会发生什么？</h1><p class="concept-answer">已经加密的凭据需要用原主密钥解密。直接换值会使旧凭据无法使用。恢复时应取回与数据库备份配套的原密钥。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>原来的加密密钥也要跟着备份</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/1.webp" width="900" height="600" alt="ChatGPT 在新环境打开了一份历史记录，但凭据格的锁在新钥匙下仍然关闭" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>账号能登录，模型凭据却读不出来。我给新服务器生成了一把主密钥。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/2.webp" width="900" height="600" alt="Claude 大小姐把旧记录的锁与备份集编号对照，展示新钥匙齿位不同" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>旧凭据用原来的主密钥加密。恢复要用数据库备份配套的那把。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/3.webp" width="900" height="600" alt="ChatGPT 从受控密钥柜取回配套的旧钥匙，并将它接入新服务的私有设置位" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>找到对应的密钥备份了。我在受控环境下恢复，再用一份测试凭据核验。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/396/4.webp" width="900" height="600" alt="Claude 大小姐看到测试调用成功，将匹配关系记录在恢复表而把密钥锁回柜里" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>调用通过。把密钥备份的索引记录在恢复清单，供下次按同一备份集取用。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../395/">上一个概念</a><a href="../397/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

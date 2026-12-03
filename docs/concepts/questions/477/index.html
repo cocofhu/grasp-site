@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>当前 /v1 API 明确不支持 Webhook 回调和 SSE 推送，外部调用方应该怎样设计带退避间隔和总超时上限的轮询策略？ · Grasp</title>
+  <title>轮询逐步变慢，等人时发通知 · Grasp</title>
   <meta name="description" content="轮询时逐步放慢间隔，设总等待上限，终态立即结束。等待人工时降低频率并通知负责人。短时网络错误和永久鉴权错误分别处理。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/477/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/477/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>当前 /v1 API 明确不支持 Webhook 回调和 SSE 推送，外部调用方应该怎样设计带退避间隔和总超时上限的轮询策略？</h1><p class="concept-answer">轮询时逐步放慢间隔，设总等待上限，终态立即结束。等待人工时降低频率并通知负责人。短时网络错误和永久鉴权错误分别处理。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>轮询逐步变慢，等人时发通知</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/1.webp" width="900" height="600" alt="Grok 在外部系统看到密集的查询圈，运行状态一段时间都未变" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我的脚本每秒问一次，任务等一个小时也这么查。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/2.webp" width="900" height="600" alt="Kimi 在时间轴把查询点拉开，给整段等待设一个停止线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>逐步放慢间隔，设总等待上限。进入终态就立即停。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/3.webp" width="900" height="600" alt="Grok 收到等待人工，查询点进一步拉开，同时给负责人送出当前节点通知" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>等人的时候再降低频率，并通知负责人到 Grasp 处理。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/4.webp" width="900" height="600" alt="Kimi 在演练面板将一次瞬时断线送往重试，把失效钥匙送进修配置的单独通道" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>短时网络错按退避重试。永久授权失败先修配置。</p></div><div class="concept-panel__evidence"><p>两类故障</p><pre><code>短时网络故障 → 退避
+永久授权错误 → 检查配置</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../476/">上一个概念</a><a href="../478/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

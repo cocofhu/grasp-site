@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does solo_backup.keep change E2B recovery behavior? · Grasp</title>
+  <title>How does E2B save differ between keep 1 and higher values? · Grasp</title>
   <meta name="description" content="With `keep: 1`, Grasp typically pauses and resumes the original instance. With a value greater than one, it uses separate snapshots to keep several successful recovery points and prunes the oldest after a successful save.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/358/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/358/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>How does solo_backup.keep change E2B recovery behavior?</h1><p class="concept-answer">With <code>keep: 1</code>, Grasp typically pauses and resumes the original instance. With a value greater than one, it uses separate snapshots to keep several successful recovery points and prunes the oldest after a successful save.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>How does E2B save differ between keep 1 and higher values?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/1.webp" width="900" height="600" alt="DeepSeek Whale wants several restore points and sees that the current setting keeps one." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I want both yesterday&#x27;s and today&#x27;s state. What does keep set to one do?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/2.webp" width="900" height="600" alt="Claude demonstrates native pause and resume on the original instance." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>With keep set to one, Grasp generally uses native pause and resume on the original instance.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/3.webp" width="900" height="600" alt="DeepSeek Whale saves two independent successful restore points on a compatible backend." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>With a higher value, a compatible backend can keep multiple successful independent snapshots.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/358/4.webp" width="900" height="600" alt="Claude confirms the new snapshot before removing an older one beyond the retention count." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Older points above the limit are cleaned up only after a new save succeeds.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../357/">Previous concept</a><a href="../359/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

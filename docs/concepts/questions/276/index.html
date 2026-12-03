@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>交付节点汇报已经创建 PR / MR 后，我应该去 GitHub/GitLab 上核对哪四件事（目标仓库、目标分支、改动范围、CI 检查）？ · Grasp</title>
+  <title>打开交付的 PR 或 MR 链接，具体看什么？ · Grasp</title>
   <meta name="description" content="打开交付给的链接，查目标仓库、目标分支、实际文件差异和 CI 检查状态。确认链接与本次运行和工作分支一致。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/276/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/276/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">审批与交付</a></nav><h1>交付节点汇报已经创建 PR / MR 后，我应该去 GitHub/GitLab 上核对哪四件事（目标仓库、目标分支、改动范围、CI 检查）？</h1><p class="concept-answer">打开交付给的链接，查目标仓库、目标分支、实际文件差异和 CI 检查状态。确认链接与本次运行和工作分支一致。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">审批与交付</a></nav><h1>打开交付的 PR 或 MR 链接，具体看什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/276/1.webp" width="900" height="600" alt="大肥鱼在完成页打开 PR 链接。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>链接能开。我要先确认它投到了正确分支。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/276/2.webp" width="900" height="600" alt="Claude 对照目标仓库、目标分支与源工作分支。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先看目标仓库和目标分支，再确认工作分支与本次运行对应。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/276/3.webp" width="900" height="600" alt="大肥鱼在托管平台打开实际差异。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我核对远端实际改了哪些文件，跟刚才验过的代码一致。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/276/4.webp" width="900" height="600" alt="Claude 检查正在执行和已通过的 CI 项目。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>最终看 CI 检查状态。全部满足仓库要求后再按规则交付。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../275/">上一个概念</a><a href="../277/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should I review for sensitive data before exporting audit logs? · Grasp</title>
+  <title>Check audit exports for sensitive material before sharing · Grasp</title>
   <meta name="description" content="Grasp masks runtime values identified as secrets. Before exporting, review prompts, tool output, logs, paths, screenshots, and attachments for other sensitive information.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/439/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/439/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>What should I review for sensitive data before exporting audit logs?</h1><p class="concept-answer">Grasp masks runtime values identified as secrets. Before exporting, review prompts, tool output, logs, paths, screenshots, and attachments for other sensitive information.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Check audit exports for sensitive material before sharing</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/1.webp" width="900" height="600" alt="Kimi opens a masked secret field in audit while the attached tool log remains unchecked" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The secret environment value is masked in audit. Do I still need to review the attachments and tool output?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/2.webp" width="900" height="600" alt="Grok opens prompts, tool output and screenshots and points at content outside the structured mask" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Yes. The structured field gets masked. Logs, paths, prompts and screenshots can still contain other sensitive details.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/3.webp" width="900" height="600" alt="Kimi redacts sensitive portions of screenshots and logs and removes an unnecessary attachment" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I&#x27;ll keep the lines needed for investigation and remove credentials, user identifiers and unrelated attachment content.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/4.webp" width="900" height="600" alt="Grok opens the exported copy to verify the redactions before placing it in the shared folder" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Open the exported copy for a final inspection before sharing it.</p></div><div class="concept-panel__evidence"><p>Export review</p><pre><code>Prompts · tool output · logs · paths · screenshots · attachments</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../438/">Previous concept</a><a href="../440/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

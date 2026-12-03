@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do a Docker image and container relate, and why can data survive a replacement container? · Grasp</title>
+  <title>What are images, containers, and persistent data? · Grasp</title>
   <meta name="description" content="A Docker image packages an environment. A container is one instance started from that image. Data in an external persistent mount is stored independently and can be mounted again on the replacement container.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/322/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/322/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>How do a Docker image and container relate, and why can data survive a replacement container?</h1><p class="concept-answer">A Docker image packages an environment. A container is one instance started from that image. Data in an external persistent mount is stored independently and can be mounted again on the replacement container.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>What are images, containers, and persistent data?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/1.webp" width="900" height="600" alt="Doubao wants to replace an old container and worries about attachments disappearing." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>If I replace the container, will earlier reports disappear?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/2.webp" width="900" height="600" alt="Kimi starts an instance from a packaged image." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The image packages the environment. A container is an instance started from that image.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/3.webp" width="900" height="600" alt="Doubao sees attachments on storage mounted separately from the container." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>External persistent storage keeps data separately. I&#x27;ll verify that&#x27;s where the reports are stored.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/322/4.webp" width="900" height="600" alt="Kimi mounts the same data on a replacement and opens the original report." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Mount the same directory on the replacement, then open a sample to verify the data.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../321/">Previous concept</a><a href="../323/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

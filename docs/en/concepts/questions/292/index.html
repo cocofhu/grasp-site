@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I give workflow roles only the artifact read and write permissions they need? · Grasp</title>
+  <title>How do I give an agent only the inputs and outputs it needs? · Grasp</title>
   <meta name="description" content="Allow each role to read the upstream artifacts its step needs. Declare the artifacts it must write and make the ones required for the next step mandatory. Verify in a small test that the role can complete its task with those permissions.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/292/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/292/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>How do I give workflow roles only the artifact read and write permissions they need?</h1><p class="concept-answer">Allow each role to read the upstream artifacts its step needs. Declare the artifacts it must write and make the ones required for the next step mandatory. Verify in a small test that the role can complete its task with those permissions.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>How do I give an agent only the inputs and outputs it needs?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/1.webp" width="900" height="600" alt="Grok finds many artifacts that the review step does not need." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This step needs the spec and test result. Should it also be able to read the rest?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/2.webp" width="900" height="600" alt="Kimi gives the role only the upstream artifacts this step requires." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grant only the input scope this step needs and specify which result it must write.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/3.webp" width="900" height="600" alt="Grok marks the decision report required because routing depends on it." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The report decides whether to proceed or rework, so I&#x27;ll make it required.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/4.webp" width="900" height="600" alt="Kimi uses a small task to verify authorized and out-of-scope behavior." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Test a small run to ensure it has enough access without unnecessary permissions.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../291/">Previous concept</a><a href="../293/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

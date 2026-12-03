@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>容器里填地址时写 127.0.0.1 经常踩坑，在 host 网络模式和 bridge 网络模式下它分别指向谁？ · Grasp</title>
+  <title>Docker 的 host 和 bridge，127.0.0.1 指的是哪儿？ · Grasp</title>
   <meta name="description" content="在 host 网络模式下，容器共享宿主网络，回环地址属于共享网络栈。bridge 模式下，回环地址是容器自己的。按实际启动模式配置可达的服务地址。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/331/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/331/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>容器里填地址时写 127.0.0.1 经常踩坑，在 host 网络模式和 bridge 网络模式下它分别指向谁？</h1><p class="concept-answer">在 host 网络模式下，容器共享宿主网络，回环地址属于共享网络栈。bridge 模式下，回环地址是容器自己的。按实际启动模式配置可达的服务地址。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker 的 host 和 bridge，127.0.0.1 指的是哪儿？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/331/1.webp" width="900" height="600" alt="大肥鱼从容器访问一个以回环地址配置的服务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我填了 127.0.0.1，从容器访问的是哪台？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/331/2.webp" width="900" height="600" alt="Claude 在 Linux 主机上展示 host 模式共享的网络栈。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>host 模式共享宿主网络，回环地址属于这套共享网络栈。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/331/3.webp" width="900" height="600" alt="大肥鱼转到 bridge 容器，看到自己的回环端点。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>bridge 下，这个回环指容器自己。宿主服务要换一个可达地址。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/331/4.webp" width="900" height="600" alt="Claude 从实际运行的容器分别验证两个测试地址。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先核对启动的网络模式，再从实际容器测试要用的地址。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../330/">上一个概念</a><a href="../332/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

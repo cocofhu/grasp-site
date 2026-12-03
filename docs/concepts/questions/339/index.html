@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>发布栈里 ./.localdata/ 下的数据库、附件、网关状态目录，和正在运行的沙箱容器文件有什么区别？ · Grasp</title>
+  <title>备份 .localdata，能一起找回未提交的项目吗？ · Grasp</title>
   <meta name="description" content="`.localdata` 里保存应用数据库、附件和网关持久状态。运行中的未提交项目文件多在沙箱可写层，需要用工作区归档、快照或 Git 另外留存。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/339/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/339/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>发布栈里 ./.localdata/ 下的数据库、附件、网关状态目录，和正在运行的沙箱容器文件有什么区别？</h1><p class="concept-answer"><code>.localdata</code> 里保存应用数据库、附件和网关持久状态。运行中的未提交项目文件多在沙箱可写层，需要用工作区归档、快照或 Git 另外留存。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>备份 .localdata，能一起找回未提交的项目吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/1.webp" width="900" height="600" alt="大肥鱼备份主机的持久目录，桌上还有未提交文件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我已经备份 .localdata。沙箱里没提交的代码也在里面吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/2.webp" width="900" height="600" alt="Claude 展示持久路径内的应用数据库、附件和网关状态。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这个目录保存应用数据库、附件和网关持久状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/3.webp" width="900" height="600" alt="大肥鱼找到存放改动的沙箱可写层。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这份未提交文件在沙箱可写层。我另做工作区归档或提交。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/4.webp" width="900" height="600" alt="Claude 在两种恢复位置分别打开附件和代码样例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>还可以用适用的快照保存。分别验证应用备份和项目备份能还原。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../338/">上一个概念</a><a href="../340/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

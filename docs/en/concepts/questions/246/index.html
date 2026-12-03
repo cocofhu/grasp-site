@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How should Test Review send implementation evidence that a CSV contains an extra summary row? · Grasp</title>
+  <title>What should the failure report say when a CSV has an extra row? · Grasp</title>
   <meta name="description" content="Record the test input, expected output, and actual output. Identify the test case and the extra summary row, attach the original CSV, and include steps to reproduce it. Then use the failure exit to return to implementation.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/246/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/246/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How should Test Review send implementation evidence that a CSV contains an extra summary row?</h1><p class="concept-answer">Record the test input, expected output, and actual output. Identify the test case and the extra summary row, attach the original CSV, and include steps to reproduce it. Then use the failure exit to return to implementation.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What should the failure report say when a CSV has an extra row?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/1.webp" width="900" height="600" alt="DeepSeek Whale finds an unexpected summary at the end of the CSV." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>We expected two detail rows, but there&#x27;s an extra total row.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/2.webp" width="900" height="600" alt="Claude records the sample input, expected count, and actual count." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Record input, expected, and actual separately. Identify the fixture and the extra row.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/3.webp" width="900" height="600" alt="DeepSeek Whale attaches the downloaded CSV and reproduction steps." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll attach the original CSV and the steps to filter and export.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/4.webp" width="900" height="600" alt="Claude routes the failure to implementation and prepares the same fixture for retest." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Route the failure back to implementation. Reuse the same input after the fix.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../245/">Previous concept</a><a href="../247/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

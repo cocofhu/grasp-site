@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When can Grasp generate secrets.key, and when do I need to set GRASP_SECRETS_KEY? · Grasp</title>
+  <title>Keep the local-demo key if you restore its database · Grasp</title>
   <meta name="description" content="Some nonproduction SQLite setups generate a local `secrets.key`. A production deployment requires an explicitly configured stable master key. Whatever its source, back it up securely alongside the matching database.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/397/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/397/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>When can Grasp generate secrets.key, and when do I need to set GRASP_SECRETS_KEY?</h1><p class="concept-answer">Some nonproduction SQLite setups generate a local <code>secrets.key</code>. A production deployment requires an explicitly configured stable master key. Whatever its source, back it up securely alongside the matching database.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Keep the local-demo key if you restore its database</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/1.webp" width="900" height="600" alt="Claude moves a local database while ChatGPT notices a small key file alongside it" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>This was a local trial. I never entered an encryption key. Where is mine?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/2.webp" width="900" height="600" alt="ChatGPT points out a key file in the trial data directory beside the matching database box" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Some non-production SQLite deployments generate <code>secrets.key</code> locally. Find the file this database actually used.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/3.webp" width="900" height="600" alt="Claude gives production its explicitly configured key and secures the old trial key separately" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Configure a stable key explicitly for production. Keep the trial&#x27;s original key if you want to restore the trial database.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/397/4.webp" width="900" height="600" alt="ChatGPT secures both keys separately and uses a backup identifier to locate the correct one" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Keep a controlled backup for each. During the exercise, use the database backup identifier to retrieve the matching key.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../396/">Previous concept</a><a href="../398/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

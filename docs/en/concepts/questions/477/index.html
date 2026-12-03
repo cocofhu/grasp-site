@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How should a caller poll the /v1 API without webhooks or SSE? · Grasp</title>
+  <title>Back off polling and notify people when action is needed · Grasp</title>
   <meta name="description" content="Increase the polling interval over time and set an overall wait limit. Stop immediately on a terminal state. Poll less frequently during a human approval wait and alert the reviewer. Handle transient network failures separately from permanent authentication errors.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/477/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/477/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How should a caller poll the /v1 API without webhooks or SSE?</h1><p class="concept-answer">Increase the polling interval over time and set an overall wait limit. Stop immediately on a terminal state. Poll less frequently during a human approval wait and alert the reviewer. Handle transient network failures separately from permanent authentication errors.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Back off polling and notify people when action is needed</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/1.webp" width="900" height="600" alt="Grok sees an external caller polling frequently while the run status has not changed" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>My script checks every second, even for a run that waits an hour.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/2.webp" width="900" height="600" alt="Kimi spreads polling points along a timeline and adds a total waiting limit" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Increase the interval gradually and set a total wait limit. Stop immediately at a terminal state.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/3.webp" width="900" height="600" alt="Grok backs off further during a human wait and sends the reviewer the current node" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Check less often during a human wait and notify the reviewer to act in Grasp.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/477/4.webp" width="900" height="600" alt="Kimi sends a transient network fault to retry and an invalid key to a separate configuration path" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Retry transient network errors with backoff. Fix configuration first for permanent authorization errors.</p></div><div class="concept-panel__evidence"><p>Two error paths</p><pre><code>Transient network failure → back off
+Permanent auth failure → check configuration</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../476/">Previous concept</a><a href="../478/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

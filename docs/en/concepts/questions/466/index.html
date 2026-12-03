@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does the inputs field in a run request map to variables on the canvas? · Grasp</title>
+  <title>Pass launch variables in inputs · Grasp</title>
   <meta name="description" content="`inputs` contains the variable values for that launch. Use the field names shown in API Access and supply the types and values declared by the workflow&#x27;s prompted inputs.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/466/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/466/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How does the inputs field in a run request map to variables on the canvas?</h1><p class="concept-answer"><code>inputs</code> contains the variable values for that launch. Use the field names shown in API Access and supply the types and values declared by the workflow&#x27;s prompted inputs.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Pass launch variables in inputs</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/1.webp" width="900" height="600" alt="MiniMax copies a ticket ID and checked mobile test option into the request sheet" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I want this run to use ticket 842 and check mobile. Which fields go in the request?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/2.webp" width="900" height="600" alt="Qwen takes the generated field list and matches each name to text or a switch" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Check the API Access field list. Here the ticket ID is a string and the mobile toggle is a boolean.</p></div><div class="concept-panel__evidence"><p>Example launch request excerpt</p><pre><code>{&quot;inputs&quot;:{&quot;ticket_id&quot;:&quot;ORD-842&quot;,&quot;check_mobile&quot;:true}}</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/3.webp" width="900" height="600" alt="MiniMax submits it and sees the same ticket and toggle values at the workflow input node" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The run started and shows the two values I submitted.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/466/4.webp" width="900" height="600" alt="Qwen sees the mobile check activate on the workflow branch for the intended ticket" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Check that the downstream node actually runs the mobile tests for that toggle.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../465/">Previous concept</a><a href="../467/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

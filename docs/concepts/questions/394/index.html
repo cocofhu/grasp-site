@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>聊天附件的数据库记录和本地磁盘上的 blobs_root 文件分开存放，备份时怎样保证二者来自同一时间点，避免恢复后图片全裂？ · Grasp</title>
+  <title>数据库和附件要从同一时点恢复 · Grasp</title>
   <meta name="description" content="最好在停写窗口一起备份数据库与文件。在线备份要保存数据库一致性快照，再保全它引用的文件版本。恢复时让两部分来自同一备份集。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/394/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/394/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>聊天附件的数据库记录和本地磁盘上的 blobs_root 文件分开存放，备份时怎样保证二者来自同一时间点，避免恢复后图片全裂？</h1><p class="concept-answer">最好在停写窗口一起备份数据库与文件。在线备份要保存数据库一致性快照，再保全它引用的文件版本。恢复时让两部分来自同一备份集。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>数据库和附件要从同一时点恢复</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/1.webp" width="900" height="600" alt="ChatGPT 在送到桌面的两件备份上比对时间，数据库记录比文件盘更新" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>网页列出昨天的报告，可文件盘用的是前天的备份。链接就这么断了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/2.webp" width="900" height="600" alt="Claude 大小姐把数据库的报告引用与文件架空位对齐，指向两个时间标签" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>对，记录能读到，文件版本还没到那一刻。备份要给它们同一个可核对的时点。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/3.webp" width="900" height="600" alt="ChatGPT 在停写标志亮起后，将数据库和文件卷同时放入一个备份集" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>小团队有停写窗口，就在这个窗口把数据库和文件一起备。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/4.webp" width="900" height="600" alt="Claude 大小姐在演练恢复中选同一组版本，重新打开报告；另一张线上备份卡强调文件版本" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>线上备份也要取一致数据库快照，并留住它引用的文件版本。用匹配的一组恢复，再打开报告验证。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../393/">上一个概念</a><a href="../395/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

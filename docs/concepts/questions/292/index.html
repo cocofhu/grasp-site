@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎样按「最小权限」给不同角色配置读取上游产物（reads）和写入必填产物（writes）？ · Grasp</title>
+  <title>怎样只给 Agent 当前节点需要的读写权限？ · Grasp</title>
   <meta name="description" content="只给角色读取当前步骤所需的上游产物。明确需要写的结果并把影响下一步的列为必填。用小任务验证角色既够用也不多拿权限。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/292/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/292/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>怎样按「最小权限」给不同角色配置读取上游产物（reads）和写入必填产物（writes）？</h1><p class="concept-answer">只给角色读取当前步骤所需的上游产物。明确需要写的结果并把影响下一步的列为必填。用小任务验证角色既够用也不多拿权限。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>怎样只给 Agent 当前节点需要的读写权限？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/1.webp" width="900" height="600" alt="Grok 在评审节点看到一堆并不需要的产物。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个步骤只看需求和测试结果。其他材料也要允许它读吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/2.webp" width="900" height="600" alt="Kimi 只把需要的上游产物交给当前角色。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>只给当前步骤所需的读取范围。再明确它需要写哪份结果。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/3.webp" width="900" height="600" alt="Grok 把影响后续路由的判定报告设为必填。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个报告决定过还是返工。我把它设为必填。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/292/4.webp" width="900" height="600" alt="Kimi 用最小任务核对可用与越权两种结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>试一条任务，确认它能拿够材料，也不多拿权限。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../291/">上一个概念</a><a href="../293/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

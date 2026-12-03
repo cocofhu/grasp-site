@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What state does a checkpoint on a workflow node capture? · Grasp</title>
+  <title>What does a rollback checkpoint save? · Grasp</title>
   <meta name="description" content="It saves a snapshot of runtime variables as the run enters that node. A rollback can restore those values and carry the extra context configured for that rework.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/251/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/251/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What state does a checkpoint on a workflow node capture?</h1><p class="concept-answer">It saves a snapshot of runtime variables as the run enters that node. A rollback can restore those values and carry the extra context configured for that rework.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What does a rollback checkpoint save?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/1.webp" width="900" height="600" alt="Grok sees a snapshot of variables at the implementation entry." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>What did the checkpoint remember when we entered this node?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/2.webp" width="900" height="600" alt="Kimi opens the run variables recorded at the target node&#x27;s entry." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>It saves a snapshot of the run variables at node entry.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/3.webp" width="900" height="600" alt="Grok checks the restored variables after a failure sends the run back." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Rollback can restore the saved values. I&#x27;ll verify priority and the inspection flags.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/251/4.webp" width="900" height="600" alt="Kimi brings the context selected for this rework to the target node." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The return can also carry context selected for this rework. Verify that the target gets the reason.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../250/">Previous concept</a><a href="../252/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

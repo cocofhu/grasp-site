@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>一项配置同时出现在「环境变量」「界面常规设置」「YAML 配置文件」「代码默认值」里时，真实覆盖优先级是什么？ · Grasp</title>
+  <title>环境变量、界面保存值和 YAML，谁覆盖谁？ · Grasp</title>
   <meta name="description" content="常规配置按进程环境、YAML、代码默认解析。能在界面保存的字段，保存值插在环境和 YAML 之间。界面会标出来源以便核对。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/334/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/334/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>一项配置同时出现在「环境变量」「界面常规设置」「YAML 配置文件」「代码默认值」里时，真实覆盖优先级是什么？</h1><p class="concept-answer">常规配置按进程环境、YAML、代码默认解析。能在界面保存的字段，保存值插在环境和 YAML 之间。界面会标出来源以便核对。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>环境变量、界面保存值和 YAML，谁覆盖谁？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/1.webp" width="900" height="600" alt="Grok 在三个地方看到同一个设置不同值。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>界面一个值，文件另一个值，还有环境变量。最终用哪个？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/2.webp" width="900" height="600" alt="Kimi 将进程环境值摆到优先级最上方。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>常规配置先看进程环境。能在界面保存的字段，保存值排在环境之后。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/3.webp" width="900" height="600" alt="Grok 继续查 YAML 和程序默认。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>再往后是 YAML 和代码默认。</p></div><div class="concept-panel__evidence"><p>按优先级</p><pre><code>进程环境 → 界面保存值（可保存字段） → YAML → 默认</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/334/4.webp" width="900" height="600" alt="Kimi 点开界面显示的实际配置来源。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>看界面标注的来源，和进程实际收到的值对照。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../333/">上一个概念</a><a href="../335/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

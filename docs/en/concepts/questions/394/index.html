@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I back up attachment records and files from the same point in time? · Grasp</title>
+  <title>Restore the database and attachments from one consistent point · Grasp</title>
   <meta name="description" content="Prefer a maintenance window with writes stopped while both parts are backed up. For an online backup, coordinate a consistent database snapshot with versions of the files it references. Restore both parts from the same backup set.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/394/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/394/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>How can I back up attachment records and files from the same point in time?</h1><p class="concept-answer">Prefer a maintenance window with writes stopped while both parts are backed up. For an online backup, coordinate a consistent database snapshot with versions of the files it references. Restore both parts from the same backup set.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Restore the database and attachments from one consistent point</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/1.webp" width="900" height="600" alt="ChatGPT compares two backups and notices the database came from later than the file disk" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The page lists yesterday&#x27;s report, but the file disk backup is from the day before. Is that why the link breaks?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/2.webp" width="900" height="600" alt="Claude matches a report reference to an empty spot on the file shelf and points to the two different times" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Yes. The record exists, but the file backup predates it. Capture both at a common point you can verify.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/3.webp" width="900" height="600" alt="ChatGPT pauses writes and puts the database and file volume into one backup set" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>During a maintenance window, pause writes and back up the database and files together.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/394/4.webp" width="900" height="600" alt="Claude restores a matched pair and opens the report, keeping a separate note about online backup versioning" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>For online backup, take a consistent database snapshot and keep the file versions it references. Restore a matching set and open the report to verify.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../393/">Previous concept</a><a href="../395/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

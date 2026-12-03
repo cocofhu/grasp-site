@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>每个 K8s 沙箱对应的 Deployment、Pod、Service（ClusterIP）和 PVC（ReadWriteOnce）分别负责什么？ · Grasp</title>
+  <title>一套 K8s 沙箱有哪些部件 · Grasp</title>
   <meta name="description" content="Deployment 维护期望的沙箱副本，Pod 执行任务，ClusterIP Service 提供内部访问地址，PVC 申请独立持久磁盘。删除资源时这些部分可能有不同清理规则。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/365/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/365/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>每个 K8s 沙箱对应的 Deployment、Pod、Service（ClusterIP）和 PVC（ReadWriteOnce）分别负责什么？</h1><p class="concept-answer">Deployment 维护期望的沙箱副本，Pod 执行任务，ClusterIP Service 提供内部访问地址，PVC 申请独立持久磁盘。删除资源时这些部分可能有不同清理规则。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>一套 K8s 沙箱有哪些部件</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/365/1.webp" width="900" height="600" alt="大肥鱼打开一张资源清单看到四种部件，转头指向实际跑任务的电脑" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我只开了一个沙箱，怎么集群里多了四种东西？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/365/2.webp" width="900" height="600" alt="千问把实际任务放进 Pod 桌机，旁边有个补充同款机器的调度板" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>Pod 跑任务。Deployment 管的是要维持几台，旧的没了，可以补一台。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/365/3.webp" width="900" height="600" alt="大肥鱼把网络插头接到固定的内部接口，拨开一台机器后线路仍接同一前端" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>那我连这个固定入口。换掉 Pod，入口的名字还在。</p></div><div class="concept-panel__evidence"><p>内部地址</p><pre><code>ClusterIP Service</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/365/4.webp" width="900" height="600" alt="千问在架子下拉出标有文件夹的磁盘托盘，将删除按钮和磁盘分开指给她看" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>工作文件放在 PVC 对应的卷。清理前得单独确认它是保留还是删除。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../364/">上一个概念</a><a href="../366/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

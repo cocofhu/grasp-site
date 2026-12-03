@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>想给新手补一篇帮助文档或修错别字，怎么在本地 docs/ 目录运行构建、预览渲染效果并过一遍安全审计检查（npm run audit:check）？ · Grasp</title>
+  <title>帮助更新后，在本地同时验中英文 · Grasp</title>
   <meta name="description" content="在 `docs/` 安装锁定依赖，运行构建并打开本地预览，检查排版、链接和语言，再运行仓库列出的依赖审计。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/498/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/498/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>想给新手补一篇帮助文档或修错别字，怎么在本地 docs/ 目录运行构建、预览渲染效果并过一遍安全审计检查（npm run audit:check）？</h1><p class="concept-answer">在 <code>docs/</code> 安装锁定依赖，运行构建并打开本地预览，检查排版、链接和语言，再运行仓库列出的依赖审计。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>帮助更新后，在本地同时验中英文</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/498/1.webp" width="900" height="600" alt="大肥鱼在 Markdown 修改中文帮助，旧网页仍打开" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>文案改完了。我先检查实际生成的帮助页面。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/498/2.webp" width="900" height="600" alt="Claude 大小姐在 docs 目录安装锁定依赖并构建，把生成页面送入本地预览项目" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>在 docs 目录装锁定依赖、构建，再打开本地预览。</p></div><div class="concept-panel__evidence"><p>构建命令</p><pre><code>cd docs
+npm ci --no-audit --no-fund
+npm run build</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/498/3.webp" width="900" height="600" alt="大肥鱼在窄屏来回切换中英文现实网页，点开新的帮助链接" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>中英文都看过。窄屏能读，链接也能打开。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/498/4.webp" width="900" height="600" alt="Claude 大小姐运行依赖审计并把结果连同预览验收打勾" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>再完成仓库要求的 docs 依赖审计，把结果一起留好。</p></div><div class="concept-panel__evidence"><p>依赖审计</p><pre><code>npm run audit:check</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../497/">上一个概念</a><a href="../499/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

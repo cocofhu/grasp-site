@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>E2B 默认拦截私网 IP（RFC1918），如果自托管 E2B 沙箱需要访问公司内网 Git 或 mcp_advertise，应该在哪里放行（orchestrator 的 ALLOW_SANDBOX_INTERNAL_CIDRS 并重建容器）？ · Grasp</title>
+  <title>自托管 E2B 需要访问内网，如何验证放行范围？ · Grasp</title>
   <meta name="description" content="支持该功能的自托管 E2B，可在 orchestrator 环境配置经过审批的精确目标网段，再按维护流程重建相关服务。用测试实例验证允许的 Git、DNS 和回连，托管环境遵循服务商策略。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/351/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/351/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 默认拦截私网 IP（RFC1918），如果自托管 E2B 沙箱需要访问公司内网 Git 或 mcp_advertise，应该在哪里放行（orchestrator 的 ALLOW_SANDBOX_INTERNAL_CIDRS 并重建容器）？</h1><p class="concept-answer">支持该功能的自托管 E2B，可在 orchestrator 环境配置经过审批的精确目标网段，再按维护流程重建相关服务。用测试实例验证允许的 Git、DNS 和回连，托管环境遵循服务商策略。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>自托管 E2B 需要访问内网，如何验证放行范围？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/351/1.webp" width="900" height="600" alt="Grok 的测试沙箱访问不到已批准的内部 Git。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个自托管环境需要访问几个内网服务。怎么按范围放行？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/351/2.webp" width="900" height="600" alt="Kimi 在支持该能力的部署核对审批过的目标网段。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>支持时在 orchestrator 环境配置审批过的精确网段。按维护流程更新服务。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/351/3.webp" width="900" height="600" alt="Grok 从临时测试实例检查 Git、DNS 和回连。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我只测允许的 Git、DNS 和 Grasp 回连，确认真实 guest 能到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/351/4.webp" width="900" height="600" alt="Kimi 将验证结果与服务边界放在部署记录。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>托管环境按服务商策略核对。在当前部署记录测试范围和结果。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../350/">上一个概念</a><a href="../352/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

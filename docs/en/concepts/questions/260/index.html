@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I tell whether repeated failures come from ambiguous requirements, role rules, or environment settings? · Grasp</title>
+  <title>How do I decide whether to change the spec, agent role, or environment? · Grasp</title>
   <meta name="description" content="Start with the earliest failure evidence. Revise the acceptance criteria if the expected result is unclear. Check the role&#x27;s instructions and capabilities if a known rule was ignored. Inspect the gateway, tools, and runtime settings for environment or timeout errors.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/260/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/260/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How do I tell whether repeated failures come from ambiguous requirements, role rules, or environment settings?</h1><p class="concept-answer">Start with the earliest failure evidence. Revise the acceptance criteria if the expected result is unclear. Check the role&#x27;s instructions and capabilities if a known rule was ignored. Inspect the gateway, tools, and runtime settings for environment or timeout errors.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How do I decide whether to change the spec, agent role, or environment?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/1.webp" width="900" height="600" alt="DeepSeek Whale considers changing several things after one failure." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Should I change the requirement, the agent prompt, or restart the environment?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/2.webp" width="900" height="600" alt="Claude opens the earliest failure evidence first." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Start with the first failure. If the expected outcome is ambiguous, clarify acceptance criteria.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/3.webp" width="900" height="600" alt="She finds another case where the implementation ignored a clear rule." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>If the rule was clear but ignored, I&#x27;ll check the role prompt, capabilities, and its inputs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/260/4.webp" width="900" height="600" alt="Claude opens gateway and run settings for a connection failure." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>For connection failures or timeouts, start with the gateway, tool, and run settings. Verify the cause the evidence points to.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../259/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

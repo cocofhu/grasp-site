@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>如果团队用的是其他自研或第三方公有云沙箱，要写出一个兼容网关至少必须实现哪些最小接口契约（/healthz、CRUD、标签交集、/logs、可选 v2 TCP 通道）？ · Grasp</title>
+  <title>一个新后端至少要应答哪些请求 · Grasp</title>
   <meta name="description" content="最小契约要能提供健康检查、创建、查询、按标签列出、删除和会话就绪。日志要有明确结果或不支持状态，私网转发可按契约增加独立 v2 通道。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/379/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/379/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>如果团队用的是其他自研或第三方公有云沙箱，要写出一个兼容网关至少必须实现哪些最小接口契约（/healthz、CRUD、标签交集、/logs、可选 v2 TCP 通道）？</h1><p class="concept-answer">最小契约要能提供健康检查、创建、查询、按标签列出、删除和会话就绪。日志要有明确结果或不支持状态，私网转发可按契约增加独立 v2 通道。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>一个新后端至少要应答哪些请求</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/1.webp" width="900" height="600" alt="MiniMax 用一台未接入的沙箱机试亮电源灯，手上攥着一张短验收单" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>健康检查已经通了。Grasp 能靠这个开始用后端吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/2.webp" width="900" height="600" alt="豆包创建新实例、查询一次，再按有色标签从两台机器中找出目标实例" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>先走完整生命周期。创建、查询、按标签列出、删除，每一步要有可核验的结果。</p></div><div class="concept-panel__evidence"><p>最小生命周期</p><pre><code>health → create → get → list by label → delete</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/3.webp" width="900" height="600" alt="MiniMax 在实例面前接通会话，同时把日志请求卡送入一个单独的结果槽" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>还要会话就绪。日志请求能返回结果的话就给日志，确实不支持也给明确状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/379/4.webp" width="900" height="600" alt="豆包删除测试机并确认它从标签列表消失，旁边单列私网通道的后续卡" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>删完再查询一次。私网转发如果要做，按契约为它加独立的 v2 通道。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../378/">上一个概念</a><a href="../380/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

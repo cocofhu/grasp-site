@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>启动阶段如果沙箱拉镜像或建环境直接失败了，会走失败边或原地自动重试吗？ · Grasp</title>
+  <title>沙箱都没准备好，失败处理和业务节点一样吗？ · Grasp</title>
   <meta name="description" content="这种失败发生在节点获得可用环境之前，优先走沙箱创建自己的重试与退避策略。超出预算会在启动阶段报错，和节点内的业务失败路由分开处理。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/259/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/259/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>启动阶段如果沙箱拉镜像或建环境直接失败了，会走失败边或原地自动重试吗？</h1><p class="concept-answer">这种失败发生在节点获得可用环境之前，优先走沙箱创建自己的重试与退避策略。超出预算会在启动阶段报错，和节点内的业务失败路由分开处理。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>沙箱都没准备好，失败处理和业务节点一样吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/1.webp" width="900" height="600" alt="豆包看到运行还没进入实现，启动时报容量问题。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这条还没能进入节点就失败。为什么没走节点的失败出口？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/2.webp" width="900" height="600" alt="Claude 在初始启动流程查看创建重试与退避。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>节点之前先准备可用环境。创建失败走沙箱创建的重试和退避。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/3.webp" width="900" height="600" alt="豆包看超出创建预算的记录留在启动阶段。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这里预算用完，时间线报的是启动阶段失败。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/259/4.webp" width="900" height="600" alt="Claude 在另一条有环境的任务上检查业务失败出口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>到了节点后才按该节点的业务测试结果走失败路线。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../258/">上一个概念</a><a href="../260/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

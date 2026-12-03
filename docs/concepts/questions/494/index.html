@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>阅读对话代码时，为什么必须坚持「前端只渲染服务端 dialogue_state、不自己猜回合失败」，只有极少数短时乐观层允许存在？ · Grasp</title>
+  <title>重连后，对话和队列从哪里恢复 · Grasp</title>
   <meta name="description" content="服务端状态保存实际执行结果和队列。前端从它重建能保证重新连接后看到同样结果，只对发送和停止等短时反馈做可撤销的本地展示。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/494/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/494/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>阅读对话代码时，为什么必须坚持「前端只渲染服务端 dialogue_state、不自己猜回合失败」，只有极少数短时乐观层允许存在？</h1><p class="concept-answer">服务端状态保存实际执行结果和队列。前端从它重建能保证重新连接后看到同样结果，只对发送和停止等短时反馈做可撤销的本地展示。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>重连后，对话和队列从哪里恢复</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/1.webp" width="900" height="600" alt="大肥鱼点发送，浏览器先出现一个等待气泡，网络信号掉线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我刚点发送就断网了。重开页面以后会显示哪部分？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/2.webp" width="900" height="600" alt="Claude 从服务端取回实际对话和队列，同时浏览器暂存气泡淡去" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>前端按服务端的执行结果和队列重建。它先看那边究竟收到了什么。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/3.webp" width="900" height="600" alt="大肥鱼刷新两台浏览器，两边显示同一个回合和排队位置" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>两个页面刷新后，看到的完成回合和下一项都一样。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/494/4.webp" width="900" height="600" alt="Claude 大小姐演示消息即时反馈在收到服务端回执后消失" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>发送或停止时会先给短时反馈。服务端状态到达之后，界面跟着它走。</p></div><div class="concept-panel__evidence"><p>状态归属</p><pre><code>执行结果与队列 → 服务端
+短时的发送或停止反馈 → 界面</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../493/">上一个概念</a><a href="../495/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

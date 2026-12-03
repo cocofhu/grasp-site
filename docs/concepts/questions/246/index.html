@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>测试发现导出的 CSV 多了一行汇总数据，怎样把「失败用例 + 实际输出 + 期望输出」作为退回证据交给实现节点返工？ · Grasp</title>
+  <title>CSV 多了一行，测试报告怎样写才好返工？ · Grasp</title>
   <meta name="description" content="在测试产物记录输入、预期与实际三项。写清哪条样例多出汇总行，附 CSV 原件和复现步骤，再从失败出口退回实现。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/246/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/246/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>测试发现导出的 CSV 多了一行汇总数据，怎样把「失败用例 + 实际输出 + 期望输出」作为退回证据交给实现节点返工？</h1><p class="concept-answer">在测试产物记录输入、预期与实际三项。写清哪条样例多出汇总行，附 CSV 原件和复现步骤，再从失败出口退回实现。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>CSV 多了一行，测试报告怎样写才好返工？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/1.webp" width="900" height="600" alt="大肥鱼在样例 CSV 末尾发现计划外的汇总行。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>预期两条明细，它还多导出一行汇总。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/2.webp" width="900" height="600" alt="Claude 写出样例输入、预期与实际数量。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>报告分别记录输入、预期和实际。写清哪个样例多出哪一行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/3.webp" width="900" height="600" alt="大肥鱼把真实下载的 CSV 与复现步骤一并交出。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我附原始 CSV 和筛选再导出的步骤。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/246/4.webp" width="900" height="600" alt="Claude 将失败结果送回实现并准备复测同样的数据。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>让失败出口退回实现。修完继续用这份输入复测。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../245/">上一个概念</a><a href="../247/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

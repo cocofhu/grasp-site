@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>某些编码工具或上游供应商偶尔没上报某一轮的用量时，统计页面是直接当成 0，还是会明确提示数据不完整？ · Grasp</title>
+  <title>模型没报用量时，数字该怎么读 · Grasp</title>
   <meta name="description" content="没上报的回合会被标记缺失，不视为用量为 0。总量按已有数据统计，缺记录较多时不能据此精确比较所有任务。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/431/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/431/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>某些编码工具或上游供应商偶尔没上报某一轮的用量时，统计页面是直接当成 0，还是会明确提示数据不完整？</h1><p class="concept-answer">没上报的回合会被标记缺失，不视为用量为 0。总量按已有数据统计，缺记录较多时不能据此精确比较所有任务。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>模型没报用量时，数字该怎么读</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/1.webp" width="900" height="600" alt="GLM 打开两条运行的用量并排对照，其中一个回合的格子显示空白" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这轮没显示数字，所以是零 Token 吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/2.webp" width="900" height="600" alt="ChatGPT 给空白格贴上缺失标记，把显示 0 的演示格放在旁边对照" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>上游没上报，就记作缺失。只有确实上报零时，账里才有数字 0。</p></div><div class="concept-panel__evidence"><p>回合对照</p><pre><code>上报 0：已知数字
+未上报：缺失</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/3.webp" width="900" height="600" alt="GLM 从表里加和有数字的回合，缺失回合在纸上保留标记" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这份合计只覆盖已有数据。我在报告上留出缺失回合数。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/431/4.webp" width="900" height="600" alt="ChatGPT 在两次运行的比较表标出覆盖率差异，以提示何时无法精确排序" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>缺记录较多的运行，先注明覆盖范围，再决定能不能精确比较。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../430/">上一个概念</a><a href="../432/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

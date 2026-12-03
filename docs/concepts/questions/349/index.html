@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>E2B 平台的 API Key，和 Grasp 控制面与 sandbox-gateway 之间通信的共享密钥，各自保护哪一段连接？ · Grasp</title>
+  <title>E2B 的服务商 Key 和 Grasp 网关 Key，分别用在哪？ · Grasp</title>
   <meta name="description" content="服务商 Key 保护网关调用 E2B 的那段连接。共享网关 Key 保护 Grasp 调用自己的沙箱网关。两把密钥分别管理和排查。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/349/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/349/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 平台的 API Key，和 Grasp 控制面与 sandbox-gateway 之间通信的共享密钥，各自保护哪一段连接？</h1><p class="concept-answer">服务商 Key 保护网关调用 E2B 的那段连接。共享网关 Key 保护 Grasp 调用自己的沙箱网关。两把密钥分别管理和排查。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 的服务商 Key 和 Grasp 网关 Key，分别用在哪？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/1.webp" width="900" height="600" alt="Grok 在部署页看到两处需要凭据。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>都写 Key，我排查认证错该看哪一把？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/2.webp" width="900" height="600" alt="Kimi 指出从 Grasp 到自有网关的一段。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>共享网关 Key 保护 Grasp 调用自己的沙箱网关。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/3.webp" width="900" height="600" alt="Grok 在网关通向 E2B 的另一边放好对应封套。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>服务商 Key 用在网关调用 E2B 的那段。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/4.webp" width="900" height="600" alt="Kimi 从报错所在的那段查配置并复试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先看哪一段拒绝，再检查对应凭据。两把分开管理。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../348/">上一个概念</a><a href="../350/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

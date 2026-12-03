@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>手头跑着旧版 Grasp 想升级时，去哪确认目标版本是支持原地升级，还是要求空库全新安装（以及旧附件迁移校验工具 cmd/migrate-files）？ · Grasp</title>
+  <title>版本升级前先看发行说明，可原地还是新装 · Grasp</title>
   <meta name="description" content="先读目标版本发行说明和升级约定，区分原地迁移与新装。当前 5.0.0 说明从旧发布线切换需空库安装。文件迁移工具只用于它明确支持的升级场景。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/488/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/488/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>手头跑着旧版 Grasp 想升级时，去哪确认目标版本是支持原地升级，还是要求空库全新安装（以及旧附件迁移校验工具 cmd/migrate-files）？</h1><p class="concept-answer">先读目标版本发行说明和升级约定，区分原地迁移与新装。当前 5.0.0 说明从旧发布线切换需空库安装。文件迁移工具只用于它明确支持的升级场景。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>版本升级前先看发行说明，可原地还是新装</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/1.webp" width="900" height="600" alt="大肥鱼准备把旧数据库盘插到写有新版本号的安装机，Claude 递来发行说明" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我从 4.x 换到 5.0.0，要把旧库直接挂过去吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/2.webp" width="900" height="600" alt="Claude 大小姐在发行说明圈出新装条款，拿出 Grasp 和网关各自的空库与空卷" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>5.0.0 发行说明要求新装。Grasp 和网关分别用自己的空库和空数据卷。</p></div><div class="concept-panel__evidence"><p>适用版本</p><pre><code>4.x → 5.0.0
+Grasp 和 Gateway：各自空库、空卷，全新安装</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/3.webp" width="900" height="600" alt="大肥鱼先把旧数据库封存，再把迁移工具放在适用范围的说明旁" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我保留旧数据备份。迁移工具只对说明里明确支持的场景用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/488/4.webp" width="900" height="600" alt="Claude 大小姐在新的试用部署用新安装码创建首个管理员，验登录和短工作流" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>新环境初始化好，用测试任务验收再切换。下次升级先查目标版本自己的发布约定。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../487/">上一个概念</a><a href="../489/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I cancel the Grasp run when an external pipeline stops waiting? · Grasp</title>
+  <title>Follow a cancellation until the run is canceled · Grasp</title>
   <meta name="description" content="Call `POST /v1/runs/{id}/cancel` with the authorized workflow key and correct run ID. Check that the run reaches a cancelled state. Resource cleanup and already incurred usage have their own records and timing.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/476/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/476/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How do I cancel the Grasp run when an external pipeline stops waiting?</h1><p class="concept-answer">Call <code>POST /v1/runs/{id}/cancel</code> with the authorized workflow key and correct run ID. Check that the run reaches a cancelled state. Resource cleanup and already incurred usage have their own records and timing.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Follow a cancellation until the run is canceled</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/1.webp" width="900" height="600" alt="Grok identifies an unnecessary test while the external monitor still shows running" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>We don&#x27;t need this test run anymore. I have its exact run ID.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/2.webp" width="900" height="600" alt="Kimi submits cancellation with the matching workflow key and run receipt" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Send the cancel request with authorization for that workflow and the exact run ID.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/3.webp" width="900" height="600" alt="Grok receives the request acknowledgment and keeps checking until the run reaches Canceled" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll check again after the request is accepted. The caller stops waiting when the run reaches Canceled.</p></div><div class="concept-panel__evidence"><p>Caller confirmation</p><pre><code>Request cancellation → check run → canceled</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/476/4.webp" width="900" height="600" alt="Kimi checks past usage and a sandbox still releasing in separate records" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Past usage remains recorded. Sandbox cleanup can still be in progress, so check its own resource record.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../475/">Previous concept</a><a href="../477/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

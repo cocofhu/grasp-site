@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>运行时传入的密钥环境变量在审计里会自动脱敏，但在对外导出审计日志或排错包前，还要人工复查哪些可能夹带敏感文本的上下文？ · Grasp</title>
+  <title>审计已遮密钥，分享前还得检查证据 · Grasp</title>
   <meta name="description" content="标记为密钥的运行环境值会在审计中遮盖。导出前还要人工检查提示词、工具输出、日志、路径、截图和附件是否夹带敏感信息。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/439/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/439/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>运行时传入的密钥环境变量在审计里会自动脱敏，但在对外导出审计日志或排错包前，还要人工复查哪些可能夹带敏感文本的上下文？</h1><p class="concept-answer">标记为密钥的运行环境值会在审计中遮盖。导出前还要人工检查提示词、工具输出、日志、路径、截图和附件是否夹带敏感信息。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>审计已遮密钥，分享前还得检查证据</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/1.webp" width="900" height="600" alt="Kimi 在运行审计中打开密钥字段被遮盖的一行，旁边的工具日志还没看" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>运行环境值标了密钥，审计里已经遮盖。附件和工具输出也一起检查吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/2.webp" width="900" height="600" alt="Grok 展开提示词、工具输出和截图，指向未经过同一遮盖的内容" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>要。结构化字段会遮盖；日志、路径、提示词和截图都可能带进别的信息。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/3.webp" width="900" height="600" alt="Kimi 逐个遮去截图和日志中的凭据信息，并删除不需要的附件" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我只留定位需要的行，把凭据、用户标识和附件里无关的内容去掉。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/439/4.webp" width="900" height="600" alt="Grok 打开导出的副本检查遮盖实际生效，才放进共享资料夹" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>最后打开导出副本检查实际内容。确认干净了再分享。</p></div><div class="concept-panel__evidence"><p>导出检查</p><pre><code>提示词 · 工具输出 · 日志 · 路径 · 截图 · 附件</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../438/">上一个概念</a><a href="../440/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

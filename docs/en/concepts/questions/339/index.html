@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does .localdata store, and where do an active sandbox&#x27;s project files live? · Grasp</title>
+  <title>Does backing up .localdata also preserve uncommitted project edits? · Grasp</title>
   <meta name="description" content="`.localdata` stores the application database, attachments, and persistent gateway state. Uncommitted project files usually live in the sandbox&#x27;s writable layer. Preserve them separately through a workspace archive, snapshot, or Git.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/339/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/339/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>What does .localdata store, and where do an active sandbox&#x27;s project files live?</h1><p class="concept-answer"><code>.localdata</code> stores the application database, attachments, and persistent gateway state. Uncommitted project files usually live in the sandbox&#x27;s writable layer. Preserve them separately through a workspace archive, snapshot, or Git.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Does backing up .localdata also preserve uncommitted project edits?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/1.webp" width="900" height="600" alt="DeepSeek Whale backs up the host&#x27;s data while uncommitted files remain in a sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I backed up .localdata. Does it include the uncommitted sandbox edits?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/2.webp" width="900" height="600" alt="Claude shows application data, attachments, and gateway state on persistent storage." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>This directory holds the app database, attachments, and persistent gateway state.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/3.webp" width="900" height="600" alt="DeepSeek Whale finds her edits in the sandbox&#x27;s writable layer." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>These uncommitted files are in the writable sandbox layer. I&#x27;ll archive or commit them separately.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/339/4.webp" width="900" height="600" alt="Claude opens a sample attachment and project file from their separate backups." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use a compatible snapshot when appropriate. Test recovery for app data and project files separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../338/">Previous concept</a><a href="../340/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

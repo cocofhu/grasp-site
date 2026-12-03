@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么 K8s 指南推荐关闭 enableLoadBalancer、开启 gateway_transport: gateway？这样不用给每个沙箱开公网负载均衡，浏览器是怎么访问沙箱的？ · Grasp</title>
+  <title>预览怎样到达集群里的沙箱 · Grasp</title>
   <meta name="description" content="给沙箱保留 ClusterIP，浏览器通过 Grasp 的预览入口访问，由网关转发内部沙箱端口。这样外部流量可以从控制入口统一受鉴权。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/367/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/367/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>为什么 K8s 指南推荐关闭 enableLoadBalancer、开启 gateway_transport: gateway？这样不用给每个沙箱开公网负载均衡，浏览器是怎么访问沙箱的？</h1><p class="concept-answer">给沙箱保留 ClusterIP，浏览器通过 Grasp 的预览入口访问，由网关转发内部沙箱端口。这样外部流量可以从控制入口统一受鉴权。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>预览怎样到达集群里的沙箱</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/1.webp" width="900" height="600" alt="大肥鱼从浏览器打开沙箱订单页预览，对着集群外看不到地址的连接线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我人在集群外，沙箱只开了内部地址，也能看预览？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/2.webp" width="900" height="600" alt="千问把浏览器的连接线引到带登录标志的 Grasp 门禁" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>浏览器先连 Grasp 的预览入口，在这一步核验访问身份。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/3.webp" width="900" height="600" alt="大肥鱼顺线看网关把请求接到内部沙箱的端口，另一沙箱连接不同端口" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我看到网关接的是这个订单沙箱的端口。浏览器继续用 Grasp 这个地址。</p></div><div class="concept-panel__evidence"><p>访问链路</p><pre><code>浏览器 → Grasp → 网关 → ClusterIP → 沙箱端口</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/4.webp" width="900" height="600" alt="千问在浏览器打开真实订单页面并用另一扇门拒绝未经授权的预览请求" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>页面打开了。再用一个无权访问的账号试试，确认入口权限也按预期生效。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../366/">上一个概念</a><a href="../368/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

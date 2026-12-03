@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>一套真正「拉得起来」的完整备份清单，除了数据库和附件，还缺不得哪四样东西（工作区归档、GRASP_SECRETS_KEY、engine.profiles_root、网关库与部署配置）？ · Grasp</title>
+  <title>完整恢复清单里有什么 · Grasp</title>
   <meta name="description" content="除应用数据库与附件，还要保存工作区归档或快照相关状态、原加密主密钥、Agent 配置、网关数据库和部署参数。把依赖关系写进恢复清单。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/395/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/395/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>一套真正「拉得起来」的完整备份清单，除了数据库和附件，还缺不得哪四样东西（工作区归档、GRASP_SECRETS_KEY、engine.profiles_root、网关库与部署配置）？</h1><p class="concept-answer">除应用数据库与附件，还要保存工作区归档或快照相关状态、原加密主密钥、Agent 配置、网关数据库和部署参数。把依赖关系写进恢复清单。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>完整恢复清单里有什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/1.webp" width="900" height="600" alt="ChatGPT 将数据库和附件两个箱子放上搬迁车，沙箱档案和密钥柜还留在身后" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我计划把 Grasp 搬到另一台服务器。数据库和附件准备好了，还有哪几样要找？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/2.webp" width="900" height="600" alt="Claude 大小姐逐项取出工作区归档、网关账本和 Agent 配置，放到对应副本位" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>加上工作区归档或快照状态、网关数据库、Agent 配置和部署参数。</p></div><div class="concept-panel__evidence"><p>恢复清单</p><pre><code>应用数据库与附件
+工作区归档或快照
+网关数据库
+Agent 与部署配置</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/3.webp" width="900" height="600" alt="ChatGPT 给加密密钥放进独立上锁的小盒，只在清单写编号" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>配套的原主密钥单独受控保管。清单写清它对应哪个备份集。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/395/4.webp" width="900" height="600" alt="Claude 大小姐在新环境打开历史附件和恢复的工作区，在清单两处签收" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>搬完按清单练一次，用已知旧产物和工作区把依赖都验证到。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../394/">上一个概念</a><a href="../396/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

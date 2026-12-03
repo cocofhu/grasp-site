@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does browser preview work when Kubernetes sandboxes have no public load balancer? · Grasp</title>
+  <title>How preview reaches a sandbox inside the cluster · Grasp</title>
   <meta name="description" content="With `enableLoadBalancer` off and `gateway_transport: gateway`, sandboxes retain internal ClusterIP addresses. A browser opens the authenticated Grasp preview entry point, and the gateway forwards to the internal sandbox port.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/367/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/367/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How does browser preview work when Kubernetes sandboxes have no public load balancer?</h1><p class="concept-answer">With <code>enableLoadBalancer</code> off and <code>gateway_transport: gateway</code>, sandboxes retain internal ClusterIP addresses. A browser opens the authenticated Grasp preview entry point, and the gateway forwards to the internal sandbox port.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How preview reaches a sandbox inside the cluster</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/1.webp" width="900" height="600" alt="DeepSeek opens an order-page preview in a browser and wonders about an internal address" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;m outside the cluster. Can I preview a sandbox with only an internal address?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/2.webp" width="900" height="600" alt="Qwen connects the browser to the Grasp entry gate marked with sign-in" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The browser connects to the Grasp preview entry point, where access is checked.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/3.webp" width="900" height="600" alt="DeepSeek follows the line as the gateway forwards to the internal sandbox port while a different sandbox remains on its own line" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The gateway forwards to the order sandbox&#x27;s own port. My browser keeps using the Grasp URL.</p></div><div class="concept-panel__evidence"><p>Request path</p><pre><code>Browser → Grasp → gateway → ClusterIP → sandbox port</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/367/4.webp" width="900" height="600" alt="Qwen loads the order page while a second doorway rejects an unauthorized preview attempt" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The preview opened. Try it with an account without access as well, to confirm the entry point enforces permissions.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../366/">Previous concept</a><a href="../368/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

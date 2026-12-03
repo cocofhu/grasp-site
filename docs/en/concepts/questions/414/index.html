@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I let a trusted internal portal embed Grasp in an iframe? · Grasp</title>
+  <title>Allow framing only in your approved portal · Grasp</title>
   <meta name="description" content="External framing is blocked by default. A deployment administrator can add the portal&#x27;s controlled origin to `GRASP_FRAME_ANCESTORS`. Reload according to the configuration procedure and check that other origins remain blocked.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/414/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/414/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>How do I let a trusted internal portal embed Grasp in an iframe?</h1><p class="concept-answer">External framing is blocked by default. A deployment administrator can add the portal&#x27;s controlled origin to <code>GRASP_FRAME_ANCESTORS</code>. Reload according to the configuration procedure and check that other origins remain blocked.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Allow framing only in your approved portal</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/1.webp" width="900" height="600" alt="Gemini adds a frame to the team portal and sees Grasp blocked inside it" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Grasp opens directly, but the browser blocks it in our own portal.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/2.webp" width="900" height="600" alt="Kimi adds the portal&#x27;s exact origin to a deployment allowlist" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>External iframe embedding is blocked by default. An admin can allow a portal the team owns if embedding is required.</p></div><div class="concept-panel__evidence"><p>Example deployment setting</p><pre><code>GRASP_FRAME_ANCESTORS=https://portal.example.invalid</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/3.webp" width="900" height="600" alt="Gemini reloads the approved portal after the setting is applied, and Grasp loads inside the frame" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>After applying the setting with the required restart, the frame loads in our portal.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/414/4.webp" width="900" height="600" alt="Kimi tests from another controlled origin and sees the embedded frame still blocked" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Try an origin that&#x27;s absent from the list and confirm the browser still blocks framing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../413/">Previous concept</a><a href="../415/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

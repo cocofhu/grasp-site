@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>想弄懂画布上的 6 种节点怎样在前后端保持完全一致，应该从哪份 Go 源码定义（server/internal/nodereg）和自动生成文件（web/src/data/nodeManifest.generated.json）读起？ · Grasp</title>
+  <title>工作流节点从共同定义走到画布 · Grasp</title>
   <meta name="description" content="先看 Go 的节点注册和产物定义，再看生成的 `web/src/data/nodeManifest.generated.json` 如何被前端画布读取。新增类型以统一定义和生成流程保持一致。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/495/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/495/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>想弄懂画布上的 6 种节点怎样在前后端保持完全一致，应该从哪份 Go 源码定义（server/internal/nodereg）和自动生成文件（web/src/data/nodeManifest.generated.json）读起？</h1><p class="concept-answer">先看 Go 的节点注册和产物定义，再看生成的 <code>web/src/data/nodeManifest.generated.json</code> 如何被前端画布读取。新增类型以统一定义和生成流程保持一致。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>工作流节点从共同定义走到画布</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/1.webp" width="900" height="600" alt="Claude 大小姐在画布里查找一张还没出现的新节点卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>新增一种节点，我先在画布列表加个名字？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/2.webp" width="900" height="600" alt="大肥鱼把 Go 节点登记和产物定义两张卡并排送进生成流程" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>先回到 Go 的节点登记和产物定义。前后端都从同一份定义出发。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/3.webp" width="900" height="600" alt="Claude 大小姐拿到生成的清单，画布出现与它相同的新节点卡" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>更新定义，生成前端清单。画布读生成的结果。</p></div><div class="concept-panel__evidence"><p>生成清单</p><pre><code>web/src/data/nodeManifest.generated.json</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/495/4.webp" width="900" height="600" alt="大肥鱼将新卡拖进测试画布，运行后拿到它登记的产物" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>拖入、运行、交产物都走一遍，确认两边按相同类型工作。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../494/">上一个概念</a><a href="../496/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

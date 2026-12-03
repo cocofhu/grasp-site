@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do memory_trim and memory-cap work, and what happens when keep-alive is on? · Grasp</title>
+  <title>Why does E2B still trim idle memory while keep-alive is on? · Grasp</title>
   <meta name="description" content="The idle trim frees reclaimable page cache after about ten minutes by default, then checks every thirty minutes and trims when cache exceeds 1 GiB. The memory limit manages usage during runtime. Keep-alive prevents automatic pause while idle trimming still follows its own settings.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/355/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/355/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>How do memory_trim and memory-cap work, and what happens when keep-alive is on?</h1><p class="concept-answer">The idle trim frees reclaimable page cache after about ten minutes by default, then checks every thirty minutes and trims when cache exceeds 1 GiB. The memory limit manages usage during runtime. Keep-alive prevents automatic pause while idle trimming still follows its own settings.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why does E2B still trim idle memory while keep-alive is on?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/1.webp" width="900" height="600" alt="DeepSeek Whale enables keep-alive for a background service." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The sandbox stayed running, but idle memory trimming still happened.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/2.webp" width="900" height="600" alt="Claude points to reclaimable page cache after the idle timer." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Trimming starts by default after about 10 minutes, then checks every 30 minutes and trims again when cache exceeds 1 GiB.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/3.webp" width="900" height="600" alt="DeepSeek Whale compares keep-alive with the separate runtime memory control." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Keep-alive prevents automatic pause. Trimming still follows its settings, while memory limits govern runtime usage.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/355/4.webp" width="900" height="600" alt="Claude verifies the background service is still reachable." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Check the trimming log and app response on the actual sandbox.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../354/">Previous concept</a><a href="../356/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>升级完成后，为什么不能只看健康检查变绿，还要分别在「新建沙箱」和「升级前已存在的旧会话」上验收恢复、对话与预览？ · Grasp</title>
+  <title>上线前既试新建，也试恢复旧会话 · Grasp</title>
   <meta name="description" content="分别开一个新沙箱，再用一个已保存的旧会话测试恢复。两边都验证真实模型回合、预览与产物，确认新建和升级后的续用都工作。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/491/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/491/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>升级完成后，为什么不能只看健康检查变绿，还要分别在「新建沙箱」和「升级前已存在的旧会话」上验收恢复、对话与预览？</h1><p class="concept-answer">分别开一个新沙箱，再用一个已保存的旧会话测试恢复。两边都验证真实模型回合、预览与产物，确认新建和升级后的续用都工作。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>上线前既试新建，也试恢复旧会话</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/491/1.webp" width="900" height="600" alt="Claude 大小姐将全新沙箱和保存过的旧会话分别放到两台验收机上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>发布前验两条路。左边开一台全新沙箱，右边等恢复一个旧会话。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/491/2.webp" width="900" height="600" alt="大肥鱼在新任务完成模型回合、打开订单预览，再下载测试产物" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>新任务跑了一轮，预览和测试报告也都打开了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/491/3.webp" width="900" height="600" alt="Claude 大小姐恢复旧会话，从文件树找到此前改过的订单筛选文件" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我从旧会话恢复，还能找到之前改的筛选文件。再从这里跑一轮。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/491/4.webp" width="900" height="600" alt="大肥鱼点开恢复会话的预览和报告，两个工作台各有自己的实测记录" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>两边都验模型、预览和产物。旧会话再多验一项，原来的改动还在。</p></div><div class="concept-panel__evidence"><p>验收路径</p><pre><code>新建：模型回合 · 预览 · 产物
+恢复：原改动 · 模型回合 · 预览 · 产物</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../490/">上一个概念</a><a href="../492/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

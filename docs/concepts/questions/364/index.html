@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>拉取私有镜像仓库时，ImagePullSecret 为什么必须建在对应 Pod 所在的命名空间里？ · Grasp</title>
+  <title>镜像拉取凭据跟着 Pod 住 · Grasp</title>
   <meta name="description" content="Pod 只能引用同一命名空间可见的镜像拉取凭据。控制面和沙箱分开放时，分别配置需要的 Secret，并检查网关引用的名称。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/364/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/364/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>拉取私有镜像仓库时，ImagePullSecret 为什么必须建在对应 Pod 所在的命名空间里？</h1><p class="concept-answer">Pod 只能引用同一命名空间可见的镜像拉取凭据。控制面和沙箱分开放时，分别配置需要的 Secret，并检查网关引用的名称。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>镜像拉取凭据跟着 Pod 住</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/1.webp" width="900" height="600" alt="大肥鱼在控制房放好凭据，隔壁任务电脑的镜像箱却挂着红灯" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>控制台能从私有仓库拉镜像，怎么沙箱刚启动就停在拉取这一步？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/2.webp" width="900" height="600" alt="千问把两个命名空间的架子拉到一起，一边有凭据卡而另一边槽位空着" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>沙箱 Pod 只能找自己命名空间的镜像拉取凭据。这里没找到网关指定的 Secret。</p></div><div class="concept-panel__evidence"><p>Pod 事件示例</p><pre><code>FailedToRetrieveImagePullSecret</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/3.webp" width="900" height="600" alt="大肥鱼在任务架上放入新的凭据卡，对齐任务机接收的卡槽" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我在任务的命名空间配一份对应的 Secret，再核对 Pod 引用的名字。</p></div><div class="concept-panel__evidence"><p>引用示例</p><pre><code>imagePullSecrets:
+  - name: task-registry</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/364/4.webp" width="900" height="600" alt="千问和大肥鱼看到同一台任务机的红灯变绿，镜像箱平稳进入" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>重试以后，先看 Pod 的事件里有没有成功拉取。现在它已经跑起来了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../363/">上一个概念</a><a href="../365/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

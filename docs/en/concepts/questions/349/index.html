@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which connection does the E2B API key protect, and which uses the gateway shared key? · Grasp</title>
+  <title>Where are the E2B provider key and Grasp gateway key used? · Grasp</title>
   <meta name="description" content="The provider key authenticates the gateway when it calls E2B. The gateway shared key authenticates Grasp when it calls your sandbox gateway. Manage and troubleshoot each key at its corresponding connection.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/349/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/349/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Which connection does the E2B API key protect, and which uses the gateway shared key?</h1><p class="concept-answer">The provider key authenticates the gateway when it calls E2B. The gateway shared key authenticates Grasp when it calls your sandbox gateway. Manage and troubleshoot each key at its corresponding connection.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Where are the E2B provider key and Grasp gateway key used?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/1.webp" width="900" height="600" alt="Grok sees two places that require credentials." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Both fields say Key. Which one should I check for an authentication failure?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/2.webp" width="900" height="600" alt="Kimi points to the segment from Grasp to the team&#x27;s gateway." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The shared gateway key protects the call from Grasp to its sandbox gateway.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/3.webp" width="900" height="600" alt="Grok uses the separate credential on the gateway-to-provider path." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The provider key is for the gateway calling E2B.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/349/4.webp" width="900" height="600" alt="Kimi checks the configuration at the connection that failed and retests." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Find which connection was denied, then check its credential. Manage the two keys separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../348/">Previous concept</a><a href="../350/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
