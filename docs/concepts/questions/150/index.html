@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>底层上，Grasp 的「更改」面板是怎么算出来文件差异的（经 SSH 在沙箱跑 git），为什么沙箱断联时会刷不出来？ · Grasp</title>
+  <title>实时差异加载失败，为什么和沙箱的连接有关？ · Grasp</title>
   <meta name="description" content="服务通过 SSH 在沙箱运行 Git 查询并整理差异。当前沙箱若无法连接，实时计算会失败或等恢复。已有归档快照时，可以先看快照里的结果。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/150/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/150/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>底层上，Grasp 的「更改」面板是怎么算出来文件差异的（经 SSH 在沙箱跑 git），为什么沙箱断联时会刷不出来？</h1><p class="concept-answer">服务通过 SSH 在沙箱运行 Git 查询并整理差异。当前沙箱若无法连接，实时计算会失败或等恢复。已有归档快照时，可以先看快照里的结果。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>实时差异加载失败，为什么和沙箱的连接有关？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/1.webp" width="900" height="600" alt="Grok 点刷新差异，来宾机连接显示断开。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我想查刚改的文件，实时差异没有生成。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/2.webp" width="900" height="600" alt="Kimi 在正常示例里跟随 SSH 到沙箱查询 Git。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Grasp 通过 SSH 到沙箱跑 Git 查询，才整理出当前差异。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/3.webp" width="900" height="600" alt="Grok 将暂无法连接的实时记录与已有归档分开。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这台现在连不上。已有归档的话，我先开快照复核。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/4.webp" width="900" height="600" alt="Kimi 在恢复后重新刷新实时工作区。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>恢复连接以后再算实时差异，核对后来是否又有写入。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../149/">上一个概念</a><a href="../151/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么 AI 已经执行了 git commit 提交代码，「更改」面板里的累计统计里依然显示这些文件？ · Grasp</title>
+  <title>提交以后，为什么累计「更改」还能看到它？ · Grasp</title>
   <meta name="description" content="累计差异相对首次检出的基线计算，期间新提交也属于本次任务的变更。提交只是更新 Git 历史，累计视图仍保留它对基线的影响。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/143/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/143/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>为什么 AI 已经执行了 git commit 提交代码，「更改」面板里的累计统计里依然显示这些文件？</h1><p class="concept-answer">累计差异相对首次检出的基线计算，期间新提交也属于本次任务的变更。提交只是更新 Git 历史，累计视图仍保留它对基线的影响。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>提交以后，为什么累计「更改」还能看到它？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/143/1.webp" width="900" height="600" alt="千问已提交订单代码，累计面板依然显示那份差异。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>我已经提交了，为什么「更改」没把这一项删掉？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/143/2.webp" width="900" height="600" alt="Kimi 指着本次任务首次检出的基线。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>累计视图对比的是本工作区开始的版本。期间做的新提交仍与基线有差异。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/143/3.webp" width="900" height="600" alt="千问将干净的普通 Git 状态与累计差异并排查看。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>原来工作树没未提交文件，任务仍能显示已经提交的改变。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/143/4.webp" width="900" height="600" alt="Kimi 用累计面板完成整项任务验收。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>核对这次所有交付时，用基线累计视图继续看。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../142/">上一个概念</a><a href="../144/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

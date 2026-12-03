@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>验收「订单 CSV 导出」时，怎样靠文件差异快速定位按钮出现在哪、导出字段逻辑改在哪？ · Grasp</title>
+  <title>导出加好了，具体看哪些文件和差异？ · Grasp</title>
   <meta name="description" content="先在改动列表找订单页面组件与导出服务，再看 Diff 里新增的按钮事件、筛选参数和字段映射。用测试报告对照具体文件，别只靠文件名猜。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/146/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/146/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>验收「订单 CSV 导出」时，怎样靠文件差异快速定位按钮出现在哪、导出字段逻辑改在哪？</h1><p class="concept-answer">先在改动列表找订单页面组件与导出服务，再看 Diff 里新增的按钮事件、筛选参数和字段映射。用测试报告对照具体文件，别只靠文件名猜。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>导出加好了，具体看哪些文件和差异？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/146/1.webp" width="900" height="600" alt="大肥鱼在改动列表面对多个文件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>现在能点导出。我还想知道它有没有动到不该改的东西。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/146/2.webp" width="900" height="600" alt="Claude 先展开页面组件，再展开导出服务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>找订单页组件和导出服务。先看新增按钮事件，再看筛选参数和字段映射。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/146/3.webp" width="900" height="600" alt="大肥鱼把样例里的两行结果和字段映射放在一起。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>报告说只导待发货。我把输入和结果对回实际查询与映射。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/146/4.webp" width="900" height="600" alt="Claude 最后打开同一次运行的测试数据做实体验收。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>代码范围确认了，再用这次运行的预览和 CSV 验一遍。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../145/">上一个概念</a><a href="../147/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

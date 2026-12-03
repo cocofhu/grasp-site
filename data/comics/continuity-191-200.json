@@ -1,0 +1,614 @@
+{
+  "191": {
+    "title": [
+      "发 /compact 后，聊天和文件分别怎样？",
+      "What happens to chat context and files after /compact?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼翻出一叠很长的对话，文件仍在桌上。",
+          "DeepSeek Whale has a long conversation stack and files still on her desk."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "聊了很多轮。我想整理上下文，改过的项目还要继续用。",
+            "The conversation is long. I want a shorter context while keeping the project edits."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把近期内容整理成一份摘要交给下一轮。",
+          "Kimi compacts recent material into a summary for the next turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "单独发 /compact，下一轮重开编码工具上下文，带入平台整理的近期摘录。",
+            "Send /compact by itself. On the next turn the coding tool gets a fresh context with the platform's recent excerpts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在同一张工作台打开刚才改过的文件。",
+          "DeepSeek Whale opens the edited files at the same workbench."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "工作区还是这些文件。我能接着验导出。",
+            "The same files are here. I can continue testing Export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把较早有约束的部门决定补到新的短清单。",
+          "Kimi adds the important earlier department rule to the new short checklist."
+        ],
+        "say": [
+          [
+            "kimi",
+            "会影响下一步的早期要求，例如部门范围，再明确写一遍。",
+            "Restate earlier requirements that matter for the next step, such as department scope."
+          ]
+        ]
+      }
+    ]
+  },
+  "192": {
+    "title": [
+      "发 /new 会影响旧聊天或工作区文件吗？",
+      "Does /new affect the old chat or workspace files?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 想换新思路，桌上仍有上轮写好的代码。",
+          "Grok wants a fresh start and still has the earlier edits on the desk."
+        ],
+        "say": [
+          [
+            "grok",
+            "我想让下一轮从新的模型上下文开始。以前记录和文件会怎样？",
+            "I want a fresh model context for the next turn. What happens to the previous chat and files?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将新回合单独放入一页空纸。",
+          "Kimi puts the next turn on a fresh page."
+        ],
+        "say": [
+          [
+            "kimi",
+            "/new 让后续回合从新的模型上下文起步。",
+            "/new starts subsequent turns from a fresh model context."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 仍能在界面打开上轮对话。",
+          "Grok can still open her older conversation in the interface."
+        ],
+        "say": [
+          [
+            "grok",
+            "旧聊天还可以在页面找回。需要时我会明确说沿用哪条决定。",
+            "I can still open the old chat and explicitly restate a decision if I need it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开工作区里原来改好的文件。",
+          "Kimi opens the unchanged working files."
+        ],
+        "say": [
+          [
+            "kimi",
+            "已写入的工作区文件仍可继续使用。开始前核对当前文件版本。",
+            "The written workspace files are still available. Verify the current version before continuing."
+          ]
+        ]
+      }
+    ]
+  },
+  "193": {
+    "title": [
+      "为什么 /compact 或 /new 要单独发送？",
+      "Why send /compact and /new by themselves?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拖来截图并准备把控制命令插进同一条。",
+          "Doubao brings a screenshot and starts typing a control command into the same message."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我想把截图和 /compact 一起发，可以吗？",
+            "I want to send this screenshot with /compact. Can I?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将上下文命令放在单独的输入回合。",
+          "Kimi gives the context command its own message."
+        ],
+        "say": [
+          [
+            "kimi",
+            "它们是 Grasp 识别的独立控制指令。单发就能明确这次操作是调整上下文。",
+            "Grasp recognizes these as standalone control commands. Sending one by itself clearly requests a context operation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把附件和取点信息留到下一条。",
+          "Doubao moves attachments and annotations to the next message."
+        ],
+        "say": [
+          [
+            "doubao",
+            "等命令处理后，我下一条再交截图、标注和本次目标。",
+            "After the command finishes, I'll send the screenshot, annotation, and goal as my next message."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把共享预览的来访界面和登录对话区分开。",
+          "Kimi shows the guest preview and the signed-in conversation separately."
+        ],
+        "say": [
+          [
+            "kimi",
+            "访客预览授权只覆盖共享内容。调整对话上下文要在相应会话里做。",
+            "Guest preview access covers the shared content. Change context from the authorized conversation."
+          ]
+        ]
+      }
+    ]
+  },
+  "194": {
+    "title": [
+      "用 /skill 怎样把团队规则带进当前回合？",
+      "How do I load team rules into a turn with /skill?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼想让当前 Agent 按团队测试清单办事。",
+          "DeepSeek Whale wants the current agent to use the team's test checklist."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "每次验收都写同一份测试清单。能直接用已有规则吗？",
+            "We use the same test checklist every review. Can I load those rules directly?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开当前 Agent 工作目录中的技能文件夹。",
+          "Claude opens the skill directory in the agent's configured workspace."
+        ],
+        "say": [
+          [
+            "claude",
+            "用 /skill 加团队的技能名称，从当前 Agent 的工作目录加载。",
+            "Use /skill with the team skill name to load it from the agent's configured workspace."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将技能名称和此次具体任务放在同一条。",
+          "DeepSeek Whale supplies the skill name and the actual task."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "技能后面写这次任务：按清单验订单导出。",
+            "After its name, I'll add the task: verify orders export with the checklist."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把刚加载的清单用于当前验收。",
+          "Claude applies the loaded checklist to this review."
+        ],
+        "say": [
+          [
+            "claude",
+            "这轮按加载的测试清单执行，结论里可以核对每一项。",
+            "This turn uses the loaded checklist. You can verify each item in the result."
+          ]
+        ]
+      }
+    ]
+  },
+  "195": {
+    "title": [
+      "找不到某个 skill，从哪里排查？",
+      "Where do I look when a skill can't be found?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在当前 Agent 发出技能名，未找到对应条目。",
+          "Grok enters a skill name that the current agent cannot find."
+        ],
+        "say": [
+          [
+            "grok",
+            "隔壁 Agent 能用这个名字，我选的却找不到。",
+            "The other agent has this skill, but the one I selected can't find it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开 Studio 里的当前角色工作目录。",
+          "Kimi opens the selected role's workspace in Studio."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先看 Agent Studio 里当前角色的工作目录。技能要放到它实际能读到的位置。",
+            "Start with this role's workspace in Agent Studio. It needs access to the skill directory."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把命令里的名字与文件夹和规则文件逐项比较。",
+          "Grok compares the command name with the folder and rule filename."
+        ],
+        "say": [
+          [
+            "grok",
+            "我核对名称与目录，并找到里面的 SKILL.md。",
+            "I'll check that the name matches the folder and that it contains SKILL.md."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "目录结构",
+            "Directory layout"
+          ],
+          "lines": [
+            [
+              "skills/<名称>/SKILL.md",
+              "skills/<name>/SKILL.md"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 检查继承规则并在当前 Agent 复试。",
+          "Kimi checks shared-skill inheritance and retries with the selected agent."
+        ],
+        "say": [
+          [
+            "kimi",
+            "再确认这个角色继承了所需的共享 skill。用同一个 Agent 重新加载。",
+            "Check whether this role inherits the shared skill, then load it again with the same agent."
+          ]
+        ]
+      }
+    ]
+  },
+  "196": {
+    "title": [
+      "今晚暂停，什么时候该保存停止，什么时候开保活？",
+      "When should I save and stop or keep a sandbox running overnight?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把没完成的验收留在当天的桌面。",
+          "DeepSeek Whale prepares to leave an unfinished review overnight."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我明天要接着做。今天不用它持续跑。",
+            "I'll continue tomorrow. Nothing needs to run overnight."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 保存当前工作后释放运行槽。",
+          "Claude saves the current workspace and frees the running slot."
+        ],
+        "say": [
+          [
+            "claude",
+            "先保存再释放名额，之后从可用恢复点接上。",
+            "Save, then release the slot. Resume later from a recovery point."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看另一台 E2B 中确需继续的后台服务。",
+          "DeepSeek Whale checks a separate E2B service that needs to stay running."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "另一台 E2B 有必须留的后台服务。我才按资源计划开保活。",
+            "A separate E2B sandbox has a service that must stay up. I'll use keep-alive for that one according to the resource plan."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 看见有活跃回合，先等待该回合落定。",
+          "Claude checks an active turn before stopping the sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "有活跃任务先完成或停止回合，再处理沙箱运行状态。",
+            "Finish or stop any active turn before changing the sandbox's run state."
+          ]
+        ]
+      }
+    ]
+  },
+  "197": {
+    "title": [
+      "沙箱基本信息里，Token 和任务估值怎么读？",
+      "How do I read token use and task value in sandbox details?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包展开沙箱基本信息查看累计用量。",
+          "Doubao expands sandbox details to inspect cumulative usage."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这次用了多少 Token？显示的费用是怎么来的？",
+            "How many tokens did this use, and how was the cost estimated?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向已上报的累计 Token 和模型活动。",
+          "Kimi points to the reported cumulative tokens and model activity."
+        ],
+        "say": [
+          [
+            "kimi",
+            "基本信息显示已上报 Token、关联项目、工作目录和模型活动。",
+            "The details show reported tokens, related projects, the working directory, and model activity."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包对照已配置的模型单价。",
+          "Doubao compares the configured model rates."
+        ],
+        "say": [
+          [
+            "doubao",
+            "任务估值按那些已知单价算。我先核对哪些模型有价格。",
+            "The task value uses configured model rates. I'll check which models have prices."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将缺上报和缺定价的提示放到不同位置。",
+          "Kimi separates missing usage from missing price information."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用量没上报和模型未定价是不同情况。看实际数据再解释估值。",
+            "Missing usage and missing prices are different cases. Read the underlying data before interpreting the estimate."
+          ]
+        ]
+      }
+    ]
+  },
+  "198": {
+    "title": [
+      "手动停止后，为什么直接连 SSH 没反应？",
+      "Why doesn't SSH work immediately after a manual stop?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 从本地 IDE 重连已手动停止的会话。",
+          "Grok reconnects from her local IDE to a manually stopped session."
+        ],
+        "say": [
+          [
+            "grok",
+            "我昨晚保存并停止，现在 SSH 还等不到连接。",
+            "I saved and stopped it last night. SSH still won't connect."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查状态并打开该会话的恢复入口。",
+          "Kimi checks the state and opens Resume in the session."
+        ],
+        "say": [
+          [
+            "kimi",
+            "手动停止的沙箱要先由 Grasp 从恢复点启动或恢复。",
+            "A manually stopped sandbox must be started or resumed from a recovery point in Grasp first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 等恢复状态变成可用。",
+          "Grok waits for the restored sandbox to become available."
+        ],
+        "say": [
+          [
+            "grok",
+            "我回会话先点恢复，等它显示可用。",
+            "I'll resume it in the session and wait until it shows as available."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从已恢复的桌面确认 IDE 连入同一目录。",
+          "Kimi confirms the IDE opens the same directory after resuming."
+        ],
+        "say": [
+          [
+            "kimi",
+            "现在再连接。本来支持的自动唤醒只覆盖特定暂停情形。",
+            "Connect now. Automatic wake-up applies to supported pause states."
+          ]
+        ]
+      }
+    ]
+  },
+  "199": {
+    "title": [
+      "关闭会话以前，哪些结果要移到沙箱外？",
+      "What should I save outside the sandbox before closing a session?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼完成验收，准备关闭会话。",
+          "DeepSeek Whale finishes review and prepares to close the session."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要关掉会话。同事明天还需要代码和 CSV。",
+            "I'm closing the session, but my teammate needs the code and CSV tomorrow."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 提醒关闭会清理当前环境的恢复资料。",
+          "Claude points out that closing cleans up the environment and recovery points."
+        ],
+        "say": [
+          [
+            "claude",
+            "关闭会清理沙箱和恢复点。先把要留的代码提交到有权限的分支。",
+            "Closing cleans up the sandbox and recovery points. Save the code on a branch you can write."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼下载该次运行的样例和测试报告。",
+          "DeepSeek Whale downloads the sample and test report from this run."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我也下载样例 CSV 和报告，并核对外部存档能打开。",
+            "I'll download the sample CSV and report and verify I can open them from their external archive."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用外部归档路径完成交接后才结束会话。",
+          "Claude hands over the archive links before closing the session."
+        ],
+        "say": [
+          [
+            "claude",
+            "同事可以从那些入口拿到资料了。这时再关闭。",
+            "Your teammate can open the files from those locations. You can close the session now."
+          ]
+        ]
+      }
+    ]
+  },
+  "200": {
+    "title": [
+      "把一条做了一半的任务交给同事，交接写什么？",
+      "What should I include when handing a half-finished task to a teammate?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备把正在验收的订单任务递出去。",
+          "DeepSeek Whale prepares to hand off an orders task in review."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "同事明天接着做，应该从哪个分支和测试开始？",
+            "My teammate takes over tomorrow. Where should they start?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在交接单上依次填项目、分支与完成项。",
+          "Claude fills the project, branch, and completed work in the handoff note."
+        ],
+        "say": [
+          [
+            "claude",
+            "写清项目和分支、哪些做完、最后一次测试结果和下一步。",
+            "Record the project, branch, completed items, last test result, and next action."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将测试报告和样例的具体版本交给 Claude。",
+          "DeepSeek Whale attaches exact versions of the test report and example."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我附上验收报告和 CSV 的指定版本，方便核对同一结果。",
+            "I'll attach the exact versions of the report and CSV so we can compare the same result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从对应分支打开文件并确认接下来的测试。",
+          "Claude opens the intended branch and identifies the next test."
+        ],
+        "say": [
+          [
+            "claude",
+            "接手人从同一基线复核，再按你留下的下一步继续。",
+            "The next reviewer can confirm the same baseline and continue from the next action."
+          ]
+        ]
+      }
+    ]
+  }
+}

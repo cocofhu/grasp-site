@@ -1,0 +1,618 @@
+{
+  "301": {
+    "title": [
+      "浏览器、Grasp、网关和沙箱各负责哪一段？",
+      "What do the browser, Grasp, gateway, and sandbox each do?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在普通笔记本发出订单改动请求。",
+          "DeepSeek Whale sends an orders change from her laptop browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我发完任务还能看进度。命令是在哪儿跑的？",
+            "I can send the task and watch progress. Where do the commands run?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在控制服务一侧接收请求并保存流程状态。",
+          "Claude receives the request and saves workflow state at the control service."
+        ],
+        "say": [
+          [
+            "claude",
+            "网页负责发任务、查看和验收。Grasp 服务保存状态并推进流程。",
+            "The website submits tasks and shows progress and review. Grasp stores state and advances the workflow."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼沿另一端看到网关开好沙箱。",
+          "DeepSeek Whale follows the handoff to the gateway that starts a sandbox."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网关负责创建、连接和回收这台环境。",
+            "The gateway starts, connects, and cleans up this environment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在打开的来宾终端实际检查与编辑项目。",
+          "Claude does the actual inspection and edits at the guest terminal."
+        ],
+        "say": [
+          [
+            "claude",
+            "编码工具进沙箱读写项目、执行命令。结果再回到你的网页。",
+            "The coding tool reads, edits, and runs commands inside the sandbox. The result comes back to your browser."
+          ]
+        ]
+      }
+    ]
+  },
+  "302": {
+    "title": [
+      "画布跑起来后，谁决定下一步？",
+      "What decides the next step once a workflow starts?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在测试完成现场看到两条可能路径。",
+          "Grok sees two possible routes after a test."
+        ],
+        "say": [
+          [
+            "grok",
+            "测试刚结束。哪一段决定继续还是返工？",
+            "Testing just finished. What decides whether to proceed or rework?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 查看发布的画布和测试结果。",
+          "Kimi inspects the published workflow and the test result."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Grasp 的状态机读已发布画布和节点结果，选下一步。",
+            "Grasp's state machine uses the published workflow and node result to choose the next step."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在人工门禁等待有权的人做决定。",
+          "Grok waits at a human gate for an authorized decision."
+        ],
+        "say": [
+          [
+            "grok",
+            "这次要人签字。任务停在门禁，等待有权限的操作者。",
+            "This run needs approval. It waits at the gate for someone allowed to decide."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看到人实际选了退回，运行走对应的线。",
+          "Kimi sees Return selected and the run take its corresponding edge."
+        ],
+        "say": [
+          [
+            "kimi",
+            "决定提交后，状态机沿这个动作配置的出口流转。",
+            "Once submitted, the state machine follows the edge configured for that action."
+          ]
+        ]
+      }
+    ]
+  },
+  "303": {
+    "title": [
+      "我发一句话，经过哪些连接才到 Agent？",
+      "Which connections carry my message to the coding agent?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼从浏览器发送一句只读请求。",
+          "DeepSeek Whale sends a short read-only request from her browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我点了发送，输入怎么到沙箱里的编码工具？",
+            "I selected Send. How does the message reach the coding tool?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 Grasp 服务接收浏览器请求。",
+          "Claude receives the browser request at the Grasp service."
+        ],
+        "say": [
+          [
+            "claude",
+            "浏览器先把任务送给 Grasp 服务。",
+            "The browser sends the task to the Grasp service first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼沿服务一侧看到它连接沙箱会话进程。",
+          "DeepSeek Whale follows the service connection into the sandbox session."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "服务经 WSP 接到沙箱里的会话进程。",
+            "The service connects to the sandbox session process over WSP."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 看桥接层把输入送进工具再看到回复。",
+          "Claude sees the bridge pass the request to the tool and receive its reply."
+        ],
+        "say": [
+          [
+            "claude",
+            "沙箱桥接再用 ACP 或对应适配方式交给编码工具。",
+            "The sandbox bridge then passes input to the coding tool via ACP or its adapter."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两段连接",
+            "Two connections"
+          ],
+          "lines": [
+            [
+              "Grasp → WSP → 沙箱会话",
+              "Grasp → WSP → sandbox session"
+            ],
+            [
+              "沙箱桥接 → ACP / 适配协议 → 编码工具",
+              "Sandbox bridge → ACP or adapter → coding tool"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "304": {
+    "title": [
+      "为什么工作流不用认识 Docker、K8s 和 E2B 的细节？",
+      "Why doesn't a workflow need to know how each sandbox backend works?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿同一条任务准备分别到两种后端验证。",
+          "Doubao brings one task to two sandbox backends for testing."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我想换环境。流程是不是也得换一套写法？",
+            "I want a different sandbox backend. Do I need a different workflow?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把环境请求从任务时间线送到网关。",
+          "Kimi hands the environment request from the run to the gateway."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Grasp 管任务进度，把沙箱生命周期交给网关。",
+            "Grasp manages task progress and delegates the sandbox lifecycle to the gateway."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看对应驱动把创建动作转成后端理解的操作。",
+          "Doubao sees the selected driver translate the create operation."
+        ],
+        "say": [
+          [
+            "doubao",
+            "网关按驱动分别调用 Docker、Kubernetes 或 E2B。",
+            "The gateway driver translates the same action for Docker, Kubernetes, or E2B."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用同一流程在另一套已验证环境完成验收。",
+          "Kimi follows the same workflow in another validated environment."
+        ],
+        "say": [
+          [
+            "kimi",
+            "流程仍描述业务和交付。换环境后用真实任务验证能力。",
+            "The workflow still describes the task and handoff. Verify the new environment with a real task."
+          ]
+        ]
+      }
+    ]
+  },
+  "305": {
+    "title": [
+      "Agent 交一个产物，服务器怎么知道属于哪次运行？",
+      "How does the server know which run a submitted artifact belongs to?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在实现运行看到一份报告待上传。",
+          "DeepSeek Whale sees a report ready for submission in the run."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我生成的报告要怎么进本次产物列表？",
+            "How does this report appear in the current run's artifacts?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从有写权限的节点用平台工具登记报告。",
+          "Claude registers the report with the platform tool from a node allowed to write."
+        ],
+        "say": [
+          [
+            "claude",
+            "有写入能力的节点通过 grasp-tool 调用对应的产物工具。",
+            "A node with write capability uses the relevant artifact operation in grasp-tool."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼查看运行令牌的限定归属，不把值显示出来。",
+          "DeepSeek Whale checks the credential's run scope without revealing its value."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "服务端用当前运行范围的令牌验证归属。",
+            "The server verifies ownership with a token scoped to this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在产物页打开已经保存的报告版本。",
+          "Claude opens the stored report version from the artifacts page."
+        ],
+        "say": [
+          [
+            "claude",
+            "内容和版本由服务端保存，验收时从本次运行打开。",
+            "The service saves the contents and version. Open it from this run when reviewing."
+          ]
+        ]
+      }
+    ]
+  },
+  "306": {
+    "title": [
+      "刷新或重新联网，为什么能接上之前的进度？",
+      "How does the browser recover progress after refreshing or reconnecting?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 浏览器掉线，来宾机仍传回输出。",
+          "Grok's browser disconnects while the sandbox keeps sending output."
+        ],
+        "say": [
+          [
+            "grok",
+            "我的网页断开了。中间那些工具事件去哪了？",
+            "My browser disconnected. What happened to the tool events?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在控制服务看到输出事件被依次保存。",
+          "Kimi sees the service store the output events in order."
+        ],
+        "say": [
+          [
+            "kimi",
+            "输出先回到 Grasp 并持久化。会话控制器保存回合状态。",
+            "Output returns to Grasp and is persisted. The session controller keeps turn state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 重开同一运行，之前的几个事件逐一出现。",
+          "Grok reopens the run and sees the earlier events appear in order."
+        ],
+        "say": [
+          [
+            "grok",
+            "我重开后看见前面做过的事，再接到最新一步。",
+            "When I reopened the run, its earlier work appeared before the latest event."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照服务端保存的最后一笔与页面显示。",
+          "Kimi matches the latest saved event against the browser view."
+        ],
+        "say": [
+          [
+            "kimi",
+            "重连由服务端重建进度，再接收后续事件。",
+            "On reconnect, the browser rebuilds progress from the service and receives new events."
+          ]
+        ]
+      }
+    ]
+  },
+  "307": {
+    "title": [
+      "模型请求是谁发的，浏览器为什么不用直接连模型？",
+      "Who sends the model request, and why doesn't the browser call the model?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在网站发需求，模型收件口在另一台设备。",
+          "DeepSeek Whale submits a request in the browser while the model endpoint is on another device."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在网页问问题。它会直接向模型地址发请求吗？",
+            "I type my request in the browser. Does it call the model endpoint?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在沙箱编码工具前发送配置好的模型请求。",
+          "Claude sends the configured model request from the coding tool inside the sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "通常由沙箱里的编码工具请求配置的模型地址。",
+            "The coding tool in the sandbox usually sends the request to the configured model endpoint."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看到组织把调用经自己的网关或代理送出。",
+          "DeepSeek Whale sees an organization route calls through its configured gateway or proxy."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "如果组织配置了代理，这条请求就按那条线路走。",
+            "If the organization configured a proxy, the request follows that path."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在控制台核对授权，而浏览器呈现返回文本。",
+          "Claude checks authorization in the control plane while the browser shows the response."
+        ],
+        "say": [
+          [
+            "claude",
+            "页面显示过程，Grasp 安排任务和授权。看看这次沙箱实际使用哪个地址。",
+            "The browser displays progress while Grasp manages tasks and access. Check which endpoint the sandbox actually used."
+          ]
+        ]
+      }
+    ]
+  },
+  "308": {
+    "title": [
+      "Docker、K8s、E2B 和 AGS 用的是什么环境？",
+      "What kind of environment does each sandbox backend provide?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包对照自己的 Linux 主机与团队集群。",
+          "Doubao compares a Linux host with the team's cluster."
+        ],
+        "say": [
+          [
+            "doubao",
+            "已有主机和集群，都可以用来给 Agent 跑任务吗？",
+            "Can both our host and cluster run agent tasks?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在本机启动容器，在集群对照调度出来的 Pod。",
+          "Qwen compares a local container with a Pod scheduled in the cluster."
+        ],
+        "say": [
+          [
+            "qwen",
+            "Docker 用本机容器。Kubernetes 由集群调度 Pod。",
+            "Docker uses containers on the host. Kubernetes schedules Pods in a cluster."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包检查两类云沙箱的启动入口。",
+          "Doubao opens the launch options for two cloud sandboxes."
+        ],
+        "say": [
+          [
+            "doubao",
+            "E2B 从模板启动微虚拟机。腾讯云 AGS 经兼容 E2B 的云接口。",
+            "E2B starts microVMs from templates. Tencent Cloud AGS uses an E2B-compatible cloud API."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把测试环境的资源与网络要求摆在一起核对。",
+          "Qwen compares the available resources and networking requirements."
+        ],
+        "say": [
+          [
+            "qwen",
+            "规格、网络和隔离，按实际配置和信任边界比较。",
+            "Compare resources, networking, and isolation for the actual deployment and trust boundary."
+          ]
+        ]
+      }
+    ]
+  },
+  "309": {
+    "title": [
+      "选沙箱后端时，先拿什么真实需求比较？",
+      "What should I compare when choosing a sandbox backend?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备给两个团队部署一个共同环境。",
+          "DeepSeek Whale plans a deployment for two teams."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我们有一台 Linux 主机，也能用集群。先从哪选？",
+            "We have a Linux host and can use a cluster. Where should I start?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 先列已有运维资源和实际操作窗口。",
+          "Claude lists existing infrastructure and operating capacity."
+        ],
+        "say": [
+          [
+            "claude",
+            "先看已有主机、集群和能维护的人员。",
+            "Start with the hosts, clusters, and people available to operate them."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼对照两组权限、内网依赖和峰值并发。",
+          "DeepSeek Whale compares team trust, internal access, and peak concurrency."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "再看团队是否互信、要连哪些内网服务、峰值和成本。",
+            "Compare team trust, required internal services, peak concurrency, and cost."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 拿一项真实任务轮流在候选环境检查。",
+          "Claude runs a real task in candidate environments."
+        ],
+        "say": [
+          [
+            "claude",
+            "用一项真实任务试跑和验收，观察结果后再定后端。",
+            "Run and review a real task before choosing a backend."
+          ]
+        ]
+      }
+    ]
+  },
+  "310": {
+    "title": [
+      "环境镜像和运行时包为什么分开？",
+      "Why separate the environment image from the runtime bundle?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手里有一个装基础工具的旧镜像。",
+          "DeepSeek Whale has an existing image with base tools installed."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只改了 Grasp 的桥接逻辑。要重做整张镜像吗？",
+            "I only changed the Grasp bridge logic. Do I need to rebuild the whole image?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开镜像内预装系统、工具和引导程序。",
+          "Claude opens the image with its OS, tools, and launcher."
+        ],
+        "say": [
+          [
+            "claude",
+            "环境镜像装好系统、编程工具和引导程序。",
+            "The environment image holds the operating system, coding tools, and bootstrap launcher."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从 Grasp 服务送入独立的运行时包。",
+          "DeepSeek Whale delivers a separate runtime bundle from the service."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "产品桥接和服务逻辑装在下发的运行时包里。",
+            "The runtime bundle sent by Grasp carries the product's bridge and service logic."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在基础设施不变时验证新包更新服务。",
+          "Claude verifies the new bundle updates the service on the same base image."
+        ],
+        "say": [
+          [
+            "claude",
+            "只改运行逻辑通常更新包即可。需要新增系统工具时才核对基础镜像。",
+            "A runtime logic change usually needs a new bundle. Check the base image when the change adds system tools."
+          ]
+        ]
+      }
+    ]
+  }
+}

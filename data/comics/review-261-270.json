@@ -1,0 +1,614 @@
+{
+  "261": {
+    "title": [
+      "怎样知道工作流正在等我决定？",
+      "How do I know a workflow is waiting for me?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在一排进度通知里看到待办提醒。",
+          "DeepSeek Whale sees an inbox item among several run notifications."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我收到两条通知，哪条要我现在处理？",
+            "I received two notifications. Which one needs me now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开「待办」和看板里的待人工项目。",
+          "Claude opens the items waiting for a person in Inbox and the board."
+        ],
+        "say": [
+          [
+            "claude",
+            "看「待办」或看板的待人工状态，再进对应详情。",
+            "Look in Inbox or at the waiting-for-review state, then open that run's details."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在详情确认当前节点等待复审。",
+          "DeepSeek Whale confirms the current node is waiting for review."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这条要我复审。另一条已经到终态，只要看结果。",
+            "This one needs my review. The other run reached a final state, so I can read its result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将当前验收材料交给大肥鱼。",
+          "Claude gives DeepSeek Whale the evidence for the current review."
+        ],
+        "say": [
+          [
+            "claude",
+            "先按节点确认是澄清、复审还是门禁，再看它要你做什么。",
+            "Check whether the node is clarification, review, or a gate, then see what action it requires."
+          ]
+        ]
+      }
+    ]
+  },
+  "262": {
+    "title": [
+      "澄清、复审和人工门禁，各该做什么？",
+      "What should I do at clarification, review, or a human gate?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 拿着三种长得相近的待办卡片。",
+          "Grok has three tasks that look alike."
+        ],
+        "say": [
+          [
+            "grok",
+            "怎么知道这张要我答问题，还是点批准？",
+            "How do I know whether to answer a question or approve something?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在澄清卡上确认限制和验收口径。",
+          "Kimi records scope and acceptance conditions on the clarification card."
+        ],
+        "say": [
+          [
+            "kimi",
+            "澄清卡片先确认需求。比如订单范围与所需字段。",
+            "On a clarification card, agree on requirements such as order scope and fields."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开执行后的结果，对比后发出反馈。",
+          "Grok opens the completed work and sends feedback after reviewing it."
+        ],
+        "say": [
+          [
+            "grok",
+            "复审卡片看执行结果，需要时给出要修改的地方。",
+            "Review cards ask you to check the result and request changes if needed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在人工门禁选择当前流程允许的动作。",
+          "Kimi selects an action allowed by the current human gate."
+        ],
+        "say": [
+          [
+            "kimi",
+            "门禁按配置选批准、退回，或者先等材料。",
+            "At a gate, choose approval, return, or wait for evidence as the workflow allows."
+          ]
+        ]
+      }
+    ]
+  },
+  "263": {
+    "title": [
+      "待办出现几条同名任务，怎么避免审批错？",
+      "How do I avoid reviewing the wrong task when inbox titles match?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到两条相同标题的订单任务。",
+          "DeepSeek Whale sees two orders tasks with the same title."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这两个标题一样。我答应帮同事验今天那一条。",
+            "These titles match. I agreed to review the one from today."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照运行 ID、仓库和发起时间。",
+          "Kimi compares their run IDs, repositories, and start times."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先按运行 ID、仓库和开始时间找对。再看卡片处在哪一步。",
+            "Identify it by run ID, repository, and start time. Then check the card's current node."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从今天的运行详情跳回对应待办。",
+          "DeepSeek Whale follows today's run details back to its own inbox item."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我从运行详情回到对应待办。确认是等最终验收的那张。",
+            "I'll open the inbox item from the run details and confirm that it waits for final review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 与大肥鱼一起核对该次预览和文件。",
+          "Kimi and DeepSeek Whale verify the preview and files for that run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "预览和产物也要属于本次运行，再处理审批。",
+            "Verify that the preview and artifacts belong to this run before acting."
+          ]
+        ]
+      }
+    ]
+  },
+  "264": {
+    "title": [
+      "澄清阶段看原型时，先审什么？",
+      "What should I review in a prototype during clarification?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼面对一份能点击的订单原型。",
+          "DeepSeek Whale opens a clickable orders prototype."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "还没开始改代码。我先确认哪些事？",
+            "Implementation hasn't started. What should I check now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在规格上指出可操作的人和排除范围。",
+          "Claude points out who can act and what is outside scope."
+        ],
+        "say": [
+          [
+            "claude",
+            "先核对业务规则与排除范围，例如谁能导、哪些订单不能出。",
+            "Check business rules and exclusions first, such as who can export and which orders are excluded."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在原型确认按钮位置、操作和提示。",
+          "DeepSeek Whale uses the prototype to verify the button and its response."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我点一遍原型，确认按法、位置与提示。",
+            "I'll click through the prototype and verify placement, actions, and messages."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将已通过的规格放进下一步实现。",
+          "Claude takes the reviewed specification to implementation."
+        ],
+        "say": [
+          [
+            "claude",
+            "此时定「做什么」。实现产出差异后，再审具体代码。",
+            "Use this step to confirm what should be built. Review the code when implementation produces a diff."
+          ]
+        ]
+      }
+    ]
+  },
+  "265": {
+    "title": [
+      "复审导出功能时，按什么顺序核对？",
+      "What's a practical order for reviewing an export feature?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着测试账号和可操作的订单预览。",
+          "DeepSeek Whale has a test account and a working orders preview."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先用测试账号走筛选与下载。",
+            "I'll use the test account to filter and download."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 核对下载的两条和预览筛选条件。",
+          "Claude compares the downloaded rows with the filter."
+        ],
+        "say": [
+          [
+            "claude",
+            "打开 CSV，确认只有筛选命中的订单、列格式也对。",
+            "Open the CSV and check that it includes only matching orders with the correct columns."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼阅读报告中的通过、失败和跳过。",
+          "DeepSeek Whale reviews passed, failed, and skipped cases in the report."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看了哪些测了、哪些没测。关键权限用例还得补跑。",
+            "I checked what ran and what didn't. The key permissions case still needs a test."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 最后用差异确认只有约定范围内的改动。",
+          "Claude checks the diff for the agreed scope."
+        ],
+        "say": [
+          [
+            "claude",
+            "最后读代码差异，确认只改约定范围。",
+            "Finish by reading the diff to confirm the changes stayed in scope."
+          ]
+        ]
+      }
+    ]
+  },
+  "266": {
+    "title": [
+      "让 Agent 只改空结果按钮，复审反馈怎么写？",
+      "How do I request a fix to the empty-results button only?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到空列表时导出仍可点。",
+          "DeepSeek Whale sees Export still enabled on an empty list."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "没有订单时按钮还能点。我只想改这一种状态。",
+            "Export is enabled with zero orders. I want to fix just that state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在反馈上把条件与期望写具体。",
+          "Claude records the exact condition and expected result."
+        ],
+        "say": [
+          [
+            "claude",
+            "写明：筛选命中 0 条，导出按钮置灰。",
+            "Specify that Export is disabled when zero rows match the filter."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼加上原有行为要保留的范围。",
+          "DeepSeek Whale lists the existing behaviors that must stay."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "其他筛选、列格式和非空导出继续按已确认规则。",
+            "Keep the approved filter, column format, and nonempty export behavior."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用真实反馈截图和两组输入验证。",
+          "Claude checks the supplied screenshot and two test inputs."
+        ],
+        "say": [
+          [
+            "claude",
+            "带上截图和通过条件。复测时分别点空列表和有订单的列表。",
+            "Attach the screenshot and acceptance criteria. Retest both the empty and nonempty lists."
+          ]
+        ]
+      }
+    ]
+  },
+  "267": {
+    "title": [
+      "回复要求改动和提交门禁动作，分别会发生什么？",
+      "What happens if I reply with feedback versus submit a gate action?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在同一页面看到对话框和审批按钮。",
+          "Grok sees a conversation box and gate controls on the same screen."
+        ],
+        "say": [
+          [
+            "grok",
+            "那里有两处能提交。我想先让 Agent 修两处。",
+            "There are two places to submit. I want the agent to fix two things first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从复审对话发送两项具体反馈。",
+          "Kimi sends two concrete fixes in the review conversation."
+        ],
+        "say": [
+          [
+            "kimi",
+            "复审里发消息，Agent 继续在当前任务修。流程仍等你确认。",
+            "A review message asks the agent to keep working in this task. The workflow continues to wait for your decision."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 改完复测后看向流程动作。",
+          "Grok checks the gate action after retesting the fix."
+        ],
+        "say": [
+          [
+            "grok",
+            "修好后我才选批准，让它继续。",
+            "After the fix passes I can choose Approve to proceed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看到记录中的门禁结果触发了配置的线路。",
+          "Kimi sees the recorded action trigger the configured edge."
+        ],
+        "say": [
+          [
+            "kimi",
+            "提交门禁给引擎一个结果，按配置继续或退回。",
+            "A gate action gives the engine an outcome and follows its configured route."
+          ]
+        ]
+      }
+    ]
+  },
+  "268": {
+    "title": [
+      "审批是谁做的，结果和备注从哪里查？",
+      "Where can I find the approval result, note, and reviewer?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼要追溯昨天决定了什么。",
+          "DeepSeek Whale needs to trace yesterday's approval decision."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "昨天批准时留了什么备注？怎么按这次运行找？",
+            "What note was left with yesterday's approval? How do I find it for this run?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开时间线与审批节点。",
+          "Claude opens the timeline and approval node."
+        ],
+        "say": [
+          [
+            "claude",
+            "先从对应运行的时间线和门禁看动作与备注。",
+            "Start with the action and note on the run's timeline or approval node."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在审计里按运行、时间和操作者筛。",
+          "DeepSeek Whale filters audit records by run, time, and actor."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要核对操作者，再按运行、时间或操作者查审计。",
+            "To verify who acted, I'll filter audit records by run, time, or actor."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 区分登录账号的操作与匿名分享入口事件。",
+          "Claude distinguishes a signed-in account's action from an anonymous share event."
+        ],
+        "say": [
+          [
+            "claude",
+            "能否归到账号取决于登录和分享方式，按审计的实际记录看。",
+            "Whether it identifies an account depends on how the reviewer signed in or used the share. Read the actual audit record."
+          ]
+        ]
+      }
+    ]
+  },
+  "269": {
+    "title": [
+      "外部同事没有账号，怎样只让他审这一次？",
+      "How do I share one review with someone who has no account?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼想把订单验收交给外部审阅者。",
+          "DeepSeek Whale wants someone outside the team to review the orders change."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要让外部同事看一次预览，发哪个入口？",
+            "An external colleague needs to review the preview once. What should I share?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从当前门禁打开分享入口。",
+          "Claude opens sharing on the pending approval gate."
+        ],
+        "say": [
+          [
+            "claude",
+            "到待处理门禁，选择分享所需的权限和有效期。",
+            "Open Share on the pending gate. Set the permissions and expiration this review needs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把受限链接单独交给受邀人。",
+          "DeepSeek Whale gives the limited link to the intended reviewer."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只把短期链接交给这位审阅人。",
+            "I'll give the short-lived link to the intended reviewer."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用访客视角核对能打开的具体内容。",
+          "Claude checks which materials open from the guest view."
+        ],
+        "say": [
+          [
+            "claude",
+            "对方凭链接取得这次门禁的限定访问。发送前先核对访客能看到什么。",
+            "The link grants limited access to this gate. Check the guest view before sending it."
+          ]
+        ]
+      }
+    ]
+  },
+  "270": {
+    "title": [
+      "分享门禁时，full 和 react_only 各允许什么？",
+      "What does full or react_only allow on a shared gate?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在分享面板看到两个权限档位。",
+          "Grok sees two permission levels in the sharing panel."
+        ],
+        "say": [
+          [
+            "grok",
+            "我想邀请同事反馈，但批准要留给团队。选哪个？",
+            "I want feedback, but our team should decide approval. Which level fits?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指着选择完整权限时允许的操作。",
+          "Kimi points to the actions available with full access."
+        ],
+        "say": [
+          [
+            "kimi",
+            "full 包含允许的审批决定、互动和 Live 操作。",
+            "full includes allowed approval actions, interaction, and Live operations."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 选择只反馈权限，看到审批按钮不可用。",
+          "Grok selects feedback-only access and sees the gate controls unavailable."
+        ],
+        "say": [
+          [
+            "grok",
+            "选 react_only。能回复和停对应对话，审批决定和 Live 写入关闭。",
+            "I'll choose react_only. It allows replying or stopping that conversation while approval and Live writes are disabled."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查审核计划并设链接时长。",
+          "Kimi checks the review schedule and sets the link lifetime."
+        ],
+        "say": [
+          [
+            "kimi",
+            "有效期按实际审阅时间选。默认是 24 小时。",
+            "Set the expiry to fit the review. It defaults to 24 hours."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "可选有效期",
+            "Expiration options"
+          ],
+          "lines": [
+            [
+              "1、8、24、72 小时或 7 天",
+              "1, 8, 24, or 72 hours, or 7 days"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

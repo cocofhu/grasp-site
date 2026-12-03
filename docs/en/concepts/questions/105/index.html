@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why do the docs suggest SSH for hosts such as Gitea or Bitbucket? · Grasp</title>
+  <title>Why use SSH to connect a Gitea or Bitbucket repository? · Grasp</title>
   <meta name="description" content="Grasp&#x27;s current HTTPS token injection is configured for GitHub and GitLab. For other hosting platforms such as Gitea and Bitbucket, register the SSH clone URL, authorized key, and trusted host entry.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/105/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/105/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Why do the docs suggest SSH for hosts such as Gitea or Bitbucket?</h1><p class="concept-answer">Grasp&#x27;s current HTTPS token injection is configured for GitHub and GitLab. For other hosting platforms such as Gitea and Bitbucket, register the SSH clone URL, authorized key, and trusted host entry.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Why use SSH to connect a Gitea or Bitbucket repository?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/1.webp" width="900" height="600" alt="Grok takes an HTTPS credential envelope intended for a different host." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I copied the earlier HTTPS token setup for Gitea. The sandbox didn&#x27;t get the authorization.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/2.webp" width="900" height="600" alt="Kimi checks the host list for HTTPS token injection in this deployment." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>This version&#x27;s HTTPS token injection targets GitHub and GitLab. Use SSH for other Git hosts.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/3.webp" width="900" height="600" alt="Grok replaces the clone URL with the project&#x27;s SSH address." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll register the SSH clone URL, authorized key, and trusted host for this Git service.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/4.webp" width="900" height="600" alt="Kimi verifies the chosen SSH identity can read the repo from the sandbox." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Verify read access from the actual sandbox using this host&#x27;s credential and repository grant.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../104/">Previous concept</a><a href="../106/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

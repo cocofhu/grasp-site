@@ -1,0 +1,618 @@
+{
+  "201": {
+    "title": [
+      "哪类任务值得做成工作流？",
+      "Which tasks are worth turning into workflows?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼发现好几周都在做同一类订单变更。",
+          "DeepSeek Whale notices the same kinds of orders changes arriving every week."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "每周都要加一项订单改动，还得交同一套测试和报告。",
+            "Every week we get an orders change and submit the same tests and report."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把每次都要经过的步骤依次放好。",
+          "Claude arranges the steps each change goes through."
+        ],
+        "say": [
+          [
+            "claude",
+            "任务经常重复，顺序稳定，每次还要相同证据或签字，就值得固定成工作流。",
+            "Make a workflow when the work repeats, the order is stable, and it needs the same evidence or approval each time."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把真实的固定步骤保存下来。",
+          "DeepSeek Whale saves the steps the team actually repeats."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把澄清、测试报告和人工验收固定下来。每周换需求就能接着跑。",
+            "I'll keep clarification, the test report, and human review as fixed steps. The weekly request can vary."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在另一张单人工作台进行一次性的调查。",
+          "Claude investigates a one-off question at a separate Solo desk."
+        ],
+        "say": [
+          [
+            "claude",
+            "偶尔才做的一次探索，继续用 Solo 就好。",
+            "Keep using Solo for occasional one-off investigations."
+          ]
+        ]
+      }
+    ]
+  },
+  "202": {
+    "title": [
+      "第一次搭建交付工作流，最少留哪些步骤？",
+      "What's the smallest workflow that can deliver a change?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在空白画布前拿着一项小改动。",
+          "Doubao brings a small change to an empty workflow."
+        ],
+        "say": [
+          [
+            "doubao",
+            "第一次做，我想先走通最短交付流程。",
+            "I want the smallest workflow that actually delivers a change."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将已确认范围的单据送到实现桌。",
+          "Claude hands a request with confirmed scope to implementation."
+        ],
+        "say": [
+          [
+            "claude",
+            "先收需求，确认范围，再让实现按它改。",
+            "Collect the request, confirm scope, then send it to implementation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在关键测试失败后把单据送回同一桌。",
+          "Doubao returns the ticket after a key test fails."
+        ],
+        "say": [
+          [
+            "doubao",
+            "关键测试失败，返回实现。过了再让人验收。",
+            "Send failed key tests back to implementation. On pass, ask for human review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 只将批准后的分支送去 Git 托管平台评审。",
+          "Claude sends only the approved branch to the Git host for review."
+        ],
+        "say": [
+          [
+            "claude",
+            "人工批准后创建 PR。先留会影响交付决定的节点。",
+            "Open the PR after human approval. Keep the steps that affect the delivery decision."
+          ]
+        ]
+      }
+    ]
+  },
+  "203": {
+    "title": [
+      "工作流里的节点和箭头，到底会不会执行？",
+      "Do the nodes and arrows in a workflow actually run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在一个流程画布旁写自己的纸笔草图。",
+          "Grok has a hand-drawn flow beside the workflow canvas."
+        ],
+        "say": [
+          [
+            "grok",
+            "它看起来像我画的流程图。箭头只是说明吗？",
+            "It looks like my sketch. Are the arrows just there to explain it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将一张测试任务交给正在工作的节点。",
+          "Kimi hands a test ticket to the active node."
+        ],
+        "say": [
+          [
+            "kimi",
+            "节点就是要执行的一件事，比如跑导出测试。",
+            "A node is work to do, such as running the export test."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 跟着失败票走到实现工作台。",
+          "Grok follows the failed test ticket back to implementation."
+        ],
+        "say": [
+          [
+            "grok",
+            "连线规定完成后走哪里。这个失败结果真的回了实现。",
+            "The edges determine where the run can go. This failure really sent it back to implementation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将通过结果导入人工检查。",
+          "Kimi sends a passing result through human review."
+        ],
+        "say": [
+          [
+            "kimi",
+            "看箭头能理解过程。运行时引擎会按配置走这些出口。",
+            "Use the arrows to understand the path. At runtime, the engine follows the configured exits."
+          ]
+        ]
+      }
+    ]
+  },
+  "204": {
+    "title": [
+      "怎样让测试失败真的回到实现？",
+      "How do I make a failed test return to implementation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在测试节点拿到一个失败结果，却看见任务还在往前。",
+          "DeepSeek Whale sees a failed test while the run continues forward."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "测试没通过，怎么还是到了审批？",
+            "The test failed. Why did it still reach approval?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开测试节点的失败出口。",
+          "Claude opens the failure exit on the test node."
+        ],
+        "say": [
+          [
+            "claude",
+            "检查引擎会读到什么结果，以及「不通过」出口连到哪。",
+            "Check which result the engine receives and what the failure exit connects to."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将失败结果的线接回实现节点。",
+          "DeepSeek Whale connects the failure exit back to implementation."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "不通过连实现，通过连人工验收。",
+            "Connect failure to Implementation and pass to human review."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两个出口",
+            "Two exits"
+          ],
+          "lines": [
+            [
+              "不通过 → 实现",
+              "Fail → Implementation"
+            ],
+            [
+              "通过 → 人工验收",
+              "Pass → Human review"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 用一个故意会失败的样例检查实际路径。",
+          "Claude runs a deliberately failing sample to check the path."
+        ],
+        "say": [
+          [
+            "claude",
+            "故意让一条测试失败，看时间线是否真的回到实现。",
+            "Make one test fail deliberately, then verify the timeline returns to implementation."
+          ]
+        ]
+      }
+    ]
+  },
+  "205": {
+    "title": [
+      "工作流定义和一次 Run 分别保存什么？",
+      "What belongs to a workflow definition versus an individual run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 拿着一套共用的交付流程和两张不同需求。",
+          "Kimi holds one shared workflow and two distinct requests."
+        ],
+        "say": [
+          [
+            "kimi",
+            "两条订单需求都用这个流程。它们会共享同一份结果吗？",
+            "Two orders changes use this workflow. Do they share the same results?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问展示保存着共同节点与条件的流程页。",
+          "Qwen opens the definition with shared nodes and conditions."
+        ],
+        "say": [
+          [
+            "qwen",
+            "工作流定义写共用节点、连线、条件和规则。",
+            "The definition holds the shared nodes, edges, conditions, and rules."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把每次运行的输入、工作区和产物放在自己的位置。",
+          "Kimi labels each run with its own input, workspace, and artifacts."
+        ],
+        "say": [
+          [
+            "kimi",
+            "每个 Run 有自己的输入、工作区、状态和产物。",
+            "Each run carries its own input, workspace, state, and artifacts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在运行详情核对当时所用的发布版本。",
+          "Qwen checks the workflow version recorded in each run."
+        ],
+        "say": [
+          [
+            "qwen",
+            "运行沿用发起时的版本。复核时看这次运行详情。",
+            "A run uses the version it started with. Check it in the run details."
+          ]
+        ]
+      }
+    ]
+  },
+  "206": {
+    "title": [
+      "同一个工作流跑了多次，怎么辨认正确的一次？",
+      "How do I identify the right run when a workflow has run several times?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 打开好几条来自同一工作流的任务。",
+          "Grok opens several runs of the same workflow."
+        ],
+        "say": [
+          [
+            "grok",
+            "都叫订单交付。我想找今天等我看 CSV 的那条。",
+            "They're all called Orders Delivery. Which one needs me to review today's CSV?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在看板对照标题、运行 ID、时间和状态。",
+          "Kimi compares changes by title, run ID, time, and status on the board."
+        ],
+        "say": [
+          [
+            "kimi",
+            "按需求标题、运行 ID、时间和状态辨认。",
+            "Use the request title, run ID, timestamp, and status to tell them apart."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 从看板打开正等人工的一次。",
+          "Grok opens the run marked as waiting for a person."
+        ],
+        "say": [
+          [
+            "grok",
+            "这条是今天启动的，到了人工验收。我直接开它的详情。",
+            "This one started today and awaits review. I'll open its run details."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从当前节点和时间线核对卡住的原因。",
+          "Kimi checks the current node and timeline to find the blocker."
+        ],
+        "say": [
+          [
+            "kimi",
+            "再看当前节点与时间线，确认它等的是报表验收。",
+            "Check the current node and timeline to confirm it is waiting for report review."
+          ]
+        ]
+      }
+    ]
+  },
+  "207": {
+    "title": [
+      "为什么把澄清和实现分成两步？",
+      "Why separate clarification from implementation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼提出一个范围含糊的订单导出。",
+          "DeepSeek Whale brings an order export request with vague scope."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "需求写了「导出订单」。我还没决定其他部门的订单怎么办。",
+            "The request says “export orders.” We haven't agreed what to do with other departments' orders."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在写入前提出谁有权查看。",
+          "Claude asks who has view access before touching the code."
+        ],
+        "say": [
+          [
+            "claude",
+            "澄清先确认业务范围和验收条件。没有确认时，把这个问题交给人。",
+            "Clarification defines scope and acceptance. Ask a person when the rule isn't settled."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼指出只能导出本部门，签在确认纸上。",
+          "DeepSeek Whale specifies and approves exports for the user's own department only."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "规则定为只导本部门。先让我确认这一句，再开工。",
+            "Export only the user's own department. Let me approve that rule first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 拿着已确认的规则回到实现台。",
+          "Claude takes the confirmed rule to the coding desk."
+        ],
+        "say": [
+          [
+            "claude",
+            "实现从已确认需求写代码。这样还没写文件时就能纠正理解。",
+            "Implementation follows the confirmed requirement. That gives us time to fix misunderstandings before editing."
+          ]
+        ]
+      }
+    ]
+  },
+  "208": {
+    "title": [
+      "实现已经自测，还要独立评审什么？",
+      "Why do independent tests after implementation already tested it?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包递上自己试过的导出文件。",
+          "Doubao hands over an export file from her self-test."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我用管理员账号试过，导出能下。还要再测吗？",
+            "Export worked with my admin account. Do we still need another test?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 根据验收规格换成普通部门账号。",
+          "Kimi switches to a regular department account using the spec."
+        ],
+        "say": [
+          [
+            "kimi",
+            "自测确认实现能跑。独立评审按规格再走关键路径。",
+            "Self-tests show the implementation runs. Independent review repeats key paths from the spec."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 发现退回了另一个部门的订单。",
+          "Kimi finds an order from a different department in the result."
+        ],
+        "say": [
+          [
+            "kimi",
+            "普通部门账号导出了别部门订单。管理员自测没有覆盖这条。",
+            "The regular account exported another department's order. The admin self-test didn't cover this case."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包收下写明失败和未覆盖情况的报告。",
+          "Doubao receives a report naming failures and untested cases."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我按报告修权限，再让评审重新走这个路径。",
+            "I'll fix the authorization from this report and have review rerun this path."
+          ]
+        ]
+      }
+    ]
+  },
+  "209": {
+    "title": [
+      "四个默认角色怎么分工，权限又由谁管？",
+      "How do the four default roles divide work and enforce access?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问沿同一订单需求向不同桌面交接。",
+          "Qwen hands a single orders change through several stations."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这条需求进来后，每个角色接手的是哪部分？",
+            "Which part of the same request does each role handle?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 先记录确认条件，接着从工作分支实现。",
+          "Claude records the confirmed conditions and implements on the working branch."
+        ],
+        "say": [
+          [
+            "claude",
+            "澄清定条件和计划，实现按工作分支改并提交。",
+            "Clarify agrees on conditions and plan. Implement changes and commits on the working branch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问检查测试者保留业务代码、只如实记录结果。",
+          "Qwen checks that review records the outcome and leaves business code intact."
+        ],
+        "say": [
+          [
+            "qwen",
+            "测试如实报告，交付整理可审阅的 PR 或 MR。",
+            "Review reports findings. Deliver prepares a reviewable PR or MR."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 确认最终推送只会使用授权的分支入口。",
+          "Claude checks that delivery only uses the authorized branch path."
+        ],
+        "say": [
+          [
+            "claude",
+            "写入范围还要靠实际凭据和分支保护。先验访问权限，再交付。",
+            "Actual credentials and branch protection enforce write scope. Verify both before delivery."
+          ]
+        ]
+      }
+    ]
+  },
+  "210": {
+    "title": [
+      "团队只有我一个人，人工门禁还有用吗？",
+      "Is a human gate useful if I'm working alone?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼既写需求，也负责最后验收。",
+          "DeepSeek Whale both requests the change and reviews it."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "最后都是我验收，还需要在流程里停一次吗？",
+            "I'm the one reviewing anyway. Is it worth stopping at a gate?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在启动改动前让她先核对规格。",
+          "Claude gives her the specification to check before coding starts."
+        ],
+        "say": [
+          [
+            "claude",
+            "可以在写代码前停下来确认范围，再让实现。",
+            "You can pause to verify the scope before implementation starts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她在交付前亲手点预览并查阅差异。",
+          "She tries the preview and checks the diff before delivery."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我也可以等交付前亲手点两次、看差异，再确认继续。",
+            "I can also try the preview and check the diff before I approve delivery."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 等大肥鱼点通过，交付步骤才接收文件。",
+          "Claude waits for DeepSeek Whale's approval before delivery receives the files."
+        ],
+        "say": [
+          [
+            "claude",
+            "门禁让看过证据变成必经一步，自己验收也一样。",
+            "A gate makes evidence review a required step, even when you are the only reviewer."
+          ]
+        ]
+      }
+    ]
+  }
+}

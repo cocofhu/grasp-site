@@ -1,0 +1,614 @@
+{
+  "311": {
+    "title": [
+      "启动沙箱时，引导程序做了什么？",
+      "What does the launcher do when a sandbox starts?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到沙箱刚亮灯，项目目录还未出现。",
+          "DeepSeek Whale sees the sandbox power on before the project appears."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "机器开了，为什么项目还没准备好？",
+            "The sandbox is on. Why isn't the project ready?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从引导程序所在终端检查运行时包的来源。",
+          "Claude checks where the launcher gets the runtime bundle."
+        ],
+        "say": [
+          [
+            "claude",
+            "引导程序按 GRASP_RUNTIME_URL 下载运行时包并校验。",
+            "The launcher downloads the runtime bundle from GRASP_RUNTIME_URL and verifies it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "启动包来源",
+            "Bundle location"
+          ],
+          "lines": [
+            [
+              "GRASP_RUNTIME_URL",
+              "GRASP_RUNTIME_URL"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼看到包校验成功后按顺序配置、克隆、启动服务。",
+          "DeepSeek Whale sees configuration, checkout, and services start after bundle verification."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "包好了，接着注入配置、克隆项目并启动服务。",
+            "The bundle is ready. Then it injects configuration, clones the project, and starts services."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在另一条失败样例找第一条下载或校验错误。",
+          "Claude finds the first download or validation error in a separate failure case."
+        ],
+        "say": [
+          [
+            "claude",
+            "获取或校验出错，沙箱起不来。去启动日志找最早的那条。",
+            "A download or validation error stops startup. Find the earliest matching error in the startup log."
+          ]
+        ]
+      }
+    ]
+  },
+  "312": {
+    "title": [
+      "浏览器访问地址和沙箱回连地址可以不同吗？",
+      "Can browser access and the sandbox callback use different addresses?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在用户浏览器打开团队站点。",
+          "DeepSeek Whale opens the team's site in her browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网页已经能打开。沙箱应该回同一个地址吗？",
+            "The site works in my browser. Should the sandbox use the same address?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指向从真实沙箱发出的回连线路。",
+          "Claude points out the separate callback path from the actual sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "人访问的入口要能被浏览器访问。沙箱入口要能从沙箱内部回到 Grasp。",
+            "People need an address reachable by their browsers. The sandbox needs an address reachable from inside its own network."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从来宾机测试下载运行时和调用工具的路线。",
+          "DeepSeek Whale tests the runtime and tool routes from the guest."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "沙箱这条路要能取运行时、配置包和用 MCP。",
+            "The sandbox path must reach the runtime, config bundles, and MCP."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在私网分别核对浏览器和沙箱的 DNS 与权限。",
+          "Claude checks the two DNS and access paths separately in a private network."
+        ],
+        "say": [
+          [
+            "claude",
+            "私网里两条路径可以有不同 DNS 和权限。分别测试。",
+            "A private deployment can use different DNS and permissions for each path. Verify them separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "313": {
+    "title": [
+      "预览暴露模式 auto、子域名、直连和 none，怎么理解？",
+      "How do auto, subdomain, direct, and none preview modes work?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 想从网页试应用，有好几种配置可选。",
+          "Grok wants to open the app in a browser and sees several exposure options."
+        ],
+        "say": [
+          [
+            "grok",
+            "我应该让浏览器通过哪条路到预览？",
+            "Which path should the browser use for Preview?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 比较自动选用与带通配域名的子域名路线。",
+          "Kimi compares automatic selection with a wildcard-subdomain route."
+        ],
+        "say": [
+          [
+            "kimi",
+            "auto 按配置和可达性选入口。子域名用通配域名转发。",
+            "auto chooses an entry based on configuration and reachability. Subdomain mode routes through a wildcard domain."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在命名连接核对能从客户端直达的地址。",
+          "Grok checks a directly reachable address on the named connection."
+        ],
+        "say": [
+          [
+            "grok",
+            "直连要有可达地址和命名连接设置。none 关闭这类暴露。",
+            "Direct access needs a reachable address and named-connection settings. none disables that exposure method."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 另在实际站点验证通过 Grasp 路径代理的模式。",
+          "Kimi separately tests the Grasp path proxy on a deployment that uses it."
+        ],
+        "say": [
+          [
+            "kimi",
+            "还有部署走 Grasp 的路径代理。按你的部署选一条并从浏览器验。",
+            "Some deployments use Grasp's path proxy. Verify the path your deployment actually uses from the browser."
+          ]
+        ]
+      }
+    ]
+  },
+  "314": {
+    "title": [
+      "直连模式下，Grasp 怎么到沙箱的 SSH 和 IDE？",
+      "How does Grasp reach SSH and IDE services in direct mode?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包打开网关的返回信息。",
+          "Doubao opens the sandbox service addresses returned by the gateway."
+        ],
+        "say": [
+          [
+            "doubao",
+            "网关已经创建了环境。接下来工具怎样连？",
+            "The gateway created the sandbox. How do the tools reach it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从网关返回值中找到实际沙箱端点。",
+          "Kimi finds the sandbox endpoint in the gateway response."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Grasp 取得地址后，可以直接连相应服务端点。",
+            "Grasp receives an address and connects directly to the corresponding service endpoint."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包从可访问的端点打开 SSH、会话和 IDE。",
+          "Doubao opens SSH, the session, and IDE at their reachable endpoints."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这些功能用各自的沙箱端点。",
+            "These functions use their corresponding sandbox endpoints."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在另一条浏览器路径确认应用预览的暴露设置。",
+          "Kimi verifies browser preview exposure on its separate path."
+        ],
+        "say": [
+          [
+            "kimi",
+            "浏览器能否打开应用预览，还要看专门的暴露配置。",
+            "Browser access to App Preview depends on its own exposure settings."
+          ]
+        ]
+      }
+    ]
+  },
+  "315": {
+    "title": [
+      "经网关转发时，为什么反向代理要支持 WebSocket？",
+      "Why does a gateway connection need WebSocket support in the reverse proxy?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼开得了站点，却发现终端连接掉下去。",
+          "DeepSeek Whale can load the site but its terminal connection drops."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "首页正常。经过网关的终端连接怎么一开就掉？",
+            "The homepage works. Why does the gateway terminal drop immediately?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 找到 Grasp 到网关的带鉴权数据通道。",
+          "Claude traces the authenticated data channel from Grasp to the gateway."
+        ],
+        "say": [
+          [
+            "claude",
+            "网关模式通过有鉴权的 v2 数据通道，由网关连接沙箱端口。",
+            "Gateway mode uses an authenticated v2 data channel. The gateway connects to the sandbox port."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼对照代理里的 WebSocket 升级结果。",
+          "DeepSeek Whale checks the WebSocket upgrade at the proxy."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我查反向代理能否完成 WebSocket 升级、保持长连接。",
+            "I'll check whether the proxy completes the WebSocket upgrade and keeps the connection open."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用同一条终端连接持续验证。",
+          "Claude tests the same terminal connection over time."
+        ],
+        "say": [
+          [
+            "claude",
+            "连上后实际操作一会，确认不会被过早断开。",
+            "Once connected, use the terminal for a while and verify it stays open."
+          ]
+        ]
+      }
+    ]
+  },
+  "316": {
+    "title": [
+      "网关数据通道已经通了，为什么沙箱还要回连？",
+      "Why does the sandbox need a callback even when the data channel works?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在控制端进得去终端，沙箱下载却失败。",
+          "Grok can open a terminal from the control plane, but the guest download fails."
+        ],
+        "say": [
+          [
+            "grok",
+            "我能经网关连到来宾机。包为什么还是下不来？",
+            "I can connect through the gateway. Why does the runtime download still fail?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将控制面到沙箱的连接放在一个方向。",
+          "Kimi traces the control-plane connection toward the guest."
+        ],
+        "say": [
+          [
+            "kimi",
+            "数据通道解决 Grasp 到沙箱的连接。",
+            "The data channel handles connections from Grasp to the sandbox."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 再从沙箱测试向 Grasp 发起的另一条连接。",
+          "Grok tests a separate connection initiated from the sandbox to Grasp."
+        ],
+        "say": [
+          [
+            "grok",
+            "下载运行时和配置包、调用 MCP，是沙箱主动连回 Grasp。",
+            "Runtime and config downloads and MCP calls are initiated from the sandbox back to Grasp."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在来宾机上确认回连地址能访问所需服务。",
+          "Kimi checks the callback address and paths from inside the guest."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从沙箱内部验证回连地址与必需的服务路径。",
+            "Verify the callback address and required service paths from inside the sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "317": {
+    "title": [
+      "同一个 Grasp 能接多种沙箱后端吗？",
+      "Can one Grasp connect to several sandbox backends?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包设想团队同时用本地 Docker 和一套云模板。",
+          "Doubao wants the team to use local Docker and cloud templates."
+        ],
+        "say": [
+          [
+            "doubao",
+            "不同任务用不同环境，可以都接进同一套吗？",
+            "Can tasks on different backends share the same Grasp deployment?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问将两个单一驱动的网关实例分别部署。",
+          "Qwen sets up separate gateway instances with one driver each."
+        ],
+        "say": [
+          [
+            "qwen",
+            "分别部署使用不同驱动的网关实例。",
+            "Deploy separate gateway instances for the different drivers."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在 Grasp 创建两个独立的命名连接。",
+          "Doubao adds two separate named connections in Grasp."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我分别登记地址、授权和配置，给每条连接一个清楚的名字。",
+            "I'll register each address, credential, and configuration under a clear name."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问从各连接试跑互相独立的真实任务。",
+          "Qwen tests separate tasks through both connections."
+        ],
+        "say": [
+          [
+            "qwen",
+            "分别建一条最小任务，核对实际启动的是所选后端。",
+            "Start a small task through each connection and verify the intended backend starts."
+          ]
+        ]
+      }
+    ]
+  },
+  "318": {
+    "title": [
+      "默认网关和 profile 分别控制什么？",
+      "What do default_gateway and a gateway profile control?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼要新开一条带桌面的任务。",
+          "DeepSeek Whale starts a task that needs a desktop."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我想让新沙箱走云端桌面模板。默认连接和 profile 都要看吗？",
+            "I want the next sandbox to use the cloud desktop template. Do I need the default connection and profile?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在命名连接名单中指出默认项。",
+          "Claude points to the default entry in the named connections."
+        ],
+        "say": [
+          [
+            "claude",
+            "default_gateway 决定未另选的新沙箱用哪个命名连接。",
+            "default_gateway selects the named connection new sandboxes use by default."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在同一连接里核对后端选用的桌面规格。",
+          "DeepSeek Whale inspects the desktop profile settings on that connection."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "profile 给后端选模板或规格。桌面任务可以按部署设 desktop。",
+            "The profile supplies backend parameters for its template or resources, such as desktop in a deployment that provides it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查新任务实际启用桌面环境。",
+          "Claude verifies the new task actually starts with a desktop."
+        ],
+        "say": [
+          [
+            "claude",
+            "新建一次小任务，核对连接和模板都对，再开始桌面验收。",
+            "Run a small task and verify both the connection and template before testing the desktop."
+          ]
+        ]
+      }
+    ]
+  },
+  "319": {
+    "title": [
+      "换默认网关，已经存在的沙箱会一起换吗？",
+      "Does changing the default gateway move existing sandboxes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 准备把新任务迁到另一个后端。",
+          "Grok prepares to switch new tasks to a different backend."
+        ],
+        "say": [
+          [
+            "grok",
+            "我切了默认网关。旧任务还连得到吗？",
+            "I switched the default gateway. Can existing tasks still connect?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在旧任务记录中找到原网关标识。",
+          "Kimi finds the original gateway ID in the existing task record."
+        ],
+        "say": [
+          [
+            "kimi",
+            "已有沙箱 ID 继续绑定原网关。改默认作用于新建的沙箱。",
+            "Existing sandbox IDs remain bound to the original gateway. The new default applies to newly created sandboxes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 启动独立的新任务，对照绑定的新网关。",
+          "Grok starts a separate task and verifies the new gateway binding."
+        ],
+        "say": [
+          [
+            "grok",
+            "我新建一条对照，两次任务的网关不同。",
+            "I'll start a new run and compare. The two runs use different gateway bindings."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将原网关保留到现有任务有序结束。",
+          "Kimi keeps the old gateway available until its active tasks can finish."
+        ],
+        "say": [
+          [
+            "kimi",
+            "原网关 ID 和地址先保留。仍引用它的任务结束或迁移后再处理。",
+            "Keep the original gateway ID and address until the tasks that reference it finish or migrate."
+          ]
+        ]
+      }
+    ]
+  },
+  "320": {
+    "title": [
+      "画出 Grasp 部署，最少标出哪几条实际连接？",
+      "Which connections belong in a minimal Grasp deployment sketch?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼先从用户浏览器沿一条线走到 Grasp。",
+          "DeepSeek Whale follows the first connection from the browser to Grasp."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "第一条，使用者的浏览器进入 Grasp。",
+            "First, the user's browser connects to Grasp."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从控制服务交出创建请求给网关。",
+          "Claude sends a sandbox creation request from Grasp to the gateway."
+        ],
+        "say": [
+          [
+            "claude",
+            "第二条，Grasp 向网关管理沙箱。",
+            "Second, Grasp manages sandboxes through the gateway."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼查看沙箱主动取运行时和 MCP 的反向路径。",
+          "DeepSeek Whale follows the sandbox-initiated runtime and MCP path back to Grasp."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "第三条，从沙箱回连 Grasp 取运行时和用 MCP。",
+            "Third, the sandbox connects back for the runtime and MCP."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将模型服务和 Git 放在沙箱需要访问的一侧。",
+          "Claude places the model endpoint and Git among the sandbox dependencies."
+        ],
+        "say": [
+          [
+            "claude",
+            "模型或 Git 放在沙箱依赖这一侧。画线时标清发起方。",
+            "Add models and Git as sandbox dependencies. Mark where each connection begins."
+          ]
+        ]
+      }
+    ]
+  }
+}

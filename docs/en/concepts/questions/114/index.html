@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How are multiple repositories arranged inside one sandbox workspace? · Grasp</title>
+  <title>Where do the files go when several repos share one sandbox? · Grasp</title>
   <meta name="description" content="The sandbox keeps each independent repository in its own directory under the workspace. Each directory keeps its own Git configuration and branch. Open the relevant directory to work on that project.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/114/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/114/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How are multiple repositories arranged inside one sandbox workspace?</h1><p class="concept-answer">The sandbox keeps each independent repository in its own directory under the workspace. Each directory keeps its own Git configuration and branch. Open the relevant directory to work on that project.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Where do the files go when several repos share one sandbox?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/114/1.webp" width="900" height="600" alt="ChatGPT opens a sandbox workspace with two project drawers." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>There&#x27;s one workspace. Do the two repositories&#x27; files get mixed together?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/114/2.webp" width="900" height="600" alt="Qwen opens separate directories for the frontend and API." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Each repository gets its own directory inside the workspace, with separate Git settings and branches.</p></div><div class="concept-panel__evidence"><p>Workspace paths · example</p><pre><code>/root/workspace/shop-ui
+/root/workspace/orders-api</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/114/3.webp" width="900" height="600" alt="ChatGPT opens the orders component in the frontend checkout." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>For the page I&#x27;ll open shop-ui. For the API I&#x27;ll switch to orders-api.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/114/4.webp" width="900" height="600" alt="Qwen checks Git state for both directories separately." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Check changes and branches in the appropriate directory. Verify where you are before committing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../113/">Previous concept</a><a href="../115/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

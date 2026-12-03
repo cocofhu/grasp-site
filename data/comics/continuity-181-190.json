@@ -1,0 +1,618 @@
+{
+  "181": {
+    "title": [
+      "Agent 正忙时，队列里的补充消息可以改顺序吗？",
+      "Can I reorder queued messages while the agent is busy?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包已经发出任务，又写了两张补充便笺。",
+          "Doubao has started a task and written two follow-up notes."
+        ],
+        "say": [
+          [
+            "doubao",
+            "实现还在跑。我想先让它看隐私要求，再看按钮文字。",
+            "Implementation is still running. I want the privacy requirement before the button copy."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把补充消息放入等待处理的队列。",
+          "Kimi puts the additions into the waiting queue."
+        ],
+        "say": [
+          [
+            "kimi",
+            "普通补充会排队。队列支持时，可以编辑、移除或拖动顺序。",
+            "Ordinary follow-ups are queued. Where available, use the queue controls to edit, remove, or reorder them."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包将隐私便笺提到队列最前方。",
+          "Doubao moves the privacy note to the front."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我把隐私那项拖到前面。当前回合的工作仍在继续。",
+            "I'll move privacy to the front. The active turn is still working."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向可立即交给当前回合的入口。",
+          "Kimi points to the control that can send a message immediately."
+        ],
+        "say": [
+          [
+            "kimi",
+            "要现在纠偏，界面提供「立即引导」时就用它。",
+            "To steer the current turn right away, use Guide now when it's available."
+          ]
+        ]
+      }
+    ]
+  },
+  "182": {
+    "title": [
+      "「立即引导」会把消息送到哪里？",
+      "Where does Guide now send my message?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在任务执行中注意到 Agent 用错测试数据。",
+          "DeepSeek Whale notices the active turn is using the wrong test data."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "它现在用错了订单样例。等下一条才更正来不及。",
+            "It's using the wrong order fixture. Waiting for the next turn will be too late."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 面前的引导便笺进入正在工作的桌面。",
+          "A steering note reaches Claude's active workbench."
+        ],
+        "say": [
+          [
+            "claude",
+            "「立即引导」把这条送进当前回合。可以直接说清要怎么纠偏。",
+            "Guide now sends the message into this turn. State the exact adjustment you need."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼查看不同工具的同一个位置，有些显示引导入口。",
+          "DeepSeek Whale checks the same control with different coding tools."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "入口随工具和会话变化。我先看当前界面有没有。",
+            "Availability depends on the tool and session. I'll check whether this session offers it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "支持示例",
+            "Examples of supported tools"
+          ],
+          "lines": [
+            [
+              "Codex、Claude Code、CodeBuddy、OpenCode",
+              "Codex, Claude Code, CodeBuddy, OpenCode"
+            ],
+            [
+              "部分 Cursor 桥接、独立桥接的 Pi",
+              "Some Cursor bridges and Pi through the standalone bridge"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "另一项任务的补充留在队列，Claude 整理下一轮说明。",
+          "Another task queues its follow-up as Claude prepares the next-turn instruction."
+        ],
+        "say": [
+          [
+            "claude",
+            "没有入口时，等队列处理。需要马上纠正时，可以停止当前回合后重发。",
+            "If the control is absent, let the queue deliver it. When it can't wait, stop the turn and send the corrected instruction."
+          ]
+        ]
+      }
+    ]
+  },
+  "183": {
+    "title": [
+      "怎么确认「立即引导」已经送进本轮？",
+      "How can I tell whether the steering message reached this turn?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包把纠偏便笺放进当前任务，盯着两个位置。",
+          "Doubao submits a steering note and watches the queue and turn."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我点了引导，怎么知道它收到而不是还在排队？",
+            "I selected Guide now. How can I tell whether it arrived?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在进行中回合的工具之前找到带引导标记的消息。",
+          "Kimi finds the steering note marked inside the active turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "看消息是不是离开队列，并以「引导」出现在进行中的回合。",
+            "Look for it leaving the queue and appearing as a steering message in the active turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看见 Agent 切换到了正确的测试文件。",
+          "Doubao sees the agent switch to the intended test file."
+        ],
+        "say": [
+          [
+            "doubao",
+            "它现在改用我指定的样例了。我用实际动作确认。",
+            "It now uses the fixture I specified. That's the behavior I wanted to verify."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向仍在待发送列表里的另一条消息。",
+          "Kimi points to a different message still in the outgoing queue."
+        ],
+        "say": [
+          [
+            "kimi",
+            "仍在队列的那条没并入这一轮。需要时再处理那条。",
+            "The other message is still queued and hasn't joined the turn."
+          ]
+        ]
+      }
+    ]
+  },
+  "184": {
+    "title": [
+      "浏览器掉线后，怎样查看正在做的那一轮？",
+      "How do I see a running turn after my browser disconnects?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 的本地网络断开，远处沙箱继续运行。",
+          "Grok loses her local network while the remote sandbox keeps working."
+        ],
+        "say": [
+          [
+            "grok",
+            "刚才浏览器掉线了。我需要重新发一遍任务吗？",
+            "My browser disconnected. Should I send the task again?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 让她重新打开原会话。",
+          "Kimi directs her back to the original session."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先重开原会话。浏览器短时掉线通常只断开显示连接。",
+            "Reopen the original session first. A short browser disconnect usually only interrupts the display connection."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 看到服务端返回当前回合和已经保存的事件。",
+          "Grok sees the current turn and its stored events return from the server."
+        ],
+        "say": [
+          [
+            "grok",
+            "这里有回合状态、进度和工具步骤，刚才的工作接上了。",
+            "The turn state, progress, and tool events are back. I can see where it continued."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从末尾事件处判断它当前要继续还是已经完成。",
+          "Kimi uses the latest event to determine whether the turn is still active."
+        ],
+        "say": [
+          [
+            "kimi",
+            "按恢复后的实际状态判断。先看最后一个工具步骤，再决定要不要补充。",
+            "Use the recovered state. Read the latest tool step before sending any follow-up."
+          ]
+        ]
+      }
+    ]
+  },
+  "185": {
+    "title": [
+      "「停止回复」和「停止沙箱」影响哪部分？",
+      "What is the difference between stopping the reply and stopping the sandbox?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼发现当前一轮走偏，沙箱还有其他需要的文件。",
+          "DeepSeek Whale sees the turn go off track while the sandbox still contains useful files."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只想停掉它刚才这轮。文件还要接着用。",
+            "I only want to stop this turn. I still need its files."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 停当前回复并打开已落盘改动。",
+          "Claude stops the reply and opens its existing edits."
+        ],
+        "say": [
+          [
+            "claude",
+            "「停止回复」结束当前回合。已落盘改动可能还在，先看本轮改动。",
+            "Stop reply ends the current turn. Saved edits may remain, so inspect This turn's changes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼确认改过的文件后选择继续当前工作环境。",
+          "DeepSeek Whale checks edited files and continues in the same workspace."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看清这次写了什么，再决定怎么继续。",
+            "I'll see what it wrote before deciding how to continue."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "另一场景中，Claude 保存工作并释放整台沙箱的容量。",
+          "In a separate case, Claude saves work and releases the sandbox slot."
+        ],
+        "say": [
+          [
+            "claude",
+            "「停止沙箱」涉及保存和释放资源。要接着用时，从会话按状态恢复。",
+            "Stopping the sandbox saves work and releases resources. Resume it from the session when you need the environment again."
+          ]
+        ]
+      }
+    ]
+  },
+  "186": {
+    "title": [
+      "运行中换模型，为什么这轮还是原模型？",
+      "Why did this turn keep its old model after I changed settings?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在工具运行中换成另一个模型组。",
+          "Gemini changes the model group while the tool is active."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我已经换了模型。现在这条回复用的是谁？",
+            "I selected a different model. Which model is answering this turn?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把当前执行卡与另一张下一轮设置卡分开。",
+          "Kimi separates the active turn's card from the next turn's settings."
+        ],
+        "say": [
+          [
+            "kimi",
+            "正在执行的回合沿用启动时配置。新模型组、模型和推理选项从下一轮用。",
+            "An active turn uses its starting settings. A new group, model, or reasoning setting applies next turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 发下一条小请求，用新的组验证。",
+          "Gemini sends a small next request to verify the new group."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我等当前结束，发一条短检查。",
+            "I'll wait for the current turn to finish and send a short check."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 展开新回复旁的实际选择记录。",
+          "Kimi opens the effective settings beside the new reply."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从回复的运行信息核对实际工具和模型。",
+            "Check the actual tool and model in the new reply's run information."
+          ]
+        ]
+      }
+    ]
+  },
+  "187": {
+    "title": [
+      "换编码工具，沙箱里的文件还在吗？",
+      "Do workspace files survive a coding-tool switch?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在已经写好但没提交的文件前更换工具。",
+          "DeepSeek Whale switches tools with uncommitted files on the current desk."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "刚改好的文件还没提交。换工具会换一台机器吗？",
+            "The edits aren't committed. Will switching tools move me to another sandbox?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同一座位交接键盘，文件留在桌上。",
+          "Claude hands over the keyboard at the same desk without moving its files."
+        ],
+        "say": [
+          [
+            "claude",
+            "支持的切换会在同一沙箱重启编码进程。工作区、未提交文件和 Git 绑定继续在这。",
+            "A supported switch restarts the coding process in the same sandbox. The workspace, uncommitted files, and Git binding stay."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在新进程接上后读取刚才的文件。",
+          "DeepSeek Whale reads the earlier edits after the new process starts."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先跑一条只读检查，看它能读到刚才的文件。",
+            "I'll run a read-only check to verify the new tool can still read the file."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 另展示需要新镜像或新授权时的入口。",
+          "Claude shows a separate case that needs a new image or authorization."
+        ],
+        "say": [
+          [
+            "claude",
+            "如果换镜像或需要更新仓库授权，界面可能请你重开会话。先保存需要的改动。",
+            "A new image or updated repository authorization may require a new session. Save any changes you need to carry over."
+          ]
+        ]
+      }
+    ]
+  },
+  "188": {
+    "title": [
+      "换工具后，它还能理解先前的对话决定吗？",
+      "Will a new coding tool know the decisions from earlier in the conversation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 拿着一份早先批准的订单规则，换到新工具。",
+          "Grok switches tools with an earlier approved order rule in hand."
+        ],
+        "say": [
+          [
+            "grok",
+            "新工具接手后，之前谈好的订单限制还能找到吗？",
+            "After switching tools, can it find the order restriction we agreed on?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将平台保存的对话记录交接到新的工作台。",
+          "Kimi brings the saved conversation to the new workbench."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Grasp 把保存的对话上下文交给新工具。较早决定可以单独再找。",
+            "Grasp passes saved conversation context to the new tool. Earlier decisions can be looked up separately."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 标出重要原文的位置并引用。",
+          "Grok marks where the important earlier decision appears and references it."
+        ],
+        "say": [
+          [
+            "grok",
+            "我点名引用那条审批决定，请它用历史工具分页核对。",
+            "I'll reference the exact approval decision and ask it to check older pages with the history tool."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 复述部门范围后才继续验证。",
+          "Kimi restates the department restriction before verification."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先确认复述与原文一致，再继续这次实现。",
+            "Verify that the restatement matches the decision before continuing."
+          ]
+        ]
+      }
+    ]
+  },
+  "189": {
+    "title": [
+      "切工具失败，怎样确认退回了哪套配置？",
+      "If a tool switch fails, how do I check what configuration is still active?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看见新工具启动报错，同一份文件仍放桌上。",
+          "Doubao sees the switch fail while the same files remain on the desk."
+        ],
+        "say": [
+          [
+            "doubao",
+            "切换失败了。我现在是在用哪套工具？",
+            "The switch failed. Which tool am I using now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看回退提示并打开运行信息。",
+          "Kimi checks the fallback notice and opens run information."
+        ],
+        "say": [
+          [
+            "kimi",
+            "切换失败会回到原配置。先看错误提示。",
+            "A failed switch returns to the previous configuration. Read the error message first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包发短消息，对照下一条的工具与模型组。",
+          "Doubao sends a short message and checks the next reply's tool and model group."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我发短消息，看回复旁边实际记下的工具和模型组。",
+            "I'll send a quick request and check the tool and model group recorded beside its reply."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开原工作区核对未提交文件。",
+          "Kimi opens the original workspace and checks the uncommitted files."
+        ],
+        "say": [
+          [
+            "kimi",
+            "还要确认关键文件在工作区。对照错误再决定是否重试。",
+            "Verify the key files are still in the workspace. Use the error to decide whether to retry."
+          ]
+        ]
+      }
+    ]
+  },
+  "190": {
+    "title": [
+      "推理强度和快速档位，分别适合什么任务？",
+      "When should I use more reasoning or a faster mode?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在两张卡之间对比小文案修改和复杂故障。",
+          "Gemini compares a copy edit with a complex failure on two slips."
+        ],
+        "say": [
+          [
+            "gemini",
+            "改个字和排查跨服务故障，需要同一个档位吗？",
+            "Should a typo fix and a cross-service failure use the same setting?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指出推理强度与所选工具的加速选项。",
+          "Claude points to the reasoning setting and the tool's available speed mode."
+        ],
+        "say": [
+          [
+            "claude",
+            "推理强度调模型分析深度。快档是所选工具支持的加速方式。",
+            "Reasoning effort adjusts how deeply the model analyzes. Fast mode uses the speed option supported by the selected tool."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 用小范围文案任务试了一次快档。",
+          "Gemini tries a fast mode on the small copy edit."
+        ],
+        "say": [
+          [
+            "gemini",
+            "小改动可以试快档，先看结果和耗时。",
+            "I'll try fast mode on the small change and check the result and elapsed time."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在较复杂的问题上保留充分推理并对照证据。",
+          "Claude keeps more reasoning for the complex failure and checks the evidence."
+        ],
+        "say": [
+          [
+            "claude",
+            "故障难定位时留足推理，再对照结果、耗时和费用。",
+            "Keep enough reasoning for a hard diagnosis, then compare results, time, and cost."
+          ]
+        ]
+      }
+    ]
+  }
+}

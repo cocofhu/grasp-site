@@ -1,0 +1,602 @@
+{
+  "211": {
+    "title": [
+      "澄清后的审批能挡住哪些做错方向的事？",
+      "What wrong turns can an approval gate catch after clarification?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在澄清卡上看到导出范围写成了全店。",
+          "DeepSeek Whale sees the specification say to export all stores."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这里写了全店。我说的是当前门店。写代码前能退回去吗？",
+            "This says all stores. I meant the current store. Can we send it back before implementation?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将未批准的规格连同样例放回澄清工作台。",
+          "Claude returns the unapproved spec and sample to clarification."
+        ],
+        "say": [
+          [
+            "claude",
+            "审批先看规格和例子。发现范围错、业务规则漏了，就回去补齐。",
+            "Review the spec and examples first. Send it back if the scope or rules are incomplete."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼用两家门店的样例确认只输出当前门店。",
+          "DeepSeek Whale checks two stores and confirms only the current one belongs in the output."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这两行分别属于两家店。验收只认当前那家的一行。",
+            "These rows are from two stores. The export passes with only the current store's row."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 拿着已批准的规则从澄清走到编码台。",
+          "Claude moves the approved rule from clarification to implementation."
+        ],
+        "say": [
+          [
+            "claude",
+            "把验收口径补到规格里，再批准开始实现。",
+            "Add that acceptance rule to the spec, then approve implementation."
+          ]
+        ]
+      }
+    ]
+  },
+  "212": {
+    "title": [
+      "改业务逻辑和改 README，可以共用一条工作流吗？",
+      "Can a business change and a README edit share one workflow?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包同时拿着订单规则改动与 README 修订。",
+          "Doubao holds an order rule change and a README edit."
+        ],
+        "say": [
+          [
+            "doubao",
+            "一个任务改订单，另一个只改 README。哪些步骤能共用？",
+            "One task changes order logic. Another only edits the README. What can they share?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把两项任务先过同一个范围与交付检查。",
+          "Kimi routes both through the same scope review and handoff."
+        ],
+        "say": [
+          [
+            "kimi",
+            "范围确认、查影响、记录交付可以共用。",
+            "Both can share scope confirmation, impact review, and the handoff record."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把订单逻辑交到业务测试和权限台。",
+          "Doubao brings the order logic to business and permission tests."
+        ],
+        "say": [
+          [
+            "doubao",
+            "订单改动加上业务用例和权限测试。",
+            "Add business and permission tests for the orders change."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在文档任务打开预览和链接检查。",
+          "Kimi opens the preview and link checks for the documentation task."
+        ],
+        "say": [
+          [
+            "kimi",
+            "README 用文档预览与链接检查验收。路径可以分支，证据按任务选。",
+            "For the README, review the document preview and links. Use different evidence on each branch."
+          ]
+        ]
+      }
+    ]
+  },
+  "213": {
+    "title": [
+      "哪些条件写成每次的输入，哪些固定在工作流？",
+      "What belongs in run inputs versus the workflow?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 下周拿来新的仓库分支和工单号。",
+          "Grok arrives next week with a new branch and ticket ID."
+        ],
+        "say": [
+          [
+            "grok",
+            "下次换了分支和工单，需要重画工作流吗？",
+            "Next time the branch and ticket will change. Do I need to redraw the workflow?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把每次变动的内容放在运行输入里。",
+          "Kimi moves changing values into the run's input fields."
+        ],
+        "say": [
+          [
+            "kimi",
+            "可能每次变化的仓库、分支、优先级、工单、需求都放输入。",
+            "Put changing values like repository, branch, priority, ticket, and requirements in the run inputs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 用两套不同输入通过相同的审查台。",
+          "Grok sends two sets of inputs through the same review steps."
+        ],
+        "say": [
+          [
+            "grok",
+            "两个任务填不同目标，但角色和审查标准一致。",
+            "The two runs have different targets and the same roles and review standard."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将长期稳定的门禁和连线保存起来。",
+          "Kimi saves the stable gates and transition rules in the definition."
+        ],
+        "say": [
+          [
+            "kimi",
+            "长期规则、角色分工、流转条件固定到工作流。",
+            "Keep enduring rules, role responsibilities, and transitions in the workflow."
+          ]
+        ]
+      }
+    ]
+  },
+  "214": {
+    "title": [
+      "怎样给工作流命名，让同事能选对？",
+      "How do I name a workflow so colleagues choose the right one?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包面对两条只写缩写的工作流。",
+          "Doubao sees two workflows labeled only with abbreviations."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我看着缩写，不知道哪条是负责订单改动的。",
+            "I see two abbreviations and can't tell which one handles orders changes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将对象与交付结果写到名称里。",
+          "Kimi includes the audience and intended result in the name."
+        ],
+        "say": [
+          [
+            "kimi",
+            "名字写谁要用、交付什么。比如「订单后台功能交付」。",
+            "Name it for who uses it and what it delivers, such as “Orders admin feature delivery.”"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包为该流程补上适用范围和所需证据。",
+          "Doubao adds scope and required evidence to the description."
+        ],
+        "say": [
+          [
+            "doubao",
+            "简介还说明适用变更、要交的材料、是否要人审批。",
+            "The description can state the kinds of changes, expected evidence, and whether approval is required."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 让没参与配置的同事按新标题选中正确入口。",
+          "Kimi has a colleague choose the workflow using the new title."
+        ],
+        "say": [
+          [
+            "kimi",
+            "同事能直接选对，再发布这份命名。",
+            "Have a teammate try choosing it from the list, then publish the clearer wording."
+          ]
+        ]
+      }
+    ]
+  },
+  "215": {
+    "title": [
+      "模板复制过来后，先核对哪三件事？",
+      "What should I check first after copying a workflow template?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着从其他小组复制的工作流。",
+          "DeepSeek Whale has a workflow copied from another team."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "模板看起来能跑。改哪些地方才能配我们小组？",
+            "The template looks runnable. What should I adjust for our team?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将模板里的角色和本组的授权放到一起。",
+          "Claude compares template roles with the team's permissions."
+        ],
+        "say": [
+          [
+            "claude",
+            "第一件核对角色分工和权限，确认谁能执行、谁负责批准。",
+            "First, verify roles and access: who can act and who approves."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼对照实际需要的产物和测试条件。",
+          "DeepSeek Whale checks the expected artifacts and tests."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "第二件核对必填产物和测试规则。没报告的那条不能算验收通过。",
+            "Second, check required artifacts and tests. A missing report cannot count as accepted now."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用一条最小样例检查失败与人工门禁的出口。",
+          "Claude checks failure and gate routes with a minimum test."
+        ],
+        "say": [
+          [
+            "claude",
+            "第三件验证失败和门禁返回到哪里。用一条最小任务走一遍。",
+            "Third, verify the routes for failure and gates. Run a small test through all three."
+          ]
+        ]
+      }
+    ]
+  },
+  "216": {
+    "title": [
+      "画布保存了，为什么运行还是用旧流程？",
+      "Why does a run still use the old workflow after I save my edits?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把新测试门禁保存到画布，首页选择却没看到。",
+          "DeepSeek Whale saves a new gate to the canvas but cannot find it on launch."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "画布已经打开新门禁，启动的任务怎么没有它？",
+            "The canvas shows my new gate. Why isn't it in the new run?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 按住草稿页面，旁边还有已发布的版本。",
+          "Claude holds the draft beside a separate published release."
+        ],
+        "say": [
+          [
+            "claude",
+            "保存保留画布草稿。发布才让后续运行拿到新版本。",
+            "Save keeps the draft. Publish makes the new version available to later runs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼校验节点和连线后提交发布。",
+          "DeepSeek Whale validates nodes and edges before publishing."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我校验以后发布，再新开一条验证。",
+            "I'll validate, publish, and start a new test run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从成员发起入口和 API 记录核对版本。",
+          "Claude checks the version used for a member launch and API call."
+        ],
+        "say": [
+          [
+            "claude",
+            "成员发起和工作流 API 都用已发布版本。去运行详情核对所用版本。",
+            "Member launches and workflow API calls both use the published version. Check the version in Run details."
+          ]
+        ]
+      }
+    ]
+  },
+  "217": {
+    "title": [
+      "发布新版会打断已经开始的运行吗？",
+      "Does publishing a new workflow version interrupt active runs?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到一个旧版运行悬在审批台前。",
+          "Grok sees a run from an older version waiting for review."
+        ],
+        "say": [
+          [
+            "grok",
+            "一条任务已经在等我审批。我还能先发布新版吗？",
+            "One run is waiting for review. Can I publish the new version now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 拿出运行启动时固定的图和输入。",
+          "Kimi opens the graph and inputs captured at launch."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这条运行沿用启动时的流程图与输入。",
+            "This run continues with the workflow graph and inputs it captured at launch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 用新版启动另一条测试运行。",
+          "Grok launches another test using the new release."
+        ],
+        "say": [
+          [
+            "grok",
+            "我发新版后新建测试，新任务能走新增节点。",
+            "After publishing, I can start a test run that uses the new node."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将两次运行详情的版本并排对照。",
+          "Kimi compares the versions recorded on both runs."
+        ],
+        "say": [
+          [
+            "kimi",
+            "旧运行保持旧版本，新运行采用新版本。到各自详情确认。",
+            "The active run keeps its earlier version, and the new run uses the new version. Check each in its own details."
+          ]
+        ]
+      }
+    ]
+  },
+  "218": {
+    "title": [
+      "同一工作流，对客户和对研发要交什么？",
+      "What should the same workflow deliver to customers and engineers?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备给客户预看订单界面的改版。",
+          "DeepSeek Whale prepares to show customers the revised orders page."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "客户先要看能不能顺手用。代码细节留到下一步。",
+            "Customers want to see how it feels to use. Code details can wait."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把确认的需求与可点原型放在客户材料中。",
+          "Claude prepares a clickable prototype and confirmed requirements for the customer."
+        ],
+        "say": [
+          [
+            "claude",
+            "交客户可点原型、已确认需求、还待决定的事项。",
+            "Give customers a clickable prototype, confirmed requirements, and open decisions."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼为研发打开分支、改动范围和测试记录。",
+          "DeepSeek Whale opens the branch, scope, and test records for engineers."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "研发要知道改了哪、测了什么、目标分支是哪条。",
+            "Engineering needs change scope, test results, and the target branch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 最后将评审意见和合并请求加进研发交付。",
+          "Claude adds the review and merge request to the engineering handoff."
+        ],
+        "say": [
+          [
+            "claude",
+            "附上评审与 PR 或 MR，让接手人按同一版本核对。",
+            "Include the review and PR or MR so the next person can verify the same version."
+          ]
+        ]
+      }
+    ]
+  },
+  "219": {
+    "title": [
+      "工作流太长，怎么判断哪一步可以合并？",
+      "How do I decide which workflow steps can be combined?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到流程里两次要求交同一份结果。",
+          "Grok notices the workflow requests the same report twice."
+        ],
+        "say": [
+          [
+            "grok",
+            "这两步看起来重复。我能删掉一个吗？",
+            "These two steps look repetitive. Can I remove one?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照每一步产生的证据和控制权。",
+          "Kimi checks what evidence and control each step provides."
+        ],
+        "say": [
+          [
+            "kimi",
+            "逐步问：拿掉它，谁会少哪份证据或失去哪个决定？",
+            "For each step, ask who would lose evidence or a decision if it went away."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 将不会改变决定的两个重复报告合并。",
+          "Grok combines two duplicate reports that do not change the decision."
+        ],
+        "say": [
+          [
+            "grok",
+            "两次生成同样报告，可以合并到测试后。",
+            "We can generate the same report once after testing."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 留下权限验证和必须由人确认的出口。",
+          "Kimi retains permission checks and the required human gate."
+        ],
+        "say": [
+          [
+            "kimi",
+            "承担验收、权限或安全检查的步骤保留，再跑一次验证流程。",
+            "Keep steps that own acceptance, access, or safety checks. Then test the simplified workflow."
+          ]
+        ]
+      }
+    ]
+  },
+  "220": {
+    "title": [
+      "怎样用一个小任务验收自己搭的工作流？",
+      "How do I verify a workflow I just built with a small test?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包选了一项几分钟能重跑的导出小改动。",
+          "Doubao picks a small export change that can be rerun in minutes."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我用一个大需求第一次试，失败后很难定位。",
+            "My first test was a big feature, and I couldn't tell where it failed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 准备一个五分钟左右可重复的小运行。",
+          "Claude sets up a small run that can repeat in about five minutes."
+        ],
+        "say": [
+          [
+            "claude",
+            "换成几分钟能重跑的小任务。先执行一条通过的用例。",
+            "Use a small task you can repeat in a few minutes. Run one passing case first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包再让一个样例故意不通过，盯着返工路径。",
+          "Doubao makes a sample fail deliberately and watches the rework path."
+        ],
+        "say": [
+          [
+            "doubao",
+            "再故意让关键用例失败，确认按计划回实现。",
+            "Make a key case fail deliberately and check that it returns to implementation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将实际节点、产物、审批和最终结果对到预期。",
+          "Claude compares actual node routes, artifacts, gates, and outcomes to the plan."
+        ],
+        "say": [
+          [
+            "claude",
+            "两次都查节点、产物、审批、返工和最终结果，确认各自处理正确。",
+            "Review nodes, artifacts, approval, rework, and the final result on both runs."
+          ]
+        ]
+      }
+    ]
+  }
+}

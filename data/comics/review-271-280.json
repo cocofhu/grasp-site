@@ -1,0 +1,602 @@
+{
+  "271": {
+    "title": [
+      "只请外部人给意见，分享前该验什么？",
+      "What should I check before sharing a feedback-only review?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼要让外部同事看订单页给意见。",
+          "DeepSeek Whale wants outside feedback on the orders page."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只想请那位同事评论。团队自己决定是否交付。",
+            "I only need comments from that colleague. Our team decides whether to deliver."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在门禁选择仅反馈权限。",
+          "Claude selects feedback-only access on the gate."
+        ],
+        "say": [
+          [
+            "claude",
+            "选仅反馈的档位，先用外部视角打开一次。",
+            "Select feedback-only access, then open it through the guest view."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼核对访客看到的预览、产物和对话范围。",
+          "DeepSeek Whale checks the preview, artifacts, and conversation visible to a guest."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看了预览、产物和聊天，只带这个审阅需要的内容。",
+            "I'll verify that the preview, artifacts, and chat show only what this review needs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在大肥鱼发出前验证访客能回复而按钮被限制。",
+          "Claude verifies the guest can reply and the decision controls are restricted."
+        ],
+        "say": [
+          [
+            "claude",
+            "最后确认访客能反馈，批准动作仍由团队处理。",
+            "Confirm the guest can reply and that approval stays with the team."
+          ]
+        ]
+      }
+    ]
+  },
+  "272": {
+    "title": [
+      "审批分享发错人了，怎么让旧链接失效？",
+      "How do I invalidate a gate link that went to the wrong person?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 发现带门禁的分享给了错的人。",
+          "Grok realizes the review link went to the wrong recipient."
+        ],
+        "say": [
+          [
+            "grok",
+            "我发错链接了，该从哪里撤回它？",
+            "I sent the wrong link. Where can I revoke it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 回当前门禁的分享管理，吊销旧链接。",
+          "Kimi opens sharing management for the gate and revokes the old link."
+        ],
+        "say": [
+          [
+            "kimi",
+            "回分享管理面板吊销错误链接。先确认旧地址已经打不开。",
+            "Revoke it in sharing management and verify the old URL no longer works."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在确有需要时建一条新链接给正确审阅人。",
+          "Grok creates a replacement only for the intended reviewer."
+        ],
+        "say": [
+          [
+            "grok",
+            "我需要继续审阅，再按正确期限和权限建一个。",
+            "Since the review is still needed, I'll create another link with the right access and expiry."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从审计中核对旧链接的使用记录。",
+          "Kimi checks audit history for any access to the old link."
+        ],
+        "say": [
+          [
+            "kimi",
+            "另外查审计，看旧链接此前是否曾使用。",
+            "Check the audit log for any previous use of the old link."
+          ]
+        ]
+      }
+    ]
+  },
+  "273": {
+    "title": [
+      "分享审批之后，怎么查创建、使用和吊销记录？",
+      "How do I audit gate-link creation, use, and revocation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着需要追踪的运行 ID。",
+          "DeepSeek Whale brings the run ID she needs to trace."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我想核对链接从创建到吊销有没有人用过。",
+            "I want to see whether anyone used the link before it was revoked."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从设置打开审计并按运行和时间筛选。",
+          "Claude opens Audit in Settings and filters by run and time."
+        ],
+        "say": [
+          [
+            "claude",
+            "在「设置 → 审计」按运行、时间和门禁分享操作过滤。",
+            "In Settings → Audit, filter by run, time, and gate-sharing operation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼顺序核对创建、使用、重新生成和吊销事件。",
+          "DeepSeek Whale checks creation, access, regeneration, and revocation in time order."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这几种操作都有对应事件。我对照原来的运行和时间。",
+            "Each action has an event. I'll match it with the run and time."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查匿名事件记录实际提供的归属。",
+          "Claude checks the attribution actually recorded for an anonymous share event."
+        ],
+        "say": [
+          [
+            "claude",
+            "匿名链接能归属到什么范围，以记录所示为准。",
+            "Use the attribution provided in the record for anonymous links."
+          ]
+        ]
+      }
+    ]
+  },
+  "274": {
+    "title": [
+      "把待处理门禁交给同事，交接要带什么？",
+      "What do I hand over when a teammate takes a pending gate?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼的班次结束，有一项订单验收待决定。",
+          "DeepSeek Whale is ending her shift with an orders review pending."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我得交班，这条门禁还要有人批准。",
+            "I'm handing off my shift. Someone still needs to decide this review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把运行链接与待做决定记在交接卡。",
+          "Kimi records the run link and pending decision on the handoff card."
+        ],
+        "say": [
+          [
+            "kimi",
+            "给运行链接和待做的决定，说明批准前要核对哪几条。",
+            "Send the run link and pending decision, including the checks required before approval."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将本次可点击预览和报告选到同一条。",
+          "DeepSeek Whale attaches the preview and report from this run."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我附上这次的预览和对应版本的产物。",
+            "I'll attach this run's preview and the intended artifact versions."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从接班账号检查门禁权限。",
+          "Kimi verifies access from the receiving reviewer's account."
+        ],
+        "say": [
+          [
+            "kimi",
+            "最后确认接班人有门禁处理权限，可以打开这些材料。",
+            "Verify that the next reviewer can act on the gate and open its evidence."
+          ]
+        ]
+      }
+    ]
+  },
+  "275": {
+    "title": [
+      "门禁批准了，代码就已经合进主分支了吗？",
+      "Does approving the gate mean the code has merged to main?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 刚按下流程里的批准，想知道远端状态。",
+          "Grok has just approved the gate and wants to know the remote status."
+        ],
+        "say": [
+          [
+            "grok",
+            "这里显示批准。主分支现在收到改动了吗？",
+            "The gate shows approved. Has main received the change?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向仍在执行的下一步交付。",
+          "Kimi points to the delivery step that is still running."
+        ],
+        "say": [
+          [
+            "kimi",
+            "批准让引擎按配置往下一步，通常进入交付。",
+            "Approval advances the configured workflow, typically to delivery."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开交付产物提供的合并请求。",
+          "Grok opens the merge request provided by delivery."
+        ],
+        "say": [
+          [
+            "grok",
+            "我等交付给出 PR 链接，再确认该请求已经创建。",
+            "I'll wait for delivery to provide the PR link, then confirm the request exists."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在远端核对审核、检查和合并状态。",
+          "Kimi verifies review, checks, and merge status on the Git host."
+        ],
+        "say": [
+          [
+            "kimi",
+            "是否合入主分支，以托管平台记录和仓库规则为准。",
+            "Use the Git host's record and repository rules to verify whether it merged into main."
+          ]
+        ]
+      }
+    ]
+  },
+  "276": {
+    "title": [
+      "打开交付的 PR 或 MR 链接，具体看什么？",
+      "What should I check in the delivered PR or MR?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在完成页打开 PR 链接。",
+          "DeepSeek Whale opens the PR link from the completed run."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "链接能开。我要先确认它投到了正确分支。",
+            "The link opens. I want to verify it targets the right branch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对照目标仓库、目标分支与源工作分支。",
+          "Claude matches the target repository and branches to the intended handoff."
+        ],
+        "say": [
+          [
+            "claude",
+            "先看目标仓库和目标分支，再确认工作分支与本次运行对应。",
+            "Check the target repo and branch, then confirm the working branch belongs to this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在托管平台打开实际差异。",
+          "DeepSeek Whale opens the actual diff on the Git host."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我核对远端实际改了哪些文件，跟刚才验过的代码一致。",
+            "I'll compare the remote changes with the code we reviewed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查正在执行和已通过的 CI 项目。",
+          "Claude checks which CI jobs pass and which are still running."
+        ],
+        "say": [
+          [
+            "claude",
+            "最终看 CI 检查状态。全部满足仓库要求后再按规则交付。",
+            "Check CI status last, then follow the repository's delivery rules."
+          ]
+        ]
+      }
+    ]
+  },
+  "277": {
+    "title": [
+      "托管平台不支持自动提 PR，要交回什么？",
+      "What should delivery return if the Git host cannot open a PR?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包到交付步遇到当前托管平台不支持自动操作。",
+          "Doubao reaches delivery on a host that doesn't support automatic PR creation."
+        ],
+        "say": [
+          [
+            "doubao",
+            "代码已经通过测试。这个平台不支持当前的自动提交流程。",
+            "The code passed testing, but this host doesn't support our automated submission."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在交付报告记录无法支持的具体动作。",
+          "Kimi records the unsupported action in the delivery report."
+        ],
+        "say": [
+          [
+            "kimi",
+            "按约定记 unsupported，列出已完成工作与可用的分支或补丁。",
+            "Record unsupported and list what was completed, along with the branch or patch available."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包另外标出需要人决定的业务冲突。",
+          "Doubao separately notes a business conflict that needs a decision."
+        ],
+        "say": [
+          [
+            "doubao",
+            "遇到业务冲突，我提供原始证据和待确认的决定。",
+            "For a business conflict, I'll include the evidence and decision still needed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 交出完整材料以便团队手工接续。",
+          "Kimi hands over the materials needed for the team to continue."
+        ],
+        "say": [
+          [
+            "kimi",
+            "把记录和材料交给团队，接手人能明确哪一步还要做。",
+            "Hand over the record and materials so the team knows exactly what remains."
+          ]
+        ]
+      }
+    ]
+  },
+  "278": {
+    "title": [
+      "交付没给我完整结果，怎么确认代码到底推了没有？",
+      "How do I verify whether a handoff actually pushed the branch?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到交付页显示有工作分支，却没有链接。",
+          "Grok sees a working branch in delivery but no merge-request link."
+        ],
+        "say": [
+          [
+            "grok",
+            "我看到分支名，没有 PR 链接。代码是不是已经推到远端？",
+            "I see a branch name but no PR link. Did the code reach the remote?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开交付产物中的远端分支和实际链接。",
+          "Kimi checks the remote branch and available link in the delivery artifacts."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先对照交付产物里的远端分支、PR/MR 链接。",
+            "Start with the remote branch and any PR or MR link in the delivery artifact."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 找出推送日志里真实的成功或拒绝。",
+          "Grok finds the actual push result in the logs."
+        ],
+        "say": [
+          [
+            "grok",
+            "日志这里记录了推送结果，我核对对应的提交。",
+            "The log records the push result. I'll check the specific commit it names."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开托管平台目标远端分支验证该提交。",
+          "Kimi checks that commit on the target remote branch."
+        ],
+        "say": [
+          [
+            "kimi",
+            "必要时到远端分支打开这笔提交。确认推送和开 PR 是两项结果。",
+            "Verify the commit on the remote branch if needed. Check push and PR creation separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "279": {
+    "title": [
+      "怎样让运行、远端分支和 PR 能互相追溯？",
+      "How do I make a run, remote branch, and PR traceable to one another?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问回看旧 PR，找不到最初的 Grasp 运行。",
+          "Qwen opens an old PR and can't find its originating Grasp run."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这条 PR 是哪次任务开的？交接里可以留一个线索吗？",
+            "Which task opened this PR? What should we record next time?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在报告里写明运行 ID、分支和链接。",
+          "Claude writes the run ID, branch, and link into the delivery report."
+        ],
+        "say": [
+          [
+            "claude",
+            "交付报告记运行 ID、远端分支和 PR 或 MR 链接。",
+            "Record the run ID, remote branch, and PR or MR link in the delivery report."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问给新的工作分支使用包含运行标识的名字。",
+          "Qwen names the next working branch with its run identifier."
+        ],
+        "say": [
+          [
+            "qwen",
+            "分支也按约定带上运行标识。",
+            "I'll include the run ID in the branch name according to our convention."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 演示从托管平台反查对应 Grasp 记录。",
+          "Claude traces a remote result back to its Grasp record."
+        ],
+        "say": [
+          [
+            "claude",
+            "这次从审计记录、交付报告或分支都能相互定位。",
+            "Audit records, delivery reports, and the branch now let us trace the work in either direction."
+          ]
+        ]
+      }
+    ]
+  },
+  "280": {
+    "title": [
+      "同样的验收问题一再出现，怎么变成团队规则？",
+      "How do I turn recurring review issues into reusable team rules?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼第三次发现导出包含不该看的部门订单。",
+          "DeepSeek Whale finds out-of-scope department orders for the third time."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我们每次都在复审发现同一个范围问题。",
+            "Review keeps catching the same scope problem."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 写下可复核的业务边界和样例。",
+          "Claude records the business boundary and concrete examples."
+        ],
+        "say": [
+          [
+            "claude",
+            "把具体限制写进角色规则和验收清单，让接手人知道要验什么。",
+            "Write the exact restriction in the role rules and checklist so reviewers know what to verify."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把可自动检查的部门用例加进测试。",
+          "DeepSeek Whale adds an automated department-scope test."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "能自动查的补进测试：账号只导本部门的样例。",
+            "Add an automated test for what can be checked: this account exports only its department's orders."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 保留决定还需人工判断的门禁与预览。",
+          "Claude keeps a gate and preview for decisions requiring human judgment."
+        ],
+        "say": [
+          [
+            "claude",
+            "需要人的判断放在门禁。下一次沿同样的规则验收。",
+            "Keep human judgment at a gate, and use the same criteria on the next run."
+          ]
+        ]
+      }
+    ]
+  }
+}

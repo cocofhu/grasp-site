@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>公开仓库和私有仓库在第一次接入 Grasp 时，准备工作的最大区别是什么？ · Grasp</title>
+  <title>公开仓库和私有仓库，接入时各需要什么？ · Grasp</title>
   <meta name="description" content="公开仓库通常能直接读。私有仓库需先准备与地址协议、主机匹配的 Token 或 SSH 凭据，并为目标仓库授权。即使公开仓库也通常要另获权限才能写回。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/103/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/103/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>公开仓库和私有仓库在第一次接入 Grasp 时，准备工作的最大区别是什么？</h1><p class="concept-answer">公开仓库通常能直接读。私有仓库需先准备与地址协议、主机匹配的 Token 或 SSH 凭据，并为目标仓库授权。即使公开仓库也通常要另获权限才能写回。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>公开仓库和私有仓库，接入时各需要什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/103/1.webp" width="900" height="600" alt="豆包从开放的文件架取出公开项目。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>公开仓库已经读到了。旁边这个私有项目要准备什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/103/2.webp" width="900" height="600" alt="Kimi 在上锁的档案柜前核对主机和协议。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>私有库需要匹配 URL 主机、协议的 Token 或 SSH 凭据。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/103/3.webp" width="900" height="600" alt="豆包在得到指定仓库的读权限后取出一份副本。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我给凭据授权到这一家项目，再试一次只读克隆。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/103/4.webp" width="900" height="600" alt="Kimi 关上远端写入的独立门。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>两个库就算能读，写回分支都要单独确认托管平台授予了权限。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../102/">上一个概念</a><a href="../104/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

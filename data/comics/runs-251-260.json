@@ -1,0 +1,614 @@
+{
+  "251": {
+    "title": [
+      "回滚检查点会保存什么？",
+      "What does a rollback checkpoint save?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在实现节点入口看到一份变量记录。",
+          "Grok sees a snapshot of variables at the implementation entry."
+        ],
+        "say": [
+          [
+            "grok",
+            "走进这个节点时，检查点记住了什么？",
+            "What did the checkpoint remember when we entered this node?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 展开进入目标节点那一刻的运行变量。",
+          "Kimi opens the run variables recorded at the target node's entry."
+        ],
+        "say": [
+          [
+            "kimi",
+            "它保存进入这一步的运行变量快照。",
+            "It saves a snapshot of the run variables at node entry."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在失败回退后打开已还原的检查点变量。",
+          "Grok checks the restored variables after a failure sends the run back."
+        ],
+        "say": [
+          [
+            "grok",
+            "回滚时能恢复检查点里的值。我核对优先级和检查记号。",
+            "Rollback can restore the saved values. I'll verify priority and the inspection flags."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把本次返工的额外上下文交给目标节点。",
+          "Kimi brings the context selected for this rework to the target node."
+        ],
+        "say": [
+          [
+            "kimi",
+            "还可以带进这次返工指定的上下文。确认目标节点收到原因。",
+            "The return can also carry context selected for this rework. Verify that the target gets the reason."
+          ]
+        ]
+      }
+    ]
+  },
+  "252": {
+    "title": [
+      "工作流回滚以后，代码文件和提交会撤销吗？",
+      "Does workflow rollback undo file edits or Git commits?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到工作流退回实现，原代码本仍放桌上。",
+          "DeepSeek Whale sees the workflow return to implementation while the code stays on the desk."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "进度退回实现了。我刚写的文件也被撤销了吗？",
+            "The run returned to implementation. Were my file edits rolled back too?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对照新的流程位置与恢复的变量。",
+          "Claude compares the flow position with restored variables."
+        ],
+        "say": [
+          [
+            "claude",
+            "回滚改流程位置，也可以恢复检查点覆盖的运行变量。",
+            "Rollback moves the flow position and can restore the variables covered by the checkpoint."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼走到旧沙箱，看到文件和提交仍在。",
+          "DeepSeek Whale checks the sandbox and finds the files and commits still present."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在工作区核对，文件和已做提交都还在。",
+            "I checked. The workspace files and existing commits are still there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在确认范围后通过独立 Git 审查处理代码。",
+          "Claude reviews code separately before deciding what to undo in Git."
+        ],
+        "say": [
+          [
+            "claude",
+            "如果需要撤销代码，另行核对差异和授权，再用 Git 处理。",
+            "If code must be undone, review the diff and permissions, then handle it in Git separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "253": {
+    "title": [
+      "回滚次数上限，填 0 和填 2 有什么差别？",
+      "What is the difference between a rollback limit of zero and two?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到失败样例反复回到同一工作台。",
+          "Grok sees the failing sample return to the same station repeatedly."
+        ],
+        "say": [
+          [
+            "grok",
+            "我给回滚次数填 0。为什么它还能反复回去？",
+            "I put zero for the rollback limit. Why does it keep going back?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 展示回滚计数中零值没有有限上限。",
+          "Kimi shows that zero does not impose a finite rollback limit."
+        ],
+        "say": [
+          [
+            "kimi",
+            "0 表示这个检查没有有限上限。正数才限制次数。",
+            "Zero means this check has no finite limit. A positive number caps attempts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 改为有限次数并连上失败处理。",
+          "Grok sets a finite limit and connects a failure route."
+        ],
+        "say": [
+          [
+            "grok",
+            "我设 2 次，补上耗尽后的失败路径。",
+            "I'll set it to two and add a route for when that budget runs out."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用持续失败用例验证不再选择回滚边。",
+          "Kimi uses a persistently failing case to verify rollback becomes unavailable."
+        ],
+        "say": [
+          [
+            "kimi",
+            "配额耗尽，这条回滚边就不可用。用一次重复失败测试核对实际去向。",
+            "After the budget runs out, the rollback edge is unavailable. Verify the next step with a repeated-failure test."
+          ]
+        ]
+      }
+    ]
+  },
+  "254": {
+    "title": [
+      "返工时，怎样把失败原因带回实现？",
+      "How can implementation see the failure reason after rollback?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手里有原始测试报错，还没递回实现。",
+          "DeepSeek Whale has a test error that implementation has not seen yet."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "它回到实现了。怎样让它知道测试到底为什么失败？",
+            "It returned to implementation. How do I pass along the reason?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从本次运行找到保存了原因的变量。",
+          "Claude finds the run variable holding the failure reason."
+        ],
+        "say": [
+          [
+            "claude",
+            "失败原因写进 last_error。配置回滚边时带上它。",
+            "The failure reason is stored in last_error. Include it on the rollback edge."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼同时附原始失败报告和复现输出。",
+          "DeepSeek Whale also attaches the original failure report and reproduction output."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "实现提示读取 last_error，再看对应报告和实际 CSV。",
+            "Tell implementation to read last_error along with the corresponding report and actual CSV."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "返工输入",
+            "Rework input"
+          ],
+          "lines": [
+            [
+              "last_error + 失败报告 + 实际输出",
+              "last_error + failure report + actual output"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 按同一失败证据复现之后再修改。",
+          "Claude reproduces the failure from the same evidence before editing."
+        ],
+        "say": [
+          [
+            "claude",
+            "先用这份证据复现，改完再复测原用例。",
+            "Reproduce from that evidence, then rerun the original case after the fix."
+          ]
+        ]
+      }
+    ]
+  },
+  "255": {
+    "title": [
+      "节点总时限、无动作时限和等人工，怎么分辨？",
+      "How do I distinguish a step timeout, idle timeout, and human wait?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看到三个任务表面都像停了。",
+          "Doubao sees three tasks that look paused at first glance."
+        ],
+        "say": [
+          [
+            "doubao",
+            "三个任务都慢下来了。是不是都超时了？",
+            "All three slowed down. Did they all time out?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向运行整个节点的计时器。",
+          "Kimi points to the clock measuring the whole node."
+        ],
+        "say": [
+          [
+            "kimi",
+            "节点总时限限制整步。即使过程还有活动，也看整体耗时。",
+            "A node deadline limits the entire step, including time while it remains active."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包查看当前回合有无输出和机器活动。",
+          "Doubao checks the turn for output and machine activity."
+        ],
+        "say": [
+          [
+            "doubao",
+            "无动作时限看有没有输出、CPU 或磁盘活动。",
+            "The idle timeout looks for output, CPU usage, or disk activity."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在人工门禁上看到它正等批准。",
+          "Kimi sees another task waiting for a human decision at its gate."
+        ],
+        "say": [
+          [
+            "kimi",
+            "等人工是明确的暂停状态。收到允许的操作后才继续。",
+            "Waiting for a person is a paused workflow state. It proceeds after an allowed action."
+          ]
+        ]
+      }
+    ]
+  },
+  "256": {
+    "title": [
+      "接管一个 Agent 节点后，是谁在控制它？",
+      "Who controls a node after I take it over?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备处理自动节点没能确认的地方。",
+          "DeepSeek Whale prepares to resolve something the automatic node could not settle."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这一段我想亲自补上证据。接管后它还会自动做吗？",
+            "I want to add the evidence myself. Will it keep acting automatically after I take over?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 停下自动执行，由大肥鱼掌握当前对话。",
+          "Claude stops automatic execution and DeepSeek Whale leads the conversation."
+        ],
+        "say": [
+          [
+            "claude",
+            "接管会停当前自动执行，改为人工主导对话。",
+            "Takeover stops the current automatic execution and makes this conversation human-led."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼补齐报告并点完成人工处理。",
+          "DeepSeek Whale supplies the report and completes the manual step."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "证据补齐了，我按界面完成，再让流程流转。",
+            "The evidence is ready. I'll complete the step in the interface and let the workflow advance."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在后来回滚进入同一节点时恢复自动执行。",
+          "Claude sees automatic execution resume when a later rollback revisits the node."
+        ],
+        "say": [
+          [
+            "claude",
+            "如果之后回滚重新进入，它会按自动模式执行。",
+            "If a later rollback reenters this node, it runs in automatic mode again."
+          ]
+        ]
+      }
+    ]
+  },
+  "257": {
+    "title": [
+      "取消运行后，哪些记录还能用来复盘？",
+      "What can I still review after canceling a run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 发现测试跑偏并打算取消。",
+          "Grok finds an off-track test and prepares to cancel the run."
+        ],
+        "say": [
+          [
+            "grok",
+            "准备取消这次运行。哪些资料要先拿出来？",
+            "I'm going to cancel this run. What should I save first?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把用户还需要的本地代码备份到授权位置。",
+          "Kimi saves needed code to an authorized location."
+        ],
+        "say": [
+          [
+            "kimi",
+            "取消终止执行并清理沙箱和恢复点。先保留重要代码和需下载资料。",
+            "Canceling stops execution and cleans up the sandbox and recovery points. Save important code and downloads first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "取消后，Grok 从历史页打开已保存的聊天和产物。",
+          "After canceling, Grok opens saved chat and artifacts from the history."
+        ],
+        "say": [
+          [
+            "grok",
+            "历史、保存过的聊天和产物可以复盘。",
+            "I can still review the history, saved conversation, and artifacts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 找已归档的差异快照。",
+          "Kimi looks for an archived diff snapshot."
+        ],
+        "say": [
+          [
+            "kimi",
+            "改动能否复核要看有没有保存快照。打开对应阶段的那份。",
+            "Reviewing the diff depends on a saved snapshot. Open the one for the relevant stage."
+          ]
+        ]
+      }
+    ]
+  },
+  "258": {
+    "title": [
+      "测试重跑了几次，怎么找最后一次通过？",
+      "How do I find the latest passing result after multiple attempts?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手上有多份同名结果。",
+          "DeepSeek Whale holds several reports with the same name."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "测试过了几次。我需要最后一次通过的报告。",
+            "There were several test attempts. I need the last passing report."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在时间线找到最近通过的测试节点访问。",
+          "Kimi locates the latest passing visit to the test node in the timeline."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先在时间线找最后一次通过的测试节点访问。",
+            "Find the latest passing visit to the test node in the timeline."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼比对该次产物版本、完成时间与代码差异。",
+          "DeepSeek Whale compares the artifact version, completion time, and diff from that attempt."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我核对它的报告版本、完成时间和实际代码。",
+            "I'll check its report version, completion time, and actual code."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将报告按运行、节点和版本锁到同一记录。",
+          "Kimi ties the report to the run, node, and version."
+        ],
+        "say": [
+          [
+            "kimi",
+            "同名时一起核对运行、节点和版本，再用作最终验收。",
+            "When names match, verify the run, node, and version before relying on it for final review."
+          ]
+        ]
+      }
+    ]
+  },
+  "259": {
+    "title": [
+      "沙箱都没准备好，失败处理和业务节点一样吗？",
+      "Is a sandbox startup failure handled like a business-node failure?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看到运行还没进入实现，启动时报容量问题。",
+          "Doubao sees a capacity error before implementation even starts."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这条还没能进入节点就失败。为什么没走节点的失败出口？",
+            "This failed before reaching the node. Why didn't it use the node's failure route?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在初始启动流程查看创建重试与退避。",
+          "Claude examines startup retry and backoff for sandbox creation."
+        ],
+        "say": [
+          [
+            "claude",
+            "节点之前先准备可用环境。创建失败走沙箱创建的重试和退避。",
+            "The workflow first needs an environment. Creation errors use sandbox startup retry and backoff."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看超出创建预算的记录留在启动阶段。",
+          "Doubao sees startup report the failure after the creation budget is spent."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这里预算用完，时间线报的是启动阶段失败。",
+            "The budget ran out, and the timeline reports a startup failure."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在另一条有环境的任务上检查业务失败出口。",
+          "Claude checks a business failure in a run that has an environment."
+        ],
+        "say": [
+          [
+            "claude",
+            "到了节点后才按该节点的业务测试结果走失败路线。",
+            "A node's business-failure path applies after the run reaches that node."
+          ]
+        ]
+      }
+    ]
+  },
+  "260": {
+    "title": [
+      "怎样决定该改验收规则、角色提示，还是查环境？",
+      "How do I decide whether to change the spec, agent role, or environment?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着一项失败，准备同时改好多处。",
+          "DeepSeek Whale considers changing several things after one failure."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我该改需求、改 Agent 提示，还是重启环境？",
+            "Should I change the requirement, the agent prompt, or restart the environment?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 让她先展开最早的失败证据。",
+          "Claude opens the earliest failure evidence first."
+        ],
+        "say": [
+          [
+            "claude",
+            "从第一条失败看。预期本身有歧义，就把验收规则写清。",
+            "Start with the first failure. If the expected outcome is ambiguous, clarify acceptance criteria."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她找到另一次实现忽略已明确规则的例子。",
+          "She finds another case where the implementation ignored a clear rule."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "规则已经明确但被忽略，我查角色提示、能力和输入材料。",
+            "If the rule was clear but ignored, I'll check the role prompt, capabilities, and its inputs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对连接异常打开网关和运行设置。",
+          "Claude opens gateway and run settings for a connection failure."
+        ],
+        "say": [
+          [
+            "claude",
+            "连不通或超时，先看网关、工具和运行配置。每次只验证有证据的原因。",
+            "For connection failures or timeouts, start with the gateway, tool, and run settings. Verify the cause the evidence points to."
+          ]
+        ]
+      }
+    ]
+  }
+}

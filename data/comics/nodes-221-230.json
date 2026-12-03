@@ -1,0 +1,614 @@
+{
+  "221": {
+    "title": [
+      "输入、执行、门禁和输出节点分别做什么？",
+      "What job does each workflow node type do?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包把一项具体需求送进新工作流。",
+          "Doubao brings a specific request into a fresh workflow."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我从启动页填仓库和问题。这步谁接收？",
+            "I enter the repo and issue at launch. Which step takes them?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从输入台接收参数并转给 Agent。",
+          "Claude collects parameters at the intake desk and hands them to the agent."
+        ],
+        "say": [
+          [
+            "claude",
+            "输入收参数，Agent 节点执行具体任务。",
+            "Input collects values. An Agent node does the task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在流程中选择审核结果并看分支出口。",
+          "Doubao chooses a review outcome and follows the matching route."
+        ],
+        "say": [
+          [
+            "doubao",
+            "门禁等我决定，分支按结果选去向。赋值可把决定记进运行变量。",
+            "A gate waits for my decision, and a branch routes it. Assignment can record the value in run variables."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把采集来的结果和报告交还发起页。",
+          "Claude hands the report and result back to the initiator."
+        ],
+        "say": [
+          [
+            "claude",
+            "输出节点整理发起人该接到的成果。",
+            "Output gathers the deliverables the initiator should receive."
+          ]
+        ]
+      }
+    ]
+  },
+  "222": {
+    "title": [
+      "启动时填的字段，后面的节点怎么拿到？",
+      "How do later nodes get the fields I enter at launch?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在启动页填订单工单与分支。",
+          "DeepSeek Whale enters an order ticket and branch at launch."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我填了工单号，测试和审批都要看到同一份。",
+            "I entered the ticket number. Testing and approval both need it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在输入与变量里声明这两个字段。",
+          "Claude declares the two fields in Inputs and variables."
+        ],
+        "say": [
+          [
+            "claude",
+            "输入节点和工作流变量声明可用字段。启动填写的值进入本次运行。",
+            "Declare the available fields in the Input node and workflow variables. The launch values belong to this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将同一工单号放进两个后续提示。",
+          "DeepSeek Whale uses the same ticket number in two later prompts."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "测试给出这个工单的结果，审批引用同一个号。",
+            "Testing will report for this ticket, and approval will refer to the same ID."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 让条件与提示都读取运行记录。",
+          "Claude reads the stored run values for both conditions and prompts."
+        ],
+        "say": [
+          [
+            "claude",
+            "后续提示和条件使用这些字段，避免每个人另抄一份。",
+            "Have later prompts and conditions read those fields from the run."
+          ]
+        ]
+      }
+    ]
+  },
+  "223": {
+    "title": [
+      "怎么在发起页面让人选择优先级、填写工单号？",
+      "How do I ask the initiator for a priority and ticket ID?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看到启动页需要两类输入，各有自己的规则。",
+          "Doubao sees two fields on the launch page with different requirements."
+        ],
+        "say": [
+          [
+            "doubao",
+            "优先级有几个固定选项。工单号必须有人填。",
+            "Priority has fixed choices, and the initiator must supply a ticket ID."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 给两个变量都打开询问选项。",
+          "Kimi turns on Ask for both variables."
+        ],
+        "say": [
+          [
+            "kimi",
+            "给变量勾选「询问」，再配置必填与可选值。",
+            "Enable Ask on the variables, then set whether each is required and which options are allowed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包设置有限优先级列表和必填文本。",
+          "Doubao configures a limited priority list and required text."
+        ],
+        "say": [
+          [
+            "doubao",
+            "优先级做成有限选项，工单号设为必填文本。",
+            "I'll use a fixed selection for priority and required text for the ticket ID."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在启动测试验证空工单不会被提交。",
+          "Kimi tests the launch form with an empty ticket ID."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发起一条测试，验证空工单有提示，所选优先级进入本次运行。",
+            "Test the launch form. Verify a missing ticket gets flagged and the selected priority reaches the run."
+          ]
+        ]
+      }
+    ]
+  },
+  "224": {
+    "title": [
+      "变量、节点输出和文件产物，分别拿来存什么？",
+      "What belongs in a variable, node output, or artifact?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 拿着优先级、测试结果和一份测试报告。",
+          "Grok has a priority, a test outcome, and a report file."
+        ],
+        "say": [
+          [
+            "grok",
+            "我要把这三样留给后面审批，分别怎么存？",
+            "I need all three for approval. Which storage fits each one?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将优先级放进多个节点共用的运行卡。",
+          "Kimi stores priority on a shared run card used by several nodes."
+        ],
+        "say": [
+          [
+            "kimi",
+            "跨节点复用的状态，比如优先级，放运行变量。",
+            "Use a run variable for state shared across nodes, such as priority."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 将此测试节点的通过判定放到出口。",
+          "Grok attaches the test step's pass result to its output."
+        ],
+        "say": [
+          [
+            "grok",
+            "这一轮测试的判定或数值，读该节点的输出。",
+            "Read this step's outcome or result value from its node output."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 归档可供审批人打开的完整报告。",
+          "Kimi files the full report where a reviewer can open it."
+        ],
+        "say": [
+          [
+            "kimi",
+            "规格、样例和完整报告作为文件产物，能复核和管理版本。",
+            "Keep specs, samples, and reports as file artifacts that support review and versions."
+          ]
+        ]
+      }
+    ]
+  },
+  "225": {
+    "title": [
+      "多个节点都要用优先级，怎么共享一份？",
+      "How can several nodes use the same priority?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼希望实现、测试和门禁都看到发起人的优先级。",
+          "DeepSeek Whale needs implementation, testing, and review to see the same priority."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我标了紧急。每个节点都需要再填写一次吗？",
+            "I marked this urgent. Do I have to enter that at every node?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把优先级写成这次运行全程使用的变量。",
+          "Claude stores priority as a run variable shared by the workflow."
+        ],
+        "say": [
+          [
+            "claude",
+            "把这类跨环节的数据放工作流变量，大家读取同一份值。",
+            "Use a workflow variable for values shared across steps so they all read the same data."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在实现提示中引用优先级。",
+          "DeepSeek Whale reads priority in the implementation prompt."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "提示词直接读取这个变量，分支条件也能用同一个数值。",
+            "Read the variable in a prompt. Branch conditions can use it too."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "使用示例",
+            "Reading the variable"
+          ],
+          "lines": [
+            [
+              "${vars.priority}",
+              "${vars.priority}"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 用一个紧急样例验证两处读到同样结果。",
+          "Claude tests an urgent run and checks that both consumers see the same value."
+        ],
+        "say": [
+          [
+            "claude",
+            "用一条紧急样例验收，确认提示和条件取值一致。",
+            "Try an urgent example and confirm the prompt and branch use the same value."
+          ]
+        ]
+      }
+    ]
+  },
+  "226": {
+    "title": [
+      "赋值节点怎样把分类结果交给后面的节点？",
+      "How does Assignment share a classifier's result with later nodes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包的 Agent 刚把这次请求判成文档改动。",
+          "Doubao's agent classified the request as documentation work."
+        ],
+        "say": [
+          [
+            "doubao",
+            "上游已经判断它是文档改动。我要让后面也知道。",
+            "The earlier step classified this as documentation. Later nodes need that result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用赋值节点在这次运行设置任务类型。",
+          "Kimi uses Assignment to set task type for this run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "赋值节点能创建或更新运行变量。把分类结果存为任务类型。",
+            "Assignment creates or updates a run variable. Save the classification as task type."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在分支与下一条提示中读到同一个类别。",
+          "Doubao sees the same type in the branch and the next prompt."
+        ],
+        "say": [
+          [
+            "doubao",
+            "分支用它选路径。文档 Agent 的提示也能读它。",
+            "The branch uses it to choose a path. The documentation agent's prompt can read it too."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 改用一条业务用例复测两个出口。",
+          "Kimi retests with a business change to check the other path."
+        ],
+        "say": [
+          [
+            "kimi",
+            "再换一种任务验证这个值真的随本次分类改变。",
+            "Use another type of request to verify the variable follows its classification."
+          ]
+        ]
+      }
+    ]
+  },
+  "227": {
+    "title": [
+      "分支节点怎样把覆盖率变成一条路径？",
+      "How does a branch turn a coverage result into a route?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 把一份覆盖率不够的测试结果送入分支。",
+          "Grok gives the branch a test result below the required coverage."
+        ],
+        "say": [
+          [
+            "grok",
+            "报告低于约定覆盖率。这次应该去哪一步？",
+            "Coverage is below the agreed level. Which step should run next?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在分支节点查看每条设定条件。",
+          "Kimi checks the conditions configured on the Branch node."
+        ],
+        "say": [
+          [
+            "kimi",
+            "分支检查条件，然后选一个实际出口。",
+            "A branch checks the conditions and chooses one exit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 看见低覆盖率的报告被送回补测台。",
+          "Grok sees the low-coverage report return to the test desk."
+        ],
+        "say": [
+          [
+            "grok",
+            "果然走了补测。达到约定值才进入人工验收。",
+            "It went back for more tests. Meeting the threshold sends it to review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用两份样例让两个路径都走一遍。",
+          "Kimi checks both paths using two reports."
+        ],
+        "say": [
+          [
+            "kimi",
+            "分别用达标和未达标的样例试一次，核对选择的出口。",
+            "Test one report below the threshold and one that meets it, then verify the selected exits."
+          ]
+        ]
+      }
+    ]
+  },
+  "228": {
+    "title": [
+      "测试报告怎么让画布区分通过和未通过？",
+      "How does a test artifact give the workflow separate pass and fail routes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看见报告正文写了失败，流程却走了普通结束。",
+          "DeepSeek Whale sees a failed report while the run takes the ordinary completion path."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "报告里写了失败。为什么引擎没有走失败出口？",
+            "The report says failed. Why didn't the engine take the failure route?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查节点是否提交了可被读取的结果产物。",
+          "Claude checks whether the node submitted a result the engine can read."
+        ],
+        "say": [
+          [
+            "claude",
+            "引擎需要带判定的产物。聊天或报告里一段自然语言无法代替登记的结果。",
+            "The engine needs a registered result artifact with a decision. A sentence in chat or a report isn't that result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼检查注册的结果是否暴露了具名出口。",
+          "DeepSeek Whale checks the named exits exposed for the registered result."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在节点注册里核对通过和未通过两个具名出口。",
+            "I'll check that the node registration exposes both pass and fail exits."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把两条出口接好，从时间线验证。",
+          "Claude wires both exits and verifies the resulting timeline."
+        ],
+        "say": [
+          [
+            "claude",
+            "把两个出口分别接到实际节点，并用一条失败用例验证。",
+            "Connect both exits to the intended nodes, then verify with a failing test."
+          ]
+        ]
+      }
+    ]
+  },
+  "229": {
+    "title": [
+      "审批的「批准」「打回」怎样接到不同节点？",
+      "How do Approve and Return lead to different steps?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到审批卡上有两个动作。",
+          "DeepSeek Whale sees two actions on the approval card."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要通过就交付，打回就让它修。如何让两个按钮走对路？",
+            "Approval should deliver and Return should trigger a fix. How do I route both buttons?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 分别为两个动作核对 ID 和出口。",
+          "Claude verifies the ID and exit for each action."
+        ],
+        "say": [
+          [
+            "claude",
+            "每个门禁动作有自己的 ID。点击会记录该动作，从对应出口继续。",
+            "Each gate action has an ID. Clicking records that action and continues from its exit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把批准与打回分别接线。",
+          "DeepSeek Whale wires the two gate actions separately."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "批准接交付，打回接实现。我要分别试一次。",
+            "I'll route Approve to delivery and Return to implementation, then test both."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从时间线对照记录的动作和实际下一节点。",
+          "Claude compares the recorded action with the next node in the timeline."
+        ],
+        "say": [
+          [
+            "claude",
+            "在运行时间线上核对动作和实际路径，两项都对才算通过。",
+            "Check the recorded action and actual route in the run timeline. Both need to match."
+          ]
+        ]
+      }
+    ]
+  },
+  "230": {
+    "title": [
+      "具名出口和默认出口，条件有什么不同？",
+      "How do named exits and a default exit differ?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 看见一个节点有具体动作出口和一个普通出口。",
+          "Kimi sees a node with a named action and an ordinary exit."
+        ],
+        "say": [
+          [
+            "kimi",
+            "画布上两个口，怎么知道条件应该读谁？",
+            "There are two exits. Which one does the condition read?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问指向带实际动作 ID 的出口。",
+          "Qwen points to the exit with the action ID."
+        ],
+        "say": [
+          [
+            "qwen",
+            "具名出口对应具体结果。条件能读取 outputs.action 识别这个动作。",
+            "A named exit identifies a specific result. Conditions can read outputs.action to recognize the action."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把普通完成记录放在默认通道。",
+          "Kimi puts the ordinary completion result on the default route."
+        ],
+        "say": [
+          [
+            "kimi",
+            "默认口用于普通完成或按默认规则走。这里没有额外的动作标签。",
+            "The default exit is for ordinary completion or default routing, without a specific action label."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问用一个具名动作和一个普通结果各试一次。",
+          "Qwen tests one named action and one ordinary completion."
+        ],
+        "say": [
+          [
+            "qwen",
+            "各发一个样例，用实际时间线验证走到正确路径。",
+            "Run one example of each and verify the actual routes in the timeline."
+          ]
+        ]
+      }
+    ]
+  }
+}

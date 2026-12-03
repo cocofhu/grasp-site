@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does Grasp calculate diffs, and why can a disconnected sandbox prevent them loading? · Grasp</title>
+  <title>Why can a sandbox connection stop a live diff from loading? · Grasp</title>
   <meta name="description" content="The service runs Git queries through SSH in the sandbox and assembles the diff. Live calculation fails or waits when the sandbox can&#x27;t be reached. If an archived snapshot exists, you can review that instead.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/150/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/150/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">Changes and artifacts</a></nav><h1>How does Grasp calculate diffs, and why can a disconnected sandbox prevent them loading?</h1><p class="concept-answer">The service runs Git queries through SSH in the sandbox and assembles the diff. Live calculation fails or waits when the sandbox can&#x27;t be reached. If an archived snapshot exists, you can review that instead.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">Changes and artifacts</a></nav><h1>Why can a sandbox connection stop a live diff from loading?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/1.webp" width="900" height="600" alt="Grok refreshes the diff while the guest connection is down." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I need the files that just changed, but the live diff didn&#x27;t load.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/2.webp" width="900" height="600" alt="Kimi traces a normal SSH connection to a Git query inside the sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grasp queries Git over SSH inside the sandbox to build the current diff.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/3.webp" width="900" height="600" alt="Grok separates an unavailable live reading from an existing archive." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This sandbox can&#x27;t be reached right now. I&#x27;ll inspect the saved snapshot if one exists.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/150/4.webp" width="900" height="600" alt="Kimi refreshes the live workspace after recovery." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>After it reconnects, refresh the live diff and check for edits made after the snapshot.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../149/">Previous concept</a><a href="../151/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

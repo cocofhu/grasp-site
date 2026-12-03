@@ -1,0 +1,614 @@
+{
+  "231": {
+    "title": [
+      "成功边、失败边、回滚边分别把任务带到哪？",
+      "Where do success, failure, and rollback edges lead?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在测试结束位置看到三种出口。",
+          "Doubao finds three route types at the end of testing."
+        ],
+        "say": [
+          [
+            "doubao",
+            "同样放在测试后面，这几条边接下去有什么不同？",
+            "All these edges follow the test. How do their routes differ?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将达标票送到验收，将错误票送到补救。",
+          "Claude sends a passing ticket to review and a failed ticket to remediation."
+        ],
+        "say": [
+          [
+            "claude",
+            "成功边用于正常推进。失败边接失败后的处理步骤。",
+            "A success edge moves work forward. A failure edge routes to failure handling."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包沿回滚路线回到先前的检查点。",
+          "Doubao follows rollback to an earlier checkpoint."
+        ],
+        "say": [
+          [
+            "doubao",
+            "回滚边回到指定前置节点，可以恢复那个检查点记录的变量。",
+            "Rollback returns to the specified earlier node and can restore its saved variables."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 查看失败重试的尝试次数。",
+          "Claude checks how many rollback attempts were used."
+        ],
+        "say": [
+          [
+            "claude",
+            "回滚受尝试次数限制。用测试运行核对变量与实际回退位置。",
+            "Rollback has an attempt limit. Verify the variables and the actual return point in a test run."
+          ]
+        ]
+      }
+    ]
+  },
+  "232": {
+    "title": [
+      "工作流条件能检查哪些运行数据？",
+      "Which run data can a workflow condition check?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 给出缺规格的一次运行。",
+          "Grok prepares a run with its specification missing."
+        ],
+        "say": [
+          [
+            "grok",
+            "缺文件时我想拦住交付，条件可以怎么检查？",
+            "I want to block delivery if a file is missing. What can the condition check?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在条件中读取产物存在性。",
+          "Kimi checks for the artifact from a condition."
+        ],
+        "say": [
+          [
+            "kimi",
+            "可以检测产物是否存在。比如检查规格。",
+            "A condition can check whether an artifact exists, such as the spec."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例条件",
+            "Example condition"
+          ],
+          "lines": [
+            [
+              "exists(\"spec.md\")",
+              "exists(\"spec.md\")"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 把同一报告的覆盖率与失败数拿来比较。",
+          "Grok compares coverage and failures from the same report."
+        ],
+        "say": [
+          [
+            "grok",
+            "还可以读变量、上游输出或报告 JSON 字段。",
+            "It can also read run variables, upstream outputs, or fields in an artifact's JSON."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用真实样例同时测缺文件和有文件。",
+          "Kimi tests with real examples, one with the spec and one without."
+        ],
+        "say": [
+          [
+            "kimi",
+            "为缺文件和正确文件各验一次。实际路线要与预期一致。",
+            "Test both the missing-file and present-file cases. Verify the routes match what you intended."
+          ]
+        ]
+      }
+    ]
+  },
+  "233": {
+    "title": [
+      "条件写错或变量缺失，会放错路径吗？",
+      "What happens when a condition is invalid or its variable is missing?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼预计通过的分支没有出现在时间线。",
+          "DeepSeek Whale expects a branch to run but can't find it in the timeline."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我以为会继续，结果这条条件边没走。",
+            "I expected it to proceed, but this edge did not run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开条件，圈出拼错的变量名。",
+          "Claude opens the condition and circles a misspelled variable."
+        ],
+        "say": [
+          [
+            "claude",
+            "语法错误或引用缺失，条件视为不满足。这条边不会放行。",
+            "Invalid syntax or a missing reference makes the condition unsatisfied. That edge won't open."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼核对正确变量名和布尔值类型。",
+          "DeepSeek Whale verifies the variable name and Boolean type."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我对照实际字段名和类型，改正后再试。",
+            "I'll check the actual field and type, correct it, and retest."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 比较有值、缺值两次的执行结果。",
+          "Claude compares a run with the variable against one without it."
+        ],
+        "say": [
+          [
+            "claude",
+            "用有值和缺值两种样例核对最终走哪条边。",
+            "Test with the value present and missing, then verify the selected route in each case."
+          ]
+        ]
+      }
+    ]
+  },
+  "234": {
+    "title": [
+      "连线条件留空或填 default，表示什么？",
+      "What does a blank or default edge condition mean?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看着一条留空条件的线，不确定它会不会通。",
+          "Grok looks at an edge with a blank condition."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个条件留空，运行会怎么处理？",
+            "What happens when I leave this condition blank?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把空条件和 default 放在同一个示意。",
+          "Kimi pairs a blank condition with default."
+        ],
+        "say": [
+          [
+            "kimi",
+            "留空或填 default，都不额外限制这条边。",
+            "Leaving it blank or writing default adds no condition to the edge."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 确认这条边仍在正确出口与连线类型。",
+          "Grok checks that it still belongs to the intended exit and edge type."
+        ],
+        "say": [
+          [
+            "grok",
+            "还要核对出口和连线类型。不是画了线就必然从这里走。",
+            "I still need to check the exit and edge type. The engine decides which route applies."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在实际试运行中查看引擎选出的路线。",
+          "Kimi checks the route selected by the engine in a test run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用一条普通结果试运行，到时间线确认引擎选中的边。",
+            "Try an ordinary outcome and confirm the selected edge in the run timeline."
+          ]
+        ]
+      }
+    ]
+  },
+  "235": {
+    "title": [
+      "同一个出口能默认同时去两个节点吗？",
+      "Can one exit send the run to two default next nodes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在一个完成出口想同时连接测试和写说明。",
+          "Doubao wants one completion exit to launch both testing and a documentation step."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这两个都想马上跑，一个出口可不可以接两条默认线？",
+            "I'd like both to start immediately. Can this exit have two default edges?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 看见一个实际选中的去向。",
+          "Claude points to the one route selected by the engine."
+        ],
+        "say": [
+          [
+            "claude",
+            "每次流转只选一个下一步，同一个出口最多一条无条件成功边。",
+            "Each transition chooses one next step. An exit allows one unconditional success edge."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把可以并行的两个任务分到各自运行。",
+          "Doubao turns independent work into separate runs."
+        ],
+        "say": [
+          [
+            "doubao",
+            "如果两件事能独立做，我分成两个运行，各有自己的进度。",
+            "If they can run independently, I'll give them separate runs with their own progress."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在工作流里按依赖顺序保留一条路线。",
+          "Claude keeps a single workflow route for work that has dependencies."
+        ],
+        "say": [
+          [
+            "claude",
+            "依赖前一步的部分留在同一工作流按顺序做，再验证目标节点。",
+            "Keep dependent work in one ordered workflow and verify the intended next node."
+          ]
+        ]
+      }
+    ]
+  },
+  "236": {
+    "title": [
+      "分支读取节点输出，还是直接读 JSON 报告？",
+      "Should a branch read a node output or a JSON report?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手里一张已有通过判定，另一份是完整报告。",
+          "DeepSeek Whale has a short pass result and a full report."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只按通过判定走下一步。还要从整份报告重新读吗？",
+            "I only need the pass result to route the run. Do I need to reread the whole report?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将稳定的单值结果交给条件。",
+          "Claude passes the stable single value to the condition."
+        ],
+        "say": [
+          [
+            "claude",
+            "节点已稳定输出简洁判定或覆盖率时，直接用这个输出。",
+            "Use the node output when it already provides a stable decision or coverage value."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在另一次复杂检查展开报告中的数个字段。",
+          "DeepSeek Whale opens several JSON fields for a more complex check."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "要同时核对失败数和覆盖率，我读结构化 JSON 的指定字段。",
+            "When I need both failure count and coverage, I'll read those fields from the structured JSON."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用实际报告的完整与缺字段例检查路由。",
+          "Claude tests the route with complete and missing-field reports."
+        ],
+        "say": [
+          [
+            "claude",
+            "用真实样例验字段名，并测试缺字段时的处理。",
+            "Use real samples to verify field names and missing-field behavior."
+          ]
+        ]
+      }
+    ]
+  },
+  "237": {
+    "title": [
+      "澄清结束，应该给实现角色交哪几份材料？",
+      "What should clarification hand off to implementation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在澄清桌审阅完导出需求。",
+          "DeepSeek Whale completes the order export clarification."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "条件已经谈清楚。实现该从哪份资料开工？",
+            "We've settled the requirement. What does implementation start from?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将规格、验收规则、计划与未决问题放进交接包。",
+          "Claude packages the spec, acceptance criteria, plan, and open questions."
+        ],
+        "say": [
+          [
+            "claude",
+            "明确交出已确认需求、验收规则、计划和未决项。",
+            "Hand off confirmed requirements, acceptance criteria, the plan, and any open decisions."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把界面草稿交出，另一案例另附排查根因。",
+          "DeepSeek Whale includes an interface prototype and notes a separate root-cause example."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "界面变化可以附可点原型。缺陷任务可以附找到的根因。",
+            "An interface change can include a clickable prototype. A defect can include its diagnosed cause."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在实现提醒里指名读取这些已登记文件。",
+          "Claude tells implementation exactly which registered files to read."
+        ],
+        "say": [
+          [
+            "claude",
+            "在实现节点写明先读哪几份产物，再开始改代码。",
+            "Tell the implementation node exactly which artifacts to read before editing."
+          ]
+        ]
+      }
+    ]
+  },
+  "238": {
+    "title": [
+      "为什么聊天说做完了，节点还提示缺产物？",
+      "Why does the node say an artifact is missing after chat says it's done?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看见 Agent 说报告完成，节点仍不通过。",
+          "Grok sees the agent claim the report is done while the node remains blocked."
+        ],
+        "say": [
+          [
+            "grok",
+            "聊天里已经写了结果。为什么节点还在提示补交？",
+            "The result is in chat. Why does the node still ask for it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 查看这个节点的必填产物清单。",
+          "Kimi opens the node's required artifact list."
+        ],
+        "say": [
+          [
+            "kimi",
+            "必填产物是完成条件。指定报告要实际登记为结构化产物。",
+            "Required artifacts are completion conditions. Register the report as the specified structured artifact."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 按提示补交正确文件，进度后来更新。",
+          "Grok submits the specified report and sees the node update."
+        ],
+        "say": [
+          [
+            "grok",
+            "我把结果写进报告并登记。现在这项完成了。",
+            "I put the result in the report and registered it. The requirement is met."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向超过催促次数仍缺失的另一条运行。",
+          "Kimi points to another run that still lacks the artifact after its reminders."
+        ],
+        "say": [
+          [
+            "kimi",
+            "达到催促上限仍缺，节点会判失败。核对要求的名字和结构。",
+            "If it remains missing after the reminder limit, the node fails. Check the required name and structure."
+          ]
+        ]
+      }
+    ]
+  },
+  "239": {
+    "title": [
+      "输出节点怎样把交付材料变成清楚的结果页？",
+      "How can an Output node make the handoff easy to read?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在一长串日志里找最终报告。",
+          "DeepSeek Whale searches a long timeline for the final report."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "发起人打开完成页，先要看到哪几样？",
+            "What should the initiator see first when they open the results?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 挑出最终报告和能打开的合并请求链接。",
+          "Claude selects the final report and an accessible merge request link."
+        ],
+        "say": [
+          [
+            "claude",
+            "输出保留最重要的报告、产物标识和 PR 或 MR 链接。",
+            "Include the key report, artifact reference, and PR or MR link in Output."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼给每份材料留一句结论和来源。",
+          "DeepSeek Whale adds a short outcome and origin to each item."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我用一行说明结论，再指到本次运行的材料。",
+            "I'll give a brief outcome and point to the corresponding material from this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 以发起人身份确认链接都能打开。",
+          "Claude checks that the initiator can open every link."
+        ],
+        "say": [
+          [
+            "claude",
+            "按发起人的视角点一遍，确认都能跳到正确版本。",
+            "Open the links as the initiator and verify each goes to the intended version."
+          ]
+        ]
+      }
+    ]
+  },
+  "240": {
+    "title": [
+      "发布前，怎样验通过、失败与回滚三类路径？",
+      "How do I verify success, failure, and rollback before publishing?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包为新流程选一个简单的测试仓库。",
+          "Doubao picks a simple test repository for the new workflow."
+        ],
+        "say": [
+          [
+            "doubao",
+            "流程搭完了。我先用同一套测试仓库验证所有出口。",
+            "The workflow is ready. I'll test its routes using the same test repository."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 让一条通过场景完整到达人工与输出。",
+          "Claude runs a passing case through approval and output."
+        ],
+        "say": [
+          [
+            "claude",
+            "先跑一次通过。看人工状态、结果和交付产物。",
+            "Run one passing case first. Check review status, outcome, and artifacts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包重跑一个会失败或触发回滚的用例。",
+          "Doubao reruns with a case that fails or triggers rollback."
+        ],
+        "say": [
+          [
+            "doubao",
+            "再跑故意失败或回滚的样例，核对下一节点和尝试次数。",
+            "Run a deliberately failing or rollback case. Verify the next node and attempt count."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将各条时间线的真实路径和对应证据放在一起。",
+          "Claude places each actual timeline beside the corresponding evidence."
+        ],
+        "say": [
+          [
+            "claude",
+            "确认每条都交齐自己的材料，时间线与预期一致，再发布。",
+            "Make sure each path has its required evidence and matches the expected timeline before publishing."
+          ]
+        ]
+      }
+    ]
+  }
+}

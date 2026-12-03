@@ -1,0 +1,602 @@
+{
+  "241": {
+    "title": [
+      "按「运行」前，哪三处要确认？",
+      "What should I check before starting a run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在启动页拿着本次订单改动。",
+          "DeepSeek Whale brings the orders change to the launch screen."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要开跑这条交付任务。先看哪个版本？",
+            "I'm about to start delivery. Which version is selected?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开已发布的流程版本和实际检出的仓库。",
+          "Claude opens the published version and repositories to check out."
+        ],
+        "say": [
+          [
+            "claude",
+            "确认已发布的工作流版本，再确认实际要拉的仓库与每个分支。",
+            "Check the published workflow version, then the repos and branch for each checkout."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼填写优先级和工单后检查摘要。",
+          "DeepSeek Whale fills in priority and ticket, then reviews the summary."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把启动变量也填对。它们只属于这次运行。",
+            "I'll check the launch variables too. They belong to this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用启动摘要核对三项再交给执行。",
+          "Claude compares all three in the launch summary before handing it off."
+        ],
+        "say": [
+          [
+            "claude",
+            "版本、仓库分支、变量全部核对，再点运行。",
+            "Verify version, repositories and branches, and variables before selecting Run."
+          ]
+        ]
+      }
+    ]
+  },
+  "242": {
+    "title": [
+      "运行一直排队，是不是没有沙箱名额？",
+      "Is a queued run waiting for sandbox capacity?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 打开一条久久没启动的运行。",
+          "Grok opens a run that has waited a long time."
+        ],
+        "say": [
+          [
+            "grok",
+            "它一直排队。我该查工作流还是沙箱容量？",
+            "It's been queued for a while. Should I check the workflow or sandbox capacity?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 读运行详情的排队提示和顶栏占用。",
+          "Kimi looks at the queue explanation and capacity indicator."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先读运行详情的排队提示，再看顶栏已占名额。",
+            "Read the queue explanation in Run details, then check the capacity indicator."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 核对一个沙箱正在创建，其他占用还没释放。",
+          "Grok sees one sandbox creating and the other slots still occupied."
+        ],
+        "say": [
+          [
+            "grok",
+            "达到全局上限了。创建中和还未释放的沙箱都可能在占位。",
+            "The global limit is full. Creating or unreleased sandboxes can still hold slots."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在有容量后看到任务到达启动阶段。",
+          "Kimi sees the queued run start once capacity becomes available."
+        ],
+        "say": [
+          [
+            "kimi",
+            "等资源释放后，再看这条运行是否进入启动。",
+            "When a slot frees up, verify whether this run starts."
+          ]
+        ]
+      }
+    ]
+  },
+  "243": {
+    "title": [
+      "画布和时间线分别告诉我什么？",
+      "What does the canvas show that the timeline doesn't?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在画布上看到当前节点亮着。",
+          "DeepSeek Whale sees one active node highlighted."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "画布只亮着测试。它刚才有没有失败重试？",
+            "Only Testing is highlighted. Did it fail and retry before this?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指向高亮节点，再翻开先前事件。",
+          "Claude points to the highlighted node and opens the earlier events."
+        ],
+        "say": [
+          [
+            "claude",
+            "画布告诉你当前节点。时间线解释此前经过的出口、失败和重试。",
+            "The canvas shows the current node. The timeline explains earlier exits, failures, and retries."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从时间线查到此前返回过实现。",
+          "DeepSeek Whale finds a previous return to implementation in the timeline."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这里先失败，再回实现。现在是重新跑测试。",
+            "It failed, returned to implementation, and is now testing again."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对照两处，验证等人、等环境和实际失败状态。",
+          "Claude uses both views to distinguish review, environment wait, and failure."
+        ],
+        "say": [
+          [
+            "claude",
+            "两个一起看，才能区分在等人、等沙箱还是确实失败。",
+            "Use both views to tell waiting for review or a sandbox from actual failure."
+          ]
+        ]
+      }
+    ]
+  },
+  "244": {
+    "title": [
+      "同一次运行的节点能并行改一个工作区吗？",
+      "Can nodes edit the same workspace in parallel?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在同一工作区看到两张尚待执行的任务。",
+          "Doubao sees two pending steps for the same workspace."
+        ],
+        "say": [
+          [
+            "doubao",
+            "实现还没做完，测试能不能同时进同一目录？",
+            "Implementation is still editing. Can testing enter the same directory now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把执行台一次交给一个节点。",
+          "Claude gives one node the workbench at a time."
+        ],
+        "say": [
+          [
+            "claude",
+            "目前按单活跃节点顺序推进，一次由当前节点操作。",
+            "The engine advances one active node at a time."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包等实现保存文件后在原桌开始测试。",
+          "Doubao waits until implementation saves, then tests at the same bench."
+        ],
+        "say": [
+          [
+            "doubao",
+            "测试接着用同一沙箱，读得到刚才写好的文件。",
+            "Testing reuses the sandbox and sees the files implementation saved."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把两个互不依赖的任务送到独立工作间。",
+          "Claude sends two independent changes to separate workspaces."
+        ],
+        "say": [
+          [
+            "claude",
+            "顺序推进避免节点同时争用一份工作区。独立任务可以另开运行。",
+            "Sequential steps avoid competing for one workspace. Start separate runs for independent work."
+          ]
+        ]
+      }
+    ]
+  },
+  "245": {
+    "title": [
+      "怎么确认测试的是刚实现的那份代码？",
+      "How do I verify that tests are running against the latest implementation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼收到报告通过，还想核对本次源码。",
+          "DeepSeek Whale gets a passing report and wants to confirm its code."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "报告说通过。我怎么确认它测的是刚改好的版本？",
+            "The report says pass. How can I tell it tested the code we just changed?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在测试节点核对仓库、分支、基线和改动。",
+          "Claude checks repo, branch, baseline, and revision at the testing step."
+        ],
+        "say": [
+          [
+            "claude",
+            "先确认实际仓库、分支、基线，以及本次实现的改动版本。",
+            "Check the actual repo, branch, baseline, and implementation revision."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼跑了一条专门验证新增导出规则的样例。",
+          "DeepSeek Whale runs a case that specifically detects the new export rule."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "再选会检出新行为的用例，这条必须包括第二页订单。",
+            "Run a case that detects the new behavior. This one needs an order on page two."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把报告标到正确运行和实现产物。",
+          "Claude ties the report to the correct run and implementation artifact."
+        ],
+        "say": [
+          [
+            "claude",
+            "报告记下本次运行和实现材料。以后能核对测试针对哪份代码。",
+            "Record the run and implementation artifact so the tested code remains traceable."
+          ]
+        ]
+      }
+    ]
+  },
+  "246": {
+    "title": [
+      "CSV 多了一行，测试报告怎样写才好返工？",
+      "What should the failure report say when a CSV has an extra row?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在样例 CSV 末尾发现计划外的汇总行。",
+          "DeepSeek Whale finds an unexpected summary at the end of the CSV."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "预期两条明细，它还多导出一行汇总。",
+            "We expected two detail rows, but there's an extra total row."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 写出样例输入、预期与实际数量。",
+          "Claude records the sample input, expected count, and actual count."
+        ],
+        "say": [
+          [
+            "claude",
+            "报告分别记录输入、预期和实际。写清哪个样例多出哪一行。",
+            "Record input, expected, and actual separately. Identify the fixture and the extra row."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把真实下载的 CSV 与复现步骤一并交出。",
+          "DeepSeek Whale attaches the downloaded CSV and reproduction steps."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我附原始 CSV 和筛选再导出的步骤。",
+            "I'll attach the original CSV and the steps to filter and export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将失败结果送回实现并准备复测同样的数据。",
+          "Claude routes the failure to implementation and prepares the same fixture for retest."
+        ],
+        "say": [
+          [
+            "claude",
+            "让失败出口退回实现。修完继续用这份输入复测。",
+            "Route the failure back to implementation. Reuse the same input after the fix."
+          ]
+        ]
+      }
+    ]
+  },
+  "247": {
+    "title": [
+      "Agent 停了，为什么流程还会发提醒让它补产物？",
+      "Why does the workflow ask the agent to finish after it stops?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到 Agent 准备结束，缺着一份声明的报告。",
+          "Grok sees the agent about to stop with a required report missing."
+        ],
+        "say": [
+          [
+            "grok",
+            "回复说结束，但测试报告还没交。",
+            "The reply says done, but the test report hasn't been registered."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看到提示发回同一个会话。",
+          "Kimi sees a reminder return in the same session."
+        ],
+        "say": [
+          [
+            "kimi",
+            "声明产物缺失或计划没完成时，引擎在原会话提醒补写。",
+            "When a declared artifact or plan step is missing, the engine prompts in the same session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 查看该节点设定的补交轮次。",
+          "Grok checks the number of reminder rounds allowed by the node."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个节点可设 0–10 轮，缺省最多提醒 3 轮。",
+            "This node allows 0–10 reminder rounds and defaults to at most three."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在达到上限时核对报告与结算结果。",
+          "Kimi checks the artifacts and resulting status at the limit."
+        ],
+        "say": [
+          [
+            "kimi",
+            "达到上限后按实际结果结算。看产物清单是否补全。",
+            "At the limit it settles according to the result. Check which required artifacts were actually submitted."
+          ]
+        ]
+      }
+    ]
+  },
+  "248": {
+    "title": [
+      "什么时候故障会在同一个节点原地重试？",
+      "When does the engine retry in place?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包面对两次失败，一次短暂错误，一次固定缺产物。",
+          "Doubao compares a transient failure with a run that consistently lacks a required artifact."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这两个都失败了，为什么只重试一个？",
+            "Both failed. Why did only one retry?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查可恢复标记和有无失败或回滚路径。",
+          "Kimi checks the recoverable flag and available failure or rollback routes."
+        ],
+        "say": [
+          [
+            "kimi",
+            "没有可走的失败或回滚边、并且故障可恢复时，才会按预算原地再试。",
+            "It retries in place within budget when there is no usable failure or rollback route and the error is marked recoverable."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包从时间线数同一节点的尝试次数。",
+          "Doubao counts attempts at the same node in the timeline."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这条没有替代路线。默认最多再试 3 次。",
+            "This one has no other route. It defaults to at most three retries."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对需要补齐产物或修授权的案例先处理原因。",
+          "Kimi fixes the underlying cause for missing evidence or authorization."
+        ],
+        "say": [
+          [
+            "kimi",
+            "缺结构化产物、业务拒绝或没法刷新授权，先解决确定的原因。",
+            "Fix deterministic issues first, such as missing artifacts, business rejection, or an unrefreshable credential."
+          ]
+        ]
+      }
+    ]
+  },
+  "249": {
+    "title": [
+      "节点失败后，回滚、失败边和原地重试怎么排序？",
+      "In what order are rollback, failure routing, and in-place retries tried?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看见测试失败后有几种可能去向。",
+          "Grok sees several possible routes following a failed test."
+        ],
+        "say": [
+          [
+            "grok",
+            "既有回滚也有失败边，哪条会先走？",
+            "Both rollback and failure edges are configured. Which is tried first?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将普通失败先送到可用的回滚路径。",
+          "Kimi routes an ordinary failure to an available rollback edge first."
+        ],
+        "say": [
+          [
+            "kimi",
+            "普通失败先找可用回滚，再看失败边。",
+            "For an ordinary failure, try usable rollback first, then a failure edge."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 看见两个出口都没匹配才检查原地重试。",
+          "Grok checks in-place retry after neither route matches."
+        ],
+        "say": [
+          [
+            "grok",
+            "都没有合适出口时，才评估能不能原地再试。",
+            "Only if neither route applies does the engine consider an in-place retry."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将具名失败放到专门的出口。",
+          "Kimi shows a named failure using its own connector."
+        ],
+        "say": [
+          [
+            "kimi",
+            "具名失败单独按那个出口配。用时间线验证每类都到了预计节点。",
+            "Named failures match their specific exits. Verify each path in the timeline."
+          ]
+        ]
+      }
+    ]
+  },
+  "250": {
+    "title": [
+      "具名失败没有接线，为什么没自动回实现？",
+      "Why didn't a named failure return to implementation automatically?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看见报告有业务失败结果，时间线却没找到下一步。",
+          "DeepSeek Whale sees a named failure but no next step in the timeline."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "它选了「权限失败」。我以为会自动回实现。",
+            "It reported Permission failure. I expected it to return to implementation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查那一个具名出口的接线。",
+          "Claude checks the connector for that named result."
+        ],
+        "say": [
+          [
+            "claude",
+            "具名失败按自己的出口匹配。没找到接线，这个路由就没有目标。",
+            "A named failure matches its own exit. Without a matching edge there is no route target."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼为对应出口显式接回实现。",
+          "DeepSeek Whale explicitly connects that exit to implementation."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我给权限失败出口接实现，然后用同一失败样例跑一遍。",
+            "I'll connect Permission failure to implementation and rerun the same failing case."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 确认输出名和下一节点都正确。",
+          "Claude confirms both the selected output and next node are correct."
+        ],
+        "say": [
+          [
+            "claude",
+            "对照报告结果名和时间线下一步。现在确实回实现了。",
+            "Compare the report's outcome name with the next timeline entry. It now returns to implementation."
+          ]
+        ]
+      }
+    ]
+  }
+}

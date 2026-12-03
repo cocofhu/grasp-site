@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>用 Gitea 或 Bitbucket 等平台时，为什么文档提醒 HTTPS 不支持 Token 注入、应该改用 SSH？ · Grasp</title>
+  <title>Gitea 或 Bitbucket 的仓库为什么常用 SSH 接入？ · Grasp</title>
   <meta name="description" content="Grasp 的 HTTPS Token 注入目前面向 GitHub/GitLab 的配置。接 Gitea、Bitbucket 等其他托管服务时，可登记它们的 SSH 地址、授权密钥和可信主机。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/105/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/105/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>用 Gitea 或 Bitbucket 等平台时，为什么文档提醒 HTTPS 不支持 Token 注入、应该改用 SSH？</h1><p class="concept-answer">Grasp 的 HTTPS Token 注入目前面向 GitHub/GitLab 的配置。接 Gitea、Bitbucket 等其他托管服务时，可登记它们的 SSH 地址、授权密钥和可信主机。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>Gitea 或 Bitbucket 的仓库为什么常用 SSH 接入？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/1.webp" width="900" height="600" alt="Grok 将原先给另一平台使用的 HTTPS 封套送到这里。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我照之前的 HTTPS Token 配法登记了 Gitea。沙箱没有拿到授权。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/2.webp" width="900" height="600" alt="Kimi 查看当前部署的 HTTPS 注入支持列表。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这个版本的 HTTPS Token 注入面向 GitHub 和 GitLab。其他托管服务可以走 SSH。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/3.webp" width="900" height="600" alt="Grok 把记录换成待接入项目的 SSH 地址。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我登记这家服务的 SSH 克隆地址、授权密钥和可信主机。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/105/4.webp" width="900" height="600" alt="Kimi 在沙箱确认能用该 SSH 身份读取仓库。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>从实际沙箱验证只读访问。用对应服务自己的授权和仓库范围。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../104/">上一个概念</a><a href="../106/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
