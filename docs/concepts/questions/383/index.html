@@ -12,7 +12,7 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=reader">
   <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
@@ -52,7 +52,7 @@
         <div class="concept-panel__scene" data-faces="" data-keep="" data-detail="995555562269480027466779">
         <img src="/grasp-site/assets/concepts/panels/383/2.webp" width="900" height="600" alt="Kimi 把两张保留卡和八张高峰卡排在容量板上，再预留一个启动空槽" decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/448/1.webp);background-size:329.8% auto;background-position:77.3% 30.8%"></i><p><span class="sr-only">Kimi：</span>先加上固定占用，再加高峰并发，给冷启动和释放时间留点余量。</p></div></div></div><figcaption class="concept-panel__evidence"><p>估算示例</p><pre><code>2 台常驻 + 8 台高峰并发 + 冷启动余量</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/448/cast.webp);background-size:329.8% auto;background-position:77.3% 30.8%"></i><p><span class="sr-only">Kimi：</span>先加上固定占用，再加高峰并发，给冷启动和释放时间留点余量。</p></div></div></div><figcaption class="concept-panel__evidence"><p>估算示例</p><pre><code>2 台常驻 + 8 台高峰并发 + 冷启动余量</code></pre></figcaption></figure></li><li><figure class="concept-panel">
         <div class="concept-panel__scene" data-faces="18,41,39,70;70,47,90,74" data-keep="" data-detail="424430984124577256991089">
         <img src="/grasp-site/assets/concepts/panels/383/3.webp" width="900" height="600" alt="GLM 去查看两个 Docker 与 K8s 任务机器并发现仍插着容量插头" decoding="async" loading="lazy">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
@@ -60,14 +60,19 @@
         <div class="concept-panel__scene" data-faces="17,24,36,48;68,24,89,49" data-keep="" data-detail="895226596356690089468876">
         <img src="/grasp-site/assets/concepts/panels/383/4.webp" width="900" height="600" alt="Kimi 检查另一台明确设为保活的 E2B 工作台，它仍占一个橙色容量格" decoding="async" loading="lazy">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>E2B 如果显式保活也一样要算。跑一轮高峰，再用实际占用修正计划。</p></div></div></div></figure></li></ol>
-      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../382/">上一个概念</a><a href="../384/">下一个概念</a></nav>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>E2B 如果显式保活也一样要算。跑一轮高峰，再用实际占用修正计划。</p></div></div></div></figure></li></ol><nav class="reader-turn" aria-label="漫画阅读导航">
+      <a class="reader-next" href="/grasp-site/concepts/questions/384/" rel="next"><div><span>下一篇</span><strong>调低上限，谁会继续工作</strong></div><img src="/grasp-site/assets/concepts/panels/384/1.webp" width="900" height="600" loading="lazy" decoding="async" alt=""></a>
+      <div class="reader-back"><a class="reader-prev" href="/grasp-site/concepts/questions/382/" rel="prev"><span>上一篇</span><strong>创建和释放的过渡时间也占名额</strong></a><a class="reader-contents" href="/grasp-site/concepts/#deployment">主题目录</a></div>
+    </nav>
     </main>
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="相关链接">
-      <a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a>
-      <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
-      <a href="/grasp-site/concepts/credits/">角色与图源</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="/grasp-site/" aria-label="Grasp 主页"><img src="/grasp-site/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="相关链接">
+      <div><h2>文档</h2>
+        <a href="/grasp-site/help/">帮助中心</a><a href="/grasp-site/guide/quick-start/">快速上手</a></div>
+      <div><h2>项目与图源</h2>
+        <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
+        <a href="/grasp-site/concepts/credits/">角色与图源</a></div>
     </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"

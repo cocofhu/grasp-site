@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Why use a sandbox? · Grasp</title>
-  <meta name="description" content="Each run has its own copy of the code. If you delete a file in one run, the other copy stays intact.">
+  <meta name="description" content="A coding agent makes real changes. It writes files, installs dependencies, and runs commands. Grasp gives each independent run its own sandbox, with a working copy of the project and its own processes. Two tasks can try different changes to the same source code. Tests within a run see the files that run just changed.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/q-why-sandbox/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/q-why-sandbox/">
   <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/q-why-sandbox/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=reader">
   <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
@@ -45,27 +45,34 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../">Concept Comics</a><span aria-hidden="true"> / </span>Sandbox comics</nav>
-      <h1>Why use a sandbox?</h1>
+      <h1>Why use a sandbox?</h1><p class="concept-lead">A coding agent makes real changes. It writes files, installs dependencies, and runs commands. Grasp gives each independent run its own sandbox, with a working copy of the project and its own processes. Two tasks can try different changes to the same source code. Tests within a run see the files that run just changed.</p>
       <ol class="concept-panels" data-panels="3" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="18,45,42,66;63,44,89,66" data-keep="17,73,79,98" data-detail="124510636225799588240042">
-        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/1.webp" width="900" height="900" alt="Two people are preparing to work on the same orders page." decoding="async">
+        <div class="concept-panel__scene" data-faces="20,46,37,62;68,45,84,63" data-keep="42,20,60,36;32,54,63,77" data-detail="840018886544899698447544">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/1.webp" width="900" height="900" alt="DeepSeek and Claude each receive a working copy of the same project." decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="41,20"><p><span class="sr-only">DeepSeek: </span>Same orders page. If I delete a file, will my teammate lose it too?</p></div></div></div></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="4,38,27,56;73,39,95,58" data-keep="8,69,89,97;10,3,33,21;60,3,82,21" data-detail="061060454268793489145213">
-        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" width="900" height="900" alt="A file lands in the export workspace’s bin while the filter workspace keeps its own copy." decoding="async">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="24,14"><p><span class="sr-only">DeepSeek: </span>You add export. I’ll add filters. What if one of us deletes the wrong file?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,40,35,57;70,38,90,55" data-keep="18,73,46,99;55,51,75,75" data-detail="322279034279594696143041">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" width="900" height="900" alt="Claude deletes the wrong file at her desk. DeepSeek holds up her intact copy." decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="47,49"><p><span class="sr-only">Claude: </span>Look! I deleted my export copy. Filters has its own run, so that copy is safe.</p></div></div></div></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="19,28,43,48;60,25,86,46" data-keep="10,65,94,94" data-detail="162014879779272561210634">
-        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/3.webp" width="900" height="900" alt="Claude checks the exported spreadsheet at the same workbench." decoding="async" loading="lazy">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="25,13"><p><span class="sr-only">Claude: </span>I deleted the export copy. Yours is still here! Each sandbox has its own workspace.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,43,42,62;62,39,83,56" data-keep="39,54,61,80;63,70,84,88" data-detail="730049316677698798574466">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/3.webp" width="900" height="900" alt="Claude restores the file at the same workbench and her test passes." decoding="async" loading="lazy">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="69,13"><p><span class="sr-only">Claude: </span>Tests use the code I just changed. Let’s filter for unshipped orders and check the CSV.</p></div></div></div></figure></li></ol>
-      <p class="concept-afterword">A sandbox isolates the execution environment. Pushing to Git and writing to a database still depend on the permissions granted by those services. When separate changes land on the same branch, check for merge conflicts.</p>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="23,14"><p><span class="sr-only">Claude: </span>I’ll undo that in my copy, run the tests, then send you the change to review.</p></div></div></div></figure></li></ol>
+      <p class="concept-afterword">The sandbox isolates local files and processes. If a task receives credentials that can push to Git or write to a database, it can still change those external resources.</p>
+      <p class="concept-reference"><a href="/grasp-site/en/help/sandbox-lifecycle/">How Grasp manages sandbox lifecycles</a></p><nav class="reader-turn" aria-label="Comic navigation">
+      <a class="reader-next" href="/grasp-site/en/concepts/q-e2b-sandbox/" rel="next"><div><span>Next comic</span><strong>What is an E2B sandbox?</strong></div><img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/1.webp" width="900" height="900" loading="lazy" decoding="async" alt=""></a>
+      <div class="reader-back"><a class="reader-contents" href="/grasp-site/en/concepts/#environment">Topic directory</a></div>
+    </nav>
     </main>
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="Related links">
-      <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>
-      <a href="https://github.com/cocofhu/grasp">Grasp source</a><a href="https://github.com/cocofhu/grasp-site">Site source</a>
-      <a href="/grasp-site/en/concepts/credits/">Characters and sources</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="/grasp-site/en/" aria-label="Grasp home"><img src="/grasp-site/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="Related links">
+      <div><h2>Documentation</h2>
+        <a href="/grasp-site/en/help/">Help Center</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a></div>
+      <div><h2>Project and credits</h2>
+        <a href="https://github.com/cocofhu/grasp">Grasp source</a><a href="https://github.com/cocofhu/grasp-site">Site source</a>
+        <a href="/grasp-site/en/concepts/credits/">Characters and sources</a></div>
     </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>为什么需要沙箱？ · Grasp</title>
-  <meta name="description" content="两次运行各用一份代码。误删文件时，另一份副本仍可打开。">
+  <meta name="description" content="AI 改代码时会真的读写文件、安装依赖、执行命令。Grasp 为每次独立运行准备一个沙箱，让这些操作先落在这次任务的项目副本和进程上。这样，两项任务即使改同一份源代码，也可以分别试错。同一次运行的测试会读到刚改过的文件。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/q-why-sandbox/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/q-why-sandbox/">
   <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/q-why-sandbox/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=reader">
   <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
@@ -45,27 +45,34 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span aria-hidden="true"> / </span>沙箱漫画</nav>
-      <h1>为什么需要沙箱？</h1>
+      <h1>为什么需要沙箱？</h1><p class="concept-lead">AI 改代码时会真的读写文件、安装依赖、执行命令。Grasp 为每次独立运行准备一个沙箱，让这些操作先落在这次任务的项目副本和进程上。这样，两项任务即使改同一份源代码，也可以分别试错。同一次运行的测试会读到刚改过的文件。</p>
       <ol class="concept-panels" data-panels="3" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="18,45,42,66;63,44,89,66" data-keep="17,73,79,98" data-detail="124510636225799588240042">
-        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/1.webp" width="900" height="900" alt="两人准备改同一个订单页。" decoding="async">
+        <div class="concept-panel__scene" data-faces="20,46,37,62;68,45,84,63" data-keep="42,20,60,36;32,54,63,77" data-detail="840018886544899698447544">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/1.webp" width="900" height="900" alt="DeepSeek 和 Claude 分别拿到同一个项目的工作副本。" decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="41,20"><p><span class="sr-only">DeepSeek：</span>都在改订单页。我删错文件，他那份也会丢吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="4,38,27,56;73,39,95,58" data-keep="8,69,89,97;10,3,33,21;60,3,82,21" data-detail="061060454268793489145213">
-        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" width="900" height="900" alt="导出工作区的文件进了废纸篓，筛选工作区的副本留在原处。" decoding="async">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="24,14"><p><span class="sr-only">DeepSeek：</span>你加导出，我改筛选。改的是同一张订单页，删错文件会怎样？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,40,35,57;70,38,90,55" data-keep="18,73,46,99;55,51,75,75" data-detail="322279034279594696143041">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" width="900" height="900" alt="Claude 在自己的工作台删错了文件，DeepSeek 手里的另一份仍然完好。" decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="47,49"><p><span class="sr-only">Claude：</span>导出和筛选各开一次运行。你看，我删了这份，他那份还在。</p></div></div></div></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="19,28,43,48;60,25,86,46" data-keep="10,65,94,94" data-detail="162014879779272561210634">
-        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/3.webp" width="900" height="900" alt="Claude 就地打开了测试导出的表格。" decoding="async" loading="lazy">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="25,13"><p><span class="sr-only">Claude：</span>我删了导出工作区的文件。看，你那份还在！两个沙箱各有一份副本。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,43,42,62;62,39,83,56" data-keep="39,54,61,80;63,70,84,88" data-detail="730049316677698798574466">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/3.webp" width="900" height="900" alt="Claude 在原工作台恢复文件，测试显示通过。" decoding="async" loading="lazy">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="69,13"><p><span class="sr-only">Claude：</span>测试用的就是这次运行刚改的代码。筛出待发货，看看 CSV 里有哪几单。</p></div></div></div></figure></li></ol>
-      <p class="concept-afterword">沙箱隔开的是执行环境。推送 Git、写入数据库等外部操作仍受相应权限约束。两次改动要合进同一个分支时，仍要检查冲突。</p>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="23,14"><p><span class="sr-only">Claude：</span>我在自己的副本里撤销，再跑测试。通过以后，把改动交给你审。</p></div></div></div></figure></li></ol>
+      <p class="concept-afterword">这个隔离对沙箱里的文件和进程生效。如果给任务配置了能推送 Git 或写数据库的凭据，它仍能修改对应的外部资源。</p>
+      <p class="concept-reference"><a href="/grasp-site/help/sandbox-lifecycle/">Grasp 的沙箱生命周期</a></p><nav class="reader-turn" aria-label="漫画阅读导航">
+      <a class="reader-next" href="/grasp-site/concepts/q-e2b-sandbox/" rel="next"><div><span>下一篇</span><strong>E2B 沙箱是什么？</strong></div><img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/1.webp" width="900" height="900" loading="lazy" decoding="async" alt=""></a>
+      <div class="reader-back"><a class="reader-contents" href="/grasp-site/concepts/#environment">主题目录</a></div>
+    </nav>
     </main>
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="相关链接">
-      <a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a>
-      <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
-      <a href="/grasp-site/concepts/credits/">角色与图源</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="/grasp-site/" aria-label="Grasp 主页"><img src="/grasp-site/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="相关链接">
+      <div><h2>文档</h2>
+        <a href="/grasp-site/help/">帮助中心</a><a href="/grasp-site/guide/quick-start/">快速上手</a></div>
+      <div><h2>项目与图源</h2>
+        <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
+        <a href="/grasp-site/concepts/credits/">角色与图源</a></div>
     </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"

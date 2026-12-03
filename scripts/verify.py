@@ -8,7 +8,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-from assemble import COMICS, NUMBERED_STORIES, SPEAKERS, lettering_data
+from assemble import COMICS, NUMBERED_STORIES, SPEAKERS, TOPICS, inline, lettering_data, opening_comics
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +52,22 @@ def verify_menu(prefix, expected):
     topics = sorted((gallery / 'topics').glob('*/index.html'))
     assert len(topics) == 25
     menu = (gallery / 'index.html').read_text()
-    assert menu.count('class="concept-settings-section"') == 5
+    catalogue = TOPICS['en' if prefix else 'zh-CN']
+    assert menu.count('class="catalog-cover"') == len(COMICS)
+    for slug in COMICS:
+        assert f'href="{slug}/" aria-labelledby="cover-{slug}"' in menu
+        assert f'src="{BASE}/assets/concepts/panels/{slug}/2.webp"' in menu
+    assert 'href="#topics"' in menu and 'id="topics"' in menu
+    assert menu.count('class="directory-group"') == len(catalogue['groups'])
+    for group, _, _, members in catalogue['groups']:
+        assert f'id="tab-{group}" href="#{group}"' in menu
+        section = menu.split(f'class="directory-group" id="{group}"', 1)[1].split('</section>', 1)[0]
+        assert 'hidden' not in section.split('>', 1)[0]
+        links = re.findall(r'href="topics/([^/]+)/"', section)
+        assert links == [catalogue['chapters'][index - 1][0] for index in members]
+        for slug in links:
+            topic = (gallery / 'topics' / slug / 'index.html').read_text()
+            assert f'href="../../#{group}"' in topic
     assert all(copy not in menu for copy in ('题库', '学习阶段', '只看已配图', 'Quiz bank'))
     assert f'class="language-link" href="{other_root}"' in menu
     help_root = BASE + prefix + '/help/'
@@ -70,6 +85,23 @@ def verify_menu(prefix, expected):
         assert len(subjects) <= 20, page
         listed.extend(subjects)
     assert sorted(listed) == expected
+    chapter_paths = [f'topics/{slug}/' for slug, _, _ in catalogue['chapters']]
+    story_paths = [*(f'{slug}/' for slug in COMICS), *(f'questions/{number}/' for number in expected)]
+    for paths in (chapter_paths, story_paths):
+        for index, path in enumerate(paths):
+            html = (gallery / path / 'index.html').read_text()
+            nav = html.split('<nav class="reader-turn"', 1)[1].split('</nav>', 1)[0]
+            next_link = re.search(r'<a class="reader-next" href="([^"]+)"([^>]*)><div><span>[^<]+</span><strong>(.*?)</strong>', nav)
+            assert next_link, path
+            if index + 1 < len(paths):
+                following = paths[index + 1]
+                assert next_link[1] == learn_root + following and 'rel="next"' in next_link[2], path
+                target = (gallery / following / 'index.html').read_text()
+                assert re.search(r'<h1>(.*?)</h1>', target)[1] == next_link[3], path
+            else:
+                assert next_link[1] == learn_root + '#topics' and 'rel="next"' not in nav, path
+            previous = re.findall(r'<a class="reader-prev" href="([^"]+)" rel="prev">', nav)
+            assert previous == ([learn_root + paths[index - 1]] if index else []), path
     return gallery
 
 
@@ -93,16 +125,22 @@ def verify_art(gallery, prefix, expected):
         assert 'class="concept-art"' not in content and f'questions/{number}.webp' not in content, page
         if 'class="concept-panels"' in content:
             assert number in NUMBERED_STORIES and number in expected
-            verify_episode(number, content, len(NUMBERED_STORIES[number]['panels']))
+            edition = NUMBERED_STORIES[number]
+            lead = edition['answer'][bool(prefix)] if 'answer' in edition else None
+            verify_episode(number, content, len(edition['panels']), lead)
+            for signal, meaning in edition.get('signals', []):
+                assert f'<dt>{inline(signal)}</dt><dd>{inline(meaning[bool(prefix)])}</dd>' in content, page
+            screen_count = sum(len(panel.get('screen', [])) for panel in edition['panels'])
+            assert content.count('class="concept-monitor"') == screen_count, page
             boarded.add(number)
         else:
             assert 'class="concept-answer"' in content, page
         if prefix:
             assert ('content="noindex"' not in content) == (number in expected), page
-    for episode in COMICS:
+    for episode, _, _, _, _, lead, _ in opening_comics('en' if prefix else 'zh-CN'):
         page = gallery / episode / 'index.html'
         comic = page.read_text()
-        verify_episode(episode, comic, 3)
+        verify_episode(episode, comic, 3, lead)
         assert '阅读完整文字' not in comic and '<details' not in comic, page
         other = '' if prefix else '/en'
         assert f'class="language-link" href="{BASE}{other}/concepts/{episode}/"' in comic, page
@@ -111,11 +149,15 @@ def verify_art(gallery, prefix, expected):
     return actual, boarded
 
 
-def verify_episode(slug, content, panel_count):
+def verify_episode(slug, content, panel_count, lead):
     assert f'data-panels="{panel_count}"' in content and content.count('class="concept-panel"') == panel_count, slug
     assert 'class="concept-panel__balloon"' in content and '<details' not in content, slug
     assert 'class="concept-answer"' not in content, slug
     assert f'src="{BASE}/js/comic-lettering.js"' in content and '娘' not in content, slug
+    if lead:
+        answer = f'<p class="concept-lead">{inline(lead)}</p>'
+        assert content.count(answer) == 1, slug
+        assert content.index('</h1>') < content.index(answer) < content.index('<ol class="concept-panels"'), slug
     frames = content.split('<figure class="concept-panel">')[1:]
     for frame, layout in zip(frames, lettering_data()['panels'][slug], strict=True):
         scene, rest = frame.split('<div class="concept-panel__dialogue">', 1)
@@ -138,7 +180,8 @@ def verify_episode(slug, content, panel_count):
 def verify(require_all, all_comics):
     assert not (PUBLISH / 'CNAME').exists()
     assert (PUBLISH / 'index.html').is_file() and (PUBLISH / '.nojekyll').is_file()
-    for name, folder in (('comic-lettering.js', 'js'), ('concept-library.css', 'css')):
+    for name, folder in (('comic-lettering.js', 'js'), ('concept-library.css', 'css'),
+                         ('concept-index.css', 'css'), ('concept-index.js', 'js')):
         assert (PUBLISH / folder / name).read_bytes() == (ROOT / 'site' / name).read_bytes(), name
     portraits = lettering_data()['portraits']
     assert portraits.keys() == SPEAKERS.keys()

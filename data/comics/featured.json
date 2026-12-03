@@ -74,30 +74,37 @@
   },
   "448": {
     "title": ["沙箱一直「准备中」，怎么找出卡在哪一步？", "The sandbox is stuck on Preparing. What is it waiting for?"],
+    "answer": ["先在运行详情里看启动时间，再到网关日志里找同一次启动。有沙箱 ID 时，用 `sandbox_id` 筛选。找到最后成功的一步，再读下一步的第一条错误。比如 E2B 已经开好机器，下载运行时包却报 `Could not resolve host`，就先核对下载地址，再检查沙箱能否解析这个域名。", "Note the start time in the run details and find the matching attempt in the gateway log. If you have the sandbox ID, filter by `sandbox_id`. Look for the last stage that succeeded and the first error after it. If E2B started the machine but the runtime download reports `Could not resolve host`, check the download address and whether the sandbox can resolve its hostname."],
     "panels": [
       {
-        "alt": ["Grok 在进度圈前准备重启，Kimi 按住她的手，让她先看网关。", "Grok is about to restart at the spinning progress screen. Kimi stops her and points to the gateway."],
-        "say": [["grok", "一直在转……要重启吗？", "Still spinning… Restart it?"], ["kimi", "先记下运行 ID。看网关等在哪步，再找那一步的第一条报错。", "Note the run ID. Which stage stalled? Find its first log error."]],
-        "evidence": {"label": ["Grasp · 运行详情", "Grasp · Run details"], "lines": [["状态：准备中", "Status: Preparing"], ["等待就绪默认上限：20 分钟", "Default readiness timeout: 20 minutes"]]}
+        "alt": ["Grok 对着一直转圈的屏幕想重启。Kimi 指向这次运行的日志。", "Grok considers restarting at the spinning screen. Kimi points to the log for this run."],
+        "say": [["grok", "还在准备。要重启吗？", "Still preparing. Restart it?"], ["kimi", "先记下启动时间，去网关日志找这一次。", "First, use the start time to find this attempt in the gateway log."]],
+        "evidence": {"label": ["排障示例 · 运行详情", "Example · run details"], "lines": [["状态：准备中", "Status: Preparing"], ["等待就绪的默认上限：20 分钟", "Default readiness timeout: 20 minutes"]]}
       },
       {
-        "alt": ["透过工作台的窗户，Kimi 看见镜像还在入口外，沙箱的屏幕没有亮。", "Through the workbench window, Kimi sees the image still outside the loading bay and the sandbox screen dark."],
-        "say": [["kimi", "镜像还没拉下来。先核对镜像名，再查节点到仓库的网络和拉取凭据。", "The image never arrived. Check its name, the node’s connection to the registry and its pull credentials."]],
-        "evidence": {"label": ["Kubernetes · 拉取镜像的事件示例", "Kubernetes · Example image pull events"], "lines": [["ErrImagePull", "ErrImagePull"], ["ImagePullBackOff", "ImagePullBackOff"]]}
+        "alt": ["Kimi 对照实例记录，用手指点出下载日志中最早的一行错误。", "Kimi checks the instance record and points to the first error in the download log."],
+        "screen": [[82, 59, "error", "curl: (6)"]],
+        "say": [["kimi", "实例开起来了。下载包时说「无法解析主机名」，先查域名。", "The VM started. The download failed on a host lookup. Check that name first."]],
+        "evidence": {"label": ["E2B 引导日志 · 错误示例", "E2B bootstrap log · example error"], "lines": [["curl: (6) Could not resolve host: runtmie.example.test", "curl: (6) Could not resolve host: runtmie.example.test"]]}
       },
       {
-        "alt": ["沙箱屏幕这次亮了，Kimi 拆开运行时包，发现应有的清单页缺失。", "The sandbox screen is on this time. Kimi opens the runtime bundle and finds the manifest missing."],
-        "say": [["grok", "包到了，却读不到清单。核对一下运行时包和镜像的版本。", "The bundle arrived, but its manifest is missing. Check the bundle and image versions."]],
-        "evidence": {"label": ["E2B · /run/grasp-e2b/bootstrap.log", "E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)"], "lines": [["grasp-bootstrap: 下载运行时包 …", "grasp-bootstrap: Downloading runtime bundle …"], ["grasp-bootstrap: 运行时包无效（不是 tgz 或缺少 MANIFEST）", "grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)"]]}
+        "alt": ["Grok 将错误里的域名和部署配置逐字对照，找到了拼反的两个字母。", "Grok compares the logged name with the deployment configuration and spots two transposed letters."],
+        "screen": [[18, 65, "paper", "runtime"], [49, 66, "error", "runtmie"]],
+        "say": [["grok", "找到了！下载地址把 runtime 拼成了 runtmie。", "Found it! The download URL says runtmie instead of runtime."]],
+        "evidence": {"label": ["对照部署中约定的地址 · 示例", "Compare with the configured hostname · example"], "lines": [["runtmie.example.test → runtime.example.test", "runtmie.example.test → runtime.example.test"]]}
       },
       {
-        "alt": ["Grok 和 Kimi 顺着沙箱的网线找到断开的另一端。", "Grok and Kimi trace the sandbox’s cable and find its disconnected end."],
-        "say": [["kimi", "域名没解析出来！先在沙箱里查 DNS。连接超时才查路由和防火墙。", "Name lookup failed! Check DNS inside the sandbox. For a connection timeout, check routing and firewall rules."]],
-        "evidence": {"label": ["E2B · 下载运行时包时的错误示例", "E2B · Example runtime download error"], "lines": [["curl: (6) Could not resolve host: runtime.example.invalid", "curl: (6) Could not resolve host: runtime.example.invalid"]]}
+        "alt": ["Kimi 在沙箱里验证域名解析，Grok 在另一台电脑确认新运行已经就绪。", "Kimi verifies DNS inside the sandbox. Grok confirms the new run reaches Ready."],
+        "say": [["kimi", "地址改好后，沙箱里能查到它了。再开一次运行，已经就绪。", "The corrected name resolves inside the sandbox. The next run reached Ready."]],
+        "evidence": {"label": ["在沙箱里验证 · 请换成实际域名", "Check in the sandbox · substitute your hostname"], "lines": [["getent hosts runtime.example.test", "getent hosts runtime.example.test"], ["新运行：就绪", "New run: Ready"]]}
       }
     ],
-    "afterword": ["E2B 卡在创建阶段时，先核对所选模板和创建结果。Compose 部署可以先看 `docker compose logs gateway`。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。", "If E2B stalls at creation, check the selected template and the creation result. For a Compose deployment, start with `docker compose logs gateway`. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout."],
-    "reference": ["/help/troubleshooting/#diagnose", "查看故障阶段对照", "See troubleshooting by stage"]
+    "signals": [
+      ["`ImagePullBackOff`", ["Kubernetes 还没拉到镜像。打开该 Pod 的事件，按具体报错查镜像名称、拉取权限或镜像仓库连通性。", "Kubernetes has not pulled the image. Read that Pod’s events to distinguish a wrong image name, missing registry access, or a connection failure."]],
+      ["`grasp-bootstrap` · `MANIFEST`", ["脚本已经收到了下载内容，但它不是预期的压缩包，或包里缺少清单。核对下载地址实际返回的文件和 Grasp 提供的运行时包。", "The bootstrap script received a download, but it is not the expected archive or is missing its manifest. Check what the URL returned against the runtime bundle supplied by Grasp."]]
+    ],
+    "afterword": ["Compose 部署可以从 `docker compose logs gateway` 查起。E2B 的引导脚本报错退出时，网关会尝试附上 `/run/grasp-e2b/bootstrap.log` 的末尾 20 行。", "For a Compose deployment, start with `docker compose logs gateway`. When E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of `/run/grasp-e2b/bootstrap.log`."],
+    "reference": ["/help/troubleshooting/#diagnose", "查看 Grasp 分阶段排障说明", "Troubleshoot Grasp by stage"]
   },
   "449": {
     "title": ["PVC 一直 Pending，先看什么？", "The PVC is stuck Pending. What should I check first?"],

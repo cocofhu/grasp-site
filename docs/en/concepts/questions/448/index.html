@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>The sandbox is stuck on Preparing. What is it waiting for? · Grasp</title>
-  <meta name="description" content="Start by checking the stage the gateway is waiting for, then find the first error in startup logs. Image pulls, bootstrap downloads, credential setup, and repository clones leave different messages. The default cold-start timeout is twenty minutes.">
+  <meta name="description" content="Note the start time in the run details and find the matching attempt in the gateway log. If you have the sandbox ID, filter by `sandbox_id`. Look for the last stage that succeeded and the first error after it. If E2B started the machine but the runtime download reports `Could not resolve host`, check the download address and whether the sandbox can resolve its hostname.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/448/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/448/">
   <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/448/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=reader">
   <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
@@ -44,33 +44,37 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The sandbox is stuck on Preparing. What is it waiting for?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="25,37,45,64;60,31,78,54" data-keep="11,62,32,90;42,71,56,91" data-detail="345121536732358790009551">
-        <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok is about to restart at the spinning progress screen. Kimi stops her and points to the gateway." decoding="async">
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The sandbox is stuck on Preparing. What is it waiting for?</h1><p class="concept-lead">Note the start time in the run details and find the matching attempt in the gateway log. If you have the sandbox ID, filter by <code>sandbox_id</code>. Look for the last stage that succeeded and the first error after it. If E2B started the machine but the runtime download reports <code>Could not resolve host</code>, check the download address and whether the sandbox can resolve its hostname.</p><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,47,41,68;54,45,72,66" data-keep="5,69,29,92;86,42,98,68" data-detail="510013767465678874439796">
+        <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok considers restarting at the spinning screen. Kimi points to the log for this run." decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="20,14"><p><span class="sr-only">Grok: </span>Still spinning… Restart it?</p></div><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="74,13"><p><span class="sr-only">Kimi: </span>Note the run ID. Which stage stalled? Find its first log error.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Grasp · Run details</p><pre><code>Status: Preparing
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="22,14"><p><span class="sr-only">Grok: </span>Still preparing. Restart it?</p></div><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="71,13"><p><span class="sr-only">Kimi: </span>First, use the start time to find this attempt in the gateway log.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example · run details</p><pre><code>Status: Preparing
 Default readiness timeout: 20 minutes</code></pre></figcaption></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="77,28,97,80;6,34,28,66" data-keep="45,34,63,60" data-detail="442596861269730445690748">
-        <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="Through the workbench window, Kimi sees the image still outside the loading bay and the sandbox screen dark." decoding="async">
+        <div class="concept-panel__scene" data-faces="22,45,41,71" data-keep="65,45,95,69;53,58,71,77" data-detail="510023833442888995587558">
+        <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="Kimi checks the instance record and points to the first error in the download log." decoding="async"><samp class="concept-monitor" data-style="error" aria-hidden="true" style="--screen-x:82%;--screen-y:0.59">curl: (6)</samp>
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left" data-spot="36,15"><p><span class="sr-only">Kimi: </span>The image never arrived. Check its name, the node’s connection to the registry and its pull credentials.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Kubernetes · Example image pull events</p><pre><code>ErrImagePull
-ImagePullBackOff</code></pre></figcaption></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="19,33,37,61;67,29,87,54" data-keep="42,58,68,98;75,46,97,74" data-detail="561336711236996360403130">
-        <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="The sandbox screen is on this time. Kimi opens the runtime bundle and finds the manifest missing." decoding="async" loading="lazy">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="29,13"><p><span class="sr-only">Kimi: </span>The VM started. The download failed on a host lookup. Check that name first.</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B bootstrap log · example error</p><pre><code>curl: (6) Could not resolve host: runtmie.example.test</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="63,42,79,70" data-keep="6,59,32,72;34,60,61,73" data-detail="500154335543629976415796">
+        <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="Grok compares the logged name with the deployment configuration and spots two transposed letters." decoding="async" loading="lazy"><samp class="concept-monitor" data-style="paper" aria-hidden="true" style="--screen-x:18%;--screen-y:0.65">runtime</samp><samp class="concept-monitor" data-style="error" aria-hidden="true" style="--screen-x:49%;--screen-y:0.66">runtmie</samp>
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="23,10"><p><span class="sr-only">Grok: </span>The bundle arrived, but its manifest is missing. Check the bundle and image versions.</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)</p><pre><code>grasp-bootstrap: Downloading runtime bundle …
-grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)</code></pre></figcaption></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="26,29,51,62;59,29,84,60" data-keep="41,75,82,97" data-detail="465556166558099888231220">
-        <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Grok and Kimi trace the sandbox’s cable and find its disconnected end." decoding="async" loading="lazy">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right" data-spot="76,16"><p><span class="sr-only">Grok: </span>Found it! The download URL says runtmie instead of runtime.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Compare with the configured hostname · example</p><pre><code>runtmie.example.test → runtime.example.test</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,47,27,67;74,43,89,67" data-keep="30,46,46,62;49,35,70,66" data-detail="500055643475694597567976">
+        <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Kimi verifies DNS inside the sandbox. Grok confirms the new run reaches Ready." decoding="async" loading="lazy">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="79,11"><p><span class="sr-only">Kimi: </span>Name lookup failed! Check DNS inside the sandbox. For a connection timeout, check routing and firewall rules.</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · Example runtime download error</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></figcaption></figure></li></ol><p class="concept-afterword">If E2B stalls at creation, check the selected template and the creation result. For a Compose deployment, start with <code>docker compose logs gateway</code>. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout.</p><p class="concept-reference"><a href="/grasp-site/en/help/troubleshooting/#diagnose">See troubleshooting by stage</a></p>
-      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../447/">Previous concept</a><a href="../449/">Next concept</a></nav>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="22,14"><p><span class="sr-only">Kimi: </span>The corrected name resolves inside the sandbox. The next run reached Ready.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Check in the sandbox · substitute your hostname</p><pre><code>getent hosts runtime.example.test
+New run: Ready</code></pre></figcaption></figure></li></ol><section class="concept-signals"><h2>Other startup errors</h2><dl><div><dt><code>ImagePullBackOff</code></dt><dd>Kubernetes has not pulled the image. Read that Pod’s events to distinguish a wrong image name, missing registry access, or a connection failure.</dd></div><div><dt><code>grasp-bootstrap</code> · <code>MANIFEST</code></dt><dd>The bootstrap script received a download, but it is not the expected archive or is missing its manifest. Check what the URL returned against the runtime bundle supplied by Grasp.</dd></div></dl></section><p class="concept-afterword">For a Compose deployment, start with <code>docker compose logs gateway</code>. When E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of <code>/run/grasp-e2b/bootstrap.log</code>.</p><p class="concept-reference"><a href="/grasp-site/en/help/troubleshooting/#diagnose">Troubleshoot Grasp by stage</a></p><nav class="reader-turn" aria-label="Comic navigation">
+      <a class="reader-next" href="/grasp-site/en/concepts/questions/449/" rel="next"><div><span>Next comic</span><strong>The PVC is stuck Pending. What should I check first?</strong></div><img src="/grasp-site/assets/concepts/panels/449/1.webp" width="900" height="600" loading="lazy" decoding="async" alt=""></a>
+      <div class="reader-back"><a class="reader-prev" href="/grasp-site/en/concepts/questions/447/" rel="prev"><span>Previous comic</span><strong>Several repositories clone at startup. Which one failed first?</strong></a><a class="reader-contents" href="/grasp-site/en/concepts/#deployment">Topic directory</a></div>
+    </nav>
     </main>
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="Related links">
-      <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>
-      <a href="https://github.com/cocofhu/grasp">Grasp source</a><a href="https://github.com/cocofhu/grasp-site">Site source</a>
-      <a href="/grasp-site/en/concepts/credits/">Characters and sources</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="/grasp-site/en/" aria-label="Grasp home"><img src="/grasp-site/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="Related links">
+      <div><h2>Documentation</h2>
+        <a href="/grasp-site/en/help/">Help Center</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a></div>
+      <div><h2>Project and credits</h2>
+        <a href="https://github.com/cocofhu/grasp">Grasp source</a><a href="https://github.com/cocofhu/grasp-site">Site source</a>
+        <a href="/grasp-site/en/concepts/credits/">Characters and sources</a></div>
     </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"
