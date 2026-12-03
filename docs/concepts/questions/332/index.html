@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>修改了 Compose 的 .env 或增加了新的环境变量后，为什么执行 docker compose restart 往往不生效、必须重新创建容器？ · Grasp</title>
+  <title>改了 .env，为什么容器还读着旧值？ · Grasp</title>
   <meta name="description" content="`.env` 为 Compose 提供输入，实际环境在创建容器时写入。改了参数先核对它已映射到服务，再按部署方式重建容器使新值生效。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/332/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/332/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>修改了 Compose 的 .env 或增加了新的环境变量后，为什么执行 docker compose restart 往往不生效、必须重新创建容器？</h1><p class="concept-answer"><code>.env</code> 为 Compose 提供输入，实际环境在创建容器时写入。改了参数先核对它已映射到服务，再按部署方式重建容器使新值生效。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>改了 .env，为什么容器还读着旧值？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/1.webp" width="900" height="600" alt="Grok 关掉编辑器，运行容器的环境仍显示旧参数。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我改了 .env，服务好像没看到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/2.webp" width="900" height="600" alt="Kimi 先查 Compose 文件有没有把字段映射进服务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>.env 为 Compose 提供输入。先核对它是否映射到了这个容器。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/3.webp" width="900" height="600" alt="Grok 按部署方式重建读入新环境的容器。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>实际环境在创建容器时注入。我按部署方式重建相应容器。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/4.webp" width="900" height="600" alt="Kimi 从新容器核对生效值并复测。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>进新容器核对实际值，再重试同一个小任务。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../331/">上一个概念</a><a href="../333/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

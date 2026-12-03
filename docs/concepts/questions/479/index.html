@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>「工作流 /v1 API（外部系统调用 Grasp）」和「MCP 工具（沙箱里的 Agent 调用外部/平台能力）」分别打通的是哪一层的自动化？ · Grasp</title>
+  <title>工作流 API 和 MCP 各朝哪个方向 · Grasp</title>
   <meta name="description" content="工作流 API 让外部系统触发、查询和取消 Grasp 运行。MCP 让运行里的 Agent 在授权范围内提交产物、提问或访问所配工具。两者作用方向不同。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/479/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/479/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>「工作流 /v1 API（外部系统调用 Grasp）」和「MCP 工具（沙箱里的 Agent 调用外部/平台能力）」分别打通的是哪一层的自动化？</h1><p class="concept-answer">工作流 API 让外部系统触发、查询和取消 Grasp 运行。MCP 让运行里的 Agent 在授权范围内提交产物、提问或访问所配工具。两者作用方向不同。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>工作流 API 和 MCP 各朝哪个方向</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/1.webp" width="900" height="600" alt="Grok 看着外部构建系统和运行中的沙箱任务，手拿两张接口卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>外部 CI 要发起流程，任务里的 Agent 要交报告。这两件都用同一接口吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/2.webp" width="900" height="600" alt="Kimi 从外部构建机画一条向 Grasp 的线，通过控制台触发并查询运行" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>工作流 API 从外部进来，触发、查询或取消 Grasp 运行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/3.webp" width="900" height="600" alt="Grok 在沙箱内让 Agent 将一份报告交给受控 MCP 工具，报告进入本次运行产物架" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>MCP 是运行里的 Agent 调工具。它能在授权内提交产物、提问或访问已配置的能力。</p></div><div class="concept-panel__evidence"><p>方向</p><pre><code>外部系统 → 工作流 API → Grasp
+运行里的 Agent → MCP → 已授权工具</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/4.webp" width="900" height="600" alt="Kimi 从外部收到本次报告的引用，两个方向的工作在画布中会合" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这次 CI 从 API 取回结果，Agent 交报告走 MCP。两个操作各有自己的授权。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../478/">上一个概念</a><a href="../480/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

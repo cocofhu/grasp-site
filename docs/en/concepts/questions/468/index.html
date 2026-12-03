@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When should an API-supplied temporary environment value use secret: true? · Grasp</title>
+  <title>Mask temporary secrets and use dedicated credential features · Grasp</title>
   <meta name="description" content="Mark a sensitive temporary value `secret: true` so Grasp masks its value in queries and audit. Reserved model authentication, Git authorization, and platform variables remain protected. Use the relevant credential settings for them.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/468/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/468/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>When should an API-supplied temporary environment value use secret: true?</h1><p class="concept-answer">Mark a sensitive temporary value <code>secret: true</code> so Grasp masks its value in queries and audit. Reserved model authentication, Git authorization, and platform variables remain protected. Use the relevant credential settings for them.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Mask temporary secrets and use dedicated credential features</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/1.webp" width="900" height="600" alt="MiniMax puts a temporary test value and model and Git keys in one request tray" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>This run needs a temporary test secret plus Git and model access. Should I send them all as runtime variables?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/2.webp" width="900" height="600" alt="Qwen marks the temporary environment value as secret and places it in the runtime injection slot" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Mark a sensitive temporary environment value with <code>secret: true</code>. Run queries and audit mask that value.</p></div><div class="concept-panel__evidence"><p>Temporary environment value property</p><pre><code>secret: true</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/3.webp" width="900" height="600" alt="MiniMax sees the temporary value masked in audit and moves Git and model keys to their own credential vault" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The temporary value is masked in audit. I&#x27;ll set up Git and model access in their credential features.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/4.webp" width="900" height="600" alt="Qwen tests the two credentials in the run while the platform validates reserved names separately" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Model auth, Git authorization, and reserved names follow their own validation. Also verify that logs didn&#x27;t print a secret value.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../467/">Previous concept</a><a href="../469/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

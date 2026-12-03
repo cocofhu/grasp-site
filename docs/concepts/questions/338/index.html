@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>调整完内存上限或清除覆盖后，为什么正在跑的老沙箱不会变、需要新建一个测试沙箱来验证？ · Grasp</title>
+  <title>调完默认资源，已有沙箱和新建沙箱都变吗？ · Grasp</title>
   <meta name="description" content="旧沙箱按创建时的规格运行。修改网关默认值或清除 Grasp 覆盖以后，创建一个测试沙箱，再检查实际的 CPU、内存和行为。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/338/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/338/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>调整完内存上限或清除覆盖后，为什么正在跑的老沙箱不会变、需要新建一个测试沙箱来验证？</h1><p class="concept-answer">旧沙箱按创建时的规格运行。修改网关默认值或清除 Grasp 覆盖以后，创建一个测试沙箱，再检查实际的 CPU、内存和行为。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>调完默认资源，已有沙箱和新建沙箱都变吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/1.webp" width="900" height="600" alt="Grok 提高网关默认 CPU 后打开一个旧任务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>旧沙箱还是原来的规格。新设置在哪里看？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/2.webp" width="900" height="600" alt="Kimi 对照旧沙箱创建当时的资源记录。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>已有沙箱用创建时规格。默认设置影响之后的新建。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/3.webp" width="900" height="600" alt="Grok 确认 Grasp 覆盖项之后新建测试环境。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我先确认没有旧覆盖，再创建一个测试沙箱。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/4.webp" width="900" height="600" alt="Kimi 检查新环境实际 CPU、内存和运行表现。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>看它实际 CPU、内存和行为。通过后再让新任务使用。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../337/">上一个概念</a><a href="../339/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

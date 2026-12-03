@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which values belong in Agent environment variables, and why are API keys handled separately? · Grasp</title>
+  <title>What belongs in an agent&#x27;s environment variables? · Grasp</title>
   <meta name="description" content="Use ordinary parameters such as working paths or environment labels, including values referenced as `${vars.xxx}`. Store authentication secrets in credential management. Grasp rejects protected variables such as `OPENAI_API_KEY` or `GITHUB_TOKEN` through the ordinary environment editor.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/293/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/293/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Which values belong in Agent environment variables, and why are API keys handled separately?</h1><p class="concept-answer">Use ordinary parameters such as working paths or environment labels, including values referenced as <code>${vars.xxx}</code>. Store authentication secrets in credential management. Grasp rejects protected variables such as <code>OPENAI_API_KEY</code> or <code>GITHUB_TOKEN</code> through the ordinary environment editor.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>What belongs in an agent&#x27;s environment variables?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/1.webp" width="900" height="600" alt="Doubao prepares a working path and tags for two environments." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The agent needs the project path and a test-environment label.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/2.webp" width="900" height="600" alt="Kimi configures ordinary variables and references a run value." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use environment variables for paths, environment labels, and other non-secret parameters. They can reference run values.</p></div><div class="concept-panel__evidence"><p>Run variable example</p><pre><code>TEST_ENV=${vars.environment}</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/3.webp" width="900" height="600" alt="Doubao stores the secret separately in Credentials." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll store authentication secrets in Credentials, separate from ordinary variables.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/4.webp" width="900" height="600" alt="Kimi verifies protected-variable behavior in the test run." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Protected variables follow platform rules that reject ordinary injection. Verify with a harmless test label.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../292/">Previous concept</a><a href="../294/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>还没配单价的新模型，在费用总览里会怎么处理？单价名称是按精确匹配还是忽略大小写匹配模型 ID？ · Grasp</title>
+  <title>找不到价格时，用量仍有记录 · Grasp</title>
   <meta name="description" content="未配置价格的模型可统计 Token，但费用总计缺少它那部分。匹配先用完整名称，再进行不区分大小写的匹配。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/434/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/434/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>还没配单价的新模型，在费用总览里会怎么处理？单价名称是按精确匹配还是忽略大小写匹配模型 ID？</h1><p class="concept-answer">未配置价格的模型可统计 Token，但费用总计缺少它那部分。匹配先用完整名称，再进行不区分大小写的匹配。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>找不到价格时，用量仍有记录</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/1.webp" width="900" height="600" alt="ChatGPT 在统计页看到一条新模型有 Token 计数而费用格留白" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>这模型已经跑了，为什么能看到 Token，费用总计没包含它？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/2.webp" width="900" height="600" alt="GLM 对照用量里的模型全名和价格表只写了别名的条目" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>账本有用量，价格没配置到这个名字。先拿完整模型名查。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/3.webp" width="900" height="600" alt="ChatGPT 把真实模型全名和大小写不同的示例放在匹配线路，看先走精确一支" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>它先找完整名称，再做不区分大小写的匹配。改个昵称不会自动变成同一个名。</p></div><div class="concept-panel__evidence"><p>计价匹配</p><pre><code>完整名称 → 不区分大小写匹配</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/4.webp" width="900" height="600" alt="GLM 填写正确名称和单价后重新打开同一张报表，原始用量相同而费用出现" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>补齐价格后重新查。要留意哪些模型仍有用量但没有计价。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../433/">上一个概念</a><a href="../435/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

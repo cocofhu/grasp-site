@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How long does a sign-in last, and what revokes sessions on old devices? · Grasp</title>
+  <title>What happens to old sessions after an account change · Grasp</title>
   <meta name="description" content="Sign-in sessions last seven days by default, with deployment settings able to change this. Password changes or resets, role changes, and account deactivation revoke older sessions for that account. The client then follows the server&#x27;s sign-in state.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/407/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/407/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>How long does a sign-in last, and what revokes sessions on old devices?</h1><p class="concept-answer">Sign-in sessions last seven days by default, with deployment settings able to change this. Password changes or resets, role changes, and account deactivation revoke older sessions for that account. The client then follows the server&#x27;s sign-in state.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>What happens to old sessions after an account change</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/1.webp" width="900" height="600" alt="Doubao signs in to one test account on two devices beside a default-expiry card" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Both browsers are signed in. How long do those sessions last by default?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/2.webp" width="900" height="600" alt="Claude shows the seven-day default, then resets the test account&#x27;s password from admin" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Seven days by default, configurable per deployment. Let&#x27;s reset the password and check both old sessions.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/3.webp" width="900" height="600" alt="Doubao refreshes both old tabs and gets sign-in screens on both devices" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The old sessions ended early. Both devices are asking me to sign in again.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/4.webp" width="900" height="600" alt="Claude marks role changes and account disablement on a separate checklist beside revoked session cards" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Password changes and resets, role changes, and disabling an account all revoke its old sessions. Clients sign in again when the server requires it.</p></div><div class="concept-panel__evidence"><p>Actions that revoke sessions</p><pre><code>Password change · reset · role change · disable account</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../406/">Previous concept</a><a href="../408/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why should CDP and noVNC stay behind Grasp&#x27;s authenticated proxy? · Grasp</title>
+  <title>Access browser and desktop controls through a gated proxy · Grasp</title>
   <meta name="description" content="CDP and noVNC can control a browser or desktop. Their raw interfaces do not apply Grasp user authentication. Keep them on a private network and let authorized users reach them through the controlled Grasp proxy.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/417/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/417/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Why should CDP and noVNC stay behind Grasp&#x27;s authenticated proxy?</h1><p class="concept-answer">CDP and noVNC can control a browser or desktop. Their raw interfaces do not apply Grasp user authentication. Keep them on a private network and let authorized users reach them through the controlled Grasp proxy.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Access browser and desktop controls through a gated proxy</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/1.webp" width="900" height="600" alt="Kimi sees a desktop control and browser debugging port connected straight to the outside" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A colleague needs to operate the sandbox desktop. Can I send her the raw control ports?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/2.webp" width="900" height="600" alt="Gemini moves both raw interfaces behind the private boundary and points at the browser and desktop they control" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>CDP controls the browser and noVNC controls the desktop. The raw interfaces do not enforce Grasp user authentication.</p></div><div class="concept-panel__evidence"><p>Internal control interfaces</p><pre><code>CDP · browser control
+noVNC · remote desktop</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/3.webp" width="900" height="600" alt="Kimi tests an authorized user through Grasp&#x27;s proxy and verifies the desktop cursor responds" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I&#x27;ll use Grasp&#x27;s controlled proxy and verify she can operate the desktop she is allowed to use.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/4.webp" width="900" height="600" alt="Gemini retries from an unauthorized browser, gets an access block, and leaves the raw interfaces internal" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Check that an account without access is denied. Keep the raw ports on the private network.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../416/">Previous concept</a><a href="../418/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which network paths do I need to allow under a default-deny Kubernetes policy? · Grasp</title>
+  <title>Trace connectivity one hop at a time · Grasp</title>
   <meta name="description" content="Verify the paths from the ingress to Grasp, between Grasp and the gateway, and from the gateway to the Kubernetes API and sandbox. Give task sandboxes only the DNS, Grasp callback, model, and Git access their work needs.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/369/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/369/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Which network paths do I need to allow under a default-deny Kubernetes policy?</h1><p class="concept-answer">Verify the paths from the ingress to Grasp, between Grasp and the gateway, and from the gateway to the Kubernetes API and sandbox. Give task sandboxes only the DNS, Grasp callback, model, and Git access their work needs.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Trace connectivity one hop at a time</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/1.webp" width="900" height="600" alt="DeepSeek has a working console beside a sandbox task card that keeps spinning" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The homepage loads, but the task keeps waiting. Where do I start?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/2.webp" width="900" height="600" alt="Qwen tests links between browser, Grasp, gateway and cluster API one by one" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Start after the last hop you know is working. Check that Grasp can reach the gateway and that the gateway can create a Pod.</p></div><div class="concept-panel__evidence"><p>First segment</p><pre><code>Browser → Grasp → gateway → cluster API</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/3.webp" width="900" height="600" alt="DeepSeek checks four outbound links on a running sandbox; one is still dark" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The Pod is running, but I can&#x27;t resolve the Git host from inside it. I&#x27;ll check sandbox DNS first.</p></div><div class="concept-panel__evidence"><p>Check from inside the sandbox as needed</p><pre><code>Grasp callback · DNS · model · Git</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/4.webp" width="900" height="600" alt="Qwen opens the needed DNS path, the Git folder arrives, and other doors stay closed" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>After the fix, verify name resolution and Git access from the sandbox again. Connections the task doesn&#x27;t use can stay closed.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../368/">Previous concept</a><a href="../370/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

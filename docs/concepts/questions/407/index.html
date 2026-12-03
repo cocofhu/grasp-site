@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>网页登录会话默认有效期多久（7 天）？修改密码、停用账号或变更角色后，旧设备上的登录态会不会立刻失效？ · Grasp</title>
+  <title>账号一变，旧浏览器会话怎么了 · Grasp</title>
   <meta name="description" content="登录会话默认有效 7 天，可按部署调整。修改或重置密码、改变角色或停用账号会撤销该账号旧会话，客户端随后按服务端状态重新登录。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/407/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/407/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>网页登录会话默认有效期多久（7 天）？修改密码、停用账号或变更角色后，旧设备上的登录态会不会立刻失效？</h1><p class="concept-answer">登录会话默认有效 7 天，可按部署调整。修改或重置密码、改变角色或停用账号会撤销该账号旧会话，客户端随后按服务端状态重新登录。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>账号一变，旧浏览器会话怎么了</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/1.webp" width="900" height="600" alt="豆包在两台设备登录同一个测试账号，桌上有一张默认有效期卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>两个浏览器都已登录，默认会保留多久？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/2.webp" width="900" height="600" alt="Claude 大小姐指向默认七天设置，切到管理员窗口给测试账号重置密码" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>默认 7 天，部署可调。我们现在试一次密码重置，再看旧会话。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/3.webp" width="900" height="600" alt="豆包刷新两个旧标签页，两台设备同时回到重新登录画面" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>旧会话提前失效了，两边都请我重新登录。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/407/4.webp" width="900" height="600" alt="Claude 大小姐用一张单独的清单点出角色变动和停用，受影响账号旧会话卡被划掉" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>改密码、重置密码、改角色或停用账号都会撤销旧会话。客户端按服务器状态重新登录。</p></div><div class="concept-panel__evidence"><p>影响会话的操作</p><pre><code>改密 · 重置密码 · 角色变化 · 停用账号</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../406/">上一个概念</a><a href="../408/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

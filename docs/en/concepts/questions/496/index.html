@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where are WSP and ACP used during an agent turn? · Grasp</title>
+  <title>Locate a session failure on one of two links · Grasp</title>
   <meta name="description" content="WSP connects the Grasp server to the sandbox conversation service. Inside the sandbox, the bridge drives the coding CLI via ACP or its native adapter. Follow either side separately to locate a problem.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/496/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/496/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Where are WSP and ACP used during an agent turn?</h1><p class="concept-answer">WSP connects the Grasp server to the sandbox conversation service. Inside the sandbox, the bridge drives the coding CLI via ACP or its native adapter. Follow either side separately to locate a problem.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Locate a session failure on one of two links</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/1.webp" width="900" height="600" alt="DeepSeek sends a message; the browser waits and the sandbox CLI does not start" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The message keeps waiting. How do I tell whether it reached the sandbox or the tool inside failed?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/2.webp" width="900" height="600" alt="Claude checks the outer link from the Grasp console to the sandbox session service" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Check WSP between Grasp and the sandbox session service first. Did the turn arrive?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/3.webp" width="900" height="600" alt="DeepSeek sees the outer link working and a red light between the sandbox bridge and its CLI" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The outer link works. Now check the sandbox bridge&#x27;s link to the coding CLI.</p></div><div class="concept-panel__evidence"><p>The two links</p><pre><code>Grasp → WSP → sandbox session service
+Sandbox bridge → ACP or tool protocol → coding CLI</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/4.webp" width="900" height="600" alt="Claude resolves the test CLI startup error and sees a complete turn return along both links" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The failure was at CLI startup. After fixing it, run a full turn and check the response.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../495/">Previous concept</a><a href="../497/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

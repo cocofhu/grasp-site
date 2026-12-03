@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent 环境变量区适合放哪些非敏感参数（支持 ${vars.xxx} 引用运行变量），为什么填 OPENAI_API_KEY 或 GITHUB_TOKEN 会被系统直接拒绝？ · Grasp</title>
+  <title>Agent 环境变量里适合放什么？ · Grasp</title>
   <meta name="description" content="放工作路径、环境标签和其他非密钥参数，可使用 `${vars.xxx}` 引用运行变量。认证密钥由专门凭据管理，受保护变量会按平台规则拒绝普通注入。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/293/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/293/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Agent 环境变量区适合放哪些非敏感参数（支持 ${vars.xxx} 引用运行变量），为什么填 OPENAI_API_KEY 或 GITHUB_TOKEN 会被系统直接拒绝？</h1><p class="concept-answer">放工作路径、环境标签和其他非密钥参数，可使用 <code>${vars.xxx}</code> 引用运行变量。认证密钥由专门凭据管理，受保护变量会按平台规则拒绝普通注入。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Agent 环境变量里适合放什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/1.webp" width="900" height="600" alt="豆包准备工作路径和两个不同环境的标签。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我需要把项目路径和测试环境标签交给 Agent。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/2.webp" width="900" height="600" alt="Kimi 配置普通变量并添加运行值引用。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>可以放路径、环境标签和其他非密钥参数，也能引用运行变量。</p></div><div class="concept-panel__evidence"><p>运行变量例子</p><pre><code>TEST_ENV=${vars.environment}</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/3.webp" width="900" height="600" alt="豆包把敏感密钥封套单独存到凭据。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>认证密钥我放专门的凭据。普通变量不传这些值。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/293/4.webp" width="900" height="600" alt="Kimi 复核受保护变量提示和试运行。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>受保护变量按平台规则拒绝普通注入。先用测试标签验证读取。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../292/">上一个概念</a><a href="../294/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

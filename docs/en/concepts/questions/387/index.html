@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does Save and Stop archive on Docker or Kubernetes? · Grasp</title>
+  <title>What actually goes into a workspace archive · Grasp</title>
   <meta name="description" content="It saves the workspace files. Rebuildable dependencies and caches are excluded, including `node_modules`, `.venv`, `__pycache__`, `.cache`, and `.pnpm-store`.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/387/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/387/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What does Save and Stop archive on Docker or Kubernetes?</h1><p class="concept-answer">It saves the workspace files. Rebuildable dependencies and caches are excluded, including <code>node_modules</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.cache</code>, and <code>.pnpm-store</code>.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What actually goes into a workspace archive</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/1.webp" width="900" height="600" alt="GLM puts source files and a dependency folder toward the archive; large cache boxes stay out" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>My source came back after restore. Why are the dependencies I installed missing?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/2.webp" width="900" height="600" alt="Kimi archives source, settings and lockfiles while placing caches and dependencies on the rebuild shelf" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The archive keeps workspace files. It skips common dependency and cache directories because they can be rebuilt.</p></div><div class="concept-panel__evidence"><p>Typical exclusions</p><pre><code>node_modules · .venv · __pycache__ · .cache · .pnpm-store</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/3.webp" width="900" height="600" alt="GLM pulls source and a lockfile from the restored archive and follows the project setup instructions" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I have the lockfile. I&#x27;ll reinstall from it, then rerun the earlier test.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/4.webp" width="900" height="600" alt="Kimi collects a passing test report and leaves the startup instructions alongside the project files" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The test passed. The checked-in commands and lockfile will let the next restore rebuild the same setup.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../386/">Previous concept</a><a href="../388/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

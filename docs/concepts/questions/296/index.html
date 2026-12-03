@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>修改一个已经被多条线上工作流引用的 Agent 配置前，怎么评估影响范围？改完对已经在复审中的节点有影响吗？ · Grasp</title>
+  <title>修改 Agent 后，哪些正在跑的工作流会受到影响？ · Grasp</title>
   <meta name="description" content="先核对哪些已发布工作流引用这个 Agent，用对话测试验证修改。新的启动或续跑会读取更新后的能力，已经在复审中的节点继续用当前状态。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/296/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/296/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>修改一个已经被多条线上工作流引用的 Agent 配置前，怎么评估影响范围？改完对已经在复审中的节点有影响吗？</h1><p class="concept-answer">先核对哪些已发布工作流引用这个 Agent，用对话测试验证修改。新的启动或续跑会读取更新后的能力，已经在复审中的节点继续用当前状态。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>修改 Agent 后，哪些正在跑的工作流会受到影响？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/296/1.webp" width="900" height="600" alt="大肥鱼准备改评审角色，另一项任务正在复审。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我要调整评审能力。先看现在哪些流程正在用它？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/296/2.webp" width="900" height="600" alt="Claude 先从已发布流程的角色引用检查范围。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先查已发布工作流的引用，用对话测试确认新配置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/296/3.webp" width="900" height="600" alt="大肥鱼发起新运行，见到更新后的能力。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>新启动或后续续跑会读更新后的能力。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/296/4.webp" width="900" height="600" alt="Claude 在早已处于复审的任务查看当前状态。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>已经在复审的节点沿当前状态继续。分开核对两条运行。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../295/">上一个概念</a><a href="../297/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>内置 SSH 网关默认支持端口转发 -L 和 SFTP，却强制禁用了 -R、SSH Agent 转发和 X11 转发，这是在防什么风险？删除一把公钥后现有连接多久断开？ · Grasp</title>
+  <title>SSH 能做 IDE 和文件传输，还限制了什么 · Grasp</title>
   <meta name="description" content="允许本地端口转发和 SFTP 是为了 IDE 与文件操作，关闭远程端口、Agent 与 X11 转发收窄对客户端和其他网络的访问面。删除公钥会立即断开用它认证的连接。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/419/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/419/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>内置 SSH 网关默认支持端口转发 -L 和 SFTP，却强制禁用了 -R、SSH Agent 转发和 X11 转发，这是在防什么风险？删除一把公钥后现有连接多久断开？</h1><p class="concept-answer">允许本地端口转发和 SFTP 是为了 IDE 与文件操作，关闭远程端口、Agent 与 X11 转发收窄对客户端和其他网络的访问面。删除公钥会立即断开用它认证的连接。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>SSH 能做 IDE 和文件传输，还限制了什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/1.webp" width="900" height="600" alt="Gemini 用本地编辑器打开沙箱代码，再从旁边的传输窗口取下一份项目文件" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我能用本地 IDE 连过去，也能传文件。所有 SSH 转发都同样开放吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/2.webp" width="900" height="600" alt="Kimi 指出本地连线与文件传送插口，另外三条线在网关处断开" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>允许本地端口转发和 SFTP，供 IDE 与文件操作。远程端口、Agent 和 X11 转发关闭。</p></div><div class="concept-panel__evidence"><p>网关能力</p><pre><code>允许：本地端口转发、SFTP
+关闭：远程端口、Agent、X11 转发</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/3.webp" width="900" height="600" alt="Gemini 打开一个测试连接并在账户设置删除刚才用的测试公钥，终端出现断开" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我删除了刚用的测试公钥，当前这条连接也断了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/4.webp" width="900" height="600" alt="Kimi 尝试使用已撤销测试钥匙重新连线被拒绝，再用另一个允许的文件传输走查" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>删除公钥会立即断开用它认证的连接。再验证旧钥匙已经不能重新连。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../418/">上一个概念</a><a href="../420/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

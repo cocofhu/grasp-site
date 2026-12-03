@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which SSH forwarding features are allowed, and when does removing a key disconnect clients? · Grasp</title>
+  <title>What SSH allows for IDEs and file transfer · Grasp</title>
   <meta name="description" content="Local port forwarding and SFTP support IDE and file work. Disabling remote port, agent, and X11 forwarding limits access to clients and other networks. Removing a public key immediately disconnects sessions authenticated with it.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/419/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/419/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Which SSH forwarding features are allowed, and when does removing a key disconnect clients?</h1><p class="concept-answer">Local port forwarding and SFTP support IDE and file work. Disabling remote port, agent, and X11 forwarding limits access to clients and other networks. Removing a public key immediately disconnects sessions authenticated with it.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>What SSH allows for IDEs and file transfer</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/1.webp" width="900" height="600" alt="Gemini opens sandbox code from a local IDE and downloads a project file through a transfer window" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I can connect a local IDE and transfer files. Does the gateway allow all SSH forwarding features?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/2.webp" width="900" height="600" alt="Kimi shows allowed local forwarding and file transfer while three other connections stop at the gateway" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Local port forwarding and SFTP are allowed for IDE access and files. Remote port, agent, and X11 forwarding are disabled.</p></div><div class="concept-panel__evidence"><p>Gateway capabilities</p><pre><code>Allowed: local port forwarding, SFTP
+Disabled: remote port, agent, and X11 forwarding</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/3.webp" width="900" height="600" alt="Gemini opens a test connection, removes its public key from account settings, and sees the terminal disconnect" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Removing the test key disconnected the current session as well.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/419/4.webp" width="900" height="600" alt="Kimi verifies the revoked key cannot reconnect and checks that a different allowed file transfer still works" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Deleting a public key immediately closes connections authenticated with it. Verify that the old key also cannot reconnect.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../418/">Previous concept</a><a href="../420/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

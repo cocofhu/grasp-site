@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>预览链接本身就是访问凭证——为什么通配子域名预览链接不会跟着访客分享链接 24 小时后自动失效，必须靠什么方式彻底作废？ · Grasp</title>
+  <title>撤回分享时，记得查真正的预览地址 · Grasp</title>
   <meta name="description" content="访客分享令牌有自己的有效期，应用子域名是另一条访问路径。要收回页面访问，需要撤下对应活动预览、停掉服务或移除该路由，并复查旧地址。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/413/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/413/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>预览链接本身就是访问凭证——为什么通配子域名预览链接不会跟着访客分享链接 24 小时后自动失效，必须靠什么方式彻底作废？</h1><p class="concept-answer">访客分享令牌有自己的有效期，应用子域名是另一条访问路径。要收回页面访问，需要撤下对应活动预览、停掉服务或移除该路由，并复查旧地址。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>撤回分享时，记得查真正的预览地址</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/1.webp" width="900" height="600" alt="Kimi 在分享抽屉里撤销旧访客令牌，Gemini 另一台机器仍打开带订单的应用" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>访客分享已经取消，怎么旧的应用子域名还能打开？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/2.webp" width="900" height="600" alt="Gemini 在桌面把两张不同的链接卡放在并排的门槽，一条红一条绿" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>访客分享令牌有自己的状态。应用子域名走另一条预览路径。</p></div><div class="concept-panel__evidence"><p>两条地址</p><pre><code>访客分享 URL → 已撤销
+应用子域名 → 仍有活动预览</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/3.webp" width="900" height="600" alt="Kimi 找到当前运行的预览服务，在对应部署控制台撤下它的发布路由" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这次要让页面停止对外，我从控制台撤下对应的活动预览。必要时停服务或移除路由。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/4.webp" width="900" height="600" alt="Gemini 在新浏览器窗口分别复查两张旧网址卡，都已无法打开" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我用未登录的新窗口复查。访客 URL 和原来的应用地址都已收回。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../412/">上一个概念</a><a href="../414/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

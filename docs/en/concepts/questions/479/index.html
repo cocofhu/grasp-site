@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do the workflow API and MCP connect different parts of the system? · Grasp</title>
+  <title>Who calls the workflow API and who calls MCP · Grasp</title>
   <meta name="description" content="The workflow API lets external systems start, query, and cancel Grasp runs. MCP lets an agent inside the run call authorized tools, submit artifacts, or ask questions.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/479/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/479/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How do the workflow API and MCP connect different parts of the system?</h1><p class="concept-answer">The workflow API lets external systems start, query, and cancel Grasp runs. MCP lets an agent inside the run call authorized tools, submit artifacts, or ask questions.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Who calls the workflow API and who calls MCP</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/1.webp" width="900" height="600" alt="Grok looks at an external build runner and a running sandbox with two interface cards" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>External CI needs to start work, and the agent needs to submit a report. Do both use the same interface?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/2.webp" width="900" height="600" alt="Kimi draws a caller-to-Grasp line from CI to start and query the workflow" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The workflow API is for outside callers to start, query, or cancel a Grasp run.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/3.webp" width="900" height="600" alt="Grok has an agent submit a report through an authorized MCP tool inside the run" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>MCP is for the agent inside the run to use allowed tools, such as submitting an artifact or asking a question.</p></div><div class="concept-panel__evidence"><p>Direction of calls</p><pre><code>External caller → workflow API → Grasp
+Agent in a run → MCP → authorized tools</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/479/4.webp" width="900" height="600" alt="Kimi retrieves the resulting report externally after the internal submission completes" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>CI retrieves the workflow result through the API. The agent submits the report through MCP. Each has its own authorization.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../478/">Previous concept</a><a href="../480/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

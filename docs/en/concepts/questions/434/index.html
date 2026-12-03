@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does Grasp display usage for an unpriced model, and how are model prices matched? · Grasp</title>
+  <title>Usage stays visible when a model has no price · Grasp</title>
   <meta name="description" content="The model&#x27;s tokens are still counted. The cost estimate omits that unpriced portion. Pricing first checks for a full-name match and then tries a case-insensitive match.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/434/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/434/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>How does Grasp display usage for an unpriced model, and how are model prices matched?</h1><p class="concept-answer">The model&#x27;s tokens are still counted. The cost estimate omits that unpriced portion. Pricing first checks for a full-name match and then tries a case-insensitive match.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Usage stays visible when a model has no price</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/1.webp" width="900" height="600" alt="ChatGPT sees a token count for a new model while its cost cell is blank" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>This model ran, and it shows tokens. Why isn&#x27;t it in the cost total?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/2.webp" width="900" height="600" alt="GLM compares the full model name in the ledger with a nickname in the price table" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The ledger has usage, but there is no price for that name. Start with the full model name.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/3.webp" width="900" height="600" alt="ChatGPT tests the model&#x27;s full name and a case variant while the matching path prioritizes exact spelling" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>It checks for an exact name first, then tries a case-insensitive match. An unrelated nickname will not become a match.</p></div><div class="concept-panel__evidence"><p>Pricing lookup</p><pre><code>Exact name → case-insensitive match</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/434/4.webp" width="900" height="600" alt="GLM adds a rate under the correct name and opens the same report to find cost alongside unchanged usage" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Reopen the report after adding the price. Check for any other models with usage and no rate.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../433/">Previous concept</a><a href="../435/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

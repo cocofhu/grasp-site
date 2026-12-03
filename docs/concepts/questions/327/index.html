@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>启动完为什么要同时检查 Grasp 的 8080/api/health 和 Gateway 的 8899/healthz 两个健康检查地址？ · Grasp</title>
+  <title>主页能开，要怎么分别检查 Grasp 和网关？ · Grasp</title>
   <meta name="description" content="`/api/health` 检查 Grasp 服务，`/healthz` 检查沙箱网关。网页健康只能说明入口在线，任务创建还依赖网关健康。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/327/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/327/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>启动完为什么要同时检查 Grasp 的 8080/api/health 和 Gateway 的 8899/healthz 两个健康检查地址？</h1><p class="concept-answer"><code>/api/health</code> 检查 Grasp 服务，<code>/healthz</code> 检查沙箱网关。网页健康只能说明入口在线，任务创建还依赖网关健康。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>主页能开，要怎么分别检查 Grasp 和网关？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/327/1.webp" width="900" height="600" alt="大肥鱼登录了主页却创建不了任务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>网页能开。我怎么知道是控制面还是网关？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/327/2.webp" width="900" height="600" alt="Claude 从用户服务入口检查健康接口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>Grasp 服务查 /api/health。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/327/3.webp" width="900" height="600" alt="大肥鱼在另一台网关机器查看它自己的健康结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>沙箱网关查 /healthz。它和网页健康是两处。</p></div><div class="concept-panel__evidence"><p>两个检查</p><pre><code>Grasp：/api/health
+网关：/healthz</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/327/4.webp" width="900" height="600" alt="Claude 在两处都通过后开一个最小任务确认环境实际可用。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>两处都好，再做一次最小创建验证。任务能不能开，还取决于网关。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../326/">上一个概念</a><a href="../328/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I check ports 8080 and 8899 before starting the host-network stack? · Grasp</title>
+  <title>Where do I check when a deployment port is already in use? · Grasp</title>
   <meta name="description" content="On the target host, inspect which services are listening on ports 8080 and 8899. If either is occupied, configure free ports and update the proxy, callback addresses, and health checks that use them.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/328/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/328/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>How do I check ports 8080 and 8899 before starting the host-network stack?</h1><p class="concept-answer">On the target host, inspect which services are listening on ports 8080 and 8899. If either is occupied, configure free ports and update the proxy, callback addresses, and health checks that use them.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Where do I check when a deployment port is already in use?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/328/1.webp" width="900" height="600" alt="Grok sees a listener conflict before the second deployment starts." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The second deployment tried to use 8080 and reported a port conflict. Let&#x27;s see what&#x27;s listening.</p></div><div class="concept-panel__evidence"><p>Example startup error</p><pre><code>listen tcp :8080: bind: address already in use</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/328/2.webp" width="900" height="600" alt="Kimi checks the two listener ports on the host." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Inspect listeners on ports 8080 and 8899 on the host and identify the process.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/328/3.webp" width="900" height="600" alt="Grok picks an unused port for this deployment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The existing service uses 8080. I checked that 18080 is free and will assign it to this deployment.</p></div><div class="concept-panel__evidence"><p>Port assignments in this example</p><pre><code>Existing deployment: 8080
+This deployment: 18080</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/328/4.webp" width="900" height="600" alt="Kimi verifies proxy, callback, and health check targets after the change." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Update and test the proxy, callback, and health targets before running a small task.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../327/">Previous concept</a><a href="../329/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I download a completed run&#x27;s report or original artifact? · Grasp</title>
+  <title>Find the exact artifact from this run before downloading it · Grasp</title>
   <meta name="description" content="List artifacts for the run with `GET /v1/runs/{id}/artifacts`. Select the intended artifact ID and use `GET /v1/artifacts/{id}/download`. Save the original and check its source, version, and content.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/474/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/474/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How do I download a completed run&#x27;s report or original artifact?</h1><p class="concept-answer">List artifacts for the run with <code>GET /v1/runs/{id}/artifacts</code>. Select the intended artifact ID and use <code>GET /v1/artifacts/{id}/download</code>. Save the original and check its source, version, and content.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Find the exact artifact from this run before downloading it</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/1.webp" width="900" height="600" alt="Grok finds several identically named reports from two order runs" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>These reports all have the same name. Which one should the caller download?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/2.webp" width="900" height="600" alt="Kimi reads the run ID from the receipt and lists artifacts from that run alone" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>List artifacts by the current run ID, then pick the correct artifact ID.</p></div><div class="concept-panel__evidence"><p>Example lookup</p><pre><code>Run run-73 → artifact list → report-2</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/3.webp" width="900" height="600" alt="Grok downloads the chosen report and saves the original file in the build records" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll download by artifact ID and save the original alongside the build receipt.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/4.webp" width="900" height="600" alt="Kimi matches the report&#x27;s source version and result to this run and puts an older report aside" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Verify the source, version, and contents. The report must belong to this run&#x27;s code even when filenames match.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../473/">Previous concept</a><a href="../475/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

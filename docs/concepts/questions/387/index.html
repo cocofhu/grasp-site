@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Docker / K8s 沙箱执行「保存并停止」时，文件归档具体打包了什么？为什么自动排除 node_modules、.venv、__pycache__、.cache、.pnpm-store 这 5 个目录？ · Grasp</title>
+  <title>工作区归档里存了什么 · Grasp</title>
   <meta name="description" content="保存的是工作区文件归档。常见依赖与缓存目录会排除，例如 `node_modules`、`.venv`、`__pycache__`、`.cache` 和 `.pnpm-store`，因为它们可重新生成。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/387/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/387/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>Docker / K8s 沙箱执行「保存并停止」时，文件归档具体打包了什么？为什么自动排除 node_modules、.venv、__pycache__、.cache、.pnpm-store 这 5 个目录？</h1><p class="concept-answer">保存的是工作区文件归档。常见依赖与缓存目录会排除，例如 <code>node_modules</code>、<code>.venv</code>、<code>__pycache__</code>、<code>.cache</code> 和 <code>.pnpm-store</code>，因为它们可重新生成。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>工作区归档里存了什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/1.webp" width="900" height="600" alt="GLM 正往归档箱放项目源文件和依赖文件夹，重的缓存箱被卡在外边" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>恢复后源码回来了，为什么刚装的依赖不在？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/2.webp" width="900" height="600" alt="Kimi 将源码、配置和锁文件排进归档箱，把缓存和依赖放到可重建的架子" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>归档保留工作区文件。常见依赖和缓存可以复建，所以这些大目录会跳过。</p></div><div class="concept-panel__evidence"><p>典型排除</p><pre><code>node_modules · .venv · __pycache__ · .cache · .pnpm-store</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/3.webp" width="900" height="600" alt="GLM 从新打开的归档拿出程序和锁文件，照项目说明执行安装" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我看到了锁文件。用它重新安装，再跑一次之前的测试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/387/4.webp" width="900" height="600" alt="Kimi 拿到通过的测试报告，把启动命令和依赖文件留在项目架子" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>测试过了。下次恢复也能沿项目里的命令和锁文件找回工作环境。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../386/">上一个概念</a><a href="../388/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

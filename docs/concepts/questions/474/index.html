@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>运行进入 completed 后，怎么依次调 GET /v1/runs/{id}/artifacts 和 GET /v1/artifacts/{id}/download 拉回测试报告或产物原件？ · Grasp</title>
+  <title>用运行 ID 找到本次正确的产物 · Grasp</title>
   <meta name="description" content="先用运行 ID 列出本次产物，选到正确的产物 ID 后调用下载接口。保存原始文件，再校验其来源、版本和内容。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/474/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/474/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>运行进入 completed 后，怎么依次调 GET /v1/runs/{id}/artifacts 和 GET /v1/artifacts/{id}/download 拉回测试报告或产物原件？</h1><p class="concept-answer">先用运行 ID 列出本次产物，选到正确的产物 ID 后调用下载接口。保存原始文件，再校验其来源、版本和内容。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>用运行 ID 找到本次正确的产物</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/1.webp" width="900" height="600" alt="Grok 在两次订单运行的报告架中看到三份同名报告" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这堆都叫测试报告，外部系统该拿哪一份？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/2.webp" width="900" height="600" alt="Kimi 从应用回执拿出本次运行 ID，只从它的抽屉列出产物" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先按这次的运行 ID 列出产物，再找正确的产物 ID。</p></div><div class="concept-panel__evidence"><p>查找示例</p><pre><code>运行 run-73 → 产物列表 → report-2</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/3.webp" width="900" height="600" alt="Grok 调下载入口并把得到的原始报告存到构建档案" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我按产物 ID 下载，原始文件先和构建回执一起保存。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/474/4.webp" width="900" height="600" alt="Kimi 将文件里的输入版本和结果行与这次运行对照，拒绝使用旧报告" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用来源、版本和内容复核。名字一样，也要确认是本次代码生成的。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../473/">上一个概念</a><a href="../475/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

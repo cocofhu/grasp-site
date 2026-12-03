@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp 服务端和 sandbox-gateway 各自到哪里读 YAML 配置文件？为什么两个服务不要混用同一份配置？ · Grasp</title>
+  <title>服务端和网关，在哪分别改配置？ · Grasp</title>
   <meta name="description" content="Grasp 通过自己的配置文件路径或进程变量读设置，网关从其网关配置路径读取后端驱动、镜像与资源。二者的配置职责、字段和凭据不同。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/333/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/333/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Grasp 服务端和 sandbox-gateway 各自到哪里读 YAML 配置文件？为什么两个服务不要混用同一份配置？</h1><p class="concept-answer">Grasp 通过自己的配置文件路径或进程变量读设置，网关从其网关配置路径读取后端驱动、镜像与资源。二者的配置职责、字段和凭据不同。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>服务端和网关，在哪分别改配置？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/333/1.webp" width="900" height="600" alt="大肥鱼打开两套不同的部署配置本。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我要改沙箱默认镜像，同时核对站点设置。在哪改？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/333/2.webp" width="900" height="600" alt="Claude 在 Grasp 进程查看它的配置文件和环境。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>Grasp 服务读自己的配置路径和进程变量。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/333/3.webp" width="900" height="600" alt="大肥鱼到网关配置选择后端驱动、镜像与资源。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>网关用另一份配置来定驱动、镜像和资源。我在这边改沙箱镜像。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/333/4.webp" width="900" height="600" alt="Claude 按两套配置的位置分别确认结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>两者字段和凭据不同。去实际负责的组件上验证生效。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../332/">上一个概念</a><a href="../334/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

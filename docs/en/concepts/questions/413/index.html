@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can a wildcard preview still work after a guest share link expires? · Grasp</title>
+  <title>Check the original preview address when withdrawing a share · Grasp</title>
   <meta name="description" content="The guest token has its own expiry, while the application subdomain is a distinct route. To revoke application access, unregister that active preview, stop the application, or remove its route. Check the old address afterward.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/413/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/413/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Why can a wildcard preview still work after a guest share link expires?</h1><p class="concept-answer">The guest token has its own expiry, while the application subdomain is a distinct route. To revoke application access, unregister that active preview, stop the application, or remove its route. Check the old address afterward.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Check the original preview address when withdrawing a share</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/1.webp" width="900" height="600" alt="Kimi revokes a guest token while Gemini still has the app open through another address" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I revoked the guest share. Why does the old app subdomain still load?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/2.webp" width="900" height="600" alt="Gemini sets two links beside separate doors, one red and the other green" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>A guest token has its own lifetime and state. The app subdomain uses a separate preview route.</p></div><div class="concept-panel__evidence"><p>Two routes</p><pre><code>Guest share URL → revoked
+App subdomain → preview still active</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/3.webp" width="900" height="600" alt="Kimi finds the active preview&#x27;s service and removes its route through the corresponding deployment control" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>To withdraw the app itself, disable the active preview. Stop its service or remove the route where appropriate.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/413/4.webp" width="900" height="600" alt="Gemini checks both old addresses in a fresh browser and neither opens" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I rechecked in a fresh, signed-out window. Both the old guest URL and the app address are closed.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../412/">Previous concept</a><a href="../414/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

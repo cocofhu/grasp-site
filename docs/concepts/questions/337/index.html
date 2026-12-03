@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Docker 沙箱默认不限 CPU 和内存，想防单个失控编译把宿主机吃满，应该改网关的哪两项配置（docker.resources.default 与 max）？ · Grasp</title>
+  <title>Docker 沙箱的默认 CPU、内存和上限怎么分？ · Grasp</title>
   <meta name="description" content="在 Docker 网关的资源中设置 `docker.resources.default` 与 `max`。默认值分给未另指定的沙箱，允许上限限制请求规格，容量评估还要看宿主机总量。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/337/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/337/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker 沙箱默认不限 CPU 和内存，想防单个失控编译把宿主机吃满，应该改网关的哪两项配置（docker.resources.default 与 max）？</h1><p class="concept-answer">在 Docker 网关的资源中设置 <code>docker.resources.default</code> 与 <code>max</code>。默认值分给未另指定的沙箱，允许上限限制请求规格，容量评估还要看宿主机总量。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker 沙箱的默认 CPU、内存和上限怎么分？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/337/1.webp" width="900" height="600" alt="大肥鱼想让普通沙箱默认两核，有些任务需要更多。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>多数任务用两核。大任务能不能申请四核？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/337/2.webp" width="900" height="600" alt="Claude 在 Docker 网关资源里打开默认和上限。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>docker.resources.default 给未单独指定的任务，max 限制能请求多大。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/337/3.webp" width="900" height="600" alt="大肥鱼验证达到上限的请求被按规则处理。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我测一条默认请求，再测一条更大请求，核对它们实际拿到什么。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/337/4.webp" width="900" height="600" alt="Claude 把并发任务放到宿主机容量表检验。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>总容量还看宿主机。把同时运行的任务一起算进去。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../336/">上一个概念</a><a href="../338/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does an agent need a capabilities declaration for a workflow node? · Grasp</title>
+  <title>Why do workflow agents need capability declarations? · Grasp</title>
   <meta name="description" content="The workflow engine uses the declaration to decide how the node interacts, which materials it can read or write, and when it can finish. Solo focuses on conversation and uses platform tools according to the chosen agent and its permissions.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/282/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/282/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Why does an agent need a capabilities declaration for a workflow node?</h1><p class="concept-answer">The workflow engine uses the declaration to decide how the node interacts, which materials it can read or write, and when it can finish. Solo focuses on conversation and uses platform tools according to the chosen agent and its permissions.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>Why do workflow agents need capability declarations?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/1.webp" width="900" height="600" alt="Grok tries placing a conversation role into an automatic workflow step." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This role can chat. How does the engine know when it&#x27;s done?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/2.webp" width="900" height="600" alt="Kimi inspects how the role declares reads, writes, and interaction." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The engine uses capabilities to know how the node interacts, what it reads or writes, and when it finishes.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/3.webp" width="900" height="600" alt="Grok adds the test report to the role&#x27;s declared output." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This test step needs a report to complete, so I&#x27;ll declare that capability.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/4.webp" width="900" height="600" alt="Kimi checks the role&#x27;s available tools in Solo." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Solo is mainly conversational. Platform tools still depend on the selected role and permissions.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../281/">Previous concept</a><a href="../283/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I rehearse the complete CI integration for the order export workflow? · Grasp</title>
+  <title>Exercise both approval and cancellation end to end · Grasp</title>
   <meta name="description" content="Use a test repository to start the workflow through the API. Poll until a human approval is needed. Have the assigned reviewer act, then download and verify the resulting report. Start a second test run and exercise cancellation so you can check that CI stops waiting.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/480/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/480/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How do I rehearse the complete CI integration for the order export workflow?</h1><p class="concept-answer">Use a test repository to start the workflow through the API. Poll until a human approval is needed. Have the assigned reviewer act, then download and verify the resulting report. Start a second test run and exercise cancellation so you can check that CI stops waiting.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Exercise both approval and cancellation end to end</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/480/1.webp" width="900" height="600" alt="Grok sends an order-check task to a test repository and sees it wait for a reviewer" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I started the exercise against a test repository. Polling shows the human wait.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/480/2.webp" width="900" height="600" alt="Kimi checks the order evidence in Grasp as the assigned reviewer and passes the gate" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The assigned reviewer completed the check. This run is continuing to its terminal state.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/480/3.webp" width="900" height="600" alt="Grok downloads this run&#x27;s report and verifies its revision and row count" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I downloaded the report. The run ID, code revision, and order count all match.</p></div><div class="concept-panel__evidence"><p>Successful path</p><pre><code>Test launch → human wait → review → download this run&#x27;s report</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/480/4.webp" width="900" height="600" alt="Kimi cancels a separate test run, confirms Canceled, and closes external polling" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Try cancellation in a separate run. Confirm it reaches Canceled and the caller stops waiting.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../479/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

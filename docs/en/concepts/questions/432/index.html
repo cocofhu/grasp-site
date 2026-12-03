@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How are input, output, cache-read, and cache-write prices entered? · Grasp</title>
+  <title>Price each token category in the same currency and unit · Grasp</title>
   <meta name="description" content="Choose USD or CNY in Model Pricing. Enter separate prices per million tokens for input, output, cache reads, and cache writes. Compare estimates using a consistent currency and unit.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/432/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/432/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>How are input, output, cache-read, and cache-write prices entered?</h1><p class="concept-answer">Choose USD or CNY in Model Pricing. Enter separate prices per million tokens for input, output, cache reads, and cache writes. Compare estimates using a consistent currency and unit.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Price each token category in the same currency and unit</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/1.webp" width="900" height="600" alt="ChatGPT brings a provider price sheet to model pricing settings with a unit ruler" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Input and output have different prices. Where do I enter those?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/2.webp" width="900" height="600" alt="GLM selects the currency first and aligns the source prices to one million tokens" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Choose the currency first. Convert the provider prices to the rate per million tokens.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/3.webp" width="900" height="600" alt="ChatGPT fills separate fields for the four categories and points at different cache rates" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Fill a separate field for input, output, cache reads, and cache writes.</p></div><div class="concept-panel__evidence"><p>Pricing fields</p><pre><code>Currency
+Per million tokens: input / output / cache read / cache write</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/4.webp" width="900" height="600" alt="GLM calculates the cost of a known turn and compares estimates on the same currency and unit scale" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Check the calculation against a turn with usage details. Keep currency and units consistent when comparing estimates.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../431/">Previous concept</a><a href="../433/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does a Kubernetes Ingress need to keep terminals and previews connected? · Grasp</title>
+  <title>Why the page loads while the terminal disconnects · Grasp</title>
   <meta name="description" content="Preserve the original Host, handle WebSocket upgrades, and allow long connection timeouts. Check the body-size limit if people upload large files. These settings affect conversation, terminal, and preview connections.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/368/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/368/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>What does a Kubernetes Ingress need to keep terminals and previews connected?</h1><p class="concept-answer">Preserve the original Host, handle WebSocket upgrades, and allow long connection timeouts. Check the body-size limit if people upload large files. These settings affect conversation, terminal, and preview connections.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why the page loads while the terminal disconnects</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/1.webp" width="900" height="600" alt="DeepSeek opens the order preview but sees a broken connection on the adjacent terminal" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I can open the page, but the terminal disconnects immediately. Did I miss something in the reverse proxy?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/2.webp" width="900" height="600" alt="Qwen checks the original host tag and a bidirectional long-lived connection at the proxy" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>First check that the proxy preserves the right Host and supports WebSocket upgrades. If the handshake works, check for a premature close.</p></div><div class="concept-panel__evidence"><p>Example browser devtools</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/3.webp" width="900" height="600" alt="DeepSeek waits as the terminal remains connected, then drops a file into the upload area and hits a different error" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The terminal now stays connected. Uploading a large attachment gets a 413 from the proxy.</p></div><div class="concept-panel__evidence"><p>Example upload failure</p><pre><code>413 Payload Too Large</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/4.webp" width="900" height="600" alt="Qwen moves from the terminal setting to a separate upload limit control and sees the upload finish" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>For that error, check the proxy&#x27;s request size limit. Set it to the size the workflow needs and retry the same file.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../367/">Previous concept</a><a href="../369/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

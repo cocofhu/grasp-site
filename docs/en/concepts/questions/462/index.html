@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does /v1 use a workflow API key? · Grasp</title>
+  <title>Browser sessions and API keys serve different callers · Grasp</title>
   <meta name="description" content="A `/v1` key authorizes the workflow it belongs to and that workflow&#x27;s runs. A web cookie represents a signed-in user. Separate authentication lets you grant and revoke access for each external system independently.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/462/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/462/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Why does /v1 use a workflow API key?</h1><p class="concept-answer">A <code>/v1</code> key authorizes the workflow it belongs to and that workflow&#x27;s runs. A web cookie represents a signed-in user. Separate authentication lets you grant and revoke access for each external system independently.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Browser sessions and API keys serve different callers</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/1.webp" width="900" height="600" alt="MiniMax holds a browser session card and a small key labeled for one workflow" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The pipeline needs to call /v1. Should I give it my browser cookie?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/2.webp" width="900" height="600" alt="Qwen keeps the user session in the browser and gives the pipeline a key for one workflow entry point" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The browser cookie represents your signed-in account. Give the external system an API key bound to its own workflow.</p></div><div class="concept-panel__evidence"><p>Two types of authorization</p><pre><code>Browser cookie → signed-in account
+/v1 API key → its workflow and runs</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/3.webp" width="900" height="600" alt="MiniMax uses the key to open results for its own workflow while another workflow stays locked" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>It can read runs for its own workflow. The other project&#x27;s runs are inaccessible.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/4.webp" width="900" height="600" alt="Qwen removes one test pipeline key while the user&#x27;s browser session continues to work" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Issue separate keys for separate callers. Revoke the relevant key when a caller retires; browser sessions have their own lifecycle.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../461/">Previous concept</a><a href="../463/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>集群开了默认拒绝的 NetworkPolicy 后，需要放通哪几个方向的流量（Ingress→Grasp、Grasp↔Gateway、Gateway→沙箱、沙箱→mcp_advertise 与模型/Git）？ · Grasp</title>
+  <title>沿着一条连接逐站确认 · Grasp</title>
   <meta name="description" content="从浏览器入口到 Grasp，再到网关、集群 API 和沙箱分别验证。沙箱要按任务所需能访问 Grasp 回连、DNS、模型和 Git，其他网络按最小权限配置。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/369/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/369/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>集群开了默认拒绝的 NetworkPolicy 后，需要放通哪几个方向的流量（Ingress→Grasp、Grasp↔Gateway、Gateway→沙箱、沙箱→mcp_advertise 与模型/Git）？</h1><p class="concept-answer">从浏览器入口到 Grasp，再到网关、集群 API 和沙箱分别验证。沙箱要按任务所需能访问 Grasp 回连、DNS、模型和 Git，其他网络按最小权限配置。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>沿着一条连接逐站确认</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/1.webp" width="900" height="600" alt="大肥鱼面前是能打开的控制台和一直转圈的沙箱任务卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>首页能打开，任务还在等。我该从浏览器还是服务器开始查？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/2.webp" width="900" height="600" alt="千问把浏览器、Grasp 控制台、网关和集群 API 的插口一个一个接上测试" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>从最近能确认成功的一跳往后走。先确认 Grasp 能叫到网关，网关能创建 Pod。</p></div><div class="concept-panel__evidence"><p>第一段</p><pre><code>浏览器 → Grasp → 网关 → 集群 API</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/3.webp" width="900" height="600" alt="大肥鱼在已启动的沙箱电脑前检查四条出站连线，有一条未亮" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>Pod 已经运行，但沙箱里解析不了 Git 的地址。我先看沙箱的 DNS 规则。</p></div><div class="concept-panel__evidence"><p>沙箱侧按需检查</p><pre><code>Grasp 回连 · DNS · 模型 · Git</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/369/4.webp" width="900" height="600" alt="千问只打开 DNS 所需连线，Git 文件夹随后抵达，其他门仍关闭" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>修完重新从沙箱验证解析和 Git 访问。通过后，没用到的网络权限可以继续关着。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../368/">上一个概念</a><a href="../370/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

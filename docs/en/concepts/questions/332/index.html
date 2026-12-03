@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why do Compose environment changes often need a new container? · Grasp</title>
+  <title>Why does the container still have the old value after I edit .env? · Grasp</title>
   <meta name="description" content="Compose reads `.env` as input, and the container receives its environment when it is created. Verify that the value is mapped to the service, then recreate that container for the updated value to take effect.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/332/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/332/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why do Compose environment changes often need a new container?</h1><p class="concept-answer">Compose reads <code>.env</code> as input, and the container receives its environment when it is created. Verify that the value is mapped to the service, then recreate that container for the updated value to take effect.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why does the container still have the old value after I edit .env?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/1.webp" width="900" height="600" alt="Grok closes the editor, but the running container still shows the previous setting." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I edited .env, but the service still has its old setting.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/2.webp" width="900" height="600" alt="Kimi checks whether Compose maps the value into that service." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>.env provides inputs for Compose. Check that the value is mapped to this service.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/3.webp" width="900" height="600" alt="Grok recreates the service container so it gets the new environment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The container receives its environment at creation, so I&#x27;ll recreate the relevant service as required.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/332/4.webp" width="900" height="600" alt="Kimi checks the effective value inside the replacement and tests again." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Confirm the effective value inside the new container, then rerun the same small task.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../331/">Previous concept</a><a href="../333/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

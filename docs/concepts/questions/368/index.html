@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Kubernetes 的 Ingress / 入口代理至少要支持哪几项特性（WebSocket、长连接超时、保留原始 Host 头），终端和预览才不会断？ · Grasp</title>
+  <title>页面打开了，终端为什么还连不上 · Grasp</title>
   <meta name="description" content="入口代理需保留正确的 Host、支持 WebSocket 升级和长连接超时，上传大文件时还要核对体积限制。这样对话、终端和预览的连接才能稳定。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/368/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/368/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>Kubernetes 的 Ingress / 入口代理至少要支持哪几项特性（WebSocket、长连接超时、保留原始 Host 头），终端和预览才不会断？</h1><p class="concept-answer">入口代理需保留正确的 Host、支持 WebSocket 升级和长连接超时，上传大文件时还要核对体积限制。这样对话、终端和预览的连接才能稳定。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>页面打开了，终端为什么还连不上</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/1.webp" width="900" height="600" alt="大肥鱼用笔记本打开订单预览，但旁边的终端连接出现断掉的线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我能打开页面，终端却一连接就掉。反向代理是不是漏了点什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/2.webp" width="900" height="600" alt="千问在入口代理台梳理主机标签和一条双向长连接，屏幕显示握手的两端" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先确认转发保留正确的 Host，并允许 WebSocket 升级。握手成功后，再看连接是不是被提前关掉。</p></div><div class="concept-panel__evidence"><p>浏览器开发工具示例</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/3.webp" width="900" height="600" alt="大肥鱼坐稳等待终端保持连接，随后把一个文件拖到上传槽，显现另一个错误" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>终端一直开着了。现在上传大附件时，代理回了 413。</p></div><div class="concept-panel__evidence"><p>上传失败示例</p><pre><code>413 Payload Too Large</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/368/4.webp" width="900" height="600" alt="千问从终端旁切到独立的上传限额表，调整后看见文件进度走到完成" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>这个错误查入口的请求体积上限。调整到业务需要的大小，再重试同一个文件。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../367/">上一个概念</a><a href="../369/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

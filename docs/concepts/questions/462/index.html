@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么外部系统调 /v1/... 必须用「工作流 API Key」，而不能复用网页登录 Cookie，且不支持跨所有工作流的全局超级 Key？ · Grasp</title>
+  <title>浏览器登录和工作流 API Key 各管什么 · Grasp</title>
   <meta name="description" content="`/v1` 的 Key 只允许访问所属工作流及其运行，网页 Cookie 表示当前登录账号。分开鉴权使各个外部系统可以单独授权和撤销。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/462/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/462/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>为什么外部系统调 /v1/... 必须用「工作流 API Key」，而不能复用网页登录 Cookie，且不支持跨所有工作流的全局超级 Key？</h1><p class="concept-answer"><code>/v1</code> 的 Key 只允许访问所属工作流及其运行，网页 Cookie 表示当前登录账号。分开鉴权使各个外部系统可以单独授权和撤销。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>浏览器登录和工作流 API Key 各管什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/1.webp" width="900" height="600" alt="MiniMax 左手拿浏览器登录卡，右手拿单独贴着流程标识的一把小钥匙" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>流水线要调用 /v1，我把网页登录拿到的 Cookie 给它？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/2.webp" width="900" height="600" alt="千问将网页登录卡留在个人浏览器，把专用钥匙接给流水线的单流程入口" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>网页 Cookie 代表你登录的账号。给外部系统一把绑定该工作流的 API Key。</p></div><div class="concept-panel__evidence"><p>两类授权</p><pre><code>网页 Cookie → 当前账号
+/v1 API Key → 所属流程及其运行</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/3.webp" width="900" height="600" alt="MiniMax 用专用钥匙打开所属流程的结果门，旁边另一流程保持上锁" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>这把能查自己的流程运行，隔壁项目的运行打不开。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/462/4.webp" width="900" height="600" alt="千问从流水线授权列表撤下一把演练钥匙，用户浏览器中个人会话仍打开" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>不同外部系统各发一把。哪条停用就撤哪条，账号登录有自己的生命周期。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../461/">上一个概念</a><a href="../463/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

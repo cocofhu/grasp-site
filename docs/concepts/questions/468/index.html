@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>外部系统需要给本次运行传入一条临时环境变量（如测试环境令牌），什么时候该标 secret: true？它受不受禁止覆盖认证密钥的约束？ · Grasp</title>
+  <title>临时环境值能遮盖，凭据走专用入口 · Grasp</title>
   <meta name="description" content="需要注入的临时敏感值标为 `secret: true`，平台查询与审计时会遮盖相应值。模型认证、Git 授权和平台保留名仍受验证，要使用对应凭据功能。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/468/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/468/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>外部系统需要给本次运行传入一条临时环境变量（如测试环境令牌），什么时候该标 secret: true？它受不受禁止覆盖认证密钥的约束？</h1><p class="concept-answer">需要注入的临时敏感值标为 <code>secret: true</code>，平台查询与审计时会遮盖相应值。模型认证、Git 授权和平台保留名仍受验证，要使用对应凭据功能。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>临时环境值能遮盖，凭据走专用入口</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/1.webp" width="900" height="600" alt="MiniMax 在启动请求桌把一个临时测试值和两把模型 Git 钥匙堆在同一个输入槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>这次运行有个临时测试秘密，还有 Git 和模型授权。我都当运行变量提交？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/2.webp" width="900" height="600" alt="千问给暂时需要的环境变量单独套上密钥标记，放入运行注入入口" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>临时要注入的敏感环境值标记为 <code>secret: true</code>。查询与审计会遮盖这个值。</p></div><div class="concept-panel__evidence"><p>临时环境值属性</p><pre><code>secret: true</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/3.webp" width="900" height="600" alt="MiniMax 在测试审计看到临时环境值被遮住，同时将模型和 Git 钥匙移到对应凭据柜" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>这项在审计里被遮盖。Git 和模型我改用各自的凭据设置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/468/4.webp" width="900" height="600" alt="千问在测试运行验证两套凭据确实生效，保留名旁显示平台校验" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>模型认证、Git 授权和平台保留名按各自规则检查。验收时也要看日志没把值打印出来。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../467/">上一个概念</a><a href="../469/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

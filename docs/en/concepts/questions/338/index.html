@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why should I create a test sandbox after changing resource limits? · Grasp</title>
+  <title>Do resource-default changes affect existing or only new sandboxes? · Grasp</title>
   <meta name="description" content="Existing sandboxes keep the resources assigned at creation. Create a test sandbox after changing gateway defaults or clearing a Grasp override, then check its actual CPU, memory, and behavior.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/338/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/338/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why should I create a test sandbox after changing resource limits?</h1><p class="concept-answer">Existing sandboxes keep the resources assigned at creation. Create a test sandbox after changing gateway defaults or clearing a Grasp override, then check its actual CPU, memory, and behavior.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Do resource-default changes affect existing or only new sandboxes?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/1.webp" width="900" height="600" alt="Grok increases the gateway&#x27;s default CPU, then opens an existing sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The old sandbox has its original resources. Where do I see the new settings?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/2.webp" width="900" height="600" alt="Kimi retrieves the old sandbox&#x27;s launch settings." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>An existing sandbox uses its launch settings. Defaults apply to newly created sandboxes.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/3.webp" width="900" height="600" alt="Grok checks for a Grasp override before creating a test sandbox." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll check for an override, then create a fresh test sandbox.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/338/4.webp" width="900" height="600" alt="Kimi checks actual CPU, memory, and behavior on the new sandbox." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Inspect actual CPU, memory, and behavior before using the new settings for real work.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../337/">Previous concept</a><a href="../339/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

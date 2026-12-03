@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>管理员配置「模型单价」（支持 USD / CNY）时，填写的是按「每 100 万 Token」计价吗？四类 Token 单价分别怎么填？ · Grasp</title>
+  <title>给模型定价，四个字段用同一口径 · Grasp</title>
   <meta name="description" content="在模型单价里先选币种，再按每 100 万 Token 分别填输入、输出、缓存读和缓存写的单价。用同一币种及口径比较结果。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/432/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/432/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>管理员配置「模型单价」（支持 USD / CNY）时，填写的是按「每 100 万 Token」计价吗？四类 Token 单价分别怎么填？</h1><p class="concept-answer">在模型单价里先选币种，再按每 100 万 Token 分别填输入、输出、缓存读和缓存写的单价。用同一币种及口径比较结果。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>给模型定价，四个字段用同一口径</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/1.webp" width="900" height="600" alt="ChatGPT 把服务商的一张价目表带到模型单价设置，手里还拿着单位尺" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>输入和输出的价格不一样，我从哪里录进去？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/2.webp" width="900" height="600" alt="GLM 在单价设置先选币种，再用单位卡对齐每一百万 Token" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>先选币种。把服务商给的价格换算到每 100 万 Token。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/3.webp" width="900" height="600" alt="ChatGPT 分别给四个表格格子填价，指向缓存读写不一样的费率" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>输入、输出、缓存读、缓存写各填一格。</p></div><div class="concept-panel__evidence"><p>定价字段</p><pre><code>币种
+每 100 万 Token：输入 / 输出 / 缓存读 / 缓存写</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/432/4.webp" width="900" height="600" alt="GLM 用一个已知回合验算费用，两个估值映射到同一计价尺" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>拿一轮有明细的用量验算。要比较两个结果，保持币种和单位一致。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../431/">上一个概念</a><a href="../433/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

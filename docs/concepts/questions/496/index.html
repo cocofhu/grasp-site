@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>追踪一次 Agent 回合的底层源码时，Grasp 服务端连向沙箱 8765 的 WSP 会话连接，和沙箱内连接各家 CLI 的 ACP / 原生适配层各自位于哪一侧？ · Grasp</title>
+  <title>会话断在哪一段：WSP 还是沙箱内 CLI · Grasp</title>
   <meta name="description" content="WSP 是 Grasp 服务到沙箱会话服务的连接。沙箱内部由桥接层通过 ACP 或对应协议驱动编码 CLI。排查时按两段分别定位。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/496/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/496/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>追踪一次 Agent 回合的底层源码时，Grasp 服务端连向沙箱 8765 的 WSP 会话连接，和沙箱内连接各家 CLI 的 ACP / 原生适配层各自位于哪一侧？</h1><p class="concept-answer">WSP 是 Grasp 服务到沙箱会话服务的连接。沙箱内部由桥接层通过 ACP 或对应协议驱动编码 CLI。排查时按两段分别定位。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>会话断在哪一段：WSP 还是沙箱内 CLI</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/1.webp" width="900" height="600" alt="大肥鱼点发送，浏览器停在等待，沙箱里的命令行未启动" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>消息一直等。怎么知道是进不了沙箱，还是里面的工具没动？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/2.webp" width="900" height="600" alt="Claude 大小姐检查外面的 Grasp 控制台到沙箱会话服务的一段线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先看 Grasp 到沙箱会话服务的 WSP。确认回合有没有到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/3.webp" width="900" height="600" alt="大肥鱼看到外侧连线为绿，沙箱内部从桥接到本地 CLI 的线有红灯" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>外侧已经通了。再查沙箱里桥接层与编码 CLI 的连接。</p></div><div class="concept-panel__evidence"><p>连接分段</p><pre><code>Grasp → WSP → 沙箱会话服务
+沙箱桥接 → ACP 或对应协议 → 编码 CLI</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/496/4.webp" width="900" height="600" alt="Claude 大小姐修复测试 CLI 启动错误，最后一条回复沿两段连线送回页面" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>故障在 CLI 启动。修好以后再跑一轮，实际看到完整回复。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../495/">上一个概念</a><a href="../497/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

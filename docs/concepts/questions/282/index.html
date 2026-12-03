@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同一个 Agent 拿去跑 Solo 会话，和拿去放进工作流节点，为什么后者必须先填好「能力声明」？ · Grasp</title>
+  <title>为什么工作流角色需要声明能力？ · Grasp</title>
   <meta name="description" content="工作流引擎要靠能力声明知道节点如何交互、可以读写哪些材料、何时结束。Solo 主要用于对话，但可用平台工具也受所选 Agent 和权限影响。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/282/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/282/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>同一个 Agent 拿去跑 Solo 会话，和拿去放进工作流节点，为什么后者必须先填好「能力声明」？</h1><p class="concept-answer">工作流引擎要靠能力声明知道节点如何交互、可以读写哪些材料、何时结束。Solo 主要用于对话，但可用平台工具也受所选 Agent 和权限影响。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/agents/">Agent Studio</a></nav><h1>为什么工作流角色需要声明能力？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/1.webp" width="900" height="600" alt="Grok 将一个通常只对话的角色放进自动节点。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个角色平时能回复。引擎怎么知道它做完了没有？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/2.webp" width="900" height="600" alt="Kimi 查看角色声称的材料读写和交互方式。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>引擎靠能力知道如何交互、能读写哪些材料、什么时候结束。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/3.webp" width="900" height="600" alt="Grok 给测试角色声明交出对应报告。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个测试节点要报告才能判断完成，我把它列进能力。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/282/4.webp" width="900" height="600" alt="Kimi 在 Solo 的单独桌面检查这个角色可用工具。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Solo 主要用于对话。平台工具还要看角色和当前权限。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../281/">上一个概念</a><a href="../283/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

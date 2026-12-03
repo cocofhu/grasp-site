@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么文档特别警告：绝不能把沙箱里的 CDP（9222）或 noVNC（6080）端口直接暴露到公网，必须走 Grasp 鉴权代理？ · Grasp</title>
+  <title>远程桌面从受控入口打开 · Grasp</title>
   <meta name="description" content="CDP 和 noVNC 能操作浏览器或远程桌面，原始接口不承担 Grasp 用户鉴权。保留在内网，经受控的 Grasp 代理给有权账号使用。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/417/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/417/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>为什么文档特别警告：绝不能把沙箱里的 CDP（9222）或 noVNC（6080）端口直接暴露到公网，必须走 Grasp 鉴权代理？</h1><p class="concept-answer">CDP 和 noVNC 能操作浏览器或远程桌面，原始接口不承担 Grasp 用户鉴权。保留在内网，经受控的 Grasp 代理给有权账号使用。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>远程桌面从受控入口打开</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/1.webp" width="900" height="600" alt="Kimi 看到一台远程桌面显示器和一个调试浏览器端口有直接朝外的线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我准备给同事操作沙箱桌面。这几个原始端口可以直接发给她？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/2.webp" width="900" height="600" alt="Gemini 把两个原始接口的线路接回内网，分别指向可控的浏览器和桌面" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>CDP 能操作浏览器，noVNC 能操作桌面；原始接口本身不承担 Grasp 用户鉴权。</p></div><div class="concept-panel__evidence"><p>内部控制接口</p><pre><code>CDP · 浏览器控制
+noVNC · 远程桌面</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/3.webp" width="900" height="600" alt="Kimi 让同事用有权限的测试账号从 Grasp 代理进入桌面，鼠标指针已经能动" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我让她通过 Grasp 的受控代理登录，再验证能操作自己的那一台。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/417/4.webp" width="900" height="600" alt="Gemini 从无权浏览器再次尝试，出现权限拦截，接口仍留在内网" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>再测无权账号会被拒绝。原始端口继续只在内网。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../416/">上一个概念</a><a href="../418/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
