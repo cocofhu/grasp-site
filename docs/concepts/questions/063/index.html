@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>提需求时，「导出当前筛选结果」和「只导出当前这一页」差别有多大，怎么一句话说死？ · Grasp</title>
+  <title>「导出筛选结果」和「只导出当前页」差在哪？ · Grasp</title>
   <meta name="description" content="筛选结果可以跨页，当前页只含眼前这一页。把约束写成「下载筛选命中的全部订单，含其他分页，保持所选筛选条件」。如果只要当前页，直接用另一个句子说明。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/063/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/063/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>提需求时，「导出当前筛选结果」和「只导出当前这一页」差别有多大，怎么一句话说死？</h1><p class="concept-answer">筛选结果可以跨页，当前页只含眼前这一页。把约束写成「下载筛选命中的全部订单，含其他分页，保持所选筛选条件」。如果只要当前页，直接用另一个句子说明。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>「导出筛选结果」和「只导出当前页」差在哪？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/1.webp" width="900" height="600" alt="豆包在分页列表上点导出，手里只拿到第一页。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>有 27 条待发货。第一页显示 20 条，为什么 CSV 只有 20 条？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/2.webp" width="900" height="600" alt="Claude 并排摆出同一筛选的第二页和仅当前页的文件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这款按钮只导当前页。按全部筛选结果导出时，第二页的 7 条也要进来。</p></div><div class="concept-panel__evidence"><p>同一筛选条件</p><pre><code>当前页：20 条
+全部分页：27 条</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/3.webp" width="900" height="600" alt="豆包在变更纸上圈出第二页仍要纳入。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我把要求写成「导出该筛选命中的全部订单，包括其他分页」。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/4.webp" width="900" height="600" alt="Claude 打开新 CSV，验证条数和筛选条件。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>复测有 27 条，仍都待发货。页码变了也导出同样的筛选结果。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../062/">上一个概念</a><a href="../064/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

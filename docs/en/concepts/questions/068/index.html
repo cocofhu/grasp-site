@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How should I specify what happens with zero orders, a large result set, or a network error? · Grasp</title>
+  <title>What should happen for zero rows, a large export, and network failure? · Grasp</title>
   <meta name="description" content="Describe what the user sees and what the button does when no rows match. Decide whether to export the full result or apply a limit for large sets. For failures, specify the message and whether users can retry. Give every case an outcome you can observe.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/068/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/068/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How should I specify what happens with zero orders, a large result set, or a network error?</h1><p class="concept-answer">Describe what the user sees and what the button does when no rows match. Decide whether to export the full result or apply a limit for large sets. For failures, specify the message and whether users can retry. Give every case an outcome you can observe.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>What should happen for zero rows, a large export, and network failure?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/068/1.webp" width="900" height="600" alt="Gemini puts a test card next to an empty order list." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>An empty filter has no orders. Should Export be disabled, or should it explain why nothing is available?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/068/2.webp" width="900" height="600" alt="Claude records the expected empty state." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>For this version, disable Export when empty and show “No orders to export.”</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/068/3.webp" width="900" height="600" alt="Gemini sees a tall order stack in one test and a lost connection in the next." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Also specify the large-export limit and whether the user can retry after failure.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/068/4.webp" width="900" height="600" alt="Claude reruns all three conditions and records separate outcomes." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Each of our three test cards has an observable outcome. We&#x27;ll verify them individually.</p></div><div class="concept-panel__evidence"><p>Example acceptance checks</p><pre><code>0 rows: button disabled
+Over the agreed limit: ask for a narrower filter
+Download failure: show an error and allow retry</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../067/">Previous concept</a><a href="../069/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

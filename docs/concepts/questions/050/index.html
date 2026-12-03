@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>我想让 AI 先帮我找旧版导出按钮在哪，再决定怎么改，该怎么开口才不会让它一上来就乱改代码？ · Grasp</title>
+  <title>怎么让 Agent 先找旧导出按钮，确认后再改？ · Grasp</title>
   <meta name="description" content="可以说「先只读定位订单列表的旧导出按钮，给我文件路径、触发函数和你看到的问题。等我确认范围再改代码」。把调查和写入分成两轮。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/050/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/050/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>我想让 AI 先帮我找旧版导出按钮在哪，再决定怎么改，该怎么开口才不会让它一上来就乱改代码？</h1><p class="concept-answer">可以说「先只读定位订单列表的旧导出按钮，给我文件路径、触发函数和你看到的问题。等我确认范围再改代码」。把调查和写入分成两轮。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>怎么让 Agent 先找旧导出按钮，确认后再改？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/050/1.webp" width="900" height="600" alt="大肥鱼先把编辑用的铅笔放到一旁。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>先帮我找到旧导出按钮，这轮还不要改文件。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/050/2.webp" width="900" height="600" alt="Claude 用放大镜调查同一份订单项目。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我只读定位订单页，找出文件路径、触发函数和遇到的问题。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/050/3.webp" width="900" height="600" alt="Claude 交回找到的文件和函数记录。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>找到了。我把实际位置列出来，等你确认修改范围。</p></div><div class="concept-panel__evidence"><p>调查结果 · 示例</p><pre><code>src/orders/List.vue → onExport()</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/050/4.webp" width="900" height="600" alt="大肥鱼核对位置后，向 Claude 递出明确的下一轮指令。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>位置对。下一轮只改这个入口，并跑它的测试。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../049/">上一个概念</a><a href="../051/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

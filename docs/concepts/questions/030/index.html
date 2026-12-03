@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>API Key 像什么？为什么一定要存到「设置 → 凭据」里，不能直接写进环境变量或聊天框？ · Grasp</title>
+  <title>API Key 放在哪儿，才能避免出现在聊天和仓库里？ · Grasp</title>
   <meta name="description" content="API Key 相当于可代表你的账号调用接口的钥匙。凭据页负责加密保存和按需注入，避免把密钥混进聊天记录、普通变量或项目仓库。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/030/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/030/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>API Key 像什么？为什么一定要存到「设置 → 凭据」里，不能直接写进环境变量或聊天框？</h1><p class="concept-answer">API Key 相当于可代表你的账号调用接口的钥匙。凭据页负责加密保存和按需注入，避免把密钥混进聊天记录、普通变量或项目仓库。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>API Key 放在哪儿，才能避免出现在聊天和仓库里？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/030/1.webp" width="900" height="600" alt="Grok 拿着封口的 API Key 纸袋，手刚伸向聊天框。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个 Key 可以代表账号调用模型。我应该把它交给谁？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/030/2.webp" width="900" height="600" alt="Kimi 把封好的凭据放进设置里的安全柜。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用「设置 → 凭据」加密保存。Grasp 会在需要时按配置给运行注入。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/030/3.webp" width="900" height="600" alt="Grok 把项目和对话中的普通笔记分开放。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我只在聊天中写凭据名称。仓库、聊天和普通变量里都不放明文。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/030/4.webp" width="900" height="600" alt="Kimi 用凭据名称关联模型组，终端收到短回执。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>模型组用这条已保存凭据。试跑时核对状态和结果就够了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../029/">上一个概念</a><a href="../031/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

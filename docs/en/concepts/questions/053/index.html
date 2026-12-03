@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I check what the agent left in the workspace after I stopped its response? · Grasp</title>
+  <title>How do I check for partial edits after stopping? · Grasp</title>
   <meta name="description" content="Inspect the current turn&#x27;s diff and compare it with the cumulative list in Changes if needed. Check the tool log for attempted writes, generated files, and any unfinished changes.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/053/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/053/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo sessions</a></nav><h1>How do I check what the agent left in the workspace after I stopped its response?</h1><p class="concept-answer">Inspect the current turn&#x27;s diff and compare it with the cumulative list in Changes if needed. Check the tool log for attempted writes, generated files, and any unfinished changes.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo sessions</a></nav><h1>How do I check for partial edits after stopping?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/053/1.webp" width="900" height="600" alt="GLM stops the turn and finds two working sheets on the desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I stopped the turn, but it may have left a partial change.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/053/2.webp" width="900" height="600" alt="Claude opens the smaller tray for the current turn&#x27;s diff." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Start with This turn&#x27;s changes. Check which lines changed and which files were generated.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/053/3.webp" width="900" height="600" alt="Claude brings out a larger record that includes earlier changes." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>If you aren&#x27;t sure which turn made a change, compare it with the full workspace diff in Changes.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/053/4.webp" width="900" height="600" alt="GLM matches the write event to an unfinished preview file." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The log matches. There is an unfinished code change and a temporary preview. I’ll confirm both before cleaning them up.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../052/">Previous concept</a><a href="../054/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

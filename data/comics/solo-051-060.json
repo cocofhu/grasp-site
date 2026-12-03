@@ -166,14 +166,14 @@
       },
       {
         "alt": [
-          "GLM 把写入日志与未完成的临时 CSV 对上。",
-          "GLM matches the write event to an unfinished temporary CSV."
+          "GLM 把写入日志与没有完成的临时预览文件对上。",
+          "GLM matches the write event to an unfinished preview file."
         ],
         "say": [
           [
             "glm",
-            "日志对上了。代码写了一半，还生成一份临时 CSV。我确认后再清理。",
-            "The log matches. There is an unfinished edit and a temporary CSV. I'll confirm both before cleaning them up."
+            "日志对上了。代码改了一半，还生成一份临时预览。我确认后再清理。",
+            "The log matches. There is an unfinished code change and a temporary preview. I’ll confirm both before cleaning them up."
           ]
         ]
       }

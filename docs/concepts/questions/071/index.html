@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>澄清卡片里带「推荐」标签的选项，我该怎么分辨哪些是必须守住的业务规则、哪些只是技术建议？ · Grasp</title>
+  <title>推荐选项和必须遵守的业务规则怎么分开？ · Grasp</title>
   <meta name="description" content="先检查推荐能否满足业务边界。例如「财务只能读本部门订单」是硬规则，「用哪种 CSV 库」通常是实现建议。在卡片里按优先级作答。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/071/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/071/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>澄清卡片里带「推荐」标签的选项，我该怎么分辨哪些是必须守住的业务规则、哪些只是技术建议？</h1><p class="concept-answer">先检查推荐能否满足业务边界。例如「财务只能读本部门订单」是硬规则，「用哪种 CSV 库」通常是实现建议。在卡片里按优先级作答。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>推荐选项和必须遵守的业务规则怎么分开？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/1.webp" width="900" height="600" alt="Claude 把标了推荐的选项和业务边界放在两张卡上。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我推荐选这套导出库。订单范围有什么必须遵守的规则？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/2.webp" width="900" height="600" alt="大肥鱼圈住财务的部门权限。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>财务只能读自己部门的订单。这一条必须遵守。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/3.webp" width="900" height="600" alt="Claude 将可换的技术选项放在另外一侧。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>CSV 库是我的建议。我可以换实现，但继续遵守部门范围。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/4.webp" width="900" height="600" alt="大肥鱼提交了两条标注不同优先级的答案。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我在卡片里写「部门范围必需，导出库可调整」，验收时先核对权限。</p></div><div class="concept-panel__evidence"><p>批准的规则</p><pre><code>硬规则：只读本部门
+实现建议：CSV 库可替换</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../070/">上一个概念</a><a href="../072/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

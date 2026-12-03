@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>每次加功能都要经过「问清需求 → 写代码 → 测试 → 同事确认 → 提合并请求」，工作流怎么把它固化下来？ · Grasp</title>
+  <title>团队的改代码、测试和审批怎样接成一条流程？ · Grasp</title>
   <meta name="description" content="把澄清、实现、测试、审批和交付分别放到节点上，用连线写明下一步。测试不通过的出口回到实现，人工批准后才进入交付。发布以后，同类需求沿同一套规则运行。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/016/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/016/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>每次加功能都要经过「问清需求 → 写代码 → 测试 → 同事确认 → 提合并请求」，工作流怎么把它固化下来？</h1><p class="concept-answer">把澄清、实现、测试、审批和交付分别放到节点上，用连线写明下一步。测试不通过的出口回到实现，人工批准后才进入交付。发布以后，同类需求沿同一套规则运行。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>团队的改代码、测试和审批怎样接成一条流程？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/1.webp" width="900" height="600" alt="Kimi 在任务进入编码桌前问清预计要导出的订单。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我把待发货筛选写清楚，交给实现节点。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/2.webp" width="900" height="600" alt="Claude 接回红色测试单，回到同一张工作台修正。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>测试仍导出了已发货的订单。这条分支回实现，我修完再测。</p></div><div class="concept-panel__evidence"><p>这次测试的两条出口</p><pre><code>失败 → 实现
+通过 → 人工确认</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/3.webp" width="900" height="600" alt="Kimi 在通过复测后亲自点预览并确认。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我复测只看到待发货，交付入口现在才开。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/4.webp" width="900" height="600" alt="Claude 将获批的同一份分支送入代码评审。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>保留这几个节点和连线，下次加功能也用相同规则开 PR。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../015/">上一个概念</a><a href="../017/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

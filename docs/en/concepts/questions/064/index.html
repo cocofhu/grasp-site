@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I explain what should change and which existing behavior to preserve? · Grasp</title>
+  <title>How do I separate the requested change from behavior we need to preserve? · Grasp</title>
   <meta name="description" content="Specify the button, export scope, and file format. Then name the behavior that must still work, such as pagination, sign-in permissions, and the existing filters. Add a regression check for those requirements.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/064/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/064/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How can I explain what should change and which existing behavior to preserve?</h1><p class="concept-answer">Specify the button, export scope, and file format. Then name the behavior that must still work, such as pagination, sign-in permissions, and the existing filters. Add a regression check for those requirements.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How do I separate the requested change from behavior we need to preserve?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/1.webp" width="900" height="600" alt="DeepSeek Whale notices the existing filter changed with the new Export button." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Export is there, but pagination and the existing filters changed too.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/2.webp" width="900" height="600" alt="Claude circles only the new export behavior on the sketch." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Scope the new behavior first: add CSV export to the orders page using the existing filter.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/3.webp" width="900" height="600" alt="DeepSeek Whale writes the behaviors to retain on a separate note." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Keep pagination, sign-in permissions, and filter rules. List all three as regression checks.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/4.webp" width="900" height="600" alt="Claude retests the old login and filter, then tries the new button." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The same account and filter still return the original results. Now I&#x27;ll verify the new CSV separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../063/">Previous concept</a><a href="../065/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -1,0 +1,614 @@
+{
+  "121": {
+    "title": [
+      "什么时候传附件，什么时候引用已有资料？",
+      "When should I upload a file versus add a reference?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着刚截好的一张图和前次测试的报告。",
+          "DeepSeek Whale brings a fresh screenshot and a report from an earlier run."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这张截图在我电脑，旧测报告已经在 Grasp。都要重新上传吗？",
+            "The screenshot is on my laptop and the old test report is already in Grasp. Do both need uploading?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把新截图放在输入框的附件位置。",
+          "Kimi puts the new screenshot in the composer's attachment area."
+        ],
+        "say": [
+          [
+            "kimi",
+            "本地新截图、录像或日志直接加附件。",
+            "Upload new local screenshots, recordings, or logs as attachments."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从已有产物里选对曾经验收的报告。",
+          "DeepSeek Whale chooses the earlier reviewed report from Artifacts."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这份报告我用 @ 引用，选当时那一版。",
+            "I'll reference the report with @ and pick the version we reviewed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 查看消息里两个材料的不同来源。",
+          "Kimi checks the different sources in the composed message."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发送前确认新文件上传好了，再核对引用的来源和版本。",
+            "Before sending, check the upload finished and the reference points to the right source and version."
+          ]
+        ]
+      }
+    ]
+  },
+  "122": {
+    "title": [
+      "输入 @、点「+」、桌面拖拽，哪种方式顺手？",
+      "When should I type @, use +, or drag a reference?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在电脑写一句话中途开始找资料。",
+          "Doubao starts looking for a reference in the middle of typing."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我正写到上次验收，想顺手查那份报告。",
+            "I'm writing about the last review and want to add its report."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在句子里敲 @ 看出候选。",
+          "Kimi types @ in the sentence and gets suggestions."
+        ],
+        "say": [
+          [
+            "kimi",
+            "边写边找用 @ 搜索。想先看看哪些资料能引用，点「+」看分类。",
+            "Type @ to search as you write. Use + to explore the available categories."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包已经打开目标产物，将卡片拖到输入区。",
+          "Doubao already has the target artifact open and drags it into the composer."
+        ],
+        "say": [
+          [
+            "doubao",
+            "报告就在眼前。在桌面端我直接把卡片拖进输入区。",
+            "The report is already open. On desktop I can drag the card into the composer."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 点开已经入选的引用核对目标。",
+          "Kimi checks the selected reference target."
+        ],
+        "say": [
+          [
+            "kimi",
+            "三种入口都一样要核对选中了哪项资料，再发送。",
+            "Whichever entry you use, confirm the selected item before sending."
+          ]
+        ]
+      }
+    ]
+  },
+  "123": {
+    "title": [
+      "拖进输入框的东西，怎么区分引用和上传？",
+      "What gets referenced or uploaded when I drag it into the composer?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 把站内的三种卡片放到同一个桌面。",
+          "Gemini lays out three types of in-app cards."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我能拖哪些站内内容进去？",
+            "Which items from inside the app can I drag in?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 顺次拖动会话、产物卡和已有引用。",
+          "Kimi drags a session, an artifact, and an existing reference in turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "侧栏会话、产物卡片、旧消息的引用标签，拖进去就是引用。",
+            "Drag a sidebar session, an artifact card, or a reference chip from a sent message to add a reference."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 从电脑文件夹拖出这次新截取的图片。",
+          "Gemini drags a newly captured image from her computer."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我从本地文件夹拖这张图片，它会按新文件上传。",
+            "This image came from my computer, so dropping it uploads a file."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 核对输入区里的引用和附件缩略。",
+          "Kimi checks the reference and attachment chips in the composer."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发送前看卡片。站内对象会带引用，普通文件显示为上传附件。",
+            "Check the chips before sending. In-app objects are references, and ordinary files appear as attachments."
+          ]
+        ]
+      }
+    ]
+  },
+  "124": {
+    "title": [
+      "上周那条 Solo 关了，今天怎么引用它？",
+      "How do I reference last week's closed Solo?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手里只有旧会话的标题。",
+          "DeepSeek Whale has only the title of the earlier session."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "上周有条叫「待发货导出」的会话。我想沿用当时决定。",
+            "Last week we had a session titled “Awaiting shipment export.” I want to reuse its decision."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开当前输入框的会话类别。",
+          "Kimi opens the Sessions category in the current composer."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在当前对话用 @ 或「+」打开引用，选会话分类，按标题搜索。",
+            "Open references with @ or + in the current conversation, choose Sessions, and search by title."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼选到关闭的原会话并加进消息。",
+          "DeepSeek Whale finds the closed session and adds it to her message."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "找到了。我引用这条，并写「沿用当时确定的两列」。",
+            "Found it. I'll reference that session and ask to reuse the two columns we agreed on."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 依照被指定的决定继续这项任务。",
+          "Kimi continues using the exact earlier decision selected."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这样 Agent 知道该复用哪项历史决定。",
+            "Now the agent knows which earlier decision to carry forward."
+          ]
+        ]
+      }
+    ]
+  },
+  "125": {
+    "title": [
+      "引用很长的旧会话，怎么找一条原文？",
+      "How do I find an exact line in a long referenced session?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 用简短摘要引用一份很长的会话。",
+          "Grok links a long conversation through a short summary."
+        ],
+        "say": [
+          [
+            "grok",
+            "我引用了旧会话。决定订单列的原话在哪？",
+            "I referenced the old session. Where is the exact wording about columns?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先看作为本轮背景的需求摘要。",
+          "Kimi starts with the requirement summary brought into the turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Agent 先拿到引用会话的需求摘要。先用它找主题。",
+            "The agent starts with the referenced session's requirements summary. Use it to locate the topic."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从有页签的历史记录逐页找原文。",
+          "Kimi pages through the historical snapshot to find the wording."
+        ],
+        "say": [
+          [
+            "kimi",
+            "需要早期原文时，可以用 read_reference 分页读这份快照。",
+            "For earlier wording, use read_reference to page through the snapshot."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "历史原文工具",
+            "Tool for the source text"
+          ],
+          "lines": [
+            [
+              "read_reference",
+              "read_reference"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 将找到的那条原始决定和当前规则对照。",
+          "Grok checks the found decision against the current rule."
+        ],
+        "say": [
+          [
+            "grok",
+            "我请 Agent 说明用了哪条历史记录，再核对这轮是否仍适用。",
+            "I'll ask which record it used and check that it still applies to this turn."
+          ]
+        ]
+      }
+    ]
+  },
+  "126": {
+    "title": [
+      "被引用的活跃会话后来发了新消息，会同步到这一轮吗？",
+      "Do later messages in a referenced live session enter this turn?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包引用一条正在进行的会话并发送。",
+          "Doubao references an active session and sends the message."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我在十点引用了那条会话，开始这次分析。",
+            "I referenced that session at ten and started this analysis."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把十点的记录留在当前回合资料夹。",
+          "Kimi keeps the ten o'clock snapshot with the current turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "本轮开始时会话引用固定。当前分析用这一版。",
+            "The session reference is fixed when this turn starts. This analysis uses that version."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看到新的便条留在原会话桌上。",
+          "Doubao sees a new note arrive in the source session."
+        ],
+        "say": [
+          [
+            "doubao",
+            "十点以后原会话补了一条新决定。我需要带给下一轮。",
+            "The source session got a new decision after ten. I need it in the next turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将新引用带进下一张任务纸。",
+          "Kimi adds a fresh reference to the next task slip."
+        ],
+        "say": [
+          [
+            "kimi",
+            "下一轮重新引用或直接补上新增信息。",
+            "Reference the session again or add the new information in the next turn."
+          ]
+        ]
+      }
+    ]
+  },
+  "127": {
+    "title": [
+      "@ 搜 GitHub Issue 或 PR，为什么只看到一些仓库？",
+      "Which repositories are searched for GitHub Issues and PRs?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在首页打开 Issue 搜索，找不到库存库。",
+          "DeepSeek Whale searches Issues on the homepage and cannot find the inventory repo."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只搜到订单库。库存库明明在公司 GitHub 里。",
+            "Search only shows the Orders repo. Inventory exists in our company GitHub."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开当前首页配置的仓库列表。",
+          "Claude opens the repository selection on the homepage."
+        ],
+        "say": [
+          [
+            "claude",
+            "首页按当前选择或工作流绑定的 GitHub 仓库搜。先确认首页的范围。",
+            "The homepage searches repositories selected for the task or bound to its workflow. Check that scope first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她进入正在运行的任务，看到真正克隆的仓库列表。",
+          "She opens the running task and sees the repositories actually cloned."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "进运行后，候选按这次实际克隆的仓库来。",
+            "Once running, suggestions use the repositories actually cloned for that run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 选定订单库后把正确的 Issue 送入消息。",
+          "Claude selects the correct issue after confirming the Orders repo."
+        ],
+        "say": [
+          [
+            "claude",
+            "先核对仓库再搜编号，避免在另一个项目选中同号工单。",
+            "Confirm the repo before searching the issue number so you don't pick the same number in a different project."
+          ]
+        ]
+      }
+    ]
+  },
+  "128": {
+    "title": [
+      "只记得 #128，怎样引用到正确 Issue？",
+      "How do I reference the right Issue when I only remember #128?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 手里只有一张写着工单编号的纸。",
+          "Grok has a note with only an issue number."
+        ],
+        "say": [
+          [
+            "grok",
+            "我没有链接，只记得 #128。怎么选到正确的？",
+            "I don't have the link, just #128. How can I find the right issue?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先选订单库，再打开编号搜索。",
+          "Kimi chooses the Orders repository, then searches by number."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在对应仓库范围输入 #128。手边有 URL 时也可以直接粘贴。",
+            "Enter #128 within the right repo scope. If you have the URL, paste it directly."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 展开匹配标题与仓库后选中它。",
+          "Grok opens the matching title and repository, then selects it."
+        ],
+        "say": [
+          [
+            "grok",
+            "仓库和标题都对了，我加入这条引用。",
+            "The repository and title match. I'll add that reference."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在打开时读到服务端当前可见的评论。",
+          "Kimi sees the currently visible comments when opening the issue."
+        ],
+        "say": [
+          [
+            "kimi",
+            "GitHub Issue 和 PR 打开时查询当前可见内容。固定版本用产物引用保存。",
+            "Issues and PRs show the content visible when accessed. Use an artifact reference for a fixed version."
+          ]
+        ]
+      }
+    ]
+  },
+  "129": {
+    "title": [
+      "私有库的 Issue 或 PR 看不到，要查哪份授权？",
+      "Which credential controls access to a private Issue or PR?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在个人浏览器看见 Issue，任务的列表却空白。",
+          "Doubao sees the issue in her browser while the task's list is empty."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我的网页能看见，这次任务却说它读不到。",
+            "My browser opens it, but this run can't read it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问从当前任务选中的仓库查到匹配的 GitHub 账号。",
+          "Qwen finds the GitHub identity matched to the selected repo."
+        ],
+        "say": [
+          [
+            "qwen",
+            "看本次所选仓库匹配的 GitHub 凭据，按运行实际使用的身份排查。",
+            "Check the GitHub credential matched to the repository selected for this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包对照组织授权和读取 Issue 或 PR 的权限。",
+          "Doubao compares its organization grant with Issue and PR permissions."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我检查组织授权和这个仓库的读权限，再用任务身份试。",
+            "I'll check the organization grant and repository read scope, then retry as the run's identity."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问重新搜到有权限的同一条资料。",
+          "Qwen finds the same item after permission is verified."
+        ],
+        "say": [
+          [
+            "qwen",
+            "确认访问成功后，再选仓库和 Issue 编号。",
+            "Once access works, select the repo and issue number again."
+          ]
+        ]
+      }
+    ]
+  },
+  "130": {
+    "title": [
+      "公开和私有 GitHub Discussion，Agent 能看哪些内容？",
+      "What can an agent read from public and private Discussions?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘打开一个公开讨论页面。",
+          "ChatGPT opens a public discussion."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "公开讨论能直接看。私有讨论要先给什么权限？",
+            "The public discussion opens. What access does a private one need?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把有权限的仓库凭据放在私有讨论入口。",
+          "Kimi supplies a repository credential to the private discussion."
+        ],
+        "say": [
+          [
+            "kimi",
+            "私有讨论用可读该仓库讨论的凭据。公开内容可免登录查看。",
+            "A private discussion needs a credential allowed to read discussions in that repo. Public content can be read without signing in."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘翻看正文、可见评论和带标记的答案。",
+          "ChatGPT checks the body, visible comments, and marked answer."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我读到了正文、可见评论和已采纳答案。",
+            "I can see the body, visible comments, and the accepted answer."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在当前方案的说明里附上消化后的讨论依据。",
+          "Kimi cites the relevant discussion in the current plan."
+        ],
+        "say": [
+          [
+            "kimi",
+            "引用讨论时写清用到哪条建议，再按这次任务的实际规则判断。",
+            "Say which suggestion you used and check it against the current task's requirements."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "151": {
+    "title": [
+      "「产物」和工作区里的文件有什么关系？",
+      "How does an Artifact relate to a workspace file?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在工作区看到刚生成的报告。",
+          "DeepSeek Whale finds a newly generated report in the workspace."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "文件已经存在，为什么同事在产物列表还找不到？",
+            "The file exists. Why can't my teammate find it in Artifacts?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在沙箱桌面把本地文件留在原位置。",
+          "Claude keeps the local file at the sandbox workbench."
+        ],
+        "say": [
+          [
+            "claude",
+            "刚生成的源文件先在工作区。要作为结果交出去，再把它登记成产物。",
+            "A newly created file starts in the workspace. Register it as an artifact to hand it off as a result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把报告和本次运行编号放进交付包。",
+          "DeepSeek Whale links the report to this run in the handoff package."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我登记这份测试报告、版本和对应运行。",
+            "I'll register the report with its version and originating run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "同事从产物页得到了刚才的那一版。",
+          "The review view now opens the version just registered."
+        ],
+        "say": [
+          [
+            "claude",
+            "产物带来源与版本。同事从列表就能确定拿的是哪一次。",
+            "Artifacts carry their origin and version, so reviewers can see exactly which run produced one."
+          ]
+        ]
+      }
+    ]
+  },
+  "152": {
+    "title": [
+      "为什么要单独留一份测试报告？",
+      "Why save a separate test report?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看到 Agent 只发来一句「已通过」。",
+          "Doubao receives only a “tests passed” message."
+        ],
+        "say": [
+          [
+            "doubao",
+            "它说通过了。我怎么知道它到底拿什么测？",
+            "It says the test passed. How do I know what it tested?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开报告的输入、步骤、期望和实际结果。",
+          "Kimi opens a report with inputs, steps, expected values, and observed results."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我把测试输入、步骤、预期值和实际结果放在同一份报告。",
+            "I'll record the input, steps, expected value, and result together."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包按报告自己导出一份 CSV。",
+          "Doubao reproduces the export using the report."
+        ],
+        "say": [
+          [
+            "doubao",
+            "照它做了一遍，还是只下载两条待发货。",
+            "I followed it and again got exactly two orders awaiting shipment."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "这一条用例",
+            "This test case"
+          ],
+          "lines": [
+            [
+              "输入 3 条 → 预期 2 条 → 实际 2 条",
+              "3 input orders → 2 expected rows → 2 actual rows"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 把复测记录连回同一次运行。",
+          "Kimi links the retest to the original run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "把报告挂到这次运行。同事能追溯，也能独立复现。",
+            "Attach the report to this run so reviewers can trace it and reproduce the check."
+          ]
+        ]
+      }
+    ]
+  },
+  "153": {
+    "title": [
+      "产物太多，怎样找到这次的 CSV 和规格？",
+      "How do I find the CSV and spec from this run among many artifacts?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在产物列表看到多份旧规格和 CSV。",
+          "DeepSeek Whale sees older specs and CSV files in Artifacts."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "名字都差不多。这次的文件该从哪里过滤？",
+            "The names look alike. How do I filter to this run's files?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从侧栏打开产物并选择工作流或会话。",
+          "Kimi opens Artifacts from the sidebar and chooses a workflow or session."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从侧栏进「产物」，按这次的工作流或 Agent 会话筛。",
+            "Open Artifacts in the sidebar and filter by this workflow or agent session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼核对两个文件的任务标识和时间。",
+          "DeepSeek Whale checks the task ID and times on both items."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我找到相同运行 ID，再核对本次改动后生成的时间。",
+            "I found the matching run ID and verified both files were generated after this change."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从正确记录打开规格，再打开 CSV。",
+          "Kimi opens the spec and CSV from the matching entries."
+        ],
+        "say": [
+          [
+            "kimi",
+            "现在打开这份规格和 CSV，相互对照。",
+            "Now compare the spec and CSV that belong to this run."
+          ]
+        ]
+      }
+    ]
+  },
+  "154": {
+    "title": [
+      "同名测试报告一堆，怎么避免验到上一次？",
+      "How do I avoid reviewing an older report with the same name?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 把两个同名报告都打开，结论不同。",
+          "Grok opens two reports with the same name and different results."
+        ],
+        "say": [
+          [
+            "grok",
+            "这两份都叫 test_result。哪个属于当前改动？",
+            "Both are named test_result. Which one belongs to the current change?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从当前运行详情跳到产物。",
+          "Kimi opens Artifacts through the current run's details."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从本次运行进去，按运行 ID、节点与时间找这份。",
+            "Open artifacts from this run and check the run ID, node, and timestamp."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把不属于本次的旧通过记录移到旁边。",
+          "Grok moves the older passing report aside after checking its origin."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个通过的是上周那条。当前运行有另一份。",
+            "The passing one is from last week. The current run has its own report."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "报告来源 · 示例",
+            "Report origins · example"
+          ],
+          "lines": [
+            [
+              "run-31：上周测试",
+              "run-31: last week's test"
+            ],
+            [
+              "run-42：本次测试",
+              "run-42: current test"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 用本次结果作验收，并保留版本信息。",
+          "Kimi reviews the current result and keeps its version information."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先对上来源和版本，再引用结论。",
+            "Match the source and version before relying on the result."
+          ]
+        ]
+      }
+    ]
+  },
+  "155": {
+    "title": [
+      "产物改了几版，怎样打开旧版比较？",
+      "How do I open an older artifact version to compare it?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘面对一叠同名但生成时间不同的文件。",
+          "MiniMax has a stack of same-named files with different generation times."
+        ],
+        "say": [
+          [
+            "minimax",
+            "新版本加了一列，我想看上版原样。",
+            "The latest version adds a column. I want to compare it with the previous one."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开产物详情中的版本列表。",
+          "Kimi opens version history in the artifact details."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在版本列表按生成时间选旧版。",
+            "In version history, select the older version by its generation time."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘把两份打开在不同窗口。",
+          "MiniMax opens the two versions side by side."
+        ],
+        "say": [
+          [
+            "minimax",
+            "两版分别预览，必要时各下载原件。",
+            "Preview both versions, or download both originals if you need to."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在两个表格之间指出唯一新列。",
+          "Kimi points out the new column between the two tables."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这版只新增了金额。把字段、文字或结果的其他变化也按需核对。",
+            "This version adds Amount. Check for other field, text, or result changes as needed."
+          ]
+        ]
+      }
+    ]
+  },
+  "156": {
+    "title": [
+      "哪些产物可以直接在线预览？",
+      "Which artifact formats can I preview online?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 收到规格、原型、图片和结果数据。",
+          "Gemini receives a spec, prototype, image, and result data."
+        ],
+        "say": [
+          [
+            "gemini",
+            "这些结果都一定要下载后才能看吗？",
+            "Do I have to download all these results to see them?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 分别打开 Markdown 和 HTML 的支持预览。",
+          "Kimi opens the supported Markdown and HTML previews."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Markdown、HTML、常见图片、PDF 和文本源码可以按类型查看。",
+            "Markdown, HTML, common images, PDFs, and text source can be viewed by type."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 用 JSON 文本与结构化视图核对同一批字段。",
+          "Gemini compares JSON source and the structured view for the same fields."
+        ],
+        "say": [
+          [
+            "gemini",
+            "JSON 有文本或相应结构化视图。我按文件类型选。",
+            "JSON can show as text or in a corresponding structured view. I'll choose what fits the format."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把不支持直接显示的原件另行下载。",
+          "Kimi downloads an original that the browser cannot display inline."
+        ],
+        "say": [
+          [
+            "kimi",
+            "具体能否渲染看文件格式。需要原件时直接下载。",
+            "Inline rendering depends on the file format. Download the original when you need it."
+          ]
+        ]
+      }
+    ]
+  },
+  "157": {
+    "title": [
+      "CSV 在 Excel 乱码或丢了前导零，怎么办？",
+      "What if CSV looks garbled or loses leading zeros in Excel?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼双击文件后看到中文乱码和缩短的编号。",
+          "DeepSeek Whale opens the file and sees garbled Chinese and a shortened ID."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "中文成了方格，00042 还变成了 42。",
+            "The characters are garbled, and 00042 shows as 42."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问回到产物页，下载原始 CSV。",
+          "Qwen downloads the original CSV from the artifact page."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先拿原件。用 Excel 或 WPS 的导入流程，按文件的实际编码打开。",
+            "Start with the original. Use Excel or WPS import with the file's actual encoding."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在导入时将订单号选成文本列。",
+          "DeepSeek Whale chooses Text for the order-ID column during import."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "订单号列按文本导入。原文件里的前导零不会被自动识别成数字去掉。",
+            "Import the order ID as text so the application's numeric conversion doesn't remove leading zeros that are in the original."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问对照原始文件中那条样例，再核对列和行。",
+          "Qwen compares the sample in the original and checks the row and column counts."
+        ],
+        "say": [
+          [
+            "qwen",
+            "现在核对样例值、列名、行数，确认原文件确实包含预期数据。",
+            "Now check sample values, headings, and row count, and verify that the original contains the expected data."
+          ]
+        ]
+      }
+    ]
+  },
+  "158": {
+    "title": [
+      "一份测试报告怎样写到别人能复现？",
+      "What makes a test report reproducible?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包把一份只有通过标记的报告递给 Kimi。",
+          "Doubao hands Kimi a report that only says passed."
+        ],
+        "say": [
+          [
+            "doubao",
+            "别人看这张报告，怎么才能跑同一套测试？",
+            "How can someone run the same tests from this report?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 补上代码版本、环境和用例输入。",
+          "Kimi adds the code revision, environment, and case inputs."
+        ],
+        "say": [
+          [
+            "kimi",
+            "写清测试版本、运行环境，再为每个用例记录输入、预期、实际输出。",
+            "Record the tested version and environment, then the input, expected result, and actual output for each case."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把三种执行状态分别记在结果表。",
+          "Doubao records three outcome types separately."
+        ],
+        "say": [
+          [
+            "doubao",
+            "通过、失败、跳过分开列。我附上这次执行记录和样例。",
+            "I'll list passed, failed, and skipped separately, and attach the run records and samples."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 跟着报告重复一次得到相同结果。",
+          "Kimi follows the report and reproduces the same result."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我能按这里的输入和步骤复跑。报告就能验证结论。",
+            "I can repeat the test with these inputs and steps. The report now lets me verify the claim."
+          ]
+        ]
+      }
+    ]
+  },
+  "159": {
+    "title": [
+      "测试说通过，怎么查有没有关键用例跳过？",
+      "How do I see whether important tests were skipped?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到总结果像是通过，却翻到一个灰色用例。",
+          "Grok sees a passing summary and notices a gray test lower down."
+        ],
+        "say": [
+          [
+            "grok",
+            "首页写通过。是不是所有测试都跑了？",
+            "The summary says pass. Did every test actually run?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将通过、失败、跳过和未执行摊成四栏。",
+          "Kimi separates passed, failed, skipped, and not run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "查看单独的结果项。测试总数要等于各项之和。",
+            "Inspect the individual results and make sure their counts add up to the total."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "报告例子",
+            "Example report"
+          ],
+          "lines": [
+            [
+              "共 10 条：通过 8 · 失败 1 · 跳过 1",
+              "10 total: 8 passed · 1 failed · 1 skipped"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 找到跳过的是订单权限用例，读到缺少测试账号。",
+          "Grok finds that the permissions case was skipped because a test account was missing."
+        ],
+        "say": [
+          [
+            "grok",
+            "这里权限用例跳过了，原因是没测试账号。这条很关键。",
+            "The permissions test was skipped because there was no test account. This one matters."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 申请有效测试账号后重新运行该用例。",
+          "Kimi reruns the case after obtaining a test account."
+        ],
+        "say": [
+          [
+            "kimi",
+            "准备测试账号，补跑这条，再更新报告和验收结论。",
+            "Set up the test account, run the missing case, then update the report and review outcome."
+          ]
+        ]
+      }
+    ]
+  },
+  "160": {
+    "title": [
+      "交付前为什么把预览、Diff 和产物绑到同一次运行？",
+      "Why attach the Preview, Diff, and Artifacts to the same run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在实际预览里亲手打开新导出。",
+          "DeepSeek Whale tries the new Export control in the live preview."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "预览证明能操作，导出能下载。还需要看什么？",
+            "The preview proves I can use the control and download a file. What else should I check?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 看同一次运行中影响按钮和导出的文件变化。",
+          "Claude checks the changed files behind Export in the same run."
+        ],
+        "say": [
+          [
+            "claude",
+            "Diff 说明动了哪些文件，是否超出范围。",
+            "The diff shows which files changed and whether they stayed in scope."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼再打开这次样例 CSV 和测试报告。",
+          "DeepSeek Whale opens this run's sample CSV and test report."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "产物包把样例和测试结果留下。这样别人也能核对。",
+            "Artifacts preserve samples and test results so another reviewer can check them."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把三个材料连到同一张运行记录上并交给审阅人。",
+          "Claude links all three to one run and hands them to the reviewer."
+        ],
+        "say": [
+          [
+            "claude",
+            "把三个材料挂到同一次运行，先确认归属，再交给验收人。",
+            "Link all three to the same run. Verify they belong to it, then hand them to the reviewer."
+          ]
+        ]
+      }
+    ]
+  }
+}

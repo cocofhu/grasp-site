@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎么用 2 到 3 条虚构订单写一个具体例子，让 AI 和验收同事对「算不算做对」毫无争议？ · Grasp</title>
+  <title>三张虚构订单怎样做成一条能验收的需求？ · Grasp</title>
   <meta name="description" content="做三条虚构订单，其中两条待发货、一条已发货。选「待发货」后导出，CSV 应只有前两条，字段、顺序和订单号也按规则核对。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/069/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/069/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>怎么用 2 到 3 条虚构订单写一个具体例子，让 AI 和验收同事对「算不算做对」毫无争议？</h1><p class="concept-answer">做三条虚构订单，其中两条待发货、一条已发货。选「待发货」后导出，CSV 应只有前两条，字段、顺序和订单号也按规则核对。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>三张虚构订单怎样做成一条能验收的需求？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/1.webp" width="900" height="600" alt="大肥鱼准备三张虚构订单，蓝色两张橙色一张。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我准备两张待发货和一张已发货，给谁验收都用这三张。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/2.webp" width="900" height="600" alt="Claude 对三张订单应用待发货筛选。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>筛选「待发货」，再按导出。只应有 A17 和 A19。</p></div><div class="concept-panel__evidence"><p>虚构输入</p><pre><code>A17 待发货 · A19 待发货 · B01 已发货</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/3.webp" width="900" height="600" alt="大肥鱼对照下载文件里的实际字段和顺序。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>文件确实两行。我继续看列顺序和订单号有没有变。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/4.webp" width="900" height="600" alt="Claude 把输入和预期文件装进同一份验收材料。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>把这份样例和预期 CSV 一起留给验收人，他照着操作就能复现。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../068/">上一个概念</a><a href="../070/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

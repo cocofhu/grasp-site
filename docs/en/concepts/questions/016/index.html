@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can a workflow enforce my team&#x27;s steps from clarifying a feature to opening a merge request? · Grasp</title>
+  <title>How do coding, testing, and approval fit into one workflow? · Grasp</title>
   <meta name="description" content="Create separate nodes for clarification, implementation, testing, approval, and delivery. Connect them in the right order. A failed test goes back to implementation, and delivery follows human approval. Once published, the workflow applies the same rules to similar requests.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/016/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/016/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>How can a workflow enforce my team&#x27;s steps from clarifying a feature to opening a merge request?</h1><p class="concept-answer">Create separate nodes for clarification, implementation, testing, approval, and delivery. Connect them in the right order. A failed test goes back to implementation, and delivery follows human approval. Once published, the workflow applies the same rules to similar requests.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>How do coding, testing, and approval fit into one workflow?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/1.webp" width="900" height="600" alt="Kimi clarifies which orders to export before the task reaches the coding desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I&#x27;ll specify the awaiting-shipment filter and hand it to implementation.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/2.webp" width="900" height="600" alt="Claude gets a failed test ticket back at the same workbench and fixes it." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The test still included a shipped order. This branch goes back to implementation for a fix and retest.</p></div><div class="concept-panel__evidence"><p>Two test outcomes</p><pre><code>Fail → Implementation
+Pass → Human review</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/3.webp" width="900" height="600" alt="Kimi checks the passing preview and approves it herself." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I retested and saw only orders awaiting shipment. The delivery step can open now.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/016/4.webp" width="900" height="600" alt="Claude sends the approved branch to code review." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Save these nodes and connections so the next feature uses the same rules before opening a PR.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../015/">Previous concept</a><a href="../017/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

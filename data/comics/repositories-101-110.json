@@ -1,0 +1,650 @@
+{
+  "101": {
+    "title": [
+      "为什么改真实项目之前要登记 Git 仓库？",
+      "Why register a Git repository before changing a real project?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开新任务，沙箱只有一个空文件夹。",
+          "DeepSeek Whale opens a new run and sees only an empty sandbox folder."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这个任务要改实际订单页。它从哪里找到项目？",
+            "This task needs the real orders page. Where will it find the project?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 摆出项目目录及按时间保存的历史记录。",
+          "Claude shows a project directory and its history in order."
+        ],
+        "say": [
+          [
+            "claude",
+            "Git 仓库保存文件和它们的变更历史。Grasp 靠仓库记录知道从哪克隆。",
+            "A Git repository holds files and their change history. Grasp uses its repository record to find the clone source."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼为任务选了登记过的仓库和分支。",
+          "DeepSeek Whale selects the registered repository and branch for her task."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我选订单仓库、测试分支和对应授权。它可以检出这一份。",
+            "I'll choose the orders repository, the test branch, and its access credential so it checks out the intended copy."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 带已提交的改动来到远端分支的入口。",
+          "Claude carries the committed change to the remote branch entrance."
+        ],
+        "say": [
+          [
+            "claude",
+            "以后推分支或开合并请求，还要用托管平台允许写入的身份。",
+            "To push or open a merge request later, use an identity the Git host authorizes to write."
+          ]
+        ]
+      }
+    ]
+  },
+  "102": {
+    "title": [
+      "仓库的显示名称和克隆地址分别有什么用？",
+      "What are the repository display name and clone URL for?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在下拉列表找两条很像的项目名。",
+          "Kimi looks at two similar project names in a dropdown."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我给仓库取了好记的名字，沙箱就按这名字去找代码吗？",
+            "I gave the repo an easy-to-read name. Is that how the sandbox finds it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把抽屉上的昵称和寄件用的完整地址比较。",
+          "Qwen compares a nickname on a drawer with a full delivery address."
+        ],
+        "say": [
+          [
+            "qwen",
+            "显示名称是给人选项目。克隆 URL 才决定沙箱从哪取代码。",
+            "The display name helps people choose. The clone URL tells the sandbox where to fetch code."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 改了列表名称，同一个地址仍在仓库卡片上。",
+          "Kimi changes the label while the clone address on the card stays the same."
+        ],
+        "say": [
+          [
+            "kimi",
+            "列表里换了名字，取代码的位置还和原来一样。",
+            "The label changed, and the clone location is still the same."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "仓库记录 · 示例",
+            "Repository record · example"
+          ],
+          "lines": [
+            [
+              "名称：订单后台",
+              "Name: Orders admin"
+            ],
+            [
+              "URL：git@git.example.invalid:team/orders.git",
+              "URL: git@git.example.invalid:team/orders.git"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问对着完整地址核对协议、主机和凭据。",
+          "Qwen checks protocol, host, and credential against the full URL."
+        ],
+        "say": [
+          [
+            "qwen",
+            "如果克隆失败，按完整 URL 核对协议、主机和选用凭据。",
+            "If clone fails, check the protocol, host, and credential against the full URL."
+          ]
+        ]
+      }
+    ]
+  },
+  "103": {
+    "title": [
+      "公开仓库和私有仓库，接入时各需要什么？",
+      "What do public and private repositories require to connect?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包从开放的文件架取出公开项目。",
+          "Doubao retrieves a public project from an open shelf."
+        ],
+        "say": [
+          [
+            "doubao",
+            "公开仓库已经读到了。旁边这个私有项目要准备什么？",
+            "I can read the public repo. What do I need for the private one?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在上锁的档案柜前核对主机和协议。",
+          "Kimi checks the host and protocol at a locked archive cabinet."
+        ],
+        "say": [
+          [
+            "kimi",
+            "私有库需要匹配 URL 主机、协议的 Token 或 SSH 凭据。",
+            "A private repo needs a token or SSH credential matching the URL's host and protocol."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在得到指定仓库的读权限后取出一份副本。",
+          "Doubao checks out a copy after receiving read access to the intended repo."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我给凭据授权到这一家项目，再试一次只读克隆。",
+            "I'll grant the credential access to this repository and try a read-only clone."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 关上远端写入的独立门。",
+          "Kimi checks the separate gate for writing to the remote."
+        ],
+        "say": [
+          [
+            "kimi",
+            "两个库就算能读，写回分支都要单独确认托管平台授予了权限。",
+            "Even if you can read either repo, verify the host granted write access before pushing."
+          ]
+        ]
+      }
+    ]
+  },
+  "104": {
+    "title": [
+      "仓库 URL 用 HTTPS 还是 SSH，凭据怎么跟着选？",
+      "How do I match the credential to an HTTPS or SSH clone URL?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手中两张寄件地址的开头明显不同。",
+          "DeepSeek Whale holds two delivery addresses with different prefixes."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看到 HTTPS 和 git@ 两种仓库地址，授权也用同一种吗？",
+            "I see HTTPS and git@ clone addresses. Do I use the same authorization?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把 HTTPS 路线交给 Token 授权窗口。",
+          "Claude takes the HTTPS route to a token-authorized counter."
+        ],
+        "say": [
+          [
+            "claude",
+            "HTTPS 用该托管平台支持的访问 Token。",
+            "HTTPS uses an access token supported by the Git host."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对另一条路线核对 SSH 密钥与可信主机记录。",
+          "Claude checks the SSH key and trusted host record for the other route."
+        ],
+        "say": [
+          [
+            "claude",
+            "SSH 用匹配的 SSH 密钥，另配可信主机记录。",
+            "SSH uses a matching SSH key and a trusted host record."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "地址和认证方式 · 示例",
+            "Address and auth · examples"
+          ],
+          "lines": [
+            [
+              "https://git.example.invalid/team/shop.git → HTTPS Token",
+              "https://git.example.invalid/team/shop.git → HTTPS token"
+            ],
+            [
+              "git@git.example.invalid:team/shop.git → SSH 密钥",
+              "git@git.example.invalid:team/shop.git → SSH key"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼在测试沙箱用当前 URL 试只读访问。",
+          "DeepSeek Whale tries read access from a test sandbox using this URL."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我选跟实际克隆地址匹配的凭据，先验证能读这个仓库。",
+            "I'll pick the credential matching the actual clone URL and verify read access first."
+          ]
+        ]
+      }
+    ]
+  },
+  "105": {
+    "title": [
+      "Gitea 或 Bitbucket 的仓库为什么常用 SSH 接入？",
+      "Why use SSH to connect a Gitea or Bitbucket repository?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 将原先给另一平台使用的 HTTPS 封套送到这里。",
+          "Grok takes an HTTPS credential envelope intended for a different host."
+        ],
+        "say": [
+          [
+            "grok",
+            "我照之前的 HTTPS Token 配法登记了 Gitea。沙箱没有拿到授权。",
+            "I copied the earlier HTTPS token setup for Gitea. The sandbox didn't get the authorization."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 查看当前部署的 HTTPS 注入支持列表。",
+          "Kimi checks the host list for HTTPS token injection in this deployment."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这个版本的 HTTPS Token 注入面向 GitHub 和 GitLab。其他托管服务可以走 SSH。",
+            "This version's HTTPS token injection targets GitHub and GitLab. Use SSH for other Git hosts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把记录换成待接入项目的 SSH 地址。",
+          "Grok replaces the clone URL with the project's SSH address."
+        ],
+        "say": [
+          [
+            "grok",
+            "我登记这家服务的 SSH 克隆地址、授权密钥和可信主机。",
+            "I'll register the SSH clone URL, authorized key, and trusted host for this Git service."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在沙箱确认能用该 SSH 身份读取仓库。",
+          "Kimi verifies the chosen SSH identity can read the repo from the sandbox."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从实际沙箱验证只读访问。用对应服务自己的授权和仓库范围。",
+            "Verify read access from the actual sandbox using this host's credential and repository grant."
+          ]
+        ]
+      }
+    ]
+  },
+  "106": {
+    "title": [
+      "SSH 的 known_hosts 在确认谁？",
+      "What does known_hosts verify in an SSH connection?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘带着密钥站在两个外观很像的远端入口前。",
+          "ChatGPT brings her key to two similar-looking remote endpoints."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我已经有自己的密钥。为什么还要核对对面这台服务器？",
+            "I have my SSH key. Why do I also need to verify the server?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照可信渠道给出的主机指纹。",
+          "Kimi checks the host's fingerprint against a trusted source."
+        ],
+        "say": [
+          [
+            "kimi",
+            "known_hosts 用来确认对面是你认可的 Git 主机。",
+            "The known_hosts record confirms you're connecting to a Git host you trust."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘把自己用于登录的身份与主机记录分开拿。",
+          "ChatGPT holds her login identity separately from the host record."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "密钥证明我是谁，可信主机记录证明我正在连谁。",
+            "The key proves who I am. The host record identifies the server I'm connecting to."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 核对一致后才允许克隆。",
+          "Kimi proceeds with the clone after the host check matches."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先按可信来源确认主机指纹，再用配置好的身份试一次克隆。",
+            "Verify the host fingerprint with a trusted source, then try the clone with the configured identity."
+          ]
+        ]
+      }
+    ]
+  },
+  "107": {
+    "title": [
+      "GitHub 设备码登录在哪个地方起作用？",
+      "Where does GitHub device sign-in apply?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在凭据页完成 GitHub 授权后回到站点入口。",
+          "DeepSeek Whale finishes GitHub authorization in Credentials and returns to sign-in."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我已经在凭据里连了 GitHub。这次要用它登录 Grasp 吗？",
+            "I linked GitHub in Credentials. Should I use it to sign in to Grasp?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开 GitHub 仓库和 Issue 的范围。",
+          "Claude opens the GitHub repository and issue scopes."
+        ],
+        "say": [
+          [
+            "claude",
+            "这次设备码授权给 Grasp 访问 GitHub 仓库或相关资源。",
+            "That device flow authorized Grasp to access repositories and related resources on GitHub."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 另拿出本实例的本地账号。",
+          "Claude takes out the separate local account for this deployment."
+        ],
+        "say": [
+          [
+            "claude",
+            "Grasp 网页的登录由自己的实例账号管理。",
+            "Grasp web sign-in is managed by the instance's own accounts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她用站点账号登录，用授权读到项目列表。",
+          "She signs in with her site account and reads repositories using the GitHub grant."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先用本地账号进站。任务要查 GitHub 时，再用刚绑定的权限。",
+            "I'll sign in with my local account, then use the linked GitHub grant for tasks that need it."
+          ]
+        ]
+      }
+    ]
+  },
+  "108": {
+    "title": [
+      "让 Agent 读私有仓库，怎样只给读权限？",
+      "How do I let an agent read a private repo without write access?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在审查桌接到一条只读代码分析任务。",
+          "GLM receives a read-only analysis task at the review desk."
+        ],
+        "say": [
+          [
+            "glm",
+            "这项只需要看订单代码。谁会负责后续推送？",
+            "This task only needs to inspect the orders code. Who will handle any push later?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在托管平台选择指定仓库和只读权限。",
+          "Qwen grants read-only access to the intended repo on the Git host."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先在托管平台把凭据限制到这一个仓库及读权限。",
+            "Restrict the credential on the Git host to this one repository and read access."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 只在该库绑定凭据，取出可读的副本。",
+          "GLM binds the credential only to that repo and checks out the read-only copy."
+        ],
+        "say": [
+          [
+            "glm",
+            "我在 Grasp 把它绑到相关库，用只读克隆确认能分析。",
+            "I'll bind it to the intended repo in Grasp and verify that a read-only clone works."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把写入动作留给另设的交付桌。",
+          "Qwen leaves write operations to a separate delivery bench."
+        ],
+        "say": [
+          [
+            "qwen",
+            "需要推送或开 PR 时，交由有权限的人或独立交付凭据处理。",
+            "Leave pushes and PRs to an authorized reviewer or a separate delivery credential."
+          ]
+        ]
+      }
+    ]
+  },
+  "109": {
+    "title": [
+      "模型能回答，仓库却返回 401 或 403，查哪个身份？",
+      "The model answers, but clone returns 401 or 403. Which identity do I check?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在聊天里有回执，仓库柜却拒绝开启。",
+          "Doubao receives a chat reply while the repository drawer refuses to open."
+        ],
+        "say": [
+          [
+            "doubao",
+            "它能回答我。克隆私有库时却报 403。",
+            "It answers in chat, but cloning the private repo returns 403."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 分别拿着模型和 Git 两个封套。",
+          "Kimi holds separate envelopes for the model and Git."
+        ],
+        "say": [
+          [
+            "kimi",
+            "聊天验证的是模型授权。克隆用的是按仓库地址匹配的 Git 凭据。",
+            "Chat confirms model access. Cloning uses the Git credential matched to the repository URL."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两个独立结果 · 示例",
+            "Two independent results · example"
+          ],
+          "lines": [
+            [
+              "模型调用：回复成功",
+              "Model request: response received"
+            ],
+            [
+              "Git clone：403",
+              "Git clone: 403"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包对照仓库 URL 与当前选中的凭据。",
+          "Doubao checks the URL and selected Git credential."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我对照主机、协议、仓库读权限和有效期。",
+            "I'll check the host, protocol, repository read access, and expiration."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用修正后的 Git 凭据在同一沙箱重试。",
+          "Kimi retries from the same sandbox with the corrected Git credential."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用匹配的 Git 身份再试克隆。模型组可以继续使用原来的授权。",
+            "Retry clone with the matched Git identity. The model group can keep using its current credential."
+          ]
+        ]
+      }
+    ]
+  },
+  "110": {
+    "title": [
+      "Git 提交署名和远端登录身份是同一回事吗？",
+      "Is Git commit authorship the same as remote authentication?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问看到提交上写着团队名称。",
+          "Qwen sees a team name on a commit."
+        ],
+        "say": [
+          [
+            "qwen",
+            "提交作者写的是团队账号。远端就用这名字判断我能不能推吗？",
+            "The commit lists the team as author. Does the remote use that name to decide whether I can push?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指向贴在变更上的署名和邮箱。",
+          "Claude points to the name and email attached to the change."
+        ],
+        "say": [
+          [
+            "claude",
+            "姓名和邮箱写进提交，表示作者。它们在仓库记录附近可配置。",
+            "The name and email are written into the commit as authorship. Configure them with the repository settings."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在远端入口另拿出凭据。",
+          "Claude takes out a separate credential at the remote entrance."
+        ],
+        "say": [
+          [
+            "claude",
+            "访问远端时，服务器认的是匹配的 Token 或 SSH 身份。",
+            "The remote verifies the matched token or SSH identity when you connect."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问拿着已授权的远端身份与正确署名再次交接。",
+          "Qwen checks the remote identity and the commit name before handing off."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我分别确认署名准确、远端身份有权限，这两项都对才能按团队规则交付。",
+            "I'll check the commit authorship and remote authorization separately before delivering through the team's process."
+          ]
+        ]
+      }
+    ]
+  }
+}

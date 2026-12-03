@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎样把「这次要改什么」和「原有哪些行为千万别动」同时写进需求，防止 AI 好心办坏事？ · Grasp</title>
+  <title>怎么写清「改这里」和「别动原来的功能」？ · Grasp</title>
   <meta name="description" content="把改动限定到按钮、范围与导出格式，再列出本次仍要保持的条件，例如分页、登录权限和原筛选逻辑。用一条回归检查验证这些条件。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/064/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/064/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>怎样把「这次要改什么」和「原有哪些行为千万别动」同时写进需求，防止 AI 好心办坏事？</h1><p class="concept-answer">把改动限定到按钮、范围与导出格式，再列出本次仍要保持的条件，例如分页、登录权限和原筛选逻辑。用一条回归检查验证这些条件。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>怎么写清「改这里」和「别动原来的功能」？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/1.webp" width="900" height="600" alt="大肥鱼发现新增导出后老筛选也变了。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>导出加上了，分页和原筛选却一起变了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/2.webp" width="900" height="600" alt="Claude 在草图上只圈出新增出口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>需求先圈定这一处：订单页加 CSV，沿用现有筛选范围。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/3.webp" width="900" height="600" alt="大肥鱼把原来必须保持的行为列在另一张纸上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>分页、登录权限、筛选规则继续保持。把这三项列成回归检查。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/064/4.webp" width="900" height="600" alt="Claude 用原账号和筛选复测，再测新按钮。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>同一账号和筛选仍得到原来的结果，再单独核对新 CSV。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../063/">上一个概念</a><a href="../065/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

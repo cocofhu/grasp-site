@@ -444,14 +444,14 @@
       },
       {
         "alt": [
-          "Gemini 指向能放大检查的订单页演示。",
-          "Gemini points to the orders demo that can be expanded."
+          "Kimi 点开展示图，在放大的预览里查看细节。",
+          "Kimi opens the demo and inspects the detail in the expanded view."
         ],
         "say": [
           [
             "gemini",
-            "卡片有演示入口时，先展开看大图或操作 HTML，确认是哪一版布局。",
-            "When the card provides a demo, expand it and try the HTML to confirm the layout."
+            "卡片有演示入口时，可以先展开查看。这个版本里我想让读者能放大示意图。",
+            "When the card provides a demo, expand it first. In this version I want readers to be able to zoom in on the illustration."
           ]
         ]
       },
@@ -463,8 +463,8 @@
         "say": [
           [
             "kimi",
-            "我看过了。现在填链接，再选「按钮放在筛选旁边」。",
-            "I've checked the demo. I'll enter the link and choose “Place the button next to the filter.”"
+            "我看过了。回到表单贴上参考链接，再确认放大入口在图片右侧。",
+            "I checked it. Back in the form, I’ll paste the reference link and choose to put the zoom control on the right of the image."
           ]
         ]
       },

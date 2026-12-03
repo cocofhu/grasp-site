@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎样用一个 1 分钟就能做完的最小验收动作，确认自己已经彻底跑通了第一件 Solo 任务？ · Grasp</title>
+  <title>用一分钟验收第一件 Solo，做哪三步？ · Grasp</title>
   <meta name="description" content="发一条只读检查指令，确认 Agent 能给出实际文件路径，然后打开一次工具记录核对。这三步能验证发送、模型回复和沙箱执行，不必一开始就做大改动。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/059/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/059/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>怎样用一个 1 分钟就能做完的最小验收动作，确认自己已经彻底跑通了第一件 Solo 任务？</h1><p class="concept-answer">发一条只读检查指令，确认 Agent 能给出实际文件路径，然后打开一次工具记录核对。这三步能验证发送、模型回复和沙箱执行，不必一开始就做大改动。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>用一分钟验收第一件 Solo，做哪三步？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/059/1.webp" width="900" height="600" alt="Gemini 给首次运行发送一句只读要求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>第一步，我发「只读列出当前路径和一个实际文件名」。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/059/2.webp" width="900" height="600" alt="白龙娘从沙箱里取到一个实际的文件路径。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我查到了，把路径和文件名回给你。</p></div><div class="concept-panel__evidence"><p>回复 · 示例</p><pre><code>/root/workspace/shop/README.md</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/059/3.webp" width="900" height="600" alt="Gemini 打开同一回合的工具记录对照返回值。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>第二步看回来的路径。第三步打开工具记录，核对它真的执行过。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/059/4.webp" width="900" height="600" alt="她指着文件与工具记录的对应处。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>两处一致，发送、模型回复和沙箱执行都验过了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../058/">上一个概念</a><a href="../060/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

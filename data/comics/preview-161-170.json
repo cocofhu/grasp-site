@@ -1,0 +1,614 @@
+{
+  "161": {
+    "title": [
+      "静态原型和应用预览，各该用来验什么？",
+      "What should I test in a static prototype versus App Preview?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把两张看起来相似的页面截图并排。",
+          "DeepSeek Whale holds up two pages that look similar."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这两个页面都能点，应该用哪一个确认导出？",
+            "Both pages are clickable. Which one verifies the export?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 先在不接真实应用的原型上挪动按钮。",
+          "Claude moves a button in the prototype, separate from the running app."
+        ],
+        "say": [
+          [
+            "claude",
+            "静态原型用来讨论位置、提示和点按路线，调整起来快。",
+            "Use the static prototype to test placement, messages, and the click path. It's quick to change."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼进沙箱内运行的真实应用，点同一个导出。",
+          "DeepSeek Whale clicks the same export in the app running in the sandbox."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "真正验收时，我开运行版，用样例看它实际下载的 CSV。",
+            "For acceptance, I'll open the running app and inspect the CSV it actually downloads."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将试验环境的正确入口登记为预览。",
+          "Claude registers the correct running test environment as the preview."
+        ],
+        "say": [
+          [
+            "claude",
+            "应用预览通常接沙箱服务，也可登记符合条件的测试地址。",
+            "App Preview usually opens the sandbox service and can also use an eligible test URL."
+          ]
+        ]
+      }
+    ]
+  },
+  "162": {
+    "title": [
+      "服务已经跑了，为什么还要调用 set_preview？",
+      "Why use set_preview after starting the web service?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看见沙箱的网页服务已运行，预览入口仍空着。",
+          "Doubao sees the sandbox app running while the preview slot is empty."
+        ],
+        "say": [
+          [
+            "doubao",
+            "服务起来了。Grasp 怎么知道该把哪个网页给我？",
+            "The service is up. How does Grasp know which page to show me?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从服务的实际监听端口查到 3000。",
+          "Claude finds port 3000 on the running service."
+        ],
+        "say": [
+          [
+            "claude",
+            "先确认你的前端监听哪个端口。这个例子是 3000。",
+            "Find the port the frontend listens on. Here it's 3000."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "运行中的监听",
+            "Active listener"
+          ],
+          "lines": [
+            [
+              "3000",
+              "3000"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 把同一个端口登记进预览。",
+          "Claude registers that same port as the preview."
+        ],
+        "say": [
+          [
+            "claude",
+            "用 set_preview 登记入口，Grasp 会检查能不能到达。",
+            "Register the entry point with set_preview. Grasp checks whether it can reach it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包从会话入口打开网页并圈中目标按钮。",
+          "Doubao opens the page from the session and selects the target button."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我现在能开预览。适用的方式下还能用取点发反馈。",
+            "Preview opens now. I can also use the picker when the preview mode supports it."
+          ]
+        ]
+      }
+    ]
+  },
+  "163": {
+    "title": [
+      "set_preview 的 port 和 url，选哪个？",
+      "Should I register a preview port or URL?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在同一沙箱旁看到本地服务和外部测试页。",
+          "Gemini compares a sandbox service with an external test page."
+        ],
+        "say": [
+          [
+            "gemini",
+            "一个网页跑在沙箱里，另一个是现成的测试地址。怎么选？",
+            "One page runs in the sandbox, and the other already has a test URL. How should I register them?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 顺着沙箱服务的端口查到 Grasp 映射。",
+          "Claude follows the service port to the Grasp mapping."
+        ],
+        "say": [
+          [
+            "claude",
+            "沙箱内已经监听的前端服务，用 port。Grasp 映射并检查它。",
+            "Use port for a frontend already listening inside the sandbox. Grasp maps and checks it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 将外部 HTTP(S) 地址交给浏览器直接打开。",
+          "Gemini gives the browser the external HTTP(S) address directly."
+        ],
+        "say": [
+          [
+            "gemini",
+            "外部测试网页就用 url，浏览器直接开 HTTP(S) 地址。",
+            "Use url for an external test page the browser opens directly at its HTTP(S) address."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同一预览槽中只放当前要看的那一个。",
+          "Claude places just the intended entry in the sandbox's one preview slot."
+        ],
+        "say": [
+          [
+            "claude",
+            "同一沙箱同时只有一个活动预览。选当前任务要验证的那一个。",
+            "A sandbox has one active preview at a time. Choose the one this task needs to verify."
+          ]
+        ]
+      }
+    ]
+  },
+  "164": {
+    "title": [
+      "再次登记预览，会发生什么？",
+      "What happens if I register Preview again?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在新服务启动后仍看着旧预览。",
+          "Grok sees the old preview after a new app service starts."
+        ],
+        "say": [
+          [
+            "grok",
+            "我把项目服务从 3000 换到 5173，抽屉还开着旧页面。",
+            "I moved the app from port 3000 to 5173, but the drawer still shows the old page."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 给当前沙箱登记新前端端口。",
+          "Claude registers the new frontend port for the same sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "再次登记会替换原来活动预览。登记 5173 后重新打开。",
+            "Registering again replaces the active preview. Register 5173 and open it again."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在内部服务旁拿着终端与 IDE 的专用接口。",
+          "Grok looks at the reserved connections for Terminal and IDE."
+        ],
+        "say": [
+          [
+            "grok",
+            "终端和浏览器 IDE 有自己的入口。我把预览留给项目服务。",
+            "Terminal and browser IDE have their own entry points. I'll use App Preview for the project service."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 确认抽屉能打开新的页面。",
+          "Claude verifies that the drawer opens the newly registered page."
+        ],
+        "say": [
+          [
+            "claude",
+            "这次抽屉连到 5173。内部保留端口继续从各自工具打开。",
+            "The drawer now reaches 5173. Use each tool's own entry point for reserved internal ports."
+          ]
+        ]
+      }
+    ]
+  },
+  "165": {
+    "title": [
+      "我直接输应用网址，和从会话点预览有什么差别？",
+      "How does opening the app URL differ from using Preview in the session?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在新页签直接打开测试网站。",
+          "DeepSeek Whale opens the test site directly in a new browser tab."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网址能打开，但我这里找不到任务抽屉和取点。",
+            "The URL works, but I can't find the task drawer or picker here."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 回到该次运行的应用预览按钮。",
+          "Claude returns to the App Preview button in the run."
+        ],
+        "say": [
+          [
+            "claude",
+            "从会话点「应用预览」，Grasp 会把这个页面与当前任务关联。",
+            "Open App Preview from the session so Grasp associates the page with your current task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她从关联好的抽屉选中报错按钮。",
+          "She selects the affected button in the linked preview drawer."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "在这个抽屉里能取点，把页面位置直接带到任务。",
+            "Here I can use the picker and attach the location to this task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同一次运行看到这条带位置的反馈。",
+          "Claude sees the location-aware feedback in the same run."
+        ],
+        "say": [
+          [
+            "claude",
+            "直接开地址适合单独浏览。从会话打开更适合这次验收和反馈。",
+            "The URL works for browsing the app on its own. Open from the session for this run's review and feedback."
+          ]
+        ]
+      }
+    ]
+  },
+  "166": {
+    "title": [
+      "取点发了什么给 Agent？",
+      "What does the target picker send to the agent?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼选中预览里挡住搜索框的导出按钮。",
+          "DeepSeek Whale selects an Export button that covers Search in Preview."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我圈了这个导出按钮。Agent 能看到什么？",
+            "I selected Export. What will the agent receive?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 收到对应的截图位置和文字。",
+          "Claude receives the selected location, related screenshot, and note."
+        ],
+        "say": [
+          [
+            "claude",
+            "有你选中的元素位置、相关截图和你写下的反馈。",
+            "It gets the selected element's location, related screenshot, and your note."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼补充屏幕宽度与期望的排版。",
+          "DeepSeek Whale adds the viewport width and expected layout."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我补一句「390 像素时重叠，窄屏应换行」，再写只影响订单页。",
+            "I'll add “Overlaps at 390 px and should wrap” and say it affects the orders page only."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同样宽度重做操作并定位。",
+          "Claude reproduces it at the same width and locates the target."
+        ],
+        "say": [
+          [
+            "claude",
+            "有位置、复现条件和范围，就能在同一页面重现。",
+            "The location, repro conditions, and scope let me reproduce it on the same page."
+          ]
+        ]
+      }
+    ]
+  },
+  "167": {
+    "title": [
+      "外部网页能显示，为什么有时不能取点？",
+      "Why can an external page display but still block the picker?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在预览框内看见另一站点的页面。",
+          "Gemini sees another site rendered inside the preview frame."
+        ],
+        "say": [
+          [
+            "gemini",
+            "外部网站已经显示，为什么鼠标框不住里面的元素？",
+            "The external site is visible. Why can't the picker select anything inside it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用两个不同站点的窗口示范权限边界。",
+          "Kimi uses windows from two sites to show the boundary."
+        ],
+        "say": [
+          [
+            "kimi",
+            "浏览器同源规则限制一个站点读取另一个的结构。",
+            "The browser's same-origin rules restrict a site from reading another site's structure."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 能浏览嵌套页面，却无法用预览框的工具触及元素。",
+          "Gemini can browse the embedded page but can't reach its elements from the outer tools."
+        ],
+        "say": [
+          [
+            "gemini",
+            "iframe 能显示页面，跨域的元素读取或脚本注入仍可能受限。",
+            "An iframe can display a page while cross-origin element access or script injection is restricted."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将同样的异常位置记录为截图和可复现路径。",
+          "Kimi records the same problem as a screenshot and repeatable path."
+        ],
+        "say": [
+          [
+            "kimi",
+            "遇到这个限制，先用截图和操作步骤给同事定位。",
+            "When the picker is restricted, give someone the screenshot and click path instead."
+          ]
+        ]
+      }
+    ]
+  },
+  "168": {
+    "title": [
+      "Agent 获准操作预览后，能替我做哪些检查？",
+      "What can the agent verify once I allow it to use Preview?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包准备重复订单页的测试路径。",
+          "Doubao prepares to repeat the orders test path."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我要反复筛选、点导出，还得看一个滚动到底的提示。",
+            "I need to repeat the filter and export steps, then check a message at the bottom of the page."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在获授权的当前预览里读取状态和点击控件。",
+          "Claude reads the authorized preview and clicks a control."
+        ],
+        "say": [
+          [
+            "claude",
+            "能力与授权都具备时，Agent 可以读页面、点击、输入、选择、滚动。",
+            "With the required tools and permission, the agent can read the page, click, type, select, and scroll."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 重走指定的点击路径并看结果。",
+          "Claude follows the specified click path and inspects the result."
+        ],
+        "say": [
+          [
+            "claude",
+            "我按这轮给出的步骤复现，再记录页面行为。",
+            "I'll repeat the steps for this run and record what the page does."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包拿到可以在同一预览重做的测试记录。",
+          "Doubao receives a result she can reproduce in the same preview."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我自己走一次相同路径，就能对照现象。",
+            "I'll follow the same path myself and compare what happens."
+          ]
+        ]
+      }
+    ]
+  },
+  "169": {
+    "title": [
+      "怎样授权 Agent 测页面，同时用测试数据？",
+      "How do I allow page tests while using test data?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备在订单预览里测试导出。",
+          "DeepSeek Whale prepares an export test in the orders preview."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我希望 Agent 帮我点一遍。这个页面里有哪些数据会被看到？",
+            "I want the agent to click through the page. What data might it see?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 换成权限有限的测试账号和虚构订单。",
+          "Claude switches to a limited test account with fictional orders."
+        ],
+        "say": [
+          [
+            "claude",
+            "先用权限有限的测试账号，打开只含虚构或脱敏数据的页面。",
+            "Use a limited test account and open a page with fictional or redacted data."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从可操作预览开启授权，同时发具体步骤。",
+          "DeepSeek Whale enables control in the target preview and sends exact test steps."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我打开「允许 Agent 操作页面」，只让它筛待发货、点导出。",
+            "I'll enable Allow agent to control the page and ask it to filter for awaiting shipment and export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从本轮记录拿回测试结果。",
+          "Claude retrieves the result from this turn's record."
+        ],
+        "say": [
+          [
+            "claude",
+            "读取到的页面内容可能进入会话记录。现在可以核对测试结果了。",
+            "Content read from the page may appear in the conversation history. We can now review the result."
+          ]
+        ]
+      }
+    ]
+  },
+  "170": {
+    "title": [
+      "切走或关闭预览页签时，Agent 还会操作吗？",
+      "Does the agent keep controlling Preview after I switch tabs or close it?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 从正在操作的预览切换到另一个页签。",
+          "Grok switches away from the preview the agent was controlling."
+        ],
+        "say": [
+          [
+            "grok",
+            "我切了一下页签。为什么点按停了？",
+            "I switched tabs. Why did the clicks stop?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看见发起人当前的预览处于后台暂停。",
+          "Kimi sees the initiator's preview paused in the background."
+        ],
+        "say": [
+          [
+            "kimi",
+            "操作发给本人当前打开的预览。页签到后台会暂停。",
+            "Control goes to the initiator's currently open preview. It pauses when that tab goes into the background."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 关闭第一个预览，另在前台打开同一个。",
+          "Grok closes the first preview and reopens the same one in the foreground."
+        ],
+        "say": [
+          [
+            "grok",
+            "关了原页签就没有可操作页面。我把同一预览在前台打开。",
+            "Closing the original removed the controllable page. I'll open the same preview in the foreground."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她确认新的前台画面重新收到操作。",
+          "She confirms the new foreground view receives control again."
+        ],
+        "say": [
+          [
+            "kimi",
+            "前台重新打开同一预览时，控制权可以切过去。",
+            "When the same preview opens in the foreground, control can move there."
+          ]
+        ]
+      }
+    ]
+  }
+}

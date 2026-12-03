@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>填通用模型 API 时，除了 API Key，为什么还要填服务地址（API Base URL）和接口协议？ · Grasp</title>
+  <title>有 API Key，为什么还要填服务地址和协议？ · Grasp</title>
   <meta name="description" content="Base URL 决定请求发往哪里，协议决定请求结构和鉴权方式。即便 Key 正确，发错地址或用错协议也无法正常调用。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/031/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/031/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>填通用模型 API 时，除了 API Key，为什么还要填服务地址（API Base URL）和接口协议？</h1><p class="concept-answer">Base URL 决定请求发往哪里，协议决定请求结构和鉴权方式。即便 Key 正确，发错地址或用错协议也无法正常调用。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>有 API Key，为什么还要填服务地址和协议？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/031/1.webp" width="900" height="600" alt="Kimi 给出同一个已验证的凭据封套，终端却没收到回复。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这个 Key 是可用的，请求为什么还失败？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/031/2.webp" width="900" height="600" alt="Gemini 追着寄错柜台的包裹到另一个地址。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>Base URL 决定请求送到哪。地址写错，包裹就去了别处。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/031/3.webp" width="900" height="600" alt="Gemini 另对照同一柜台要求用的请求格式。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>协议还决定怎么封包、用哪个鉴权方式。要按供应商提供的兼容格式来。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/031/4.webp" width="900" height="600" alt="Kimi 在正确柜台送出一张小测试单。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我用匹配的地址和协议跑一条短请求，现在有回复了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../030/">上一个概念</a><a href="../032/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

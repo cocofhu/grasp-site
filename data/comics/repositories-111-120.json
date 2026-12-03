@@ -1,0 +1,682 @@
+{
+  "111": {
+    "title": [
+      "默认分支是什么，这次运行怎样临时改选？",
+      "What does the default branch do, and can I choose another for this run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在启动页看到仓库预选了一条分支。",
+          "DeepSeek Whale sees a branch preselected on the launch page."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "新任务预选了 main，可我这次要基于 release。",
+            "The new task selects main, but this change should start from release."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同一启动项打开分支选择。",
+          "Claude opens the branch picker for this run."
+        ],
+        "say": [
+          [
+            "claude",
+            "默认分支用于预选。新建会话或运行时，在仓库和分支选择里改这一次。",
+            "The default branch is the preselection. Choose a different branch in the repository picker when you start a run or session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼找到已存在的 release 并明确选中。",
+          "DeepSeek Whale finds the existing release branch and selects it."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我选 release，确认这条是目标仓库里的现有分支。",
+            "I'll select release and make sure it exists in the intended repository."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在启动记录核对这次选的分支。",
+          "Claude checks the selected branch in the launch record."
+        ],
+        "say": [
+          [
+            "claude",
+            "启动后核对仓库当前分支和提交。下一项任务打开仍可选用默认值。",
+            "After startup, verify the current branch and commit. A later run can still start with the default."
+          ]
+        ]
+      }
+    ]
+  },
+  "112": {
+    "title": [
+      "沙箱启动后，怎么确认真的检出了我选的分支？",
+      "How can I verify the sandbox checked out the branch I selected?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问手里拿着启动页写着 release 的任务卡。",
+          "Qwen holds a launch ticket that selected release."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我选的是 release，想核对沙箱实际取到哪一支。",
+            "I selected release and want to check what the sandbox actually checked out."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在工作区打开目标仓库自己的终端。",
+          "Kimi opens the terminal in the intended repository directory."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先进目标库目录，再看当前分支和提交。也可以从「更改」侧边查看分支。",
+            "Open the intended repo directory and check its branch and commit. You can also see the branch in the Changes panel."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "当前仓库中的检查",
+            "Checks inside the repo"
+          ],
+          "lines": [
+            [
+              "git branch --show-current",
+              "git branch --show-current"
+            ],
+            [
+              "git log -1 --oneline",
+              "git log -1 --oneline"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问走到另一个仓库，看到它可以有自己的分支。",
+          "Qwen walks to the other repository and sees its separate branch."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这里有前端和 API。我分别进两个目录核对，避免把另一个项目当成这条。",
+            "There are web and API repos here. I'll check their directories separately so I don't confuse them."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把终端结果和各自的分支选择并排放好。",
+          "Kimi places the terminal results beside their separate launch settings."
+        ],
+        "say": [
+          [
+            "kimi",
+            "实际分支和提交都对上了，再开始修改。",
+            "The actual branches and commits match. Now we can start editing."
+          ]
+        ]
+      }
+    ]
+  },
+  "113": {
+    "title": [
+      "前端和后端要一起改，怎样在启动时选齐？",
+      "How do I include both the frontend and backend when launching a run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿着一个同时涉及页面和接口的需求。",
+          "Doubao brings a change that touches both the page and its API."
+        ],
+        "say": [
+          [
+            "doubao",
+            "订单页和接口要一起改。这条任务得用两个仓库。",
+            "The orders page and its API both need changes. This task needs two repositories."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将两个已登记仓库放进同一个工作流。",
+          "Claude attaches both registered repos to the workflow."
+        ],
+        "say": [
+          [
+            "claude",
+            "先登记并在工作流绑定相关仓库，启动时再勾选本次真要克隆的。",
+            "Register both repos and attach them to the workflow. Select only those needed when launching this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包分别给前端、接口找到对应开发分支。",
+          "Doubao selects the appropriate branch independently for web and API."
+        ],
+        "say": [
+          [
+            "doubao",
+            "前端选 feature/export，API 选 dev，再确认仓库列表顺序。",
+            "I'll choose feature/export for the frontend and dev for the API, then check the repository order."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "本次选择 · 示例",
+            "This run's selections · example"
+          ],
+          "lines": [
+            [
+              "shop-ui → feature/export",
+              "shop-ui → feature/export"
+            ],
+            [
+              "orders-api → dev",
+              "orders-api → dev"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 在同一沙箱查到两份独立的检出目录。",
+          "Claude finds two separate checkouts in the same sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "启动后两个目录都得到正确分支，可以做跨仓库的改动了。",
+            "The two directories have their intended branches. We can now make the change across both repos."
+          ]
+        ]
+      }
+    ]
+  },
+  "114": {
+    "title": [
+      "多个仓库进同一沙箱后，项目文件各放在哪里？",
+      "Where do the files go when several repos share one sandbox?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘打开同一沙箱的工作区，看到两个文件抽屉。",
+          "ChatGPT opens a sandbox workspace with two project drawers."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "工作区只有一个，两个仓库文件会混在一起吗？",
+            "There's one workspace. Do the two repositories' files get mixed together?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问分别打开前端和 API 的目录。",
+          "Qwen opens separate directories for the frontend and API."
+        ],
+        "say": [
+          [
+            "qwen",
+            "每个仓库放进工作区下自己的目录，各有 Git 配置和分支。",
+            "Each repository gets its own directory inside the workspace, with separate Git settings and branches."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "工作区目录 · 示例",
+            "Workspace paths · example"
+          ],
+          "lines": [
+            [
+              "/root/workspace/shop-ui",
+              "/root/workspace/shop-ui"
+            ],
+            [
+              "/root/workspace/orders-api",
+              "/root/workspace/orders-api"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "白龙娘进前端目录打开订单组件。",
+          "ChatGPT opens the orders component in the frontend checkout."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "要看页面，就进 shop-ui。要查接口，换到 orders-api。",
+            "For the page I'll open shop-ui. For the API I'll switch to orders-api."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问分别核对两个目录的 Git 状态。",
+          "Qwen checks Git state for both directories separately."
+        ],
+        "say": [
+          [
+            "qwen",
+            "改动和分支要在对应目录检查。先确认所在目录再提交。",
+            "Check changes and branches in the appropriate directory. Verify where you are before committing."
+          ]
+        ]
+      }
+    ]
+  },
+  "115": {
+    "title": [
+      "改仓库默认分支或顺序，会改变正在跑的任务吗？",
+      "Will updating repo defaults change runs that are already active?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到当前运行和设置页的默认顺序不一样。",
+          "Grok sees that the active run and the settings page list repos differently."
+        ],
+        "say": [
+          [
+            "grok",
+            "我刚换了默认分支和顺序。正在跑的任务会跟着换吗？",
+            "I changed the default branch and order. Will the active run change too?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 取出启动时已经留档的仓库记录。",
+          "Kimi retrieves the repository record saved when the run started."
+        ],
+        "say": [
+          [
+            "kimi",
+            "启动已经固定仓库列表、顺序、地址和分支。这次运行沿用那份。",
+            "The run captured its repository list, order, URLs, and branches at launch. It continues using that snapshot."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 新建一条运行，看到它选了新的默认分支。",
+          "Grok starts a new run and sees the updated default branch."
+        ],
+        "say": [
+          [
+            "grok",
+            "新的默认值在下一次启动时生效，我可以在那里核对。",
+            "The new defaults appear on the next launch. I can verify them there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将当前授权和署名资料送入一次恢复。",
+          "Kimi supplies current credentials and authorship for a recovery."
+        ],
+        "say": [
+          [
+            "kimi",
+            "如果重启或恢复，授权和提交署名会按当前记录再解析。",
+            "On restart or recovery, Git access and commit identity are resolved again from the current records."
+          ]
+        ]
+      }
+    ]
+  },
+  "116": {
+    "title": [
+      "同一个沙箱的两个仓库，可以各用一套授权和署名吗？",
+      "Can repos in one sandbox use different credentials and authorship?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿着不同团队负责的两份项目。",
+          "Doubao brings two repositories owned by different teams."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这个沙箱有前端和 API。两边的访问账号、提交署名不同。",
+            "This sandbox has a frontend and an API, with different access accounts and commit identities."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 将两套封好的凭据分别摆在各仓库旁。",
+          "GLM places each sealed credential beside its own repository."
+        ],
+        "say": [
+          [
+            "glm",
+            "可以在各自仓库记录选对应授权和署名。克隆时按目标仓库匹配。",
+            "Set the credential and author in each repository record. Clone matches them to the target repo."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在前端目录查当前提交署名，再到 API 检查。",
+          "Doubao checks commit identity in the frontend directory, then in the API directory."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我分别进两个目录，确认作者和远端访问是预期的组合。",
+            "I'll check both directories for the expected author and remote access."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 分别收下按各自身份交付的两个提交。",
+          "GLM receives two commits, one per configured identity."
+        ],
+        "say": [
+          [
+            "glm",
+            "这样可以按各组规则交付每个仓库。",
+            "Each repository can now be delivered under its own team's rules."
+          ]
+        ]
+      }
+    ]
+  },
+  "117": {
+    "title": [
+      "有多条 Git 凭据，Grasp 会选哪一条？",
+      "Which Git credential is chosen when several could match?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 将完整地址、主机和不限主机三类封套排开。",
+          "Kimi lays out envelopes for an exact URL, a host, and an unrestricted SSH match."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这个库同时符合三条记录。我想知道它这次拿了哪份授权。",
+            "This repository matches three entries. I need to know which one it used."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在完整地址那一档找到与仓库相同的记录。",
+          "Qwen matches the exact repository URL against the first tier."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先匹配完整仓库 URL，再按主机，最后是允许不限主机的 SSH 项。",
+            "Match the full repository URL first, then the host, then an SSH entry explicitly allowed for any host."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "选择优先级",
+            "Match order"
+          ],
+          "lines": [
+            [
+              "完整 URL → 主机 → 不限主机的 SSH",
+              "Exact URL → Host → Unrestricted SSH"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 发现第一档选中的凭据被服务端拒绝。",
+          "Kimi finds that the selected exact-URL credential was rejected."
+        ],
+        "say": [
+          [
+            "kimi",
+            "选中那条已经过期。我要换成这一个仓库当前的有效授权。",
+            "The matched credential expired. I'll replace that entry with valid access for this repo."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问保存正确记录，从同一仓库重试。",
+          "Qwen saves the corrected entry and retries the same repo."
+        ],
+        "say": [
+          [
+            "qwen",
+            "修正确切匹配的那条配置再重试，这也是排查拒绝时该找的记录。",
+            "Correct the matching entry and retry. It's also the record to inspect when access is denied."
+          ]
+        ]
+      }
+    ]
+  },
+  "118": {
+    "title": [
+      "沙箱为什么启动和恢复时都重新装 Git 凭据？",
+      "Why does the sandbox reload Git credentials on start and resume?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 准备恢复另一项任务，桌上还有上一轮的授权信封。",
+          "GLM prepares to resume a task while an earlier credential sits on the desk."
+        ],
+        "say": [
+          [
+            "glm",
+            "这个沙箱以前用过另一个账号。恢复会带回那个身份吗？",
+            "This sandbox used another account before. Will its old credentials carry over?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先清走上一轮的登录资料，再放上本次授权。",
+          "Kimi clears earlier login material and puts out only the current grant."
+        ],
+        "say": [
+          [
+            "kimi",
+            "初始化或恢复先清空旧登录态，再装入本次必要授权。",
+            "Startup or recovery clears the old login state and installs just the required authorization for this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将按仓库匹配的封套放进受保护抽屉。",
+          "Kimi puts repository-scoped credentials into a protected drawer."
+        ],
+        "say": [
+          [
+            "kimi",
+            "仓库凭据由受保护文件和助手按地址分派。全局 Git Token 会扩大可见范围。",
+            "Protected files and the helper route repository credentials by URL. A global Git token exposes them more widely."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 只在本次授权的仓库上执行只读确认。",
+          "GLM verifies read access only to the repo granted for this run."
+        ],
+        "say": [
+          [
+            "glm",
+            "我从这次任务核对选中的仓库能读，确认没有沿用上一次账号。",
+            "I'll verify read access to the selected repo and confirm this run uses the intended account."
+          ]
+        ]
+      }
+    ]
+  },
+  "119": {
+    "title": [
+      "Commit、Push、PR 分别把改动带到了哪儿？",
+      "Where do Commit, Push, and PR take my changes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼按下提交，把改动记进沙箱工作分支。",
+          "DeepSeek Whale commits the change to the workspace branch."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我点了 commit。现在改动在沙箱本地分支的历史里。",
+            "I committed the change. It's now in the local branch history inside the sandbox."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将工作分支推到托管平台。",
+          "Claude pushes the working branch to the host."
+        ],
+        "say": [
+          [
+            "claude",
+            "Push 会更新远端上的这条分支，远端能看到新提交。",
+            "Push updates the remote branch, so the Git host can see the new commit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在工作分支和目标分支之间打开审查请求。",
+          "DeepSeek Whale opens review from the working branch into the target branch."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我开 PR，说明要把这条工作分支合入目标分支。",
+            "I'll open a PR asking to merge the working branch into the target branch."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "三个位置",
+            "Three destinations"
+          ],
+          "lines": [
+            [
+              "Commit → 本地历史",
+              "Commit → Local history"
+            ],
+            [
+              "Push → 远端分支",
+              "Push → Remote branch"
+            ],
+            [
+              "PR/MR → 合并审查",
+              "PR/MR → Merge review"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 在批准后把已检查的改动合进目标。",
+          "Claude merges the reviewed change after approval."
+        ],
+        "say": [
+          [
+            "claude",
+            "审核、规则和合并还要完成。目标分支才收到最终变更。",
+            "Complete the checks, approvals, and merge. Then the target branch receives the change."
+          ]
+        ]
+      }
+    ]
+  },
+  "120": {
+    "title": [
+      "多仓库启动，只有一个克隆失败会怎样？",
+      "What happens if one of several selected repos fails to clone?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看见前端副本已到，API 的栏位仍亮着错误。",
+          "Grok sees the frontend copy arrive but an error on the API checkout."
+        ],
+        "say": [
+          [
+            "grok",
+            "前端拉到了，API 失败了。任务还会继续吗？",
+            "The frontend cloned, but the API failed. Will the task keep going?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向停在初始化的状态。",
+          "Kimi points to the run stopped at initialization."
+        ],
+        "say": [
+          [
+            "kimi",
+            "任一所选仓库克隆失败，沙箱初始化明确失败。",
+            "Any selected repository failing to clone causes sandbox initialization to fail."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开首条克隆报错，找到对应仓库和分支。",
+          "Grok opens the first clone error and identifies the repo and branch."
+        ],
+        "say": [
+          [
+            "grok",
+            "我看第一条失败，定位 orders-api 的 release。先核对分支和授权。",
+            "The first failure names orders-api on release. I'll check that branch and its credential first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在修复后观察两个目录都检出成功。",
+          "After the fix, Kimi sees that both checkouts succeeded."
+        ],
+        "say": [
+          [
+            "kimi",
+            "修好以后重新启动，确认所有这次所选的库都拉到，再工作。",
+            "After the fix, restart and confirm every selected repo checked out before continuing."
+          ]
+        ]
+      }
+    ]
+  }
+}

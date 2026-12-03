@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I distinguish a recommended technical choice from a mandatory business rule? · Grasp</title>
+  <title>How do I distinguish a recommendation from a business rule? · Grasp</title>
   <meta name="description" content="Check whether the suggestion respects the business rules. For example, finance staff may be required to see only their department&#x27;s orders. The choice of CSV library is usually an implementation detail. Answer the clarification card in order of priority.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/071/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/071/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How do I distinguish a recommended technical choice from a mandatory business rule?</h1><p class="concept-answer">Check whether the suggestion respects the business rules. For example, finance staff may be required to see only their department&#x27;s orders. The choice of CSV library is usually an implementation detail. Answer the clarification card in order of priority.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How do I distinguish a recommendation from a business rule?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/1.webp" width="900" height="600" alt="Claude puts a recommendation and a business boundary on separate cards." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>I recommend this export library. What order-scope rules must the feature follow?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/2.webp" width="900" height="600" alt="DeepSeek Whale circles Finance&#x27;s department restriction." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Finance can read orders in its own department only. That restriction is required.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/3.webp" width="900" height="600" alt="Claude sets the interchangeable implementation choice on the other side." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The CSV library is my recommendation. I can change the implementation and preserve the department restriction.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/071/4.webp" width="900" height="600" alt="DeepSeek Whale submits the answer with the two priorities labeled." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll mark department scope as required and library choice as flexible, then verify permissions first.</p></div><div class="concept-panel__evidence"><p>Approved decisions</p><pre><code>Required: own department only
+Flexible: use an equivalent CSV library</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../070/">Previous concept</a><a href="../072/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

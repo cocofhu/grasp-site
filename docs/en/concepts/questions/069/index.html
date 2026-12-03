@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I use three sample orders to agree on what a correct export looks like? · Grasp</title>
+  <title>How can three fictional orders make an export test unambiguous? · Grasp</title>
   <meta name="description" content="Make up two orders awaiting shipment and one that has already shipped. Apply the Awaiting Shipment filter. The CSV should contain only the first two orders, with the agreed fields, order, and order ID format.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/069/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/069/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How can I use three sample orders to agree on what a correct export looks like?</h1><p class="concept-answer">Make up two orders awaiting shipment and one that has already shipped. Apply the Awaiting Shipment filter. The CSV should contain only the first two orders, with the agreed fields, order, and order ID format.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How can three fictional orders make an export test unambiguous?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/1.webp" width="900" height="600" alt="DeepSeek Whale prepares three fictional orders, two blue and one orange." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll use two orders awaiting shipment and one shipped order. Every reviewer gets the same three.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/2.webp" width="900" height="600" alt="Claude applies the awaiting-shipment filter to the three orders." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Choose Awaiting shipment and click Export. Only A17 and A19 should appear.</p></div><div class="concept-panel__evidence"><p>Fictional input</p><pre><code>A17 awaiting shipment · A19 awaiting shipment · B01 shipped</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/3.webp" width="900" height="600" alt="DeepSeek Whale checks the downloaded fields and row order." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The file contains two rows. Now I&#x27;ll check that the column order and IDs were preserved.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/069/4.webp" width="900" height="600" alt="Claude puts the input and expected result into the same review package." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Keep the sample and expected CSV together so the next reviewer can reproduce it.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../068/">Previous concept</a><a href="../070/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

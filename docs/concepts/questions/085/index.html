@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>我和同事同时都在改同一个订单页（一个加导出、一个改筛选），两个任务会互相覆盖代码吗？ · Grasp</title>
+  <title>两项任务同时改同一个项目，会互相覆盖吗？ · Grasp</title>
   <meta name="description" content="两项独立运行各有自己的工作区和项目副本，沙箱内直接改文件不会覆盖另一份。之后若两边都要合并进同一分支，仍可能发生 Git 冲突。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/085/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/085/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>我和同事同时都在改同一个订单页（一个加导出、一个改筛选），两个任务会互相覆盖代码吗？</h1><p class="concept-answer">两项独立运行各有自己的工作区和项目副本，沙箱内直接改文件不会覆盖另一份。之后若两边都要合并进同一分支，仍可能发生 Git 冲突。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>两项任务同时改同一个项目，会互相覆盖吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/085/1.webp" width="900" height="600" alt="Grok 拿着导出改动，看到另一桌也在改订单页。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我改导出，她改筛选。既然是同一项目，会不会抢同一个文件？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/085/2.webp" width="900" height="600" alt="Kimi 放下两张同源副本复印件，各在一个桌面。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>两项独立运行各有项目副本。我在这一桌保存文件，另一桌不改动。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/085/3.webp" width="900" height="600" alt="Grok 打开自己的副本，同时能看到另一桌的文件留在原处。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我把导出组件改好了，她的筛选副本还在。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/085/4.webp" width="900" height="600" alt="两份改动在共同的合并入口会合。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>最后合并到同一分支时，Git 可能发现两边改了同一行。到合并时检查冲突。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../084/">上一个概念</a><a href="../086/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

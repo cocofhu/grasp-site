@@ -1,0 +1,602 @@
+{
+  "171": {
+    "title": [
+      "Live 预览怎样一次比较三种界面改法？",
+      "How do I compare three interface ideas in Live Preview?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在同一个订单页草图区摆出两种担心的布局。",
+          "Gemini compares two layout ideas for the same orders page."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我想试几种手机布局。先看看效果再决定。",
+            "I'd like to try a few mobile layouts before deciding."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在预览开启 Live 并准备一段短要求。",
+          "Kimi enables Live in Preview and prepares a short request."
+        ],
+        "say": [
+          [
+            "kimi",
+            "开启 Live，提交不超过 2,000 字的修改要求。",
+            "Enable Live and submit a request of up to 2,000 characters."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 依次点击三个候选，比较真正能点的页面。",
+          "Gemini cycles through three candidates and tries each layout."
+        ],
+        "say": [
+          [
+            "gemini",
+            "三个候选到了。我用同一尺寸试筛选和导出，再比较。",
+            "The three candidates arrived. I'll try Filter and Export at the same width in each."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从三个可选画面中留下一个作为下一轮。",
+          "Kimi keeps one candidate for the next turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "选中一版可以继续细化或采用。都不合适时可以放弃。",
+            "Select one to refine or adopt. You can discard the candidates if none work."
+          ]
+        ]
+      }
+    ]
+  },
+  "172": {
+    "title": [
+      "继续改候选版，和回原版再发反馈，有什么区别？",
+      "What changes if I give feedback on a candidate versus the original?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在三个候选中停在其中一个手机布局。",
+          "DeepSeek Whale stops on one mobile layout among the candidates."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我喜欢第二版按钮位置，还想把提示再缩短。",
+            "I like the second layout's button placement. I want to shorten its message."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在当前选中的候选上写修改意见。",
+          "Claude adds feedback to the currently selected candidate."
+        ],
+        "say": [
+          [
+            "claude",
+            "停在这版发反馈，会沿这一候选继续改，也可以采用它。",
+            "Send feedback while viewing that candidate to refine it, or adopt it as it is."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼回到旧版页面，放下之前的候选草稿。",
+          "DeepSeek Whale returns to the original and sets aside the candidates."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "如果我想换思路，就切回原版再发一次。",
+            "If I want a different direction, I'll return to the original before sending new feedback."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对比两条路线的起始页面。",
+          "Claude compares the two starting points."
+        ],
+        "say": [
+          [
+            "claude",
+            "回原版反馈会放弃当前候选，重新以原版生成。发送前看一眼选中的是哪版。",
+            "Feedback sent from the original discards the current candidates and starts again from the original. Check what's selected before sending."
+          ]
+        ]
+      }
+    ]
+  },
+  "173": {
+    "title": [
+      "什么时候该打开云桌面，首次要等多久？",
+      "When should I open the cloud desktop, and how long does startup take?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在应用预览里只看到一个网页框。",
+          "Doubao sees a single page in App Preview."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我想看其他页签和沙箱里的桌面应用，这个抽屉只有一个网页。",
+            "I need other tabs and a desktop app, but this drawer shows just one page."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从沙箱工具区打开沙箱桌面。",
+          "Kimi opens Sandbox Desktop from the sandbox tools."
+        ],
+        "say": [
+          [
+            "kimi",
+            "需要看整个浏览器、多个页签或图形应用时，打开沙箱桌面。",
+            "Open Sandbox Desktop for the full browser, multiple tabs, or graphical apps."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包等待远程窗口和浏览器陆续就绪。",
+          "Doubao waits as the remote window and browser become ready."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我等远程桌面和浏览器启动。帮助文档给的大致时间是 30–60 秒。",
+            "I'll wait for the remote desktop and browser. The guide gives roughly 30–60 seconds."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从已经打开的桌面切到另一个页签。",
+          "Kimi switches to another tab in the ready desktop."
+        ],
+        "say": [
+          [
+            "kimi",
+            "桌面出现后，可以看这些页签和应用都是沙箱里的。",
+            "When the desktop appears, you'll see the tabs and apps running inside the sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "174": {
+    "title": [
+      "浏览器 MCP 能替我做什么，为什么页签会切换？",
+      "What can browser MCP do, and why did the visible tab switch?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在沙箱桌面看浏览器同时开着两个页签。",
+          "Gemini sees two tabs open on the sandbox desktop."
+        ],
+        "say": [
+          [
+            "gemini",
+            "Agent 刚查另一个页面，为什么我看的前台也跳过去了？",
+            "The agent checked another page. Why did it switch to that tab in my view?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 通过浏览器工具逐项操作并取得截图。",
+          "Kimi uses the browser tools to inspect the page and take a screenshot."
+        ],
+        "say": [
+          [
+            "kimi",
+            "浏览器 MCP 能操作沙箱内浏览器、读页面、取截图。切换的页签通常会来到前台供你看。",
+            "Browser MCP can operate the sandbox browser, inspect pages, and take screenshots. A tab it switches to usually comes to the foreground."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 接管沙箱桌面专注查看当前页。",
+          "Gemini takes over the desktop and focuses on the current page."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我接管时还是要保持眼前这个页面。",
+            "I need this tab to stay visible while I'm in control."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在桌面交还后才继续切页查看另一处。",
+          "Kimi waits until control is returned before switching to another tab."
+        ],
+        "say": [
+          [
+            "kimi",
+            "人工接管期间会暂停这种切换。交还后再继续。",
+            "Automatic switching pauses during takeover. The agent can continue when you hand control back."
+          ]
+        ]
+      }
+    ]
+  },
+  "175": {
+    "title": [
+      "云桌面里可以用哪些图形应用？",
+      "Which graphical apps can I use on a cloud desktop?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘需要检查一张图和一个三维场景。",
+          "MiniMax needs to check an image and a 3D scene."
+        ],
+        "say": [
+          [
+            "minimax",
+            "我想让 Agent 看图、打开编辑器，还要检查 Blender 场景。",
+            "I need the agent to inspect an image, open an editor, and check a Blender scene."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 打开实际模板里的图形应用列表。",
+          "Gemini opens the apps installed in the active template."
+        ],
+        "say": [
+          [
+            "gemini",
+            "云桌面模板可能带流程图、图像编辑和 Blender。先看这套实际安装了哪些。",
+            "Cloud desktop templates can include diagramming tools, image editors, and Blender. Check what's installed here."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘在桌面打开程序，用键鼠准备一张截图。",
+          "MiniMax opens an app on the desktop and prepares a screenshot."
+        ],
+        "say": [
+          [
+            "minimax",
+            "桌面 MCP 能截图、启动应用、用键鼠操作。",
+            "Desktop MCP can take screenshots, launch apps, and operate them using the keyboard and mouse."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 核对 Blender 场景由相应工具打开。",
+          "Gemini checks that the Blender scene opens with its configured tool."
+        ],
+        "say": [
+          [
+            "gemini",
+            "配置好 Blender MCP 时还能操作场景。可用能力看实际模板和设置。",
+            "With Blender MCP configured, the agent can work with the scene. Check the actual template and settings for available capabilities."
+          ]
+        ]
+      }
+    ]
+  },
+  "176": {
+    "title": [
+      "我想自己操作云桌面，怎样接管再交还？",
+      "How do I take over the cloud desktop and hand it back?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到 Agent 正在操作她想仔细核对的画面。",
+          "DeepSeek Whale sees the agent operating a window she wants to inspect."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这个对话框我想亲手试一下。怎么临时接过来？",
+            "I want to try this dialog myself. How do I take over temporarily?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 手离开远程键盘，大肥鱼按下接管。",
+          "Claude releases the remote keyboard as DeepSeek Whale selects Take over."
+        ],
+        "say": [
+          [
+            "claude",
+            "点击接管后键盘、鼠标归你。Agent 的桌面输入暂停。",
+            "Select Take over. You control the keyboard and mouse, and the agent's desktop input pauses."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼亲手核对对话框，再停在结果画面。",
+          "DeepSeek Whale checks the dialog herself and stays on the resulting screen."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我测完了。现在把桌面停在这个结果给你。",
+            "My check is done. I'll leave the desktop on this result for you."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在大肥鱼点交还后接过同一画面。",
+          "Claude resumes from the same screen after DeepSeek Whale returns control."
+        ],
+        "say": [
+          [
+            "claude",
+            "点「交还」，我从当前画面继续。",
+            "Select Return control, and I'll continue from this screen."
+          ]
+        ]
+      }
+    ]
+  },
+  "177": {
+    "title": [
+      "怎样把本机剪贴板粘到云桌面或终端？",
+      "How do I paste local text into the cloud desktop or terminal?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在笔记本复制一段测试文本。",
+          "Grok copies test text on her laptop."
+        ],
+        "say": [
+          [
+            "grok",
+            "我在本机复制了文字，想送进沙箱。",
+            "I copied some text locally and want to send it to the sandbox."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先把焦点给远程画面，再打开剪贴板入口。",
+          "Kimi focuses the remote screen and opens its Clipboard control."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先让远程画面有焦点，从剪贴板入口送文本。大小上限 128 KiB。",
+            "Focus the remote screen, then use its Clipboard control to send text. The limit is 128 KiB."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在远程终端选择对应的粘贴方式。",
+          "Grok uses the terminal-specific paste control."
+        ],
+        "say": [
+          [
+            "grok",
+            "终端要启用终端粘贴，或用终端对应的快捷键。",
+            "For a terminal, enable terminal paste or use its own paste shortcut."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 区分剪贴板动作和正在运行命令的停止动作。",
+          "Kimi distinguishes clipboard actions from interrupting the running terminal command."
+        ],
+        "say": [
+          [
+            "kimi",
+            "远程终端的 Ctrl+C 中断命令。复制本机文本时要在本机界面完成。",
+            "Ctrl+C in the remote terminal interrupts its command. Copy local text in your local interface."
+          ]
+        ]
+      }
+    ]
+  },
+  "178": {
+    "title": [
+      "只想查目录和后台进程，用终端还是浏览器 IDE？",
+      "Should I use Terminal or the browser IDE to inspect files and processes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包打算确认当前项目目录和应用进程。",
+          "Doubao wants to check her project directory and app processes."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我只看路径和后台有没有开发服务，直接开哪个？",
+            "I only need the path and whether the dev service is running. What should I open?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问打开内置终端，进入正确工作目录。",
+          "Qwen opens the built-in Terminal in the right working directory."
+        ],
+        "say": [
+          [
+            "qwen",
+            "开内置终端，切项目目录后查看文件与进程。",
+            "Open the built-in Terminal, go to the project directory, and inspect files and processes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包为查看文件树另外打开浏览器 IDE。",
+          "Doubao opens the browser IDE to browse the file tree."
+        ],
+        "say": [
+          [
+            "doubao",
+            "如果同时要看代码和文件树，我开浏览器 IDE。",
+            "I'll use the browser IDE when I also need to browse files and code."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在 IDE 终端核对仍是同一份路径。",
+          "Qwen confirms the IDE terminal points to the same workspace."
+        ],
+        "say": [
+          [
+            "qwen",
+            "IDE 里的终端也能访问这一工作区。用路径确认是在同一个项目。",
+            "The IDE's terminal can use this workspace too. Confirm by checking the path."
+          ]
+        ]
+      }
+    ]
+  },
+  "179": {
+    "title": [
+      "本地 IDE 通过 SSH 连沙箱，要先准备什么？",
+      "What do I need before connecting a local IDE to a sandbox over SSH?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在本地 IDE 想打开远程订单项目。",
+          "DeepSeek Whale wants to open the remote orders project in her local IDE."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我想用本机的编辑器接手这条任务。SSH 入口在哪？",
+            "I want to take over this task in my local editor. Where is the SSH option?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在管理员侧确认网关与授权入口。",
+          "Claude verifies the gateway and authorization entry from the admin settings."
+        ],
+        "say": [
+          [
+            "claude",
+            "管理员先启用 SSH 网关并开放授权入口。",
+            "The administrator enables the SSH gateway and its authorization entry point first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在账号设置添加自己的公钥。",
+          "DeepSeek Whale registers her public key in account settings."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我登记自己的公钥。然后到这条会话里点「SSH 连接」。",
+            "I'll register my public key, then choose SSH Connect in this session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用实际客户端连接成功后对照同一工作区。",
+          "Claude confirms the selected client opens the same workspace."
+        ],
+        "say": [
+          [
+            "claude",
+            "选兼容的本地 IDE。支持范围看安装版本和客户端，进来后核对项目路径。",
+            "Choose a compatible local IDE. Support depends on the installed version and client. Verify the project path after connecting."
+          ]
+        ]
+      }
+    ]
+  },
+  "180": {
+    "title": [
+      "为什么一键连接 IDE 一般不用手写 SSH 别名？",
+      "Why doesn't one-click IDE access need a manual SSH alias?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问准备写主机别名，连接菜单已经带入任务资料。",
+          "Qwen prepares to write an alias while the menu already carries the task information."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我以前连接远程机器要加别名。这次菜单准备了什么？",
+            "I normally write an SSH alias for a remote machine. What does this menu supply?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在连接摘要中核对主机、端口、用户名和目录。",
+          "Claude checks the host, port, user, and directory in the connection summary."
+        ],
+        "say": [
+          [
+            "claude",
+            "菜单把目标主机、端口、沙箱用户名和项目路径传给支持的 IDE。",
+            "The menu passes the host, port, sandbox username, and project path to the supported IDE."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问拿着私钥留在本机，只送公钥登记。",
+          "Qwen keeps the private key on her machine and registers only its public key."
+        ],
+        "say": [
+          [
+            "qwen",
+            "私钥留本机。服务器拿到公钥，用来验我的身份。",
+            "My private key stays on this device. The server uses the public key to verify my identity."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 看到本地 IDE 已打开绑定的沙箱目录。",
+          "Claude sees the IDE open the intended sandbox directory."
+        ],
+        "say": [
+          [
+            "claude",
+            "菜单已提供连接参数，所以普通一键连接可以直接打开该工作区。",
+            "The menu supplies the connection details, so one-click access can open the workspace directly."
+          ]
+        ]
+      }
+    ]
+  }
+}

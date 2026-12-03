@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I distinguish exporting all filtered orders from exporting the current page? · Grasp</title>
+  <title>How does exporting the filter differ from exporting this page? · Grasp</title>
   <meta name="description" content="Filtered results can span several pages. The current-page option exports only the page in view. If you want the full result set, say ‘Download every order that matches the selected filters, including orders on other pages.’ If you want just one page, say so explicitly.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/063/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/063/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How do I distinguish exporting all filtered orders from exporting the current page?</h1><p class="concept-answer">Filtered results can span several pages. The current-page option exports only the page in view. If you want the full result set, say ‘Download every order that matches the selected filters, including orders on other pages.’ If you want just one page, say so explicitly.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How does exporting the filter differ from exporting this page?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/1.webp" width="900" height="600" alt="Doubao exports from a paginated list and receives only the first page." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>There are 27 orders awaiting shipment. Page one shows 20, so why did the CSV contain only 20?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/2.webp" width="900" height="600" alt="Claude places page two of the same filter beside the current-page export." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>This button exported just the current page. An export of all filtered results also includes the seven on page two.</p></div><div class="concept-panel__evidence"><p>Same filter</p><pre><code>Current page: 20
+Across all pages: 27</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/3.webp" width="900" height="600" alt="Doubao specifies that the second page should be included." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll write “Export all orders matching this filter, including the other pages.”</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/063/4.webp" width="900" height="600" alt="Claude opens the new CSV and checks the count and filter." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The retest has 27 orders, all awaiting shipment. Changing pages still exports the same filtered set.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../062/">Previous concept</a><a href="../064/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

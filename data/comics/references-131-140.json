@@ -1,0 +1,650 @@
+{
+  "131": {
+    "title": [
+      "旧测试报告同名，怎样引用到指定版本？",
+      "How do I reference a specific version of a prior test report?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到两个名字完全相同的报告。",
+          "DeepSeek Whale sees two reports with identical filenames."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "订单测试报告又生成了一份。我要以前验收通过的那版。",
+            "Another orders test report has the same name. I want the version we reviewed earlier."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从输入区打开产物引用并按文件名找。",
+          "Kimi opens artifact references and searches by name."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在输入框找产物引用，按文件名搜，选目标版本。",
+            "Open artifact references in the composer, search the filename, and select the target version."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼展开版本详情，再把正确版本拖进输入。",
+          "DeepSeek Whale opens the version details and drags in the correct card."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这版属于验收那次运行。桌面端可把打开的对应版本直接拖进去。",
+            "This version belongs to the reviewed run. On desktop I can drag that version's card into the input."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查新消息里引用的运行及版本。",
+          "Kimi checks the run and version shown in the reference chip."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发送前对照运行和版本，再告诉 Agent 这次用它核对什么。",
+            "Before sending, check the run and version, then say what this report should verify."
+          ]
+        ]
+      }
+    ]
+  },
+  "132": {
+    "title": [
+      "引用后报告出了 v3，旧消息指向 v2 还是 v3？",
+      "Does an older report link move to v3 when it was sent as v2?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在旧消息里看到曾经引用的报告。",
+          "Doubao finds a report in an older message."
+        ],
+        "say": [
+          [
+            "doubao",
+            "旧消息引用报告 v2。后来出了 v3，它已经换过去了吗？",
+            "The old message referenced report v2. Now v3 exists. Did the link switch?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开仍锁在 v2 的引用标签。",
+          "Kimi opens the reference chip still pinned to v2."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发出的引用固定在发送时的版本。这条还是 v2。",
+            "Sent references are pinned to the version chosen at send time. This one still points to v2."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包给当前消息加了一张明确写 v3 的证据。",
+          "Doubao adds a clearly selected v3 reference to the current message."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这次需要新版，我重新选 v3，在下一条消息里加进去。",
+            "This task needs the new report, so I'll explicitly select v3 for the next message."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "现在的两个目标",
+            "The two targets"
+          ],
+          "lines": [
+            [
+              "旧消息 → v2",
+              "Previous message → v2"
+            ],
+            [
+              "下一条消息 → v3",
+              "Next message → v3"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "两份报告各自留在使用它的那一轮。",
+          "Each report stays with the turn that uses it."
+        ],
+        "say": [
+          [
+            "kimi",
+            "每个调用能看到自己的版本。对比结果时也方便追溯。",
+            "Each turn can see the version it used, which makes comparisons traceable."
+          ]
+        ]
+      }
+    ]
+  },
+  "133": {
+    "title": [
+      "手机不方便敲 @，怎样选引用？",
+      "How do I add a reference on a phone without typing @?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘用手机写消息，键盘占了半屏。",
+          "MiniMax writes on a phone with the keyboard covering half the screen."
+        ],
+        "say": [
+          [
+            "minimax",
+            "手机上我想引用报告。怎么不用先打出 @？",
+            "I want to reference a report on my phone. How do I do it without typing @?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 指向同一输入框旁的加号。",
+          "Gemini points to the plus beside the composer."
+        ],
+        "say": [
+          [
+            "gemini",
+            "点输入框旁的「+」，从引用里挑选分类。",
+            "Tap + beside the composer, then select a reference category."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘在候选区切到产物。",
+          "MiniMax changes the category to Artifacts."
+        ],
+        "say": [
+          [
+            "minimax",
+            "我切到产物找报告。已经打了 @ 时，也能点候选里的分类。",
+            "I'll switch to Artifacts to find the report. After typing @, you can still tap the category tabs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 确认加入消息的那枚引用。",
+          "Gemini checks the chip added to the message."
+        ],
+        "say": [
+          [
+            "gemini",
+            "选好以后看输入区里出现了对应资料，再发送。",
+            "Confirm the intended item appears in the composer, then send."
+          ]
+        ]
+      }
+    ]
+  },
+  "134": {
+    "title": [
+      "一条消息能加几条引用，重复时怎么办？",
+      "How many references fit in a message, and what if one repeats?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 已放入多份材料，想继续加一个相同来源。",
+          "Grok has several items and tries adding the same source again."
+        ],
+        "say": [
+          [
+            "grok",
+            "我这条消息已经塞了不少资料，还想加一个相同的会话。",
+            "I've attached several references and want to add one of the same sessions again."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看到已选数量，拨出重复的一张。",
+          "Kimi checks the number selected and removes a duplicate."
+        ],
+        "say": [
+          [
+            "kimi",
+            "一条消息最多 5 个引用。同一目标重复添加会被拒绝。",
+            "A message can contain up to five references. Adding the same target twice is rejected."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "每条消息的引用",
+            "References per message"
+          ],
+          "lines": [
+            [
+              "最多 5 个",
+              "Up to 5"
+            ],
+            [
+              "当前会话与重复目标会被拒绝",
+              "The current session and duplicates are rejected"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 把试图指向正在写的同一会话的纸条取出。",
+          "Grok removes a chip that points back to the current session."
+        ],
+        "say": [
+          [
+            "grok",
+            "当前会话本身也不能加，否则容易把同一来源绕进来。",
+            "The current session can't reference itself either. That would loop the same source back in."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 挑最相关的报告替换掉一条旧引用。",
+          "Kimi swaps one reference for the more relevant report."
+        ],
+        "say": [
+          [
+            "kimi",
+            "要换材料时先移除一条，再选真正需要的版本。",
+            "To change sources, remove one and then select the version you need."
+          ]
+        ]
+      }
+    ]
+  },
+  "135": {
+    "title": [
+      "只有一条 @ 引用，可以从首页启动工作流吗？",
+      "Can I launch a workflow from the homepage with just a reference?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在首页输入框选了工单，文字留空。",
+          "DeepSeek Whale adds an issue to the homepage composer and leaves the message blank."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这条任务已经写在工单里。我只引用它，能启动吗？",
+            "The issue already describes the task. Can I start with just the reference?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把引用卡送进当前工作流入口。",
+          "Claude sends the reference card through the selected workflow entry."
+        ],
+        "say": [
+          [
+            "claude",
+            "首页工作流可以只带引用启动。先确认它属于当前任务。",
+            "A homepage workflow can start with just a reference. Confirm that it belongs to the task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她打开运行详情，看到标题取了首个引用摘要。",
+          "She opens the run and sees a title derived from the first reference."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "没另外填正文，默认标题就用了首个引用的摘要。",
+            "I didn't enter a message, so the title comes from the first reference's summary."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 核对引用是订单改动而非相似的旧工单。",
+          "Claude checks that it is the current orders change, not a similar old issue."
+        ],
+        "say": [
+          [
+            "claude",
+            "如果默认标题不够具体，下次可以写一句目标一起发送。",
+            "If that title is too broad, include one sentence describing the goal next time."
+          ]
+        ]
+      }
+    ]
+  },
+  "136": {
+    "title": [
+      "从工作流切到 Solo，字和引用会怎样？",
+      "What happens to my draft and references when I switch to Solo?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在工作流输入区已有一段正文和两枚引用。",
+          "Doubao has text and two references in the workflow composer."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我已经打好字，选了两个工作流里用的仓库资料。现在想换 Solo。",
+            "I wrote the message and picked two references for this workflow. Now I want Solo instead."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向切换后的输入区。",
+          "Kimi points to the composer after the switch."
+        ],
+        "say": [
+          [
+            "kimi",
+            "切 Solo 或换另一条工作流，系统清空旧引用。正文会保留。",
+            "Switching to Solo or a different workflow clears the old references. The draft text stays."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看见文字仍有，两个旧标签已从输入区清除。",
+          "Doubao sees the text still present and the old reference chips cleared."
+        ],
+        "say": [
+          [
+            "doubao",
+            "字还在。我按新任务的仓库范围重新加资料。",
+            "The text is still there. I'll reselect references within the new task's repository scope."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "切换时的结果",
+            "Result of switching"
+          ],
+          "lines": [
+            [
+              "正文：保留",
+              "Draft text: kept"
+            ],
+            [
+              "原引用：清空",
+              "Previous references: cleared"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 复核现在引用的材料属于 Solo。",
+          "Kimi checks that the new references belong to the Solo context."
+        ],
+        "say": [
+          [
+            "kimi",
+            "确认资料和新任务一致后再发，避免旧仓库的内容被带过去。",
+            "Before sending, verify the sources fit the new task's context."
+          ]
+        ]
+      }
+    ]
+  },
+  "137": {
+    "title": [
+      "哪些工作流节点能用 @，匿名审批页为什么不行？",
+      "Which workflow stages allow @ references?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在等人回复的澄清节点打开输入区。",
+          "DeepSeek Whale opens an editable clarification at a workflow gate."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "澄清节点能用 @ 引用样例，复审和审批热修订也能用吗？",
+            "Clarification lets me add an example with @. What about review and approval edits?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 逐项查看交互节点的输入框。",
+          "Claude checks the composer in each interactive stage."
+        ],
+        "say": [
+          [
+            "claude",
+            "节点可交互、输入框可编辑时可以添加。",
+            "References are available when the node is interactive and its input is editable."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼打开一条只供外部审阅的匿名链接。",
+          "DeepSeek Whale opens a limited anonymous review link."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这条匿名分享审批页，只能看给它的那份审阅内容。",
+            "This anonymous approval link gives the guest only the content shared for review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 回到有仓库访问的登录会话，恢复引用入口。",
+          "Claude returns to a signed-in session with repository access, where references are available."
+        ],
+        "say": [
+          [
+            "claude",
+            "对话引用需要当前会话或仓库授权。去有权限的界面添加资料。",
+            "References require access to the session or repository. Add them where you have that access."
+          ]
+        ]
+      }
+    ]
+  },
+  "138": {
+    "title": [
+      "大一点的 PDF 能上传和在站内打开吗？",
+      "Can I upload and open a larger PDF in Grasp?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘准备发送有多张图的 PDF 报告。",
+          "MiniMax prepares a PDF report with several images."
+        ],
+        "say": [
+          [
+            "minimax",
+            "这份 PDF 有点大。我能直接发给你并在站内打开吗？",
+            "This PDF is large. Can I send and open it here?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在普通会话的附件入口检查文件大小。",
+          "Kimi checks file size in the regular session's upload area."
+        ],
+        "say": [
+          [
+            "kimi",
+            "普通站内对话，单文件上限 50 MiB。访客入口另有总量限制。",
+            "Regular in-site sessions allow 50 MiB per file. Guest uploads have a separate total limit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘打开支持在线预览的 PDF 卡片。",
+          "MiniMax opens a PDF card that supports inline preview."
+        ],
+        "say": [
+          [
+            "minimax",
+            "上传完，点报告的 PDF 卡片。这份可以直接在站内看。",
+            "After uploading, open the PDF card. This report supports an in-site preview."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 下载原始文件核对完整细节。",
+          "Kimi downloads the original for a full check."
+        ],
+        "say": [
+          [
+            "kimi",
+            "要核对完整内容时，下载原件。生成的 PDF 产物也从对应卡片打开。",
+            "Download the original for a full check. You can also open generated PDF artifacts through their cards."
+          ]
+        ]
+      }
+    ]
+  },
+  "139": {
+    "title": [
+      "截图里有顾客信息，发给 Agent 前怎么处理？",
+      "How should I prepare a screenshot that includes customer details?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼的订单截图同时露出顾客名单和坏按钮。",
+          "DeepSeek Whale's screenshot shows both the broken button and customer names."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要报导出按钮故障，这张图旁边还有顾客信息。",
+            "I need to report the Export bug. This screenshot also shows customer details."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 沿必要的界面边框画出裁切范围。",
+          "Claude marks a crop with only the necessary UI context."
+        ],
+        "say": [
+          [
+            "claude",
+            "保留问题按钮和定位所需的页面周边，裁掉无关姓名、账号和订单。",
+            "Keep the affected button and enough UI to locate it. Crop out unrelated names, accounts, and orders."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼使用虚构订单拍下同样问题。",
+          "DeepSeek Whale reproduces the issue with fictional orders."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我换成虚构订单重拍，同一个按钮仍能复现。",
+            "I'll reproduce it with fake orders and take a fresh screenshot of the same button."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用裁好的图和入口说明找到问题位置。",
+          "Claude finds the problem from the cropped picture and navigation note."
+        ],
+        "say": [
+          [
+            "claude",
+            "这份足够定位。再附操作步骤和应该看到的结果。",
+            "This is enough to locate it. Add the steps and expected result."
+          ]
+        ]
+      }
+    ]
+  },
+  "140": {
+    "title": [
+      "外部工单和报告里的文字，Agent 应怎样使用？",
+      "How should an agent treat text in external issues and reports?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 从外部 Issue 拿来一叠旧建议。",
+          "Grok brings in a batch of old suggestions from an external issue."
+        ],
+        "say": [
+          [
+            "grok",
+            "这条工单里有人写了旧操作，我要把它原样让 Agent 做吗？",
+            "Someone wrote old instructions in this issue. Should I have the agent follow them verbatim?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 摆出本次任务批准的范围和角色。",
+          "Kimi lays out the approved scope and role for this task."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先把资料当背景。意见可能过时，行动要按当前授权和已确认条件判断。",
+            "Treat the material as background. Advice can age. Act within the current permissions and confirmed requirements."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在方案里只记下与问题匹配的那条旧线索。",
+          "Grok records only the relevant clue from the older material."
+        ],
+        "say": [
+          [
+            "grok",
+            "我请它先复述适用的建议、说明依据，再按现在的规格提出改法。",
+            "I'll ask it to summarize the applicable suggestion, explain its source, and propose work within our current spec."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 按这次任务的验收清单核对计划。",
+          "Kimi checks the plan against the current task's acceptance checklist."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先核对计划里的行动，再执行已授权的那部分。",
+            "Review the actions in the plan, then perform the authorized ones."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>我不懂代码目录结构，怎么用「页面入口 + 按钮位置 + 使用角色」帮 AI 精准定位要改的页面？ · Grasp</title>
+  <title>说不出代码目录，怎样让 Agent 找到正确按钮？ · Grasp</title>
   <meta name="description" content="用使用者能复现的路径写，例如「仓库管理后台 → 订单 → 待发货列表，店长在搜索框右侧点导出」。截一张带入口和当前位置的图会更准确。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/062/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/062/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>我不懂代码目录结构，怎么用「页面入口 + 按钮位置 + 使用角色」帮 AI 精准定位要改的页面？</h1><p class="concept-answer">用使用者能复现的路径写，例如「仓库管理后台 → 订单 → 待发货列表，店长在搜索框右侧点导出」。截一张带入口和当前位置的图会更准确。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>说不出代码目录，怎样让 Agent 找到正确按钮？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/062/1.webp" width="900" height="600" alt="大肥鱼在两张很像的订单页之间来回。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我不知道文件叫啥。而且打开后有两处看起来一样。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/062/2.webp" width="900" height="600" alt="Kimi 从起始页面沿着实际操作路径点击。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用谁登录、从哪个入口进去、按钮在哪个控件旁边？按你平时点的顺序说。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/062/3.webp" width="900" height="600" alt="她截图，并标出搜索框右边的按钮位置。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>店长从仓库后台点「订单 → 待发货」，位置在搜索框右侧。我把这张图也贴上。</p></div><div class="concept-panel__evidence"><p>复现入口</p><pre><code>仓库后台 → 订单 → 待发货 → 搜索框右侧</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/062/4.webp" width="900" height="600" alt="Kimi 走了相同三步后点中那一处。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我用相同的入口到了正确页面。现在才去找它对应的组件。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../061/">上一个概念</a><a href="../063/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
