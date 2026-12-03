@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>预览域名为什么和主站分开</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,46,43,72;57,45,76,71" data-keep="" data-detail="990332724442556765672076">
         <img src="/grasp-site/assets/concepts/panels/412/1.webp" width="900" height="600" alt="Gemini 把 Grasp 登录页和一张沙箱订单页放在并排的两个浏览器窗口" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>给沙箱应用取两个名字，直接都挂在主站根域下，可以吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini：</span>给沙箱应用取两个名字，直接都挂在主站根域下，可以吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,41,24,73;75,35,90,66" data-keep="" data-detail="036627255549540067876669">
         <img src="/grasp-site/assets/concepts/panels/412/2.webp" width="900" height="600" alt="Kimi 把主站会话 Cookie 所在的浏览器区域和沙箱预览区域画在两块物理分开的板上" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>生产通配预览要独立根域。主站账号 Cookie 和工作区里的应用因此处于不同浏览器边界。</p></div><div class="concept-panel__evidence"><p>域名示例</p><pre><code>grasp.team.example
-orders.preview-team.example</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>生产通配预览要独立根域。主站账号 Cookie 和工作区里的应用因此处于不同浏览器边界。</p></div></div></div><figcaption class="concept-panel__evidence"><p>域名示例</p><pre><code>grasp.team.example
+orders.preview-team.example</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,34,28,66;82,34,97,66" data-keep="" data-detail="411446562237870045996787">
         <img src="/grasp-site/assets/concepts/panels/412/3.webp" width="900" height="600" alt="Gemini 给两块板都挂上锁图标，提交生产预览配置后绿灯亮起" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>再配好 HTTPS。Grasp 在生产环境也会检查这两个条件。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini：</span>再配好 HTTPS。Grasp 在生产环境也会检查这两个条件。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="22,36,45,62;57,34,80,61" data-keep="" data-detail="100043526356479789561059">
         <img src="/grasp-site/assets/concepts/panels/412/4.webp" width="900" height="600" alt="Kimi 从预览打开网络查看器，与主站窗口对照带锁连接和请求 Cookie 的不同范围" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>在目标浏览器打开预览，确认是 HTTPS，也确认请求没有带上主站会话 Cookie。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>在目标浏览器打开预览，确认是 HTTPS，也确认请求没有带上主站会话 Cookie。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../411/">上一个概念</a><a href="../413/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

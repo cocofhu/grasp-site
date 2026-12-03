@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>What should happen for zero rows, a large export, and network failure?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,36,39,63;71,29,92,55" data-keep="" data-detail="954100615328696098963121">
         <img src="/grasp-site/assets/concepts/panels/068/1.webp" width="900" height="600" alt="Gemini puts a test card next to an empty order list." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>An empty filter has no orders. Should Export be disabled, or should it explain why nothing is available?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini: </span>An empty filter has no orders. Should Export be disabled, or should it explain why nothing is available?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="60,26,80,66" data-keep="" data-detail="736242023469338975008765">
         <img src="/grasp-site/assets/concepts/panels/068/2.webp" width="900" height="600" alt="Claude records the expected empty state." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>For this version, disable Export when empty and show “No orders to export.”</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Claude: </span>For this version, disable Export when empty and show “No orders to export.”</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,18,37,47;29,67,48,93" data-keep="" data-detail="406354597430996551669231">
         <img src="/grasp-site/assets/concepts/panels/068/3.webp" width="900" height="600" alt="Gemini sees a tall order stack in one test and a lost connection in the next." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Also specify the large-export limit and whether the user can retry after failure.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini: </span>Also specify the large-export limit and whether the user can retry after failure.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="66,24,86,61" data-keep="" data-detail="666104144069354797623857">
         <img src="/grasp-site/assets/concepts/panels/068/4.webp" width="900" height="600" alt="Claude reruns all three conditions and records separate outcomes." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Each of our three test cards has an observable outcome. We&#x27;ll verify them individually.</p></div><div class="concept-panel__evidence"><p>Example acceptance checks</p><pre><code>0 rows: button disabled
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Claude: </span>Each of our three test cards has an observable outcome. We&#x27;ll verify them individually.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example acceptance checks</p><pre><code>0 rows: button disabled
 Over the agreed limit: ask for a narrower filter
-Download failure: show an error and allow retry</code></pre></div></figcaption></figure></li></ol>
+Download failure: show an error and allow retry</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../067/">Previous concept</a><a href="../069/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

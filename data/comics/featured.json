@@ -3,7 +3,7 @@
     "title": ["Grasp 能帮我把什么做出来？", "What can Grasp help me build?"],
     "panels": [
       {
-        "alt": ["白龙娘指着订单页上空着的位置，请 Claude 加导出按钮。", "ChatGPT points to a blank space on the orders page and asks Claude for an export button."],
+        "alt": ["ChatGPT 指着订单页上空着的位置，请 Claude 加导出按钮。", "ChatGPT points to a blank space on the orders page and asks Claude for an export button."],
         "say": [["chatgpt", "我想把待发货的订单导出来。这两个订单就够了。", "I want an export for orders awaiting shipment. These two are enough."]],
         "evidence": {"label": ["这次要改的地方", "Request"], "lines": [["订单页 → 待发货 → 导出 CSV", "Orders → Awaiting shipment → Export CSV"]]}
       },
@@ -18,7 +18,7 @@
         "evidence": {"label": ["测试用例", "Test case"], "lines": [["输入 3 条 → CSV 2 条", "3 source orders → 2 CSV rows"]]}
       },
       {
-        "alt": ["白龙娘回到自己的浏览器点导出，打开结果后笑了。", "Back in her own browser, ChatGPT exports the file, opens it, and smiles."],
+        "alt": ["ChatGPT 回到自己的浏览器点导出，打开结果后笑了。", "Back in her own browser, ChatGPT exports the file, opens it, and smiles."],
         "say": [["chatgpt", "我自己也试到了。再看一下改了哪些文件，就知道要不要收下这次改动。", "It worked when I tried it too. Now I can see which files changed before accepting the work."]],
         "evidence": {"label": ["交给人验收", "Review handoff"], "lines": [["应用预览 · 文件差异 · 测试报告", "Live preview · Changed files · Test report"]]}
       }
@@ -77,26 +77,26 @@
     "panels": [
       {
         "alt": ["Grok 在进度圈前准备重启，Kimi 按住她的手，让她先看网关。", "Grok is about to restart at the spinning progress screen. Kimi stops her and points to the gateway."],
-        "say": [["grok", "进度一直没动，我要重开吗？", "The spinner hasn't moved. Should I restart it?"], ["kimi", "记下这次运行的 ID。先问网关等到哪一步，再从那一步的日志找最早的报错。", "Save the run ID. Find the stage the gateway reached, then look for the earliest error in that stage's logs."]],
+        "say": [["grok", "一直在转……要重启吗？", "Still spinning… Restart it?"], ["kimi", "先记下运行 ID。看网关等在哪步，再找那一步的第一条报错。", "Note the run ID. Which stage stalled? Find its first log error."]],
         "evidence": {"label": ["Grasp · 运行详情", "Grasp · Run details"], "lines": [["状态：准备中", "Status: Preparing"], ["等待就绪默认上限：20 分钟", "Default readiness timeout: 20 minutes"]]}
       },
       {
         "alt": ["透过工作台的窗户，Kimi 看见镜像还在入口外，沙箱的屏幕没有亮。", "Through the workbench window, Kimi sees the image still outside the loading bay and the sandbox screen dark."],
-        "say": [["kimi", "第一种：沙箱还没启动。K8s 看到这个事件就查镜像名、仓库权限和仓库连通性。E2B 创建阶段先核对所选模板和创建结果。", "Case one: the sandbox hasn't started. On Kubernetes, this event points to the image name, registry access or registry connectivity. On E2B, check the selected template and creation result."]],
+        "say": [["kimi", "镜像还没拉下来。先核对镜像名，再查节点到仓库的网络和拉取凭据。", "The image never arrived. Check its name, the node’s connection to the registry and its pull credentials."]],
         "evidence": {"label": ["Kubernetes · 拉取镜像的事件示例", "Kubernetes · Example image pull events"], "lines": [["ErrImagePull", "ErrImagePull"], ["ImagePullBackOff", "ImagePullBackOff"]]}
       },
       {
         "alt": ["沙箱屏幕这次亮了，Kimi 拆开运行时包，发现应有的清单页缺失。", "The sandbox screen is on this time. Kimi opens the runtime bundle and finds the manifest missing."],
-        "say": [["grok", "第二种：包已经下到沙箱，脚本打不开有效清单。该核对 Grasp 发的运行时包和镜像版本。", "Case two: the bundle reached the sandbox, but the script can't find a valid manifest. Check the Grasp runtime bundle and sandbox image version."]],
+        "say": [["grok", "包到了，却读不到清单。核对一下运行时包和镜像的版本。", "The bundle arrived, but its manifest is missing. Check the bundle and image versions."]],
         "evidence": {"label": ["E2B · /run/grasp-e2b/bootstrap.log", "E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)"], "lines": [["grasp-bootstrap: 下载运行时包 …", "grasp-bootstrap: Downloading runtime bundle …"], ["grasp-bootstrap: 运行时包无效（不是 tgz 或缺少 MANIFEST）", "grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)"]]}
       },
       {
         "alt": ["Grok 和 Kimi 顺着沙箱的网线找到断开的另一端。", "Grok and Kimi trace the sandbox’s cable and find its disconnected end."],
-        "say": [["kimi", "第三种：下载时就报域名解析失败。从沙箱里查这个域名的 DNS。若第一条是连接超时，再查路由和防火墙。", "Case three: the download fails during name resolution. Check DNS for that hostname from inside the sandbox. If the first error is a connection timeout, check the route and firewall."]],
+        "say": [["kimi", "域名没解析出来！先在沙箱里查 DNS。连接超时才查路由和防火墙。", "Name lookup failed! Check DNS inside the sandbox. For a connection timeout, check routing and firewall rules."]],
         "evidence": {"label": ["E2B · 下载运行时包时的错误示例", "E2B · Example runtime download error"], "lines": [["curl: (6) Could not resolve host: runtime.example.invalid", "curl: (6) Could not resolve host: runtime.example.invalid"]]}
       }
     ],
-    "afterword": ["Compose 部署可以先看 `docker compose logs gateway`。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。", "For a Compose deployment, start with `docker compose logs gateway`. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout."],
+    "afterword": ["E2B 卡在创建阶段时，先核对所选模板和创建结果。Compose 部署可以先看 `docker compose logs gateway`。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。", "If E2B stalls at creation, check the selected template and the creation result. For a Compose deployment, start with `docker compose logs gateway`. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout."],
     "reference": ["/help/troubleshooting/#diagnose", "查看故障阶段对照", "See troubleshooting by stage"]
   },
   "449": {

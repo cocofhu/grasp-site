@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>网页能开，为什么终端和桌面总断？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="33,25,49,45" data-keep="" data-detail="742549335418037239336007">
         <img src="/grasp-site/assets/concepts/panels/454/1.webp" width="900" height="600" alt="Kimi 拿着普通页面穿过入口，终端连线却被大门卡住。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>首页秒开，终端一连接就掉。这个门走得通吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>首页秒开，终端一连接就掉。这个门走得通吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,28,39,52;65,31,84,53" data-keep="" data-detail="953225926002895047534115">
         <img src="/grasp-site/assets/concepts/panels/454/2.webp" width="900" height="600" alt="Kimi 在两台设备前分别重现页面打开和长连接断开。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>首页只是普通 HTTP。检查交互通道有没有完成 WebSocket 升级。</p></div><div class="concept-panel__evidence"><p>浏览器网络检查</p><pre><code>普通页面：200
-WebSocket：未完成升级</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>首页只是普通 HTTP。检查交互通道有没有完成 WebSocket 升级。</p></div></div></div><figcaption class="concept-panel__evidence"><p>浏览器网络检查</p><pre><code>普通页面：200
+WebSocket：未完成升级</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="29,24,45,48;63,27,78,52" data-keep="" data-detail="297456064455209665676499">
         <img src="/grasp-site/assets/concepts/panels/454/3.webp" width="900" height="600" alt="Kimi 检查接头，千问注意到长连接的计时器。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>检查反向代理转发 Upgrade 和 Connection，保留 Host，还要允许长连接持续运行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>检查反向代理转发 Upgrade 和 Connection，保留 Host，还要允许长连接持续运行。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="28,26,46,49;66,27,82,50" data-keep="" data-detail="957796848453896387560150">
         <img src="/grasp-site/assets/concepts/panels/454/4.webp" width="900" height="600" alt="千问留在已接通的终端前继续操作。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>看到升级成功了。我再保持终端连一段时间，确认它不会按原来的时限断开。</p></div><div class="concept-panel__evidence"><p>重试时的握手提示</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>看到升级成功了。我再保持终端连一段时间，确认它不会按原来的时限断开。</p></div></div></div><figcaption class="concept-panel__evidence"><p>重试时的握手提示</p><pre><code>101 Switching Protocols</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../453/">上一个概念</a><a href="../455/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

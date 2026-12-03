@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Which Git credential is chosen when several could match?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,30,46,54;68,27,89,52" data-keep="" data-detail="835594701223969567610036">
         <img src="/grasp-site/assets/concepts/panels/117/1.webp" width="900" height="600" alt="Kimi lays out envelopes for an exact URL, a host, and an unrestricted SSH match." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>This repository matches three entries. I need to know which one it used.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi: </span>This repository matches three entries. I need to know which one it used.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,39,35,67;40,35,66,67" data-keep="" data-detail="689678212346544478900955">
         <img src="/grasp-site/assets/concepts/panels/117/2.webp" width="900" height="600" alt="Qwen matches the exact repository URL against the first tier." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Match the full repository URL first, then the host, then an SSH entry explicitly allowed for any host.</p></div><div class="concept-panel__evidence"><p>Match order</p><pre><code>Exact URL → Host → Unrestricted SSH</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>Match the full repository URL first, then the host, then an SSH entry explicitly allowed for any host.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Match order</p><pre><code>Exact URL → Host → Unrestricted SSH</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,24,42,52;64,23,86,48" data-keep="" data-detail="706745834056874026989227">
         <img src="/grasp-site/assets/concepts/panels/117/3.webp" width="900" height="600" alt="Kimi finds that the selected exact-URL credential was rejected." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The matched credential expired. I&#x27;ll replace that entry with valid access for this repo.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi: </span>The matched credential expired. I&#x27;ll replace that entry with valid access for this repo.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="16,23,35,46;63,23,87,52" data-keep="" data-detail="307735334039362069785358">
         <img src="/grasp-site/assets/concepts/panels/117/4.webp" width="900" height="600" alt="Qwen saves the corrected entry and retries the same repo." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Correct the matching entry and retry. It&#x27;s also the record to inspect when access is denied.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>Correct the matching entry and retry. It&#x27;s also the record to inspect when access is denied.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../116/">Previous concept</a><a href="../118/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

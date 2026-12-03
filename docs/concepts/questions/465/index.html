@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>停用一条流水线的 Key</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,32,49,62;58,36,80,65" data-keep="" data-detail="697707946264795073551033">
         <img src="/grasp-site/assets/concepts/panels/465/1.webp" width="900" height="600" alt="千问在交接桌整理即将下线的旧流水线卡，其他流水线仍运行" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>旧构建流程停了。只收回它的访问，去哪里找？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">千问：</span>旧构建流程停了。只收回它的访问，去哪里找？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="6,40,19,76;78,42,91,75" data-keep="" data-detail="964656870476960666864496">
         <img src="/grasp-site/assets/concepts/panels/465/2.webp" width="900" height="600" alt="MiniMax 在目标工作流的 API 设置按名字找到旧钥匙，与旁边仍使用的钥匙对照" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>在目标工作流的「访问 API」按调用方名字找到旧 Key，核对后吊销。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">MiniMax：</span>在目标工作流的「访问 API」按调用方名字找到旧 Key，核对后吊销。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,36,29,72;79,37,95,73" data-keep="" data-detail="932232720125750135991283">
         <img src="/grasp-site/assets/concepts/panels/465/3.webp" width="900" height="600" alt="千问用演练环境里同一旧钥匙试一次授权检查，显示被拒绝" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>用旧 Key 做一笔授权检查，调用已经被拒绝。</p></div><div class="concept-panel__evidence"><p>撤销核对</p><pre><code>旧流水线 Key → 拒绝
-其他调用方的独立 Key → 通过</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">千问：</span>用旧 Key 做一笔授权检查，调用已经被拒绝。</p></div></div></div><figcaption class="concept-panel__evidence"><p>撤销核对</p><pre><code>旧流水线 Key → 拒绝
+其他调用方的独立 Key → 通过</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,31,28,61;79,33,97,63" data-keep="" data-detail="952123650002891306440042">
         <img src="/grasp-site/assets/concepts/panels/465/4.webp" width="900" height="600" alt="MiniMax 在另一台流水线测试专用钥匙仍可启动正确流程，给交接单盖章" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>另外的调用方用自己的 Key，仍能运行。把这两次测试结果一并留好。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">MiniMax：</span>另外的调用方用自己的 Key，仍能运行。把这两次测试结果一并留好。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../464/">上一个概念</a><a href="../466/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

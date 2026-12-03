@@ -275,7 +275,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘面对一叠同名但生成时间不同的文件。",
+          "MiniMax 面对一叠同名但生成时间不同的文件。",
           "MiniMax has a stack of same-named files with different generation times."
         ],
         "say": [
@@ -301,7 +301,7 @@
       },
       {
         "alt": [
-          "海螺娘把两份打开在不同窗口。",
+          "MiniMax 把两份打开在不同窗口。",
           "MiniMax opens the two versions side by side."
         ],
         "say": [

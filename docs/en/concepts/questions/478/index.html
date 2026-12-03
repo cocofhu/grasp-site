@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,17 +45,25 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Use the caller&#x27;s receipt to identify an API-triggered run</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="32,32,50,58;60,36,80,63" data-keep="" data-detail="987849953547776095920075">
         <img src="/grasp-site/assets/concepts/panels/478/1.webp" width="900" height="600" alt="Grok finds an API launch in Grasp audit and several similar external jobs" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Audit says this was an API launch. I need to know which caller sent it and when.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok: </span>Audit says this was an API launch. I need to know which caller sent it and when.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="81,32,100,64" data-keep="" data-detail="735679432039620027374384">
         <img src="/grasp-site/assets/concepts/panels/478/2.webp" width="900" height="600" alt="Kimi records the caller, external operation ID, and request time in the caller&#x27;s log" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Have the caller store its name, external job ID, request time, workflow ID, and the returned run ID.</p></div><div class="concept-panel__evidence"><p>Example receipt</p><pre><code>caller: orders-ci
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Kimi: </span>Have the caller store its name, external job ID, request time, workflow ID, and the returned run ID.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example receipt</p><pre><code>caller: orders-ci
 external_job: build-842
 workflow: orders-export
-run_id: run-73</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+run_id: run-73</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="1,32,23,64" data-keep="" data-detail="944359843039693038474464">
         <img src="/grasp-site/assets/concepts/panels/478/3.webp" width="900" height="600" alt="Grok matches the common run ID between both records to identify the exact build" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The run IDs match. Order CI started it for build 842.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok: </span>The run IDs match. Order CI started it for build 842.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,28,30,57;73,30,93,58" data-keep="" data-detail="864567656447983179310056">
         <img src="/grasp-site/assets/concepts/panels/478/4.webp" width="900" height="600" alt="Kimi follows the linked source diagram from Grasp&#x27;s action type to the detailed caller receipt" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Keep the link between both records. Grasp supplies the action type and source trail, and the caller&#x27;s receipt identifies the system.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Keep the link between both records. Grasp supplies the action type and source trail, and the caller&#x27;s receipt identifies the system.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../477/">Previous concept</a><a href="../479/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

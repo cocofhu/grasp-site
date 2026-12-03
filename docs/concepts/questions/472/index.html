@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>启动请求超时，查清再重试</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,49,40,75;47,57,66,80" data-keep="" data-detail="945455857435686483590072">
         <img src="/grasp-site/assets/concepts/panels/472/1.webp" width="900" height="600" alt="Grok 发出一张已有独立外部编号的工单，看着回执等待超时" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>启动请求超时了。我不知道服务器到底有没有收到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>启动请求超时了。我不知道服务器到底有没有收到。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,40,31,73;72,45,85,76" data-keep="" data-detail="574762424219790048633557">
         <img src="/grasp-site/assets/concepts/panels/472/2.webp" width="900" height="600" alt="Kimi 用请求发送前登记的外部编号翻找运行列表和审计" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先用提前保存的外部操作号去查，结合同一时段运行列表和审计看。</p></div><div class="concept-panel__evidence"><p>查找示例</p><pre><code>外部操作号：EXPORT-842
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>先用提前保存的外部操作号去查，结合同一时段运行列表和审计看。</p></div></div></div><figcaption class="concept-panel__evidence"><p>查找示例</p><pre><code>外部操作号：EXPORT-842
 启动时间：10:06
-查运行标签与审计</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+查运行标签与审计</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,36,26,71;77,38,92,73" data-keep="" data-detail="812345405004672025995666">
         <img src="/grasp-site/assets/concepts/panels/472/3.webp" width="900" height="600" alt="Grok 找到一条对应运行，收下运行 ID，并将重复发送的手从按钮移开" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>找到了对应运行。我补记它的 run_id，就不用再发第二次。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>找到了对应运行。我补记它的 run_id，就不用再发第二次。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,37,30,70;74,39,85,66" data-keep="" data-detail="631334360109560137942679">
         <img src="/grasp-site/assets/concepts/panels/472/4.webp" width="900" height="600" alt="Kimi 在外部任务册给同编号加提交保护，下一次请求入队前先查旧记录" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>外部系统负责防重复。只有排查现有任务后，再按自己的规则决定是否重发。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>外部系统负责防重复。只有排查现有任务后，再按自己的规则决定是否重发。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../471/">上一个概念</a><a href="../473/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

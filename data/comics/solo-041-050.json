@@ -79,7 +79,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘看到三个看似相近的选项。",
+          "ChatGPT 看到三个看似相近的选项。",
           "ChatGPT looks at three apparently similar choices."
         ],
         "say": [
@@ -130,7 +130,7 @@
       },
       {
         "alt": [
-          "另一张工作台没项目盒，白龙娘仍能读取本地目录。",
+          "另一张工作台没项目盒，ChatGPT 仍能读取本地目录。",
           "The other workbench has no repository box, but ChatGPT can still inspect its directory."
         ],
         "say": [
@@ -504,7 +504,7 @@
       },
       {
         "alt": [
-          "白龙娘打开这条回复内的工具记录。",
+          "ChatGPT 打开这条回复内的工具记录。",
           "ChatGPT expands the tool history inside this reply."
         ],
         "say": [
@@ -537,7 +537,7 @@
       },
       {
         "alt": [
-          "白龙娘将读过的文件与实际留下的差异放在一起。",
+          "ChatGPT 将读过的文件与实际留下的差异放在一起。",
           "ChatGPT compares the files read with the workspace diff."
         ],
         "say": [
@@ -550,7 +550,7 @@
       },
       {
         "alt": [
-          "白龙娘把这次测试证明交给千问。",
+          "ChatGPT 把这次测试证明交给千问。",
           "ChatGPT hands Qwen the evidence from this test."
         ],
         "say": [
@@ -571,7 +571,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘看着整条回复和里面单独的代码框。",
+          "MiniMax 看着整条回复和里面单独的代码框。",
           "MiniMax looks at a reply and one code block inside it."
         ],
         "say": [

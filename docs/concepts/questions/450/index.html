@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>网关说沙箱已启动，Grasp 为什么还在等？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,32,34,65;69,26,80,43" data-keep="" data-detail="596009765485692222779731">
         <img src="/grasp-site/assets/concepts/panels/450/1.webp" width="900" height="600" alt="GLM 桌上的沙箱指示灯已亮，远处 Claude 的 Grasp 页面还在转圈。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>网关那边机器已启动，我这边仍显示准备中。它能回连 Grasp 吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>网关那边机器已启动，我这边仍显示准备中。它能回连 Grasp 吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,40,31,70;70,21,85,41" data-keep="" data-detail="775006788187574231995002">
         <img src="/grasp-site/assets/concepts/panels/450/2.webp" width="900" height="600" alt="GLM 坐到沙箱终端前，Claude 的电脑留在另一张桌上。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我进实际的沙箱，从里面测 Grasp 公布的地址。我的笔记本走的是另一条网络。</p></div><div class="concept-panel__evidence"><p>要测试的目标</p><pre><code>server.mcp_advertise</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM：</span>我进实际的沙箱，从里面测 Grasp 公布的地址。我的笔记本走的是另一条网络。</p></div></div></div><figcaption class="concept-panel__evidence"><p>要测试的目标</p><pre><code>server.mcp_advertise</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,35,52,76" data-keep="" data-detail="699602441702675646785954">
         <img src="/grasp-site/assets/concepts/panels/450/3.webp" width="900" height="600" alt="GLM 顺着来宾机的线查到自己的网络接点，发现接口没亮。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这次 DNS 能解析，连接却超时。我查沙箱到这个地址的路由和防火墙。连通之后还得核对 TLS 和服务路径。</p></div><div class="concept-panel__evidence"><p>从沙箱观察到的结果 · 示例</p><pre><code>DNS OK → 连接超时</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM：</span>这次 DNS 能解析，连接却超时。我查沙箱到这个地址的路由和防火墙。连通之后还得核对 TLS 和服务路径。</p></div></div></div><figcaption class="concept-panel__evidence"><p>从沙箱观察到的结果 · 示例</p><pre><code>DNS OK → 连接超时</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,34,32,61;74,28,89,49" data-keep="" data-detail="980025893147692268245265">
         <img src="/grasp-site/assets/concepts/panels/450/4.webp" width="900" height="600" alt="Claude 的加载圈变成就绪指示，GLM 在沙箱终端前抬手回应。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>沙箱现在能访问公布的地址。我回到这次运行，确认状态终于变成就绪。</p></div></figcaption></figure></li></ol><p class="concept-reference"><a href="/grasp-site/help/gateway/">查看网关与预览</a></p>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>沙箱现在能访问公布的地址。我回到这次运行，确认状态终于变成就绪。</p></div></div></div></figure></li></ol><p class="concept-reference"><a href="/grasp-site/help/gateway/">查看网关与预览</a></p>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../449/">上一个概念</a><a href="../451/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

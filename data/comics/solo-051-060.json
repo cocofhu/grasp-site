@@ -323,7 +323,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘从对话里要具体的导出文件和截图。",
+          "MiniMax 从对话里要具体的导出文件和截图。",
           "MiniMax asks for the export file and a screenshot in the conversation."
         ],
         "say": [
@@ -349,7 +349,7 @@
       },
       {
         "alt": [
-          "海螺娘打开卡片中的在线预览。",
+          "MiniMax 打开卡片中的在线预览。",
           "MiniMax opens the inline preview from the card."
         ],
         "say": [
@@ -362,7 +362,7 @@
       },
       {
         "alt": [
-          "海螺娘下载原始表格后核对列和值。",
+          "MiniMax 下载原始表格后核对列和值。",
           "MiniMax downloads the original file and checks its columns and values."
         ],
         "say": [
@@ -516,7 +516,7 @@
       },
       {
         "alt": [
-          "白龙娘从沙箱里取到一个实际的文件路径。",
+          "ChatGPT 从沙箱里取到一个实际的文件路径。",
           "ChatGPT finds a real file path inside the sandbox."
         ],
         "say": [

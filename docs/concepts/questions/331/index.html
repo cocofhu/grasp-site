@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker 的 host 和 bridge，127.0.0.1 指的是哪儿？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="37,39,51,73" data-keep="" data-detail="549221007312559032138674">
         <img src="/grasp-site/assets/concepts/panels/331/1.webp" width="900" height="600" alt="大肥鱼从容器访问一个以回环地址配置的服务。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我填了 127.0.0.1，从容器访问的是哪台？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>我填了 127.0.0.1，从容器访问的是哪台？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,50,20,82;62,25,86,55" data-keep="" data-detail="220304931358722795634567">
         <img src="/grasp-site/assets/concepts/panels/331/2.webp" width="900" height="600" alt="Claude 在 Linux 主机上展示 host 模式共享的网络栈。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>host 模式共享宿主网络，回环地址属于这套共享网络栈。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>host 模式共享宿主网络，回环地址属于这套共享网络栈。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="34,32,48,65" data-keep="" data-detail="449010128210479024117594">
         <img src="/grasp-site/assets/concepts/panels/331/3.webp" width="900" height="600" alt="大肥鱼转到 bridge 容器，看到自己的回环端点。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>bridge 下，这个回环指容器自己。宿主服务要换一个可达地址。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>bridge 下，这个回环指容器自己。宿主服务要换一个可达地址。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,21,34,46;67,26,84,63" data-keep="" data-detail="932311690247553344064542">
         <img src="/grasp-site/assets/concepts/panels/331/4.webp" width="900" height="600" alt="Claude 从实际运行的容器分别验证两个测试地址。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先核对启动的网络模式，再从实际容器测试要用的地址。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>先核对启动的网络模式，再从实际容器测试要用的地址。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../330/">上一个概念</a><a href="../332/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

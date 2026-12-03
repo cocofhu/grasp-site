@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,17 +45,25 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Scope workspace archive permissions to a bucket prefix</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,42,36,66;68,40,86,64" data-keep="" data-detail="563447997537696477860370">
         <img src="/grasp-site/assets/concepts/panels/390/1.webp" width="900" height="600" alt="GLM lifts a key for the whole store even though the archive uses only one shelf" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Workspace archives go to S3. Should I give it access to the whole storage account?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>Workspace archives go to S3. Should I give it access to the whole storage account?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,36,32,70" data-keep="" data-detail="395237264203483303095536">
         <img src="/grasp-site/assets/concepts/panels/390/2.webp" width="900" height="600" alt="Kimi uses a narrow key for the archive prefix to write, read, delete and abort an incomplete upload" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grant the four actions on the archive prefix: write, read for restore, delete old points, and abort multipart uploads.</p></div><div class="concept-panel__evidence"><p>Bucket prefix object actions</p><pre><code>s3:PutObject
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/448/1.webp);background-size:329.8% auto;background-position:77.3% 30.8%"></i><p><span class="sr-only">Kimi: </span>Grant the four actions on the archive prefix: write, read for restore, delete old points, and abort multipart uploads.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Bucket prefix object actions</p><pre><code>s3:PutObject
 s3:GetObject
 s3:DeleteObject
-s3:AbortMultipartUpload</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+s3:AbortMultipartUpload</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="29,32,45,69" data-keep="" data-detail="276421453311454000694964">
         <img src="/grasp-site/assets/concepts/panels/390/3.webp" width="900" height="600" alt="GLM has no bucket-specific hostname on local MinIO and moves the bucket name from host to path" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>This MinIO setup doesn&#x27;t have bucket subdomains. I&#x27;ll turn on path-style access.</p></div><div class="concept-panel__evidence"><p>Example path-style URL</p><pre><code>https://storage.example.invalid/archives/grasp/task-a.tgz</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/427/2.webp);background-size:163.7% auto;background-position:0.0% 57.9%"></i><p><span class="sr-only">GLM: </span>This MinIO setup doesn&#x27;t have bucket subdomains. I&#x27;ll turn on path-style access.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example path-style URL</p><pre><code>https://storage.example.invalid/archives/grasp/task-a.tgz</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,26,31,52;68,28,91,54" data-keep="" data-detail="991316362007651068553257">
         <img src="/grasp-site/assets/concepts/panels/390/4.webp" width="900" height="600" alt="Kimi restores from the saved archive and sees the neighboring prefix remain locked" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use a test task to verify save, restore and cleanup, then confirm the account cannot reach a neighboring prefix.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Use a test task to verify save, restore and cleanup, then confirm the account cannot reach a neighboring prefix.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../389/">Previous concept</a><a href="../391/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

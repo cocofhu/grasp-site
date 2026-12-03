@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>多个仓库一起克隆，怎么找到先失败的那个？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,36,42,60;67,24,87,47" data-keep="" data-detail="022739652689697750788842">
         <img src="/grasp-site/assets/concepts/panels/447/1.webp" width="900" height="600" alt="桌上三个仓库文件夹里有一个卡在传送槽，Claude 和 Kimi 同时回头看。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>三个仓库一起启动。先找第一条克隆报错，看它指向哪个仓库。</p></div><div class="concept-panel__evidence"><p>本次运行 · 示例</p><pre><code>shop-ui ✓  ·  orders-api ✕  ·  tests 未开始</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>三个仓库一起启动。先找第一条克隆报错，看它指向哪个仓库。</p></div></div></div><figcaption class="concept-panel__evidence"><p>本次运行 · 示例</p><pre><code>shop-ui ✓  ·  orders-api ✕  ·  tests 未开始</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="35,31,51,67" data-keep="" data-detail="229352568540437521369804">
         <img src="/grasp-site/assets/concepts/panels/447/2.webp" width="900" height="600" alt="Kimi 打开能正常访问的仓库抽屉，检查里面的分支页签。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先用这次运行的身份确认 orders-api 能打开，再在远端找所选分支。</p></div><div class="concept-panel__evidence"><p>本次运行参数</p><pre><code>orders-api → release</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>先用这次运行的身份确认 orders-api 能打开，再在远端找所选分支。</p></div></div></div><figcaption class="concept-panel__evidence"><p>本次运行参数</p><pre><code>orders-api → release</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,19,41,55;76,29,97,67" data-keep="" data-detail="604749967566998057635059">
         <img src="/grasp-site/assets/concepts/panels/447/3.webp" width="900" height="600" alt="Claude 发现一个分支槽空了，旁边另一个仓库抽屉则完全上锁。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>能打开仓库但找不到 release，就核对拼写和分支有没有被删。连仓库本身都打不开时，先查地址和授权。</p></div><div class="concept-panel__evidence"><p>两种线索 · 示例</p><pre><code>Remote branch release not found
-Repository not found</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>能打开仓库但找不到 release，就核对拼写和分支有没有被删。连仓库本身都打不开时，先查地址和授权。</p></div></div></div><figcaption class="concept-panel__evidence"><p>两种线索 · 示例</p><pre><code>Remote branch release not found
+Repository not found</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,30,39,54;68,21,83,46" data-keep="" data-detail="232747553277898530997750">
         <img src="/grasp-site/assets/concepts/panels/447/4.webp" width="900" height="600" alt="Claude 在记录上圈出失败的那个文件夹，交给 Kimi 核对后再继续。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这次证实只是分支名写错。我修 orders-api，重跑后等 tests 真正开始。</p></div></figcaption></figure></li></ol><p class="concept-reference"><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></p>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>这次证实只是分支名写错。我修 orders-api，重跑后等 tests 真正开始。</p></div></div></div></figure></li></ol><p class="concept-reference"><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></p>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../446/">上一个概念</a><a href="../448/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

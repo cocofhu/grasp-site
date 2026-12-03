@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>沙箱回连入口通常只开放哪些调用？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,44,44,71;64,42,86,71" data-keep="" data-detail="546461654003589089965097">
         <img src="/grasp-site/assets/concepts/panels/352/1.webp" width="900" height="600" alt="大肥鱼准备为私网沙箱开放一条回到服务的入口。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>沙箱要取运行时和用工具。这条入口需要开放哪些功能？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>沙箱要取运行时和用工具。这条入口需要开放哪些功能？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,44,29,72;75,38,87,72" data-keep="" data-detail="877345091057496079373377">
         <img src="/grasp-site/assets/concepts/panels/352/2.webp" width="900" height="600" alt="Claude 配置运行时、配置注入与 MCP 的限定通道。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>给已授权调用转发 MCP 和 sandbox-inject 路径。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>给已授权调用转发 MCP 和 sandbox-inject 路径。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,47,24,82;80,17,99,60" data-keep="" data-detail="845534930027851036976664">
         <img src="/grasp-site/assets/concepts/panels/352/3.webp" width="900" height="600" alt="大肥鱼另验证嵌入来源只能用规定的查询。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>嵌入来源只开放规定的 GET 查询。</p></div><div class="concept-panel__evidence"><p>回连路由</p><pre><code>/mcp/
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>嵌入来源只开放规定的 GET 查询。</p></div></div></div><figcaption class="concept-panel__evidence"><p>回连路由</p><pre><code>/mcp/
 /sandbox-inject/
-GET /embed-api/origin/&lt;runID&gt;</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+GET /embed-api/origin/&lt;runID&gt;</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,31,44,58;56,29,80,59" data-keep="" data-detail="272000554547587696954499">
         <img src="/grasp-site/assets/concepts/panels/352/4.webp" width="900" height="600" alt="Claude 将登录与后台管理入口放在另一侧。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用户登录和管理留在独立入口。用实际沙箱验证这三类请求。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>用户登录和管理留在独立入口。用实际沙箱验证这三类请求。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../351/">上一个概念</a><a href="../353/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

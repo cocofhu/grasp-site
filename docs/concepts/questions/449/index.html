@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>PVC 一直 Pending，先看什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,37,28,55;72,41,84,57" data-keep="" data-detail="662550870155994369976655">
         <img src="/grasp-site/assets/concepts/panels/449/1.webp" width="900" height="600" alt="千问看到加载卷的推车停在原地，等待一个空的插槽。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>沙箱没起来，它用的 PVC 还在等绑定。先看看是卷卡住了，还是 Pod 在等调度。</p></div><div class="concept-panel__evidence"><p>先看这次的卷声明</p><pre><code>kubectl describe pvc shop-workspace
-Status: Pending</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">千问：</span>沙箱没起来，它用的 PVC 还在等绑定。先看看是卷卡住了，还是 Pod 在等调度。</p></div></div></div><figcaption class="concept-panel__evidence"><p>先看这次的卷声明</p><pre><code>kubectl describe pvc shop-workspace
+Status: Pending</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,33,46,69;63,24,88,56" data-keep="" data-detail="963204804121654376791214">
         <img src="/grasp-site/assets/concepts/panels/449/2.webp" width="900" height="600" alt="千问打开卷的任务夹，豆包靠近一起看最新事件。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我看 Events。说找不到 StorageClass 就核对类名。若它在等首个使用者，得看 Pod 的调度事件。</p></div><div class="concept-panel__evidence"><p>可能出现的提示</p><pre><code>WaitForFirstConsumer</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">豆包：</span>我看 Events。说找不到 StorageClass 就核对类名。若它在等首个使用者，得看 Pod 的调度事件。</p></div></div></div><figcaption class="concept-panel__evidence"><p>可能出现的提示</p><pre><code>WaitForFirstConsumer</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,41,29,68;73,22,90,51" data-keep="" data-detail="152554019952178695922061">
         <img src="/grasp-site/assets/concepts/panels/449/3.webp" width="900" height="600" alt="豆包推着正确尺寸的卷到储物架前，发现所有位置都用满了。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>这次是配额用光了。若还有配额，但卷只能出现在 A 区，Pod 却只能去 B 区，就查拓扑。</p></div><div class="concept-panel__evidence"><p>这次的卷供应错误 · 示例</p><pre><code>ProvisioningFailed · exceeded quota</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>这次是配额用光了。若还有配额，但卷只能出现在 A 区，Pod 却只能去 B 区，就查拓扑。</p></div></div></div><figcaption class="concept-panel__evidence"><p>这次的卷供应错误 · 示例</p><pre><code>ProvisioningFailed · exceeded quota</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,39,32,63;74,20,93,44" data-keep="" data-detail="453493306576674079952423">
         <img src="/grasp-site/assets/concepts/panels/449/4.webp" width="900" height="600" alt="卷终于被放进合适的空位，千问确认能继续推动推车。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>卷绑定成功了。现在再去查 Pod 的启动步骤。</p></div><div class="concept-panel__evidence"><p>重新检查状态</p><pre><code>Status: Bound</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">豆包：</span>卷绑定成功了。现在再去查 Pod 的启动步骤。</p></div></div></div><figcaption class="concept-panel__evidence"><p>重新检查状态</p><pre><code>Status: Bound</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../448/">上一个概念</a><a href="../450/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

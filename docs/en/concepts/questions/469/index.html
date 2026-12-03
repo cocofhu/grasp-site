@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Keep the run ID returned by a launch</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="26,33,48,63;61,32,85,62" data-keep="" data-detail="754595944955474398970037">
         <img src="/grasp-site/assets/concepts/panels/469/1.webp" width="900" height="600" alt="MiniMax starts a workflow from CI and receives a two-field receipt" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The launch returned two fields. Which one do I use next?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>The launch returned two fields. Which one do I use next?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,36,31,79;77,33,99,65" data-keep="" data-detail="054439460209462239663357">
         <img src="/grasp-site/assets/concepts/panels/469/2.webp" width="900" height="600" alt="Qwen records the run ID and initial status in separate columns of the external request register" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Store the run_id and initial status with this request&#x27;s external identifier.</p></div><div class="concept-panel__evidence"><p>Example launch receipt</p><pre><code>run_id: run-73
-status: queued</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>Store the run_id and initial status with this request&#x27;s external identifier.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example launch receipt</p><pre><code>run_id: run-73
+status: queued</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="24,23,43,64" data-keep="" data-detail="972110954333651322998730">
         <img src="/grasp-site/assets/concepts/panels/469/3.webp" width="900" height="600" alt="MiniMax adds workflow ID and launch time in the same record so it remains after reload" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I&#x27;ll add the workflow ID and launch time. The pipeline can find the run even after a restart.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/373/3.webp);background-size:170.6% auto;background-position:0.0% 29.5%"></i><p><span class="sr-only">MiniMax: </span>I&#x27;ll add the workflow ID and launch time. The pipeline can find the run even after a restart.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,29,27,66;38,26,53,61" data-keep="" data-detail="084006296459557514368978">
         <img src="/grasp-site/assets/concepts/panels/469/4.webp" width="900" height="600" alt="Qwen uses the stored ID to open the exact run for a status check" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Use this run ID for status checks or cancellation so the pipeline acts on the exact run.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left"><p><span class="sr-only">Qwen: </span>Use this run ID for status checks or cancellation so the pipeline acts on the exact run.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../468/">Previous concept</a><a href="../470/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

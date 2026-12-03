@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>一个数据库服务器，两套独立账本</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,43,35,67;69,47,86,71" data-keep="" data-detail="877457734357984588960047">
         <img src="/grasp-site/assets/concepts/panels/393/1.webp" width="900" height="600" alt="Claude 大小姐在 Grasp 日志和网关日志之间拿出两张形状不同的沙箱记录卡" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>两边日志都有沙箱 ID，能用同一套表省点配置吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>两边日志都有沙箱 ID，能用同一套表省点配置吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,49,21,82;74,52,95,81" data-keep="" data-detail="767667204046930459751498">
         <img src="/grasp-site/assets/concepts/panels/393/2.webp" width="900" height="600" alt="ChatGPT 在同一台数据库机器上划出两个隔间，摆进不同结构的两份记录" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>Grasp 和网关各自维护记录，结构不同。服务器可以共用，各建自己的库。</p></div><div class="concept-panel__evidence"><p>示例数据库</p><pre><code>同一 PostgreSQL 实例
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT：</span>Grasp 和网关各自维护记录，结构不同。服务器可以共用，各建自己的库。</p></div></div></div><figcaption class="concept-panel__evidence"><p>示例数据库</p><pre><code>同一 PostgreSQL 实例
 grasp_app
-grasp_gateway</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+grasp_gateway</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,36,32,69;74,31,87,64" data-keep="" data-detail="343674644065744088979784">
         <img src="/grasp-site/assets/concepts/panels/393/3.webp" width="900" height="600" alt="Claude 大小姐把不同钥匙悬挂到两个库门上，并用应用账号尝试打开网关库" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>再给各自账号授权。我用 Grasp 账号试了，读不到网关库。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>再给各自账号授权。我用 Grasp 账号试了，读不到网关库。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,40,33,64;70,43,90,66" data-keep="" data-detail="320046301125791079760129">
         <img src="/grasp-site/assets/concepts/panels/393/4.webp" width="900" height="600" alt="ChatGPT 启动演练任务，两个账本分别写入自己的记录并在最后用同一个 ID 对照" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>任务能创建，两边依然能按沙箱 ID 查各自的记录。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT：</span>任务能创建，两边依然能按沙箱 ID 查各自的记录。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../392/">上一个概念</a><a href="../394/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

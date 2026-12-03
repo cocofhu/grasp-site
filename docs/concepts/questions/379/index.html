@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>一个新后端至少要应答哪些请求</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,49,41,75;60,45,79,72" data-keep="" data-detail="977466843235333684470098">
         <img src="/grasp-site/assets/concepts/panels/379/1.webp" width="900" height="600" alt="MiniMax 用一台未接入的沙箱机试亮电源灯，手上攥着一张短验收单" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>健康检查已经通了。Grasp 能靠这个开始用后端吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax：</span>健康检查已经通了。Grasp 能靠这个开始用后端吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="78,40,100,72" data-keep="" data-detail="666549434038345046665689">
         <img src="/grasp-site/assets/concepts/panels/379/2.webp" width="900" height="600" alt="豆包创建新实例、查询一次，再按有色标签从两台机器中找出目标实例" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>先走完整生命周期。创建、查询、按标签列出、删除，每一步要有可核验的结果。</p></div><div class="concept-panel__evidence"><p>最小生命周期</p><pre><code>health → create → get → list by label → delete</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">豆包：</span>先走完整生命周期。创建、查询、按标签列出、删除，每一步要有可核验的结果。</p></div></div></div><figcaption class="concept-panel__evidence"><p>最小生命周期</p><pre><code>health → create → get → list by label → delete</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,53,34,79;35,40,53,65" data-keep="" data-detail="742320431524339704990431">
         <img src="/grasp-site/assets/concepts/panels/379/3.webp" width="900" height="600" alt="MiniMax 在实例面前接通会话，同时把日志请求卡送入一个单独的结果槽" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>还要会话就绪。日志请求能返回结果的话就给日志，确实不支持也给明确状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax：</span>还要会话就绪。日志请求能返回结果的话就给日志，确实不支持也给明确状态。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,42,30,70;73,45,93,71" data-keep="" data-detail="213236112115460059588399">
         <img src="/grasp-site/assets/concepts/panels/379/4.webp" width="900" height="600" alt="豆包删除测试机并确认它从标签列表消失，旁边单列私网通道的后续卡" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>删完再查询一次。私网转发如果要做，按契约为它加独立的 v2 通道。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">豆包：</span>删完再查询一次。私网转发如果要做，按契约为它加独立的 v2 通道。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../378/">上一个概念</a><a href="../380/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -263,7 +263,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘对照英语和中文的页面外观。",
+          "MiniMax 对照英语和中文的页面外观。",
           "MiniMax compares the English and Chinese page settings."
         ],
         "say": [
@@ -289,7 +289,7 @@
       },
       {
         "alt": [
-          "海螺娘点击输入框，看到首页的互动反馈。",
+          "MiniMax 点击输入框，看到首页的互动反馈。",
           "MiniMax focuses the input and sees the homepage respond."
         ],
         "say": [
@@ -335,7 +335,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘在新站把向导打开到偏好。",
+          "ChatGPT 在新站把向导打开到偏好。",
           "ChatGPT opens the new site's setup wizard at Preferences."
         ],
         "say": [
@@ -361,7 +361,7 @@
       },
       {
         "alt": [
-          "白龙娘经过可暂缓的 Git 步骤。",
+          "ChatGPT 经过可暂缓的 Git 步骤。",
           "ChatGPT reaches the Git step that can be deferred."
         ],
         "say": [

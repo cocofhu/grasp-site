@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>What SSH allows for IDEs and file transfer</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,45,39,72;60,43,80,69" data-keep="" data-detail="964467724375674787880098">
         <img src="/grasp-site/assets/concepts/panels/419/1.webp" width="900" height="600" alt="Gemini opens sandbox code from a local IDE and downloads a project file through a transfer window" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I can connect a local IDE and transfer files. Does the gateway allow all SSH forwarding features?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini: </span>I can connect a local IDE and transfer files. Does the gateway allow all SSH forwarding features?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="64,35,83,69" data-keep="" data-detail="787545200239294665500595">
         <img src="/grasp-site/assets/concepts/panels/419/2.webp" width="900" height="600" alt="Kimi shows allowed local forwarding and file transfer while three other connections stop at the gateway" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Local port forwarding and SFTP are allowed for IDE access and files. Remote port, agent, and X11 forwarding are disabled.</p></div><div class="concept-panel__evidence"><p>Gateway capabilities</p><pre><code>Allowed: local port forwarding, SFTP
-Disabled: remote port, agent, and X11 forwarding</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Kimi: </span>Local port forwarding and SFTP are allowed for IDE access and files. Remote port, agent, and X11 forwarding are disabled.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Gateway capabilities</p><pre><code>Allowed: local port forwarding, SFTP
+Disabled: remote port, agent, and X11 forwarding</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,37,28,66" data-keep="" data-detail="111420523506452707895469">
         <img src="/grasp-site/assets/concepts/panels/419/3.webp" width="900" height="600" alt="Gemini opens a test connection, removes its public key from account settings, and sees the terminal disconnect" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Removing the test key disconnected the current session as well.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini: </span>Removing the test key disconnected the current session as well.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,35,31,60;68,42,89,67" data-keep="" data-detail="411323340003675386689933">
         <img src="/grasp-site/assets/concepts/panels/419/4.webp" width="900" height="600" alt="Kimi verifies the revoked key cannot reconnect and checks that a different allowed file transfer still works" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Deleting a public key immediately closes connections authenticated with it. Verify that the old key also cannot reconnect.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi: </span>Deleting a public key immediately closes connections authenticated with it. Verify that the old key also cannot reconnect.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../418/">Previous concept</a><a href="../420/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

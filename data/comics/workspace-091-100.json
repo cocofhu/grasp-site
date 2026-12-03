@@ -427,7 +427,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘在任务浏览器打开订单页。",
+          "ChatGPT 在任务浏览器打开订单页。",
           "ChatGPT opens the orders page in the task's browser."
         ],
         "say": [
@@ -453,7 +453,7 @@
       },
       {
         "alt": [
-          "白龙娘在沙箱中操作键鼠并观察屏幕。",
+          "ChatGPT 在沙箱中操作键鼠并观察屏幕。",
           "ChatGPT uses keyboard and mouse controls and checks the sandbox display."
         ],
         "say": [

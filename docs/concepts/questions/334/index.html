@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>环境变量、界面保存值和 YAML，谁覆盖谁？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,27,37,53;51,38,74,67" data-keep="" data-detail="446742448264435976500695">
         <img src="/grasp-site/assets/concepts/panels/334/1.webp" width="900" height="600" alt="Grok 在三个地方看到同一个设置不同值。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>界面一个值，文件另一个值，还有环境变量。最终用哪个？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Grok：</span>界面一个值，文件另一个值，还有环境变量。最终用哪个？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="37,43,55,74;66,23,87,47" data-keep="" data-detail="165577491499678834498800">
         <img src="/grasp-site/assets/concepts/panels/334/2.webp" width="900" height="600" alt="Kimi 将进程环境值摆到优先级最上方。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>常规配置先看进程环境。能在界面保存的字段，保存值排在环境之后。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>常规配置先看进程环境。能在界面保存的字段，保存值排在环境之后。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,31,27,55;46,41,61,70" data-keep="" data-detail="316035534201487941087594">
         <img src="/grasp-site/assets/concepts/panels/334/3.webp" width="900" height="600" alt="Grok 继续查 YAML 和程序默认。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>再往后是 YAML 和代码默认。</p></div><div class="concept-panel__evidence"><p>按优先级</p><pre><code>进程环境 → 界面保存值（可保存字段） → YAML → 默认</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Grok：</span>再往后是 YAML 和代码默认。</p></div></div></div><figcaption class="concept-panel__evidence"><p>按优先级</p><pre><code>进程环境 → 界面保存值（可保存字段） → YAML → 默认</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="31,38,47,69;60,19,82,44" data-keep="" data-detail="430752471977448305496426">
         <img src="/grasp-site/assets/concepts/panels/334/4.webp" width="900" height="600" alt="Kimi 点开界面显示的实际配置来源。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>看界面标注的来源，和进程实际收到的值对照。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>看界面标注的来源，和进程实际收到的值对照。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../333/">上一个概念</a><a href="../335/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

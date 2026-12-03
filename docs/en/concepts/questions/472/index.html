@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Reconcile a timed-out launch before retrying it</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,49,40,75;47,57,66,80" data-keep="" data-detail="945455857435686483590072">
         <img src="/grasp-site/assets/concepts/panels/472/1.webp" width="900" height="600" alt="Grok sends a ticket with a unique external operation ID and sees the receipt time out" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The launch timed out. I can&#x27;t tell whether the server received it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok: </span>The launch timed out. I can&#x27;t tell whether the server received it.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,40,31,73;72,45,85,76" data-keep="" data-detail="574762424219790048633557">
         <img src="/grasp-site/assets/concepts/panels/472/2.webp" width="900" height="600" alt="Kimi uses the operation ID recorded before sending to look through runs and audit" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use the external operation ID you recorded before sending. Check runs and audit for the same time window.</p></div><div class="concept-panel__evidence"><p>Example lookup</p><pre><code>External operation: EXPORT-842
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Use the external operation ID you recorded before sending. Check runs and audit for the same time window.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example lookup</p><pre><code>External operation: EXPORT-842
 Launch time: 10:06
-Check run tags and audit</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+Check run tags and audit</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,36,26,71;77,38,92,73" data-keep="" data-detail="812345405004672025995666">
         <img src="/grasp-site/assets/concepts/panels/472/3.webp" width="900" height="600" alt="Grok finds a matching run, stores its ID, and moves her hand away from Retry" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I found the matching run. I&#x27;ll save its run_id, so there is no need to launch a second one.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok: </span>I found the matching run. I&#x27;ll save its run_id, so there is no need to launch a second one.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,37,30,70;74,39,85,66" data-keep="" data-detail="631334360109560137942679">
         <img src="/grasp-site/assets/concepts/panels/472/4.webp" width="900" height="600" alt="Kimi adds a caller-side submission guard and checks the record before accepting a duplicate request" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The caller owns duplicate prevention. Reconcile existing runs before deciding whether to resend.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>The caller owns duplicate prevention. Reconcile existing runs before deciding whether to resend.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../471/">Previous concept</a><a href="../473/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

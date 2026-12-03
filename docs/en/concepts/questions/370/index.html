@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Find shared state before adding control-plane replicas</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,46,38,73;76,42,92,68" data-keep="" data-detail="552237931260896077795077">
         <img src="/grasp-site/assets/concepts/panels/370/1.webp" width="900" height="600" alt="DeepSeek opens two Grasp replicas, uploads on the first, and finds an empty attachment slot on the second" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I added a second instance and it can&#x27;t see the attachment I just uploaded. Are they storing state separately?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I added a second instance and it can&#x27;t see the attachment I just uploaded. Are they storing state separately?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,41,24,78;78,32,97,74" data-keep="" data-detail="981278912153682045740036">
         <img src="/grasp-site/assets/concepts/panels/370/2.webp" width="900" height="600" alt="Qwen connects both machines to one database and a shared attachment store that supports consistent writes" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Inventory persistent state first. Both replicas must be able to read the same database and attachment records consistently.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>Inventory persistent state first. Both replicas must be able to read the same database and attachment records consistently.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,23,38,50;73,27,93,52" data-keep="" data-detail="751046764066792389512419">
         <img src="/grasp-site/assets/concepts/panels/370/3.webp" width="900" height="600" alt="DeepSeek connects to SSH through both replicas and sees their host-key fingerprints differ" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The attachment shows up on both now. Why does SSH warn that the host key changed when I switch replicas?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">DeepSeek: </span>The attachment shows up on both now. Why does SSH warn that the host key changed when I switch replicas?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,28,32,52;69,25,91,50" data-keep="" data-detail="642092773058793297024312">
         <img src="/grasp-site/assets/concepts/panels/370/4.webp" width="900" height="600" alt="Qwen installs the same stable host key on both gateways and checks that two simultaneous task requests yield one execution" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Replicas running the SSH gateway need the same host key. Before rollout, verify what happens when two replicas process task work concurrently.</p></div><div class="concept-panel__evidence"><p>Three checks</p><pre><code>Attachment readable through either replica
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>Replicas running the SSH gateway need the same host key. Before rollout, verify what happens when two replicas process task work concurrently.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Three checks</p><pre><code>Attachment readable through either replica
 SSH fingerprint consistent
-Concurrent task execution matches expectations</code></pre></div></figcaption></figure></li></ol>
+Concurrent task execution matches expectations</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../369/">Previous concept</a><a href="../371/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

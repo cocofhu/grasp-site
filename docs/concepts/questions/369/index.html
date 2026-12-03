@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>沿着一条连接逐站确认</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,49,41,74;58,44,77,69" data-keep="" data-detail="690169864917556382892023">
         <img src="/grasp-site/assets/concepts/panels/369/1.webp" width="900" height="600" alt="大肥鱼面前是能打开的控制台和一直转圈的沙箱任务卡" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>首页能打开，任务还在等。我该从浏览器还是服务器开始查？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>首页能打开，任务还在等。我该从浏览器还是服务器开始查？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="9,24,28,71" data-keep="" data-detail="255349093001621503256011">
         <img src="/grasp-site/assets/concepts/panels/369/2.webp" width="900" height="600" alt="千问把浏览器、Grasp 控制台、网关和集群 API 的插口一个一个接上测试" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>从最近能确认成功的一跳往后走。先确认 Grasp 能叫到网关，网关能创建 Pod。</p></div><div class="concept-panel__evidence"><p>第一段</p><pre><code>浏览器 → Grasp → 网关 → 集群 API</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/361/2.webp);background-size:183.9% auto;background-position:0.0% 54.5%"></i><p><span class="sr-only">千问：</span>从最近能确认成功的一跳往后走。先确认 Grasp 能叫到网关，网关能创建 Pod。</p></div></div></div><figcaption class="concept-panel__evidence"><p>第一段</p><pre><code>浏览器 → Grasp → 网关 → 集群 API</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,32,46,64;76,27,96,70" data-keep="" data-detail="322390501046621154963369">
         <img src="/grasp-site/assets/concepts/panels/369/3.webp" width="900" height="600" alt="大肥鱼在已启动的沙箱电脑前检查四条出站连线，有一条未亮" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>Pod 已经运行，但沙箱里解析不了 Git 的地址。我先看沙箱的 DNS 规则。</p></div><div class="concept-panel__evidence"><p>沙箱侧按需检查</p><pre><code>Grasp 回连 · DNS · 模型 · Git</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/160/1.webp);background-size:222.6% auto;background-position:22.6% 47.1%"></i><p><span class="sr-only">DeepSeek：</span>Pod 已经运行，但沙箱里解析不了 Git 的地址。我先看沙箱的 DNS 规则。</p></div></div></div><figcaption class="concept-panel__evidence"><p>沙箱侧按需检查</p><pre><code>Grasp 回连 · DNS · 模型 · Git</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,31,30,59;76,30,96,59" data-keep="" data-detail="365475431046790279454368">
         <img src="/grasp-site/assets/concepts/panels/369/4.webp" width="900" height="600" alt="千问只打开 DNS 所需连线，Git 文件夹随后抵达，其他门仍关闭" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>修完重新从沙箱验证解析和 Git 访问。通过后，没用到的网络权限可以继续关着。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>修完重新从沙箱验证解析和 Git 访问。通过后，没用到的网络权限可以继续关着。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../368/">上一个概念</a><a href="../370/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

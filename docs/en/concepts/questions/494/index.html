@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Where conversations and their queues recover from</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,48,37,72;70,48,89,71" data-keep="" data-detail="343236863003795248592126">
         <img src="/grasp-site/assets/concepts/panels/494/1.webp" width="900" height="600" alt="DeepSeek sends a message, sees a pending line immediately, and then loses the connection" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I lost the connection just after sending. What will I see after reconnecting?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I lost the connection just after sending. What will I see after reconnecting?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,48,26,85;81,46,96,87" data-keep="" data-detail="972446520126640018685469">
         <img src="/grasp-site/assets/concepts/panels/494/2.webp" width="900" height="600" alt="Claude retrieves the actual transcript and queue from the server while the temporary client line fades" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The frontend rebuilds from the server&#x27;s results and queue. It checks what actually reached the server.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude: </span>The frontend rebuilds from the server&#x27;s results and queue. It checks what actually reached the server.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="16,42,29,79;85,40,96,78" data-keep="" data-detail="842223823313751006996666">
         <img src="/grasp-site/assets/concepts/panels/494/3.webp" width="900" height="600" alt="DeepSeek refreshes two browsers and sees the same turn and queue position on both" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Both views agree about the completed turn and what&#x27;s queued next.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>Both views agree about the completed turn and what&#x27;s queued next.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,43,41,68;66,44,87,69" data-keep="" data-detail="262015443004499288642059">
         <img src="/grasp-site/assets/concepts/panels/494/4.webp" width="900" height="600" alt="Claude demonstrates transient send feedback disappearing once the server responds" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Sending and stopping can show temporary feedback. When server state arrives, the interface follows it.</p></div><div class="concept-panel__evidence"><p>State ownership</p><pre><code>Actual results and queue → server
-Transient send or stop feedback → UI</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude: </span>Sending and stopping can show temporary feedback. When server state arrives, the interface follows it.</p></div></div></div><figcaption class="concept-panel__evidence"><p>State ownership</p><pre><code>Actual results and queue → server
+Transient send or stop feedback → UI</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../493/">Previous concept</a><a href="../495/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

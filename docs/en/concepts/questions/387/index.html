@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What actually goes into a workspace archive</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="24,47,43,71;59,47,79,72" data-keep="" data-detail="921347696033737465871083">
         <img src="/grasp-site/assets/concepts/panels/387/1.webp" width="900" height="600" alt="GLM puts source files and a dependency folder toward the archive; large cache boxes stay out" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>My source came back after restore. Why are the dependencies I installed missing?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>My source came back after restore. Why are the dependencies I installed missing?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,47,31,74;77,48,90,76" data-keep="" data-detail="334425952045093137594248">
         <img src="/grasp-site/assets/concepts/panels/387/2.webp" width="900" height="600" alt="Kimi archives source, settings and lockfiles while placing caches and dependencies on the rebuild shelf" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The archive keeps workspace files. It skips common dependency and cache directories because they can be rebuilt.</p></div><div class="concept-panel__evidence"><p>Typical exclusions</p><pre><code>node_modules · .venv · __pycache__ · .cache · .pnpm-store</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>The archive keeps workspace files. It skips common dependency and cache directories because they can be rebuilt.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Typical exclusions</p><pre><code>node_modules · .venv · __pycache__ · .cache · .pnpm-store</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,46,31,72;80,50,91,76" data-keep="" data-detail="534333501109660307874359">
         <img src="/grasp-site/assets/concepts/panels/387/3.webp" width="900" height="600" alt="GLM pulls source and a lockfile from the restored archive and follows the project setup instructions" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I have the lockfile. I&#x27;ll reinstall from it, then rerun the earlier test.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">GLM: </span>I have the lockfile. I&#x27;ll reinstall from it, then rerun the earlier test.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,47,29,68;73,47,91,69" data-keep="" data-detail="400027961236797879798887">
         <img src="/grasp-site/assets/concepts/panels/387/4.webp" width="900" height="600" alt="Kimi collects a passing test report and leaves the startup instructions alongside the project files" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The test passed. The checked-in commands and lockfile will let the next restore rebuild the same setup.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>The test passed. The checked-in commands and lockfile will let the next restore rebuild the same setup.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../386/">Previous concept</a><a href="../388/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

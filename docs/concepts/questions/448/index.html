@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,17 +45,25 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>沙箱一直「准备中」，怎么找出卡在哪一步？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,37,45,64;60,31,78,54" data-keep="11,62,32,90;42,71,56,91" data-detail="345121536732358790009551">
         <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok 在进度圈前准备重启，Kimi 按住她的手，让她先看网关。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>进度一直没动，我要重开吗？</p></div><div class="concept-panel__balloon"><b>Kimi 娘</b><p>记下这次运行的 ID。先问网关等到哪一步，再从那一步的日志找最早的报错。</p></div><div class="concept-panel__evidence"><p>Grasp · 运行详情</p><pre><code>状态：准备中
-等待就绪默认上限：20 分钟</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="20,14"><p><span class="sr-only">Grok：</span>一直在转……要重启吗？</p></div><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="74,13"><p><span class="sr-only">Kimi：</span>先记下运行 ID。看网关等在哪步，再找那一步的第一条报错。</p></div></div></div><figcaption class="concept-panel__evidence"><p>Grasp · 运行详情</p><pre><code>状态：准备中
+等待就绪默认上限：20 分钟</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="77,28,97,80;6,34,28,66" data-keep="45,34,63,60" data-detail="442596861269730445690748">
         <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="透过工作台的窗户，Kimi 看见镜像还在入口外，沙箱的屏幕没有亮。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>第一种：沙箱还没启动。K8s 看到这个事件就查镜像名、仓库权限和仓库连通性。E2B 创建阶段先核对所选模板和创建结果。</p></div><div class="concept-panel__evidence"><p>Kubernetes · 拉取镜像的事件示例</p><pre><code>ErrImagePull
-ImagePullBackOff</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left" data-spot="36,15"><p><span class="sr-only">Kimi：</span>镜像还没拉下来。先核对镜像名，再查节点到仓库的网络和拉取凭据。</p></div></div></div><figcaption class="concept-panel__evidence"><p>Kubernetes · 拉取镜像的事件示例</p><pre><code>ErrImagePull
+ImagePullBackOff</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,33,37,61;67,29,87,54" data-keep="42,58,68,98;75,46,97,74" data-detail="561336711236996360403130">
         <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="沙箱屏幕这次亮了，Kimi 拆开运行时包，发现应有的清单页缺失。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>第二种：包已经下到沙箱，脚本打不开有效清单。该核对 Grasp 发的运行时包和镜像版本。</p></div><div class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log</p><pre><code>grasp-bootstrap: 下载运行时包 …
-grasp-bootstrap: 运行时包无效（不是 tgz 或缺少 MANIFEST）</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="23,10"><p><span class="sr-only">Grok：</span>包到了，却读不到清单。核对一下运行时包和镜像的版本。</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log</p><pre><code>grasp-bootstrap: 下载运行时包 …
+grasp-bootstrap: 运行时包无效（不是 tgz 或缺少 MANIFEST）</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="26,29,51,62;59,29,84,60" data-keep="41,75,82,97" data-detail="465556166558099888231220">
         <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Grok 和 Kimi 顺着沙箱的网线找到断开的另一端。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>第三种：下载时就报域名解析失败。从沙箱里查这个域名的 DNS。若第一条是连接超时，再查路由和防火墙。</p></div><div class="concept-panel__evidence"><p>E2B · 下载运行时包时的错误示例</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></div></figcaption></figure></li></ol><p class="concept-afterword">Compose 部署可以先看 <code>docker compose logs gateway</code>。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。</p><p class="concept-reference"><a href="/grasp-site/help/troubleshooting/#diagnose">查看故障阶段对照</a></p>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="79,11"><p><span class="sr-only">Kimi：</span>域名没解析出来！先在沙箱里查 DNS。连接超时才查路由和防火墙。</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · 下载运行时包时的错误示例</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></figcaption></figure></li></ol><p class="concept-afterword">E2B 卡在创建阶段时，先核对所选模板和创建结果。Compose 部署可以先看 <code>docker compose logs gateway</code>。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。</p><p class="concept-reference"><a href="/grasp-site/help/troubleshooting/#diagnose">查看故障阶段对照</a></p>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../447/">上一个概念</a><a href="../449/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

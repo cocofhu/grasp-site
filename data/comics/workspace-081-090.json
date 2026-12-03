@@ -80,7 +80,7 @@
       },
       {
         "alt": [
-          "白龙娘把改动放进沙箱现有项目。",
+          "ChatGPT 把改动放进沙箱现有项目。",
           "ChatGPT adds the change to the actual project copy in the sandbox."
         ],
         "say": [
@@ -106,7 +106,7 @@
       },
       {
         "alt": [
-          "白龙娘在工作区修完重跑，下载返回完整样例。",
+          "ChatGPT 在工作区修完重跑，下载返回完整样例。",
           "ChatGPT fixes it in the sandbox and reruns the test, producing the complete sample."
         ],
         "say": [
@@ -451,7 +451,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘坐在自己笔记本前看会议里的运行。",
+          "ChatGPT 坐在自己笔记本前看会议里的运行。",
           "ChatGPT watches a run from the browser on her own laptop."
         ],
         "say": [
@@ -477,7 +477,7 @@
       },
       {
         "alt": [
-          "白龙娘看见构建在另一台绑定来宾机上运行。",
+          "ChatGPT 看见构建在另一台绑定来宾机上运行。",
           "ChatGPT sees the build running on the bound guest machine."
         ],
         "say": [

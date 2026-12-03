@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>凭据分开放，每把钥匙有自己的去处</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,50,44,76;61,46,82,73" data-keep="" data-detail="911046912434864584592056">
         <img src="/grasp-site/assets/concepts/panels/410/1.webp" width="900" height="600" alt="豆包将模型、Git、网关和数据库加密钥匙统统堆进同一个浅盘" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>部署和工作区一共要填几种钥匙，我放一个位置管理？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">豆包：</span>部署和工作区一共要填几种钥匙，我放一个位置管理？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="82,24,100,71;1,33,23,65" data-keep="" data-detail="998755000149521452463568">
         <img src="/grasp-site/assets/concepts/panels/410/2.webp" width="900" height="600" alt="Claude 大小姐把模型钥匙和 Git 钥匙送进工作区专用凭据柜，分出按需注入的接口" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>模型与 Git 凭据交给工作区凭据层，由任务按需取用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left"><p><span class="sr-only">Claude：</span>模型与 Git 凭据交给工作区凭据层，由任务按需取用。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,35,35,71;77,33,99,65" data-keep="" data-detail="347354924332844008769685">
         <img src="/grasp-site/assets/concepts/panels/410/3.webp" width="900" height="600" alt="豆包单独将网关键接到 Grasp 和网关之间的两台控制机" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这个网关 Key 只给两台控制服务。工作区任务用不到它。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">豆包：</span>这个网关 Key 只给两台控制服务。工作区任务用不到它。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,45,40,73;58,44,82,72" data-keep="" data-detail="000115612538777696692097">
         <img src="/grasp-site/assets/concepts/panels/410/4.webp" width="900" height="600" alt="Claude 大小姐把数据库主密钥另放入受控柜，记录对应备份并检查角色授权" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>数据库加密主密钥由部署方保管和单独备份。最后核对每把钥匙谁能取。</p></div><div class="concept-panel__evidence"><p>归属核对</p><pre><code>工作区：模型、Git
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>数据库加密主密钥由部署方保管和单独备份。最后核对每把钥匙谁能取。</p></div></div></div><figcaption class="concept-panel__evidence"><p>归属核对</p><pre><code>工作区：模型、Git
 Grasp ↔ 网关：网关 Key
-部署方：加密主密钥</code></pre></div></figcaption></figure></li></ol>
+部署方：加密主密钥</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../409/">上一个概念</a><a href="../411/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

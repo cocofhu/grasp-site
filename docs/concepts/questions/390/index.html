@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,17 +45,25 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>把备份权限收在一个桶前缀里</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,42,36,66;68,40,86,64" data-keep="" data-detail="563447997537696477860370">
         <img src="/grasp-site/assets/concepts/panels/390/1.webp" width="900" height="600" alt="GLM 拿着涵盖整个仓库的大钥匙，面前只需要读写货架的一小格" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>工作区归档要写 S3，我给整个存储账号的权限？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM：</span>工作区归档要写 S3，我给整个存储账号的权限？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,36,32,70" data-keep="" data-detail="395237264203483303095536">
         <img src="/grasp-site/assets/concepts/panels/390/2.webp" width="900" height="600" alt="Kimi 用一把小钥匙打开归档专用前缀，演示写入、读取、删除和中止未完成的拷贝" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>给这个桶前缀四种动作。写归档、恢复时读、清理旧点，以及中止分片上传。</p></div><div class="concept-panel__evidence"><p>桶前缀对象权限</p><pre><code>s3:PutObject
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/448/1.webp);background-size:329.8% auto;background-position:77.3% 30.8%"></i><p><span class="sr-only">Kimi：</span>给这个桶前缀四种动作。写归档、恢复时读、清理旧点，以及中止分片上传。</p></div></div></div><figcaption class="concept-panel__evidence"><p>桶前缀对象权限</p><pre><code>s3:PutObject
 s3:GetObject
 s3:DeleteObject
-s3:AbortMultipartUpload</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+s3:AbortMultipartUpload</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="29,32,45,69" data-keep="" data-detail="276421453311454000694964">
         <img src="/grasp-site/assets/concepts/panels/390/3.webp" width="900" height="600" alt="GLM 在本地 MinIO 找不到桶专用域名，把桶名从主机位置移到地址路径" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这台 MinIO 没有桶子域名。我切到路径式访问。</p></div><div class="concept-panel__evidence"><p>路径式地址示例</p><pre><code>https://storage.example.invalid/archives/grasp/task-a.tgz</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/427/2.webp);background-size:163.7% auto;background-position:0.0% 57.9%"></i><p><span class="sr-only">GLM：</span>这台 MinIO 没有桶子域名。我切到路径式访问。</p></div></div></div><figcaption class="concept-panel__evidence"><p>路径式地址示例</p><pre><code>https://storage.example.invalid/archives/grasp/task-a.tgz</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,26,31,52;68,28,91,54" data-keep="" data-detail="991316362007651068553257">
         <img src="/grasp-site/assets/concepts/panels/390/4.webp" width="900" height="600" alt="Kimi 从沙箱读出刚备份的归档做恢复，又确认相邻存储空间仍锁着" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用测试任务验证备份、恢复和清理，再确认这个账号碰不到旁边的前缀。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>用测试任务验证备份、恢复和清理，再确认这个账号碰不到旁边的前缀。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../389/">上一个概念</a><a href="../391/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

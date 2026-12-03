@@ -2,7 +2,7 @@
 
 ## Overview
 
-Follow DeepSeek Whale and Lady Claude as they add an export button to an orders page. See where the agent works, what a mistake can affect, and how you can verify the result.
+Follow DeepSeek and Claude as they add an export button to an orders page. See where the agent works, what a mistake can affect, and how you can verify the result.
 
 ## Why use a sandbox?
 
@@ -10,17 +10,17 @@ Follow DeepSeek Whale and Lady Claude as they add an export button to an orders 
 
 To make a change, an agent needs to read and write files, install dependencies, and run commands. A sandbox gives each run its own environment, so those actions first affect that run's project copy and processes. Two runs can start with the same repository and work separately. Within a single run, implementation and testing share the same workspace.
 
-**Panel 1 · DeepSeek Whale**
+**Panel 1 · DeepSeek**
 
-“I'm adding an export button, and my teammate is changing the filters on the same orders page. If I edit the wrong file, will it change their copy?”
+“Same orders page. If I delete a file, will my teammate lose it too?”
 
-**Panel 2 · Lady Claude**
+**Panel 2 · Claude**
 
-“With separate runs for the export and filter changes, Grasp gives each its own workspace. If I accidentally delete a file here, the other copy is still there.”
+“Look! I deleted my export copy. Filters has its own run, so that copy is safe.”
 
-**Panel 3 · Lady Claude**
+**Panel 3 · Claude**
 
-“The updated files are right here on this desk, and the tests use that same code. I'll filter for orders awaiting shipment and open the CSV to see if it includes anything else.”
+“Tests use the code I just changed. Let’s filter for unshipped orders and check the CSV.”
 
 **External access**
 
@@ -32,17 +32,17 @@ A sandbox isolates the execution environment. Pushing to Git and writing to a da
 
 E2B provides isolated Linux microVMs on demand. Think of one as a small computer dedicated to a task. When you choose E2B, Grasp asks the gateway to start a machine from a template with common tools. The agent checks out code, edits files, and runs tests there. You can follow along, open a preview, and verify the result in Grasp.
 
-**Panel 1 · DeepSeek Whale**
+**Panel 1 · DeepSeek**
 
-“Grasp has handed off the export task. Which computer actually runs the code?”
+“Which computer actually runs my export task?”
 
-**Panel 2 · Lady Claude**
+**Panel 2 · Claude**
 
-“With E2B, Grasp starts a small, isolated computer from a template. I'll check out the project, install the dependencies, and test the export there.”
+“This one! Grasp starts an isolated Linux machine from an E2B template. I run my code and tests here.”
 
-**Panel 3 · DeepSeek Whale**
+**Panel 3 · DeepSeek**
 
-“The app runs on that little computer. I open the Grasp preview in my own browser, click Export, and check which orders are in the CSV.”
+“The app runs there. I open its preview here and check which orders made it into the CSV.”
 
 **Pause and resume**
 

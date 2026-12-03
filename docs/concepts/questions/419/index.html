@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>SSH 能做 IDE 和文件传输，还限制了什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,45,39,72;60,43,80,69" data-keep="" data-detail="964467724375674787880098">
         <img src="/grasp-site/assets/concepts/panels/419/1.webp" width="900" height="600" alt="Gemini 用本地编辑器打开沙箱代码，再从旁边的传输窗口取下一份项目文件" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我能用本地 IDE 连过去，也能传文件。所有 SSH 转发都同样开放吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini：</span>我能用本地 IDE 连过去，也能传文件。所有 SSH 转发都同样开放吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="64,35,83,69" data-keep="" data-detail="787545200239294665500595">
         <img src="/grasp-site/assets/concepts/panels/419/2.webp" width="900" height="600" alt="Kimi 指出本地连线与文件传送插口，另外三条线在网关处断开" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>允许本地端口转发和 SFTP，供 IDE 与文件操作。远程端口、Agent 和 X11 转发关闭。</p></div><div class="concept-panel__evidence"><p>网关能力</p><pre><code>允许：本地端口转发、SFTP
-关闭：远程端口、Agent、X11 转发</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Kimi：</span>允许本地端口转发和 SFTP，供 IDE 与文件操作。远程端口、Agent 和 X11 转发关闭。</p></div></div></div><figcaption class="concept-panel__evidence"><p>网关能力</p><pre><code>允许：本地端口转发、SFTP
+关闭：远程端口、Agent、X11 转发</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,37,28,66" data-keep="" data-detail="111420523506452707895469">
         <img src="/grasp-site/assets/concepts/panels/419/3.webp" width="900" height="600" alt="Gemini 打开一个测试连接并在账户设置删除刚才用的测试公钥，终端出现断开" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我删除了刚用的测试公钥，当前这条连接也断了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini：</span>我删除了刚用的测试公钥，当前这条连接也断了。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,35,31,60;68,42,89,67" data-keep="" data-detail="411323340003675386689933">
         <img src="/grasp-site/assets/concepts/panels/419/4.webp" width="900" height="600" alt="Kimi 尝试使用已撤销测试钥匙重新连线被拒绝，再用另一个允许的文件传输走查" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>删除公钥会立即断开用它认证的连接。再验证旧钥匙已经不能重新连。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>删除公钥会立即断开用它认证的连接。再验证旧钥匙已经不能重新连。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../418/">上一个概念</a><a href="../420/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

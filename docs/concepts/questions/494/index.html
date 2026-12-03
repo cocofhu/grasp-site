@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>重连后，对话和队列从哪里恢复</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,48,37,72;70,48,89,71" data-keep="" data-detail="343236863003795248592126">
         <img src="/grasp-site/assets/concepts/panels/494/1.webp" width="900" height="600" alt="大肥鱼点发送，浏览器先出现一个等待气泡，网络信号掉线" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我刚点发送就断网了。重开页面以后会显示哪部分？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>我刚点发送就断网了。重开页面以后会显示哪部分？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,48,26,85;81,46,96,87" data-keep="" data-detail="972446520126640018685469">
         <img src="/grasp-site/assets/concepts/panels/494/2.webp" width="900" height="600" alt="Claude 从服务端取回实际对话和队列，同时浏览器暂存气泡淡去" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>前端按服务端的执行结果和队列重建。它先看那边究竟收到了什么。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>前端按服务端的执行结果和队列重建。它先看那边究竟收到了什么。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="16,42,29,79;85,40,96,78" data-keep="" data-detail="842223823313751006996666">
         <img src="/grasp-site/assets/concepts/panels/494/3.webp" width="900" height="600" alt="大肥鱼刷新两台浏览器，两边显示同一个回合和排队位置" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>两个页面刷新后，看到的完成回合和下一项都一样。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>两个页面刷新后，看到的完成回合和下一项都一样。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,43,41,68;66,44,87,69" data-keep="" data-detail="262015443004499288642059">
         <img src="/grasp-site/assets/concepts/panels/494/4.webp" width="900" height="600" alt="Claude 大小姐演示消息即时反馈在收到服务端回执后消失" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>发送或停止时会先给短时反馈。服务端状态到达之后，界面跟着它走。</p></div><div class="concept-panel__evidence"><p>状态归属</p><pre><code>执行结果与队列 → 服务端
-短时的发送或停止反馈 → 界面</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>发送或停止时会先给短时反馈。服务端状态到达之后，界面跟着它走。</p></div></div></div><figcaption class="concept-panel__evidence"><p>状态归属</p><pre><code>执行结果与队列 → 服务端
+短时的发送或停止反馈 → 界面</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../493/">上一个概念</a><a href="../495/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

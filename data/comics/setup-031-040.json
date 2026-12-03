@@ -67,7 +67,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘把常见产品昵称写在一张便笺上。",
+          "ChatGPT 把常见产品昵称写在一张便笺上。",
           "ChatGPT writes a familiar product name on a note."
         ],
         "say": [
@@ -93,7 +93,7 @@
       },
       {
         "alt": [
-          "白龙娘找到所选端点的模型条目。",
+          "ChatGPT 找到所选端点的模型条目。",
           "ChatGPT finds the entry for her chosen endpoint."
         ],
         "say": [
@@ -351,7 +351,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘打开凭据页的 Codex 设备登录。",
+          "ChatGPT 打开凭据页的 Codex 设备登录。",
           "ChatGPT opens Codex device sign-in on the Credentials page."
         ],
         "say": [
@@ -377,7 +377,7 @@
       },
       {
         "alt": [
-          "另一条流程里，白龙娘从凭据页递交遮住内容的授权文件。",
+          "另一条流程里，ChatGPT 从凭据页递交遮住内容的授权文件。",
           "In the alternative flow, ChatGPT submits a covered local authorization file through Credentials."
         ],
         "say": [
