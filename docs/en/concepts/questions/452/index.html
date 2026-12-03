@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The preview is blank. What path should I check?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="26,29,46,54;69,30,83,55" data-keep="" data-detail="010412714527690397779867">
         <img src="/grasp-site/assets/concepts/panels/452/1.webp" width="900" height="600" alt="Gemini holds a tablet showing a blank preview." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>All I see is a blank screen. Is the service down, or can&#x27;t I reach it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini: </span>All I see is a blank screen. Is the service down, or can&#x27;t I reach it?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="56,31,70,56" data-keep="" data-detail="651305330466625773726998">
         <img src="/grasp-site/assets/concepts/panels/452/2.webp" width="900" height="600" alt="Claude checks the terminal running the service from inside the sandbox." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>First I&#x27;ll verify the app is listening and reachable along the path the preview proxy uses.</p></div><div class="concept-panel__evidence"><p>Actual app listener · example</p><pre><code>3000</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Claude: </span>First I&#x27;ll verify the app is listening and reachable along the path the preview proxy uses.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Actual app listener · example</p><pre><code>3000</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,23,48,54;61,21,88,52" data-keep="" data-detail="801407453559795398313123">
         <img src="/grasp-site/assets/concepts/panels/452/3.webp" width="900" height="600" alt="Claude finds the cable plugged into a different proxy port." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The app is on 3000, but the preview registered 5173. Register 3000 with set_preview and verify that the exposure mode allows access.</p></div><div class="concept-panel__evidence"><p>Port mismatch · example</p><pre><code>App: 3000
-Preview registration: 5173</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude: </span>The app is on 3000, but the preview registered 5173. Register 3000 with set_preview and verify that the exposure mode allows access.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Port mismatch · example</p><pre><code>App: 3000
+Preview registration: 5173</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,23,33,48;66,24,87,49" data-keep="" data-detail="857409680069978676563665">
         <img src="/grasp-site/assets/concepts/panels/452/4.webp" width="900" height="600" alt="The proxy lights up and the tablet finally shows the app." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I reopened it. The proxy can reach the service now, and the app renders.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini: </span>I reopened it. The proxy can reach the service now, and the app renders.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../451/">Previous concept</a><a href="../453/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

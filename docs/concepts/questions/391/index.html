@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>归档桶里有工作区，附件在哪里</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="22,32,45,60;59,35,80,62" data-keep="" data-detail="936468528646496267680033">
         <img src="/grasp-site/assets/concepts/panels/391/1.webp" width="900" height="600" alt="Claude 大小姐打开对象存储箱取出工作区归档，ChatGPT 在旁打开历史聊天发现图片缺失" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>工作区找回来了。历史对话里那张订单截图怎么还没回来？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>工作区找回来了。历史对话里那张订单截图怎么还没回来？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="2,31,19,76;77,34,93,75" data-keep="" data-detail="576678960039932058823279">
         <img src="/grasp-site/assets/concepts/panels/391/2.webp" width="900" height="600" alt="ChatGPT 把工作区和历史图片的线路画到两个不同的归属架" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>S3 这项只接收工作区归档。历史附件和产物文件还在应用自己的文件目录。</p></div><div class="concept-panel__evidence"><p>两条存储线</p><pre><code>工作区归档 → S3
-历史附件和产物 → storage.blobs_root</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT：</span>S3 这项只接收工作区归档。历史附件和产物文件还在应用自己的文件目录。</p></div></div></div><figcaption class="concept-panel__evidence"><p>两条存储线</p><pre><code>工作区归档 → S3
+历史附件和产物 → storage.blobs_root</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="6,26,22,72;83,29,99,69" data-keep="" data-detail="543314921229722006956567">
         <img src="/grasp-site/assets/concepts/panels/391/3.webp" width="900" height="600" alt="Claude 大小姐对照旧聊天的附件条目，从配套持久卷的快照中搬回对应文件" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我从同一个备份集找回附件卷，数据库里原本的引用就能找到文件了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>我从同一个备份集找回附件卷，数据库里原本的引用就能找到文件了。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,28,44,57;60,32,82,59" data-keep="" data-detail="603034208413097257290038">
         <img src="/grasp-site/assets/concepts/panels/391/4.webp" width="900" height="600" alt="ChatGPT 重新点开截图并在桌上把数据库备份和附件卷绑成一组" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>截图打开了。把数据库和这块文件卷一起加进日常备份。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT：</span>截图打开了。把数据库和这块文件卷一起加进日常备份。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../390/">上一个概念</a><a href="../392/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

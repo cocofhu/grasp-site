@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Keep the local-demo key if you restore its database</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="22,46,45,74;64,49,85,75" data-keep="" data-detail="754598603536557679781058">
         <img src="/grasp-site/assets/concepts/panels/397/1.webp" width="900" height="600" alt="Claude moves a local database while ChatGPT notices a small key file alongside it" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>This was a local trial. I never entered an encryption key. Where is mine?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude: </span>This was a local trial. I never entered an encryption key. Where is mine?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="1,34,20,85;73,37,90,79" data-keep="" data-detail="098588040258491094353376">
         <img src="/grasp-site/assets/concepts/panels/397/2.webp" width="900" height="600" alt="ChatGPT points out a key file in the trial data directory beside the matching database box" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Some non-production SQLite deployments generate <code>secrets.key</code> locally. Find the file this database actually used.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT: </span>Some non-production SQLite deployments generate <code>secrets.key</code> locally. Find the file this database actually used.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,39,33,68" data-keep="" data-detail="123657913042939907996865">
         <img src="/grasp-site/assets/concepts/panels/397/3.webp" width="900" height="600" alt="Claude gives production its explicitly configured key and secures the old trial key separately" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Configure a stable key explicitly for production. Keep the trial&#x27;s original key if you want to restore the trial database.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude: </span>Configure a stable key explicitly for production. Keep the trial&#x27;s original key if you want to restore the trial database.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,35,33,62;72,39,93,64" data-keep="" data-detail="211367023022695466569619">
         <img src="/grasp-site/assets/concepts/panels/397/4.webp" width="900" height="600" alt="ChatGPT secures both keys separately and uses a backup identifier to locate the correct one" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Keep a controlled backup for each. During the exercise, use the database backup identifier to retrieve the matching key.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT: </span>Keep a controlled backup for each. During the exercise, use the database backup identifier to retrieve the matching key.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../396/">Previous concept</a><a href="../398/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

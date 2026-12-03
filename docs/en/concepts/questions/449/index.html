@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The PVC is stuck Pending. What should I check first?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,37,28,55;72,41,84,57" data-keep="" data-detail="662550870155994369976655">
         <img src="/grasp-site/assets/concepts/panels/449/1.webp" width="900" height="600" alt="Qwen sees the volume cart still waiting for a slot." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The sandbox hasn&#x27;t started and its PVC is waiting to bind. Let&#x27;s see whether the volume is blocked or the Pod is still waiting to be scheduled.</p></div><div class="concept-panel__evidence"><p>Inspect this claim</p><pre><code>kubectl describe pvc shop-workspace
-Status: Pending</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Qwen: </span>The sandbox hasn&#x27;t started and its PVC is waiting to bind. Let&#x27;s see whether the volume is blocked or the Pod is still waiting to be scheduled.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Inspect this claim</p><pre><code>kubectl describe pvc shop-workspace
+Status: Pending</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,33,46,69;63,24,88,56" data-keep="" data-detail="963204804121654376791214">
         <img src="/grasp-site/assets/concepts/panels/449/2.webp" width="900" height="600" alt="Qwen opens the volume’s job folder and Doubao leans in to read its events." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;m reading Events. If the StorageClass isn&#x27;t found, check its name. If it is waiting for a first consumer, inspect the Pod&#x27;s scheduling events.</p></div><div class="concept-panel__evidence"><p>Possible event</p><pre><code>WaitForFirstConsumer</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Doubao: </span>I&#x27;m reading Events. If the StorageClass isn&#x27;t found, check its name. If it is waiting for a first consumer, inspect the Pod&#x27;s scheduling events.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Possible event</p><pre><code>WaitForFirstConsumer</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,41,29,68;73,22,90,51" data-keep="" data-detail="152554019952178695922061">
         <img src="/grasp-site/assets/concepts/panels/449/3.webp" width="900" height="600" alt="Doubao brings the right cartridge to the storage shelf and finds every slot occupied." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>This time the quota is exhausted. If quota remains but the volume can only be in zone A and the Pod can only run in zone B, check topology.</p></div><div class="concept-panel__evidence"><p>This run’s provisioning error · example</p><pre><code>ProvisioningFailed · exceeded quota</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>This time the quota is exhausted. If quota remains but the volume can only be in zone A and the Pod can only run in zone B, check topology.</p></div></div></div><figcaption class="concept-panel__evidence"><p>This run’s provisioning error · example</p><pre><code>ProvisioningFailed · exceeded quota</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,39,32,63;74,20,93,44" data-keep="" data-detail="453493306576674079952423">
         <img src="/grasp-site/assets/concepts/panels/449/4.webp" width="900" height="600" alt="The volume is placed in a suitable free slot and Qwen checks that the cart can move again." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The volume is bound. Now I can move on to the Pod&#x27;s startup steps.</p></div><div class="concept-panel__evidence"><p>Check the status again</p><pre><code>Status: Bound</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Doubao: </span>The volume is bound. Now I can move on to the Pod&#x27;s startup steps.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Check the status again</p><pre><code>Status: Bound</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../448/">Previous concept</a><a href="../450/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

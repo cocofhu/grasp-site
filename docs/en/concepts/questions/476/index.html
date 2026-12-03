@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Follow a cancellation until the run is canceled</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,32,46,60;61,33,83,60" data-keep="" data-detail="978029721115693245640021">
         <img src="/grasp-site/assets/concepts/panels/476/1.webp" width="900" height="600" alt="Grok identifies an unnecessary test while the external monitor still shows running" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>We don&#x27;t need this test run anymore. I have its exact run ID.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok: </span>We don&#x27;t need this test run anymore. I have its exact run ID.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,24,40,79" data-keep="" data-detail="777659456100654055863759">
         <img src="/grasp-site/assets/concepts/panels/476/2.webp" width="900" height="600" alt="Kimi submits cancellation with the matching workflow key and run receipt" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Send the cancel request with authorization for that workflow and the exact run ID.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/448/1.webp);background-size:329.8% auto;background-position:77.3% 30.8%"></i><p><span class="sr-only">Kimi: </span>Send the cancel request with authorization for that workflow and the exact run ID.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,41,30,72;75,31,91,65" data-keep="" data-detail="445426463255440048799898">
         <img src="/grasp-site/assets/concepts/panels/476/3.webp" width="900" height="600" alt="Grok receives the request acknowledgment and keeps checking until the run reaches Canceled" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll check again after the request is accepted. The caller stops waiting when the run reaches Canceled.</p></div><div class="concept-panel__evidence"><p>Caller confirmation</p><pre><code>Request cancellation → check run → canceled</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Grok: </span>I&#x27;ll check again after the request is accepted. The caller stops waiting when the run reaches Canceled.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Caller confirmation</p><pre><code>Request cancellation → check run → canceled</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,26,37,54;68,31,90,58" data-keep="" data-detail="443326524007690187857789">
         <img src="/grasp-site/assets/concepts/panels/476/4.webp" width="900" height="600" alt="Kimi checks past usage and a sandbox still releasing in separate records" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Past usage remains recorded. Sandbox cleanup can still be in progress, so check its own resource record.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Past usage remains recorded. Sandbox cleanup can still be in progress, so check its own resource record.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../475/">Previous concept</a><a href="../477/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

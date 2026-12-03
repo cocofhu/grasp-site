@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,17 +45,25 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The sandbox is stuck on Preparing. What is it waiting for?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,37,45,64;60,31,78,54" data-keep="11,62,32,90;42,71,56,91" data-detail="345121536732358790009551">
         <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok is about to restart at the spinning progress screen. Kimi stops her and points to the gateway." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The spinner hasn&#x27;t moved. Should I restart it?</p></div><div class="concept-panel__balloon"><b>Kimi</b><p>Save the run ID. Find the stage the gateway reached, then look for the earliest error in that stage&#x27;s logs.</p></div><div class="concept-panel__evidence"><p>Grasp · Run details</p><pre><code>Status: Preparing
-Default readiness timeout: 20 minutes</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="20,14"><p><span class="sr-only">Grok: </span>Still spinning… Restart it?</p></div><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="74,13"><p><span class="sr-only">Kimi: </span>Note the run ID. Which stage stalled? Find its first log error.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Grasp · Run details</p><pre><code>Status: Preparing
+Default readiness timeout: 20 minutes</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="77,28,97,80;6,34,28,66" data-keep="45,34,63,60" data-detail="442596861269730445690748">
         <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="Through the workbench window, Kimi sees the image still outside the loading bay and the sandbox screen dark." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Case one: the sandbox hasn&#x27;t started. On Kubernetes, this event points to the image name, registry access or registry connectivity. On E2B, check the selected template and creation result.</p></div><div class="concept-panel__evidence"><p>Kubernetes · Example image pull events</p><pre><code>ErrImagePull
-ImagePullBackOff</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left" data-spot="36,15"><p><span class="sr-only">Kimi: </span>The image never arrived. Check its name, the node’s connection to the registry and its pull credentials.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Kubernetes · Example image pull events</p><pre><code>ErrImagePull
+ImagePullBackOff</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,33,37,61;67,29,87,54" data-keep="42,58,68,98;75,46,97,74" data-detail="561336711236996360403130">
         <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="The sandbox screen is on this time. Kimi opens the runtime bundle and finds the manifest missing." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Case two: the bundle reached the sandbox, but the script can&#x27;t find a valid manifest. Check the Grasp runtime bundle and sandbox image version.</p></div><div class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)</p><pre><code>grasp-bootstrap: Downloading runtime bundle …
-grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="23,10"><p><span class="sr-only">Grok: </span>The bundle arrived, but its manifest is missing. Check the bundle and image versions.</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)</p><pre><code>grasp-bootstrap: Downloading runtime bundle …
+grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="26,29,51,62;59,29,84,60" data-keep="41,75,82,97" data-detail="465556166558099888231220">
         <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Grok and Kimi trace the sandbox’s cable and find its disconnected end." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Case three: the download fails during name resolution. Check DNS for that hostname from inside the sandbox. If the first error is a connection timeout, check the route and firewall.</p></div><div class="concept-panel__evidence"><p>E2B · Example runtime download error</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></div></figcaption></figure></li></ol><p class="concept-afterword">For a Compose deployment, start with <code>docker compose logs gateway</code>. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout.</p><p class="concept-reference"><a href="/grasp-site/en/help/troubleshooting/#diagnose">See troubleshooting by stage</a></p>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="79,11"><p><span class="sr-only">Kimi: </span>Name lookup failed! Check DNS inside the sandbox. For a connection timeout, check routing and firewall rules.</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · Example runtime download error</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></figcaption></figure></li></ol><p class="concept-afterword">If E2B stalls at creation, check the selected template and the creation result. For a Compose deployment, start with <code>docker compose logs gateway</code>. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout.</p><p class="concept-reference"><a href="/grasp-site/en/help/troubleshooting/#diagnose">See troubleshooting by stage</a></p>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../447/">Previous concept</a><a href="../449/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -143,7 +143,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘用手机写消息，键盘占了半屏。",
+          "MiniMax 用手机写消息，键盘占了半屏。",
           "MiniMax writes on a phone with the keyboard covering half the screen."
         ],
         "say": [
@@ -169,7 +169,7 @@
       },
       {
         "alt": [
-          "海螺娘在候选区切到产物。",
+          "MiniMax 在候选区切到产物。",
           "MiniMax changes the category to Artifacts."
         ],
         "say": [
@@ -475,7 +475,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘准备发送有多张图的 PDF 报告。",
+          "MiniMax 准备发送有多张图的 PDF 报告。",
           "MiniMax prepares a PDF report with several images."
         ],
         "say": [
@@ -501,7 +501,7 @@
       },
       {
         "alt": [
-          "海螺娘打开支持在线预览的 PDF 卡片。",
+          "MiniMax 打开支持在线预览的 PDF 卡片。",
           "MiniMax opens a PDF card that supports inline preview."
         ],
         "say": [

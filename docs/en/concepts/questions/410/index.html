@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Store each credential where it is used</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,50,44,76;61,46,82,73" data-keep="" data-detail="911046912434864584592056">
         <img src="/grasp-site/assets/concepts/panels/410/1.webp" width="900" height="600" alt="Doubao puts model, Git, gateway and database encryption keys into a single shallow tray" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I have credentials for deployment and for the workspace. Should I store them all in the same place?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Doubao: </span>I have credentials for deployment and for the workspace. Should I store them all in the same place?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="82,24,100,71;1,33,23,65" data-keep="" data-detail="998755000149521452463568">
         <img src="/grasp-site/assets/concepts/panels/410/2.webp" width="900" height="600" alt="Claude places model and Git credentials in the controlled workspace vault with on-demand injection slots" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Store model and Git credentials at the workspace layer for tasks to use when needed.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left"><p><span class="sr-only">Claude: </span>Store model and Git credentials at the workspace layer for tasks to use when needed.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,35,35,71;77,33,99,65" data-keep="" data-detail="347354924332844008769685">
         <img src="/grasp-site/assets/concepts/panels/410/3.webp" width="900" height="600" alt="Doubao connects a separate gateway key only between Grasp and its gateway" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>This gateway key goes only between the two control services. Workspace tasks don&#x27;t need it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Doubao: </span>This gateway key goes only between the two control services. Workspace tasks don&#x27;t need it.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,45,40,73;58,44,82,72" data-keep="" data-detail="000115612538777696692097">
         <img src="/grasp-site/assets/concepts/panels/410/4.webp" width="900" height="600" alt="Claude secures the database encryption key in its own controlled vault and records its backup reference" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Keep a controlled, separate backup of the database encryption key with the deployment team. Check who can access each credential.</p></div><div class="concept-panel__evidence"><p>Ownership checklist</p><pre><code>Workspace: model and Git
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude: </span>Keep a controlled, separate backup of the database encryption key with the deployment team. Check who can access each credential.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Ownership checklist</p><pre><code>Workspace: model and Git
 Grasp ↔ gateway: gateway key
-Deployment operator: encryption key</code></pre></div></figcaption></figure></li></ol>
+Deployment operator: encryption key</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../409/">Previous concept</a><a href="../411/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

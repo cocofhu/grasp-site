@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>What the caller should do for each run status</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,35,32,61;75,46,91,72" data-keep="" data-detail="985357963035897167770445">
         <img src="/grasp-site/assets/concepts/panels/470/1.webp" width="900" height="600" alt="Qwen sees a new run go from queued to running on the caller&#x27;s monitor" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>For queued or running, the caller keeps waiting and checks again later.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Qwen: </span>For queued or running, the caller keeps waiting and checks again later.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,43,31,77;67,29,87,55" data-keep="" data-detail="521093023336062198341434">
         <img src="/grasp-site/assets/concepts/panels/470/2.webp" width="900" height="600" alt="MiniMax sees a human wait and lifts the current node and responsible reviewer cards" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Now it&#x27;s waiting for a person. I&#x27;ll notify the owner to make the decision in Grasp.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>Now it&#x27;s waiting for a person. I&#x27;ll notify the owner to make the decision in Grasp.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,41,32,72;72,22,91,52" data-keep="" data-detail="202190223156464088944421">
         <img src="/grasp-site/assets/concepts/panels/470/3.webp" width="900" height="600" alt="Qwen separates three terminal outcomes into a report, error record, and cancellation marker" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>On completion retrieve outputs, on failure collect the error, and on cancellation end the external wait.</p></div><div class="concept-panel__evidence"><p>Terminal outcomes</p><pre><code>Completed → fetch outputs
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>On completion retrieve outputs, on failure collect the error, and on cancellation end the external wait.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Terminal outcomes</p><pre><code>Completed → fetch outputs
 Failed → collect error
-Canceled → stop waiting</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+Canceled → stop waiting</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="31,47,47,68;46,15,62,36;70,39,87,59;86,15,100,36" data-keep="" data-detail="445538553959447788004565">
         <img src="/grasp-site/assets/concepts/panels/470/4.webp" width="900" height="600" alt="MiniMax sees the approved run resume and produce a report, then stops polling" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>This run continued after the human decision. Use a terminal status to decide when to stop polling.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>This run continued after the human decision. Use a terminal status to decide when to stop polling.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../469/">Previous concept</a><a href="../471/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

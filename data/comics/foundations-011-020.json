@@ -7,7 +7,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘放下不收费的软件包。",
+          "MiniMax 放下不收费的软件包。",
           "MiniMax sets down the no-cost software package."
         ],
         "say": [
@@ -46,7 +46,7 @@
       },
       {
         "alt": [
-          "海螺娘对照外部沙箱账单和已在运行的机器。",
+          "MiniMax 对照外部沙箱账单和已在运行的机器。",
           "MiniMax compares a hosted sandbox bill against the machine already running in their office."
         ],
         "say": [
@@ -187,7 +187,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘走到单人的工作台，拿到一项小任务。",
+          "ChatGPT 走到单人的工作台，拿到一项小任务。",
           "ChatGPT sits at one desk with a small task."
         ],
         "say": [
@@ -226,7 +226,7 @@
       },
       {
         "alt": [
-          "白龙娘拿着本次测量结果，旁边的工作流还等另一项签字。",
+          "ChatGPT 拿着本次测量结果，旁边的工作流还等另一项签字。",
           "ChatGPT brings back her measurement while a separate workflow waits for approval."
         ],
         "say": [
@@ -503,7 +503,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘和千问分别打开自己的笔记本浏览器。",
+          "ChatGPT 和千问分别打开自己的笔记本浏览器。",
           "ChatGPT and Qwen open browsers on their own laptops."
         ],
         "say": [
@@ -542,7 +542,7 @@
       },
       {
         "alt": [
-          "白龙娘仍在预览中，千问使用已接通的编辑器。",
+          "ChatGPT 仍在预览中，千问使用已接通的编辑器。",
           "ChatGPT stays in Preview while Qwen uses the connected editor."
         ],
         "say": [

@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Stop, destroy, and save then stop</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,40,39,67;75,35,96,64" data-keep="" data-detail="943264804373795076977234">
         <img src="/grasp-site/assets/concepts/panels/372/1.webp" width="900" height="600" alt="DeepSeek presses gateway Stop; the task machine powers off but its disk remains in the tray" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I called Stop on the gateway. The machine stopped using compute, and its workspace volume stayed.</p></div><div class="concept-panel__evidence"><p>Kubernetes gateway operation</p><pre><code>Stop → scale down, keep PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I called Stop on the gateway. The machine stopped using compute, and its workspace volume stayed.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Kubernetes gateway operation</p><pre><code>Stop → scale down, keep PVC</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,30,29,67;74,43,88,74" data-keep="" data-detail="965688873029681089628489">
         <img src="/grasp-site/assets/concepts/panels/372/2.webp" width="900" height="600" alt="Qwen demonstrates Destroy on a different sandbox; its machine and claim both leave the rack" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Destroy removes the workload and PVC. The volume policy determines what happens to the underlying disk.</p></div><div class="concept-panel__evidence"><p>Example gateway operation</p><pre><code>Destroy → remove workload and PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Qwen: </span>Destroy removes the workload and PVC. The volume policy determines what happens to the underlying disk.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example gateway operation</p><pre><code>Destroy → remove workload and PVC</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,68,22,93;78,56,99,85" data-keep="" data-detail="530101511127643264995678">
         <img src="/grasp-site/assets/concepts/panels/372/3.webp" width="900" height="600" alt="DeepSeek chooses Save and stop in Grasp; a workspace archive is put in a cupboard first" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I chose Save and stop in Grasp. This time it archives the workspace before cleaning up its runtime resources.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I chose Save and stop in Grasp. This time it archives the workspace before cleaning up its runtime resources.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,35,31,61;76,27,98,57" data-keep="" data-detail="553485743065890079772336">
         <img src="/grasp-site/assets/concepts/panels/372/4.webp" width="900" height="600" alt="Qwen takes the archive from the cupboard and restores it onto a newly started machine" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>After resuming, check your changed file. The new environment can rebuild the workspace from the archive.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>After resuming, check your changed file. The new environment can rebuild the workspace from the archive.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../371/">Previous concept</a><a href="../373/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

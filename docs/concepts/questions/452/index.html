@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>预览是空白，沿哪条路线检查？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="26,29,46,54;69,30,83,55" data-keep="" data-detail="010412714527690397779867">
         <img src="/grasp-site/assets/concepts/panels/452/1.webp" width="900" height="600" alt="Gemini 举着打开空白预览的平板。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我只看到空白。服务根本没开，还是我连不到？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini：</span>我只看到空白。服务根本没开，还是我连不到？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="56,31,70,56" data-keep="" data-detail="651305330466625773726998">
         <img src="/grasp-site/assets/concepts/panels/452/2.webp" width="900" height="600" alt="Claude 在沙箱里测试实际运行服务的那台终端。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我先在沙箱里确认应用正在监听，能从预览代理出发的路径访问。</p></div><div class="concept-panel__evidence"><p>应用的真实监听端口 · 示例</p><pre><code>3000</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Claude：</span>我先在沙箱里确认应用正在监听，能从预览代理出发的路径访问。</p></div></div></div><figcaption class="concept-panel__evidence"><p>应用的真实监听端口 · 示例</p><pre><code>3000</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,23,48,54;61,21,88,52" data-keep="" data-detail="801407453559795398313123">
         <img src="/grasp-site/assets/concepts/panels/452/3.webp" width="900" height="600" alt="Claude 在代理旁发现线插在另一个端口上。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>应用在 3000，注册错成 5173 了。把 set_preview 改到 3000，再核对暴露策略是否允许访问。</p></div><div class="concept-panel__evidence"><p>发现的端口差异 · 示例</p><pre><code>应用：3000
-预览注册：5173</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude：</span>应用在 3000，注册错成 5173 了。把 set_preview 改到 3000，再核对暴露策略是否允许访问。</p></div></div></div><figcaption class="concept-panel__evidence"><p>发现的端口差异 · 示例</p><pre><code>应用：3000
+预览注册：5173</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,23,33,48;66,24,87,49" data-keep="" data-detail="857409680069978676563665">
         <img src="/grasp-site/assets/concepts/panels/452/4.webp" width="900" height="600" alt="代理的指示灯点亮，平板终于显示应用。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我重新打开了。这次代理能连到目标服务，页面也渲染出来了。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Gemini：</span>我重新打开了。这次代理能连到目标服务，页面也渲染出来了。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../451/">上一个概念</a><a href="../453/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,17 +45,25 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>一份外部回执，补齐运行的调用来路</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="32,32,50,58;60,36,80,63" data-keep="" data-detail="987849953547776095920075">
         <img src="/grasp-site/assets/concepts/panels/478/1.webp" width="900" height="600" alt="Grok 在 Grasp 审计找到一条 API 启动，桌上有多个名字相似的外部任务" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>审计知道是 API 启动。我还需要知道具体是谁发、什么时候发。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>审计知道是 API 启动。我还需要知道具体是谁发、什么时候发。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="81,32,100,64" data-keep="" data-detail="735679432039620027374384">
         <img src="/grasp-site/assets/concepts/panels/478/2.webp" width="900" height="600" alt="Kimi 将调用方、外部任务编号与请求时间填到外部系统记录" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>让外部系统保存调用方、外部任务 ID、请求时间、工作流和返回的运行 ID。</p></div><div class="concept-panel__evidence"><p>回执样例</p><pre><code>caller: orders-ci
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Kimi：</span>让外部系统保存调用方、外部任务 ID、请求时间、工作流和返回的运行 ID。</p></div></div></div><figcaption class="concept-panel__evidence"><p>回执样例</p><pre><code>caller: orders-ci
 external_job: build-842
 workflow: orders-export
-run_id: run-73</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+run_id: run-73</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="1,32,23,64" data-keep="" data-detail="944359843039693038474464">
         <img src="/grasp-site/assets/concepts/panels/478/3.webp" width="900" height="600" alt="Grok 沿两张记录上的同一运行编号关联到一次确切构建" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>两边运行 ID 对上了。这条是订单 CI 在构建 842 时发出的。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>两边运行 ID 对上了。这条是订单 CI 在构建 842 时发出的。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,28,30,57;73,30,93,58" data-keep="" data-detail="864567656447983179310056">
         <img src="/grasp-site/assets/concepts/panels/478/4.webp" width="900" height="600" alt="Kimi 打开关联后的来源图，一边显示 Grasp 调用类型，一边显示外部系统详细回执" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>留住这份关联。Grasp 提供调用类型和来源线索，具体系统可到外部回执核对。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>留住这份关联。Grasp 提供调用类型和来源线索，具体系统可到外部回执核对。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../477/">上一个概念</a><a href="../479/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

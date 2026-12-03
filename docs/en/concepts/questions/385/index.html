@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Size sandbox memory from overlapping work</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="24,36,43,61;60,32,81,57" data-keep="" data-detail="576645799455685655550305">
         <img src="/grasp-site/assets/concepts/panels/385/1.webp" width="900" height="600" alt="GLM gives the CLI, build and browser one small memory budget, then the gauge spikes when a build starts" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The CLI works on its own. Why does it get killed when I open preview and run a build?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>The CLI works on its own. Why does it get killed when I open preview and run a build?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,35,22,74;78,42,91,77" data-keep="" data-detail="976647840009910158874378">
         <img src="/grasp-site/assets/concepts/panels/385/2.webp" width="900" height="600" alt="Kimi measures separate memory traces for the CLI, build, and browser using the representative project" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Measure the peaks for the agent CLI, build, and browser on a project people actually use.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Measure the peaks for the agent CLI, build, and browser on a project people actually use.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="9,42,22,75;82,37,97,77" data-keep="" data-detail="963125720126922307989446">
         <img src="/grasp-site/assets/concepts/panels/385/3.webp" width="900" height="600" alt="GLM runs the build while the browser is active so peaks overlap on a shared timeline" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>During that minute the build and preview overlap. The combined peak is much higher than during chat alone.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>During that minute the build and preview overlap. The combined peak is much higher than during chat alone.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,24,35,49;69,23,89,48" data-keep="" data-detail="986326686457690069557468">
         <img src="/grasp-site/assets/concepts/panels/385/4.webp" width="900" height="600" alt="Kimi sets a test template above the observed peak and reruns the same job until the report and preview both succeed" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Leave headroom for that overlap and run a small pilot before changing the default template.</p></div><div class="concept-panel__evidence"><p>Example test workload</p><pre><code>Agent CLI + npm run build + browser preview</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Leave headroom for that overlap and run a small pilot before changing the default template.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example test workload</p><pre><code>Agent CLI + npm run build + browser preview</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../384/">Previous concept</a><a href="../386/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

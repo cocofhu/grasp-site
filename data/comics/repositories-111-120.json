@@ -219,7 +219,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘打开同一沙箱的工作区，看到两个文件抽屉。",
+          "ChatGPT 打开同一沙箱的工作区，看到两个文件抽屉。",
           "ChatGPT opens a sandbox workspace with two project drawers."
         ],
         "say": [
@@ -261,7 +261,7 @@
       },
       {
         "alt": [
-          "白龙娘进前端目录打开订单组件。",
+          "ChatGPT 进前端目录打开订单组件。",
           "ChatGPT opens the orders component in the frontend checkout."
         ],
         "say": [
@@ -388,7 +388,7 @@
           [
             "doubao",
             "我分别进两个目录，确认作者和远端访问是预期的组合。",
-            "I'll check both directories for the expected author and remote access."
+            "I’ll check the author and remote access in each folder."
           ]
         ]
       },

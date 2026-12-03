@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What keeps running when the limit goes down</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="27,48,48,75;60,46,81,73" data-keep="" data-detail="944033496223547454523063">
         <img src="/grasp-site/assets/concepts/panels/384/1.webp" width="900" height="600" alt="GLM lowers the capacity slider from three to two while three workers are active" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Three workers are running. If I lower the limit to two, will one be kicked out immediately?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>Three workers are running. If I lower the limit to two, will one be kicked out immediately?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,30,29,62" data-keep="" data-detail="352627284059354519231307">
         <img src="/grasp-site/assets/concepts/panels/384/2.webp" width="900" height="600" alt="Kimi points at three lit workers and keeps a new launch and a resume request waiting" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Current jobs continue. The limit applies to future launches and resumes.</p></div><div class="concept-panel__evidence"><p>At the time of the change</p><pre><code>In use: 3
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi: </span>Current jobs continue. The limit applies to future launches and resumes.</p></div></div></div><figcaption class="concept-panel__evidence"><p>At the time of the change</p><pre><code>In use: 3
 New limit: 2
-New launches and resumes: waiting</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+New launches and resumes: waiting</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="3,36,21,81;82,39,98,81" data-keep="" data-detail="933002200021643224942213">
         <img src="/grasp-site/assets/concepts/panels/384/3.webp" width="900" height="600" alt="GLM sees the first worker finish, leaving two still lit and the queue waiting" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The first job finished, and we are still at the limit. There is no free slot yet.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>The first job finished, and we are still at the limit. There is no free slot yet.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,47,44,72;61,49,81,73" data-keep="" data-detail="031132497247749255291098">
         <img src="/grasp-site/assets/concepts/panels/384/4.webp" width="900" height="600" alt="Kimi waits for the second release confirmation and sends a queued request to the newly available worker" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Once usage drops to one, a slot opens and a queued request becomes eligible.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Once usage drops to one, a slot opens and a queued request becomes eligible.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../383/">Previous concept</a><a href="../385/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

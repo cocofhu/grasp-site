@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Hand work from your existing pipeline to Grasp</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,48,40,77;71,48,93,76" data-keep="" data-detail="542286551094533068865049">
         <img src="/grasp-site/assets/concepts/panels/461/1.webp" width="900" height="600" alt="MiniMax recopies a ticket identifier by hand between two systems" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I launch the same Grasp workflow by hand after every build. Can the pipeline send the request?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>I launch the same Grasp workflow by hand after every build. Can the pipeline send the request?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,48,35,82;69,48,92,79" data-keep="" data-detail="355457350696550378570399">
         <img src="/grasp-site/assets/concepts/panels/461/2.webp" width="900" height="600" alt="Qwen places a published workflow in the receiving slot as the external system submits a ticket with inputs" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Use the workflow API when the pipeline needs to trigger a published workflow reliably and pass in its inputs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>Use the workflow API when the pipeline needs to trigger a published workflow reliably and pass in its inputs.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="8,31,28,75;84,25,100,71" data-keep="" data-detail="254555470127560236589579">
         <img src="/grasp-site/assets/concepts/panels/461/3.webp" width="900" height="600" alt="MiniMax looks up the same run ID externally while the Grasp workflow advances to a human decision gate" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The pipeline has a run ID to track. Grasp still waits for the responsible person at the gate.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>The pipeline has a run ID to track. Grasp still waits for the responsible person at the gate.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,25,36,53;72,25,95,53" data-keep="" data-detail="142194245259390099364697">
         <img src="/grasp-site/assets/concepts/panels/461/4.webp" width="900" height="600" alt="Qwen collects the report after approval as the external system retrieves the result by run ID" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The external system submits inputs and retrieves the result. Grasp handles execution and human gates.</p></div><div class="concept-panel__evidence"><p>Who&#x27;s doing what</p><pre><code>CI or tickets → submit inputs
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>The external system submits inputs and retrieves the result. Grasp handles execution and human gates.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Who&#x27;s doing what</p><pre><code>CI or tickets → submit inputs
 Grasp → execute and handle gates
-External system → look up by run ID</code></pre></div></figcaption></figure></li></ol>
+External system → look up by run ID</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../462/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

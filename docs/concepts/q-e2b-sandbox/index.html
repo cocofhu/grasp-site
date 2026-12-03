@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -46,12 +47,18 @@
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span aria-hidden="true"> / </span>沙箱漫画</nav>
       <h1>E2B 沙箱是什么？</h1>
       <ol class="concept-panels" data-panels="3" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
-        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/1.webp" width="900" height="900" alt="大肥鱼在浏览器提交导出需求。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>Grasp 已经把导出任务派出去了。真正跑代码的是哪台电脑？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="33,56,60,77" data-keep="9,3,91,32;8,75,61,96" data-detail="254102558700257792518928">
+        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/1.webp" width="900" height="900" alt="DeepSeek 在浏览器提交导出需求。" decoding="async">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="61,40"><p><span class="sr-only">DeepSeek：</span>导出任务交出去了。代码在哪台电脑上跑？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="47,51,64,67" data-keep="14,37,41,80;57,59,90,82" data-detail="001110751534885995333432">
         <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/2.webp" width="900" height="900" alt="Claude 在隔开的 E2B 沙箱里运行应用。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>选用 E2B 时，Grasp 按模板给我开一台隔离的小电脑。我从那里拉项目、装依赖，再用它跑导出测试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
-        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/3.webp" width="900" height="900" alt="大肥鱼在自己的浏览器打开预览，核对导出结果。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>应用跑在那台小电脑上。我用自己的浏览器打开 Grasp 预览，点一次导出，核对 CSV 里的订单。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right" data-spot="46,19"><p><span class="sr-only">Claude：</span>在这儿！Grasp 用 E2B 模板开一台独立的 Linux 小电脑。我在里面改代码、跑测试。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,52,35,73;79,37,89,48" data-keep="59,17,95,58;28,69,90,93" data-detail="320012783466896755895762">
+        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/3.webp" width="900" height="900" alt="DeepSeek 在自己的浏览器打开预览，核对导出结果。" decoding="async" loading="lazy">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="34,26"><p><span class="sr-only">DeepSeek：</span>预览在我的浏览器里！点一下导出，核对 CSV 里是不是只有待发货的订单。</p></div></div></div></figure></li></ol>
       <p class="concept-afterword">Grasp 可以按配置让空闲的 E2B 沙箱先保存状态再暂停，把正在占用的运行资源让出来。回来可以接续已保存的文件和进程状态，外部网络连接需要重新建立。</p>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

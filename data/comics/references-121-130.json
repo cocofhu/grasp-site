@@ -559,7 +559,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘打开一个公开讨论页面。",
+          "ChatGPT 打开一个公开讨论页面。",
           "ChatGPT opens a public discussion."
         ],
         "say": [
@@ -585,7 +585,7 @@
       },
       {
         "alt": [
-          "白龙娘翻看正文、可见评论和带标记的答案。",
+          "ChatGPT 翻看正文、可见评论和带标记的答案。",
           "ChatGPT checks the body, visible comments, and marked answer."
         ],
         "say": [

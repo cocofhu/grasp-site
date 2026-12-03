@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>我发一句话，经过哪些连接才到 Agent？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="27,34,52,66" data-keep="" data-detail="764004634332089104237159">
         <img src="/grasp-site/assets/concepts/panels/303/1.webp" width="900" height="600" alt="大肥鱼从浏览器发送一句只读请求。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我点了发送，输入怎么到沙箱里的编码工具？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>我点了发送，输入怎么到沙箱里的编码工具？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,28,47,62" data-keep="" data-detail="522534855011788056399479">
         <img src="/grasp-site/assets/concepts/panels/303/2.webp" width="900" height="600" alt="Claude 在 Grasp 服务接收浏览器请求。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>浏览器先把任务送给 Grasp 服务。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude：</span>浏览器先把任务送给 Grasp 服务。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="39,35,50,66" data-keep="" data-detail="469444027213029564214554">
         <img src="/grasp-site/assets/concepts/panels/303/3.webp" width="900" height="600" alt="大肥鱼沿服务一侧看到它连接沙箱会话进程。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>服务经 WSP 接到沙箱里的会话进程。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>服务经 WSP 接到沙箱里的会话进程。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="70,27,83,60" data-keep="" data-detail="001130355156421594579941">
         <img src="/grasp-site/assets/concepts/panels/303/4.webp" width="900" height="600" alt="Claude 看桥接层把输入送进工具再看到回复。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>沙箱桥接再用 ACP 或对应适配方式交给编码工具。</p></div><div class="concept-panel__evidence"><p>两段连接</p><pre><code>Grasp → WSP → 沙箱会话
-沙箱桥接 → ACP / 适配协议 → 编码工具</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Claude：</span>沙箱桥接再用 ACP 或对应适配方式交给编码工具。</p></div></div></div><figcaption class="concept-panel__evidence"><p>两段连接</p><pre><code>Grasp → WSP → 沙箱会话
+沙箱桥接 → ACP / 适配协议 → 编码工具</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../302/">上一个概念</a><a href="../304/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

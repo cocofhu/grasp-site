@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The page loads. Why do terminals and desktop connections drop?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="33,25,49,45" data-keep="" data-detail="742549335418037239336007">
         <img src="/grasp-site/assets/concepts/panels/454/1.webp" width="900" height="600" alt="Kimi walks through with an ordinary page while the terminal cable gets caught at the gate." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The homepage opens instantly, but the terminal drops as soon as it connects. Is that path working?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi: </span>The homepage opens instantly, but the terminal drops as soon as it connects. Is that path working?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="20,28,39,52;65,31,84,53" data-keep="" data-detail="953225926002895047534115">
         <img src="/grasp-site/assets/concepts/panels/454/2.webp" width="900" height="600" alt="Kimi reproduces the page loading and the long connection dropping on two devices." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The homepage is ordinary HTTP. Check whether the interactive channel completes the WebSocket upgrade.</p></div><div class="concept-panel__evidence"><p>Browser network check</p><pre><code>Page: 200
-WebSocket: upgrade incomplete</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>The homepage is ordinary HTTP. Check whether the interactive channel completes the WebSocket upgrade.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Browser network check</p><pre><code>Page: 200
+WebSocket: upgrade incomplete</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="29,24,45,48;63,27,78,52" data-keep="" data-detail="297456064455209665676499">
         <img src="/grasp-site/assets/concepts/panels/454/3.webp" width="900" height="600" alt="Kimi checks the connector while Qwen checks the long-connection timer." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check that the reverse proxy forwards Upgrade and Connection, preserves Host, and allows long-lived connections.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi: </span>Check that the reverse proxy forwards Upgrade and Connection, preserves Host, and allows long-lived connections.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="28,26,46,49;66,27,82,50" data-keep="" data-detail="957796848453896387560150">
         <img src="/grasp-site/assets/concepts/panels/454/4.webp" width="900" height="600" alt="Qwen stays at the terminal and continues using it after it connects." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The upgrade succeeded. I&#x27;ll leave the terminal connected long enough to check it survives the previous cutoff.</p></div><div class="concept-panel__evidence"><p>Handshake after retry</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>The upgrade succeeded. I&#x27;ll leave the terminal connected long enough to check it survives the previous cutoff.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Handshake after retry</p><pre><code>101 Switching Protocols</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../453/">Previous concept</a><a href="../455/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -439,7 +439,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘在 Markdown 帮助页和漂亮预览之间切换。",
+          "MiniMax 在 Markdown 帮助页和漂亮预览之间切换。",
           "MiniMax switches between a Markdown help page and its rendered preview."
         ],
         "say": [
@@ -465,7 +465,7 @@
       },
       {
         "alt": [
-          "海螺娘从读者视角打开渲染页核对表格。",
+          "MiniMax 从读者视角打开渲染页核对表格。",
           "MiniMax opens the rendered version like a reader and checks the table."
         ],
         "say": [

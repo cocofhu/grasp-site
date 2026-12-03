@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>临时环境值能遮盖，凭据走专用入口</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="29,45,47,70;62,46,82,71" data-keep="" data-detail="744684622945948785530098">
         <img src="/grasp-site/assets/concepts/panels/468/1.webp" width="900" height="600" alt="MiniMax 在启动请求桌把一个临时测试值和两把模型 Git 钥匙堆在同一个输入槽" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>这次运行有个临时测试秘密，还有 Git 和模型授权。我都当运行变量提交？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax：</span>这次运行有个临时测试秘密，还有 Git 和模型授权。我都当运行变量提交？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="85,48,98,91" data-keep="" data-detail="267848361007400349234549">
         <img src="/grasp-site/assets/concepts/panels/468/2.webp" width="900" height="600" alt="千问给暂时需要的环境变量单独套上密钥标记，放入运行注入入口" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>临时要注入的敏感环境值标记为 <code>secret: true</code>。查询与审计会遮盖这个值。</p></div><div class="concept-panel__evidence"><p>临时环境值属性</p><pre><code>secret: true</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">千问：</span>临时要注入的敏感环境值标记为 <code>secret: true</code>。查询与审计会遮盖这个值。</p></div></div></div><figcaption class="concept-panel__evidence"><p>临时环境值属性</p><pre><code>secret: true</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="1,46,17,88;89,38,100,75" data-keep="" data-detail="501444544126907119834889">
         <img src="/grasp-site/assets/concepts/panels/468/3.webp" width="900" height="600" alt="MiniMax 在测试审计看到临时环境值被遮住，同时将模型和 Git 钥匙移到对应凭据柜" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>这项在审计里被遮盖。Git 和模型我改用各自的凭据设置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax：</span>这项在审计里被遮盖。Git 和模型我改用各自的凭据设置。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,42,41,68;62,42,82,68" data-keep="" data-detail="320564525845476799740068">
         <img src="/grasp-site/assets/concepts/panels/468/4.webp" width="900" height="600" alt="千问在测试运行验证两套凭据确实生效，保留名旁显示平台校验" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>模型认证、Git 授权和平台保留名按各自规则检查。验收时也要看日志没把值打印出来。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>模型认证、Git 授权和平台保留名按各自规则检查。验收时也要看日志没把值打印出来。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../467/">上一个概念</a><a href="../469/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

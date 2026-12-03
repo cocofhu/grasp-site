@@ -21,10 +21,10 @@ TOPICS = {
 NUMBERS = [f'{i:03}' for i in range(1, 501)]
 COMICS = ['q-why-sandbox', 'q-e2b-sandbox']
 SPEAKERS = {
-    'chatgpt': ('白龙娘', 'ChatGPT'), 'claude': ('Claude 大小姐', 'Lady Claude'),
-    'deepseek': ('大肥鱼', 'DeepSeek Whale'), 'doubao': ('豆包娘', 'Doubao'),
-    'gemini': ('Gemini 娘', 'Gemini'), 'glm': ('GLM 娘', 'GLM'), 'grok': ('Grok 娘', 'Grok'),
-    'kimi': ('Kimi 娘', 'Kimi'), 'minimax': ('海螺娘', 'MiniMax'), 'qwen': ('千问娘', 'Qwen'),
+    'chatgpt': ('ChatGPT', 'ChatGPT'), 'claude': ('Claude', 'Claude'),
+    'deepseek': ('DeepSeek', 'DeepSeek'), 'doubao': ('豆包', 'Doubao'),
+    'gemini': ('Gemini', 'Gemini'), 'glm': ('GLM', 'GLM'), 'grok': ('Grok', 'Grok'),
+    'kimi': ('Kimi', 'Kimi'), 'minimax': ('MiniMax', 'MiniMax'), 'qwen': ('千问', 'Qwen'),
 }
 LABELS = {
     'zh-CN': {
@@ -116,13 +116,14 @@ def opening_comics(lang):
         title, body = sections[i * 2:i * 2 + 2]
         parts = re.findall(r'^\*\*(.+)\*\*\n\n([^\n]+)', body, flags=re.M)
         assert len(parts) == 5, title
-        dialogue = [tuple((label.split(' · ')[1], words)) for label, words in parts[1:4]]
+        speaker_ids = {names[lang == 'en']: key for key, names in SPEAKERS.items()}
+        dialogue = [(speaker_ids[label.split(' · ')[1]], words) for label, words in parts[1:4]]
         effects = (
             ['两人准备改同一个订单页。', '导出工作区的文件进了废纸篓，筛选工作区的副本留在原处。', 'Claude 就地打开了测试导出的表格。'],
-            ['大肥鱼在浏览器提交导出需求。', 'Claude 在隔开的 E2B 沙箱里运行应用。', '大肥鱼在自己的浏览器打开预览，核对导出结果。'],
+            ['DeepSeek 在浏览器提交导出需求。', 'Claude 在隔开的 E2B 沙箱里运行应用。', 'DeepSeek 在自己的浏览器打开预览，核对导出结果。'],
         ) if lang != 'en' else (
             ['Two people are preparing to work on the same orders page.', 'A file lands in the export workspace’s bin while the filter workspace keeps its own copy.', 'Claude checks the exported spreadsheet at the same workbench.'],
-            ['DeepSeek Whale hands off the export request in her browser.', 'Lady Claude runs the app inside the separate E2B sandbox.', 'DeepSeek Whale opens the preview in her own browser and verifies the export.'],
+            ['DeepSeek hands off the export request in her browser.', 'Claude runs the app inside the separate E2B sandbox.', 'DeepSeek opens the preview in her own browser and verifies the export.'],
         )
         panels = [{'alt': alt, 'say': [(speaker, text.strip('「」“”'))]} for alt, (speaker, text) in zip(effects[i], dialogue, strict=True)]
         yield slug, title, LABELS[lang]['summaries'][i], panels, parts[4][1]
@@ -152,6 +153,7 @@ def html_page(base, site_url, lang, route, title, description, content, translat
     if translated:
         language_tags += f'\n  <link rel="alternate" hreflang="en" href="{en_url}">'
     robots = '<meta name="robots" content="noindex">\n  ' if lang == 'en' and not translated else ''
+    lettering = f'\n  <script src="{base}/js/comic-lettering.js" defer></script>' if 'class="concept-panels"' in content else ''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -165,7 +167,7 @@ def html_page(base, site_url, lang, route, title, description, content, translat
   {robots}<link rel="icon" href="{base}/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{base}/css/tokens.css">
   <link rel="stylesheet" href="{base}/css/site.css">
-  <link rel="stylesheet" href="{base}/css/concept-library.css">
+  <link rel="stylesheet" href="{base}/css/concept-library.css?v=lettering">{lettering}
   <noscript><style>[data-search-open] {{ display: none; }}</style></noscript>
   <script src="{base}/js/locale.js" defer></script>
   <script src="{base}/js/docs.js" defer></script>
@@ -254,28 +256,57 @@ def local_panels(edition, lang):
     for frame in edition['panels']:
         panel = {
             'alt': frame['alt'][loc],
-            'say': [(SPEAKERS[speaker][loc], en if loc else zh) for speaker, zh, en in frame['say']],
+            'say': [(speaker, en if loc else zh) for speaker, zh, en in frame['say']],
         }
         if evidence := frame.get('evidence'):
             panel['evidence'] = evidence['label'][loc], [pair[loc] for pair in evidence['lines']]
         yield panel
 
 
+@lru_cache(maxsize=1)
+def lettering_data():
+    return json.loads((DATA / 'lettering.json').read_text())
+
+
+def rectangles(boxes):
+    return ';'.join(','.join(str(value) for value in box) for box in boxes)
+
+
 def panel_grid(base, lang, slug, panels):
     frames = []
     panel_width, panel_height = (900, 900) if slug in COMICS else (900, 600)
-    for index, frame in enumerate(panels, start=1):
+    placements = lettering_data()['panels'][slug]
+    for index, (frame, placement) in enumerate(zip(panels, placements, strict=True), start=1):
         src = f'{base}/assets/concepts/panels/{slug}/{index}.webp'
-        words = ''.join(f'<div class="concept-panel__balloon"><b>{escape(name)}</b><p>{inline(line)}</p></div>'
-                        for name, line in frame['say'])
+        voices = []
+        spots = placement.get('spots', [None] * len(frame['say']))
+        for (speaker, line), face, spot in zip(frame['say'], placement['voices'], spots, strict=True):
+            name = SPEAKERS[speaker][lang == 'en']
+            side, portrait = 'left', ''
+            if face == -1:
+                # A voice over a close-up gets an inset from the existing character art.
+                image, size, x, y = lettering_data()['portraits'][speaker]
+                portrait = (f'<i class="concept-panel__portrait" aria-hidden="true" style="'
+                            f'background-image:url({base}/assets/concepts/panels/{image}.webp);'
+                            f'background-size:{size}% auto;background-position:{x}% {y}%"></i>')
+            else:
+                left, _, right, _ = placement['faces'][face]
+                side = 'left' if left + right < 100 else 'right'
+            separator = ': ' if lang == 'en' else '：'
+            hint = f' data-spot="{spot[0]},{spot[1]}"' if spot else ''
+            voices.append(f'<div class="concept-panel__balloon" data-face="{face}" data-side="{side}"{hint}>'
+                          f'{portrait}<p><span class="sr-only">{escape(name)}{separator}</span>{inline(line)}</p></div>')
+        evidence_html = ''
         if evidence := frame.get('evidence'):
             label, lines = evidence
             code = '\n'.join(escape(line) for line in lines)
-            words += f'<div class="concept-panel__evidence"><p>{escape(label)}</p><pre><code>{code}</code></pre></div>'
+            evidence_html = f'<figcaption class="concept-panel__evidence"><p>{escape(label)}</p><pre><code>{code}</code></pre></figcaption>'
         loading = ' loading="lazy"' if index > 2 else ''
         frames.append(f'''<li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="{rectangles(placement['faces'])}" data-keep="{rectangles(placement.get('keep', []))}" data-detail="{placement['detail']}">
         <img src="{src}" width="{panel_width}" height="{panel_height}" alt="{escape(frame['alt'])}" decoding="async"{loading}>
-        <figcaption>{words}</figcaption></figure></li>''')
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue">{''.join(voices)}</div></div>{evidence_html}</figure></li>''')
     label = LABELS[lang]['comic']
     return f'<ol class="concept-panels" data-panels="{len(frames)}" aria-label="{label}" role="list">{"".join(frames)}</ol>'
 
@@ -338,8 +369,8 @@ def credits(base, site_url, lang):
         source = f'<a href="{link}">AI-chan character sheets and credits</a> · <a href="{character}">ZipZipPipe</a>'
         upstream = f'The Grasp homepage and Help Center come from the <a href="{repo}">Grasp project</a>, under the <a href="{license_file}">MIT License</a>.'
     else:
-        description = '漫画里的 Q 版角色参考 AI 娘设定图集。图集将已确认的角色设定署名给原作者，补全内容采用 CC BY-NC-SA 4.0。部分条目的原作者与原图授权在图集中仍记为未知。'
-        source = f'<a href="{link}">AI 娘设定图集及版权说明</a> · <a href="{character}">ZipZipPipe（胖次狐）</a>'
+        description = '漫画里的 Q 版角色参考 ai-chan-sheets 角色设定图集。图集将已确认的角色设定署名给原作者，补全内容采用 CC BY-NC-SA 4.0。部分条目的原作者与原图授权在图集中仍记为未知。'
+        source = f'<a href="{link}">角色设定图集及版权说明</a> · <a href="{character}">ZipZipPipe（胖次狐）</a>'
         upstream = f'Grasp 主页与帮助中心基于 <a href="{repo}">Grasp 项目</a> 发布，沿用项目的 <a href="{license_file}">MIT 许可证</a>。'
     body = f'''<main id="main" class="concept-shell concept-reading">
       {breadcrumb(lang, '../')}
@@ -386,6 +417,20 @@ def install_art(workbook, lang):
     return {number for number in NUMBERS if (art / f'{number}.webp').is_file()}
 
 
+def install_comic_sheets(source):
+    gallery = PUBLISH / 'assets/concepts'
+    for language, target in (('zh', gallery), ('en', gallery / 'en')):
+        edition = source / language
+        for slug in COMICS:
+            image = edition / f'{slug}.png'
+            if image.is_file():
+                copy_asset(image, target / image.name)
+        for number in NUMBERS:
+            image = edition / f'grasp-{number}.webp'
+            if image.is_file():
+                copy_asset(image, target / 'questions' / f'{number}.webp')
+
+
 def install_panels(source):
     board = PUBLISH / 'assets/concepts/panels'
     ready = set()
@@ -425,6 +470,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--assets', type=Path, help='Workspace holding the previously published single-image files')
     parser.add_argument('--panels', type=Path, help='Prepared WebP panels by episode')
+    parser.add_argument('--sheets', type=Path, help='Lettered, standalone comic images in zh/ and en/')
     parser.add_argument('--upstream', type=Path, help='Compiled pristine Grasp public/ directory')
     parser.add_argument('--revision', help='Grasp source commit used to build --upstream')
     parser.add_argument('--base', default='/grasp-site')
@@ -446,12 +492,16 @@ def main():
             copy_asset(generated / name, gallery / name)
         for lang in locales:
             install_art(args.assets, lang)
+    sheets = args.sheets or (args.assets / 'grasp-manga' if args.assets else None)
+    if sheets:
+        install_comic_sheets(sheets)
     zh_ready, en_ready = [{number for number in NUMBERS if (gallery / prefixed(lang, '/questions').lstrip('/') / f'{number}.webp').is_file()} for lang in locales]
     assert en_ready <= zh_ready and en_ready <= ENGLISH.keys()
     boarded = install_panels(args.panels)
     for lang, ready in (('zh-CN', zh_ready), ('en', en_ready)):
         build_locale(base, site_url, lang, ready, boarded)
     copy_asset(ROOT / 'site/concept-library.css', PUBLISH / 'css/concept-library.css')
+    copy_asset(ROOT / 'site/comic-lettering.js', PUBLISH / 'js/comic-lettering.js')
     print(f'{len(QUESTIONS)} concepts, {len(ENGLISH)} translated, {len(boarded)} numbered comic episodes in both languages')
 
 

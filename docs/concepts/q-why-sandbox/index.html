@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -46,12 +47,18 @@
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span aria-hidden="true"> / </span>沙箱漫画</nav>
       <h1>为什么需要沙箱？</h1>
       <ol class="concept-panels" data-panels="3" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,45,42,66;63,44,89,66" data-keep="17,73,79,98" data-detail="124510636225799588240042">
         <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/1.webp" width="900" height="900" alt="两人准备改同一个订单页。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我加导出，同事改筛选，都要动订单页。我要是改错文件，会不会把他正在用的那份改掉？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="41,20"><p><span class="sr-only">DeepSeek：</span>都在改订单页。我删错文件，他那份也会丢吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="4,38,27,56;73,39,95,58" data-keep="8,69,89,97;10,3,33,21;60,3,82,21" data-detail="061060454268793489145213">
         <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" width="900" height="900" alt="导出工作区的文件进了废纸篓，筛选工作区的副本留在原处。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>导出和筛选各开一次运行，Grasp 给它们各自的工作区。我在这边删错了文件，另一边的副本还在。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="47,49"><p><span class="sr-only">Claude：</span>导出和筛选各开一次运行。你看，我删了这份，他那份还在。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,28,43,48;60,25,86,46" data-keep="10,65,94,94" data-detail="162014879779272561210634">
         <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/3.webp" width="900" height="900" alt="Claude 就地打开了测试导出的表格。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>实现改过的文件就在这张台上，测试直接用这份代码。我筛出待发货的订单，再打开 CSV，看它有没有把别的订单也导出来。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="69,13"><p><span class="sr-only">Claude：</span>测试用的就是这次运行刚改的代码。筛出待发货，看看 CSV 里有哪几单。</p></div></div></div></figure></li></ol>
       <p class="concept-afterword">沙箱隔开的是执行环境。推送 Git、写入数据库等外部操作仍受相应权限约束。两次改动要合进同一个分支时，仍要检查冲突。</p>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

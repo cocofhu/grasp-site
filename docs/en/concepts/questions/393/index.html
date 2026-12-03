@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Share a database server with separate databases and users</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,43,35,67;69,47,86,71" data-keep="" data-detail="877457734357984588960047">
         <img src="/grasp-site/assets/concepts/panels/393/1.webp" width="900" height="600" alt="Claude pulls two differently shaped sandbox records from the Grasp and gateway ledgers" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Both logs show sandbox IDs. Can we point them at the same tables?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude: </span>Both logs show sandbox IDs. Can we point them at the same tables?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,49,21,82;74,52,95,81" data-keep="" data-detail="767667204046930459751498">
         <img src="/grasp-site/assets/concepts/panels/393/2.webp" width="900" height="600" alt="ChatGPT divides one database server into two compartments with different records" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Grasp and the gateway maintain different record structures. They can share a server with a database each.</p></div><div class="concept-panel__evidence"><p>Example databases</p><pre><code>Same PostgreSQL instance
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT: </span>Grasp and the gateway maintain different record structures. They can share a server with a database each.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example databases</p><pre><code>Same PostgreSQL instance
 grasp_app
-grasp_gateway</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+grasp_gateway</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,36,32,69;74,31,87,64" data-keep="" data-detail="343674644065744088979784">
         <img src="/grasp-site/assets/concepts/panels/393/3.webp" width="900" height="600" alt="Claude hangs separate keys on both databases and tests the application user against the gateway database" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Now grant each user access to its own database. The Grasp user can&#x27;t read the gateway database.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Claude: </span>Now grant each user access to its own database. The Grasp user can&#x27;t read the gateway database.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,40,33,64;70,43,90,66" data-keep="" data-detail="320046301125791079760129">
         <img src="/grasp-site/assets/concepts/panels/393/4.webp" width="900" height="600" alt="ChatGPT runs a sample task, sees each ledger receive its own record, and correlates them by ID" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The task starts, and both services can still look up their own record by sandbox ID.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT: </span>The task starts, and both services can still look up their own record by sandbox ID.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../392/">Previous concept</a><a href="../394/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

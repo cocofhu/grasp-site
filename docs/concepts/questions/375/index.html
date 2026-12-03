@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>镜像能启动，为什么网关还进不去</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,41,34,65;41,43,56,65" data-keep="" data-detail="962235746401599401946241">
         <img src="/grasp-site/assets/concepts/panels/375/1.webp" width="900" height="600" alt="MiniMax 看着 AGS 工作机通电，但网关手里的连线接头插不进去" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>实例已创建，网关却做不了初始化。镜像能开机还少什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax：</span>实例已创建，网关却做不了初始化。镜像能开机还少什么？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,43,27,80;72,40,90,77" data-keep="" data-detail="064329561345350059561389">
         <img src="/grasp-site/assets/concepts/panels/375/2.webp" width="900" height="600" alt="豆包打开镜像工具箱，envd 对应的槽位空着" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>网关靠 envd 来初始化和操作实例。得把合适版本装进镜像，并确认它能执行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">豆包：</span>网关靠 envd 来初始化和操作实例。得把合适版本装进镜像，并确认它能执行。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,32,33,66;76,31,92,69" data-keep="" data-detail="924150656193851086948651">
         <img src="/grasp-site/assets/concepts/panels/375/3.webp" width="900" height="600" alt="MiniMax 将 envd 部件装进新镜像箱，用测试台读取版本，版本灯亮" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我先用这份新镜像跑发布探针，确认实际启动的是我们需要的版本。</p></div><div class="concept-panel__evidence"><p>验证要拿到</p><pre><code>envd 实际可执行
-版本符合 AGS 接入指南</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">MiniMax：</span>我先用这份新镜像跑发布探针，确认实际启动的是我们需要的版本。</p></div></div></div><figcaption class="concept-panel__evidence"><p>验证要拿到</p><pre><code>envd 实际可执行
+版本符合 AGS 接入指南</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,38,31,62;72,41,90,66" data-keep="" data-detail="540325570348583499470549">
         <img src="/grasp-site/assets/concepts/panels/375/4.webp" width="900" height="600" alt="豆包重新启动一个测试实例，网关插头接成功并新建可打开的会话" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>会话就绪了。现在才适合把这份镜像放进正式用的工具。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">豆包：</span>会话就绪了。现在才适合把这份镜像放进正式用的工具。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../374/">上一个概念</a><a href="../376/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

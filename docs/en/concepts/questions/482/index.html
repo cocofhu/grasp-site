@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Inject a wrong export result and see whether the workflow loops back</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="26,30,49,57;57,27,81,54" data-keep="18,53,86,87" data-detail="096020653218297362955454">
         <img src="/grasp-site/assets/concepts/panels/482/1.webp" width="900" height="600" alt="DeepSeek selects two of three fictional orders and downloads a CSV that contains all three" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I made the first version wrong on purpose. Two awaiting-shipment orders are selected, but the CSV has three.</p></div><div class="concept-panel__evidence"><p>Example test failure</p><pre><code>Expected: ORD-101 and ORD-103
-Actual: also exported ORD-102</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I made the first version wrong on purpose. Two awaiting-shipment orders are selected, but the CSV has three.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example test failure</p><pre><code>Expected: ORD-101 and ORD-103
+Actual: also exported ORD-102</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="68,33,81,71" data-keep="7,21,64,76" data-detail="756573232365898759700394">
         <img src="/grasp-site/assets/concepts/panels/482/2.webp" width="900" height="600" alt="Claude puts the failed report into the workflow&#x27;s red exit and follows it back to implementation" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The report says exactly what differed. Now check whether the failure exit really goes back to implementation.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Claude: </span>The report says exactly what differed. Now check whether the failure exit really goes back to implementation.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,31,43,62;62,31,89,61" data-keep="18,54,79,85" data-detail="850105934037794356669895">
         <img src="/grasp-site/assets/concepts/panels/482/3.webp" width="900" height="600" alt="DeepSeek fixes the code and reruns the test against the same three orders" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll fix only the export filter and rerun against the original three sample orders.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I&#x27;ll fix only the export filter and rerun against the original three sample orders.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,39,27,68;77,38,90,67" data-keep="36,36,80,80" data-detail="213250401023396797461368">
         <img src="/grasp-site/assets/concepts/panels/482/4.webp" width="900" height="600" alt="Claude shows a failed and passing report in the same run timeline, now with only two exported rows" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The new file has two rows. Keep both the initial failure and the passing retest in the run, so the loop is visible.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Claude: </span>The new file has two rows. Keep both the initial failure and the passing retest in the run, so the loop is visible.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../481/">Previous concept</a><a href="../483/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

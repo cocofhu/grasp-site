@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>只给网关能管任务的钥匙</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="24,29,47,58;67,42,85,70" data-keep="" data-detail="793160845029566497662263">
         <img src="/grasp-site/assets/concepts/panels/363/1.webp" width="900" height="600" alt="大肥鱼在钥匙墙举起一串全楼钥匙，网关只面对一间小工作室" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>网关要建沙箱，我把全群集管理员给它，省事吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">DeepSeek：</span>网关要建沙箱，我把全群集管理员给它，省事吗？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="" data-keep="" data-detail="796311968910758979300759">
         <img src="/grasp-site/assets/concepts/panels/363/2.webp" width="900" height="600" alt="千问取下总钥匙，给沙箱房的门装上专属钥匙扣和角色卡" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>给网关的服务账号绑定沙箱命名空间里的角色。先列清它要管的资源。</p></div><div class="concept-panel__evidence"><p>网关要管理</p><pre><code>Deployment · Service · Secret · PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/361/2.webp);background-size:183.9% auto;background-position:0.0% 54.5%"></i><p><span class="sr-only">千问：</span>给网关的服务账号绑定沙箱命名空间里的角色。先列清它要管的资源。</p></div></div></div><figcaption class="concept-panel__evidence"><p>网关要管理</p><pre><code>Deployment · Service · Secret · PVC</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="65,30,80,66" data-keep="" data-detail="521447513029013561654965">
         <img src="/grasp-site/assets/concepts/panels/363/3.webp" width="900" height="600" alt="大肥鱼用小钥匙启动任务机，还能从旁边的日志窗口取下一张纸" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>能创建任务，也能看沙箱 Pod 和日志了。</p></div><div class="concept-panel__evidence"><p>网关要读取</p><pre><code>pods · pods/log</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">DeepSeek：</span>能创建任务，也能看沙箱 Pod 和日志了。</p></div></div></div><figcaption class="concept-panel__evidence"><p>网关要读取</p><pre><code>pods · pods/log</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,38,32,64;70,29,93,56" data-keep="" data-detail="540081830337990379774555">
         <img src="/grasp-site/assets/concepts/panels/363/4.webp" width="900" height="600" alt="千问用同一把钥匙试办公隔壁的门，门保持上锁，指向测试清单打勾" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>现在再试着读相邻命名空间的 Secret。被拒绝，才证实这把钥匙没多开一扇门。</p></div><div class="concept-panel__evidence"><p>核验示例</p><pre><code>沙箱命名空间 · 允许任务操作
-相邻命名空间 · 读取 Secret 被拒绝</code></pre></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>现在再试着读相邻命名空间的 Secret。被拒绝，才证实这把钥匙没多开一扇门。</p></div></div></div><figcaption class="concept-panel__evidence"><p>核验示例</p><pre><code>沙箱命名空间 · 允许任务操作
+相邻命名空间 · 读取 Secret 被拒绝</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../362/">上一个概念</a><a href="../364/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

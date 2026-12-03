@@ -319,7 +319,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘拿着短标签，模型抽屉始终打不开。",
+          "ChatGPT 拿着短标签，模型抽屉始终打不开。",
           "ChatGPT tries a short label and the model drawer stays shut."
         ],
         "say": [
@@ -386,7 +386,7 @@
       },
       {
         "alt": [
-          "Claude 用正确标签打开抽屉，白龙娘接过回执。",
+          "Claude 用正确标签打开抽屉，ChatGPT 接过回执。",
           "Claude opens the drawer with the correct label and ChatGPT takes the reply."
         ],
         "say": [
@@ -1127,7 +1127,7 @@
     "panels": [
       {
         "alt": [
-          "白龙娘拿着新配置急着找应用故障。",
+          "ChatGPT 拿着新配置急着找应用故障。",
           "ChatGPT rushes to debug the app with a new setting in hand."
         ],
         "say": [
@@ -1182,7 +1182,7 @@
       },
       {
         "alt": [
-          "白龙娘在新沙箱上读到四核，然后重复最小测试。",
+          "ChatGPT 在新沙箱上读到四核，然后重复最小测试。",
           "ChatGPT sees four CPUs in the new sandbox and repeats the smallest test."
         ],
         "say": [

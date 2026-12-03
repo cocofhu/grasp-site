@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>How model usage gets recorded</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,33,47,62;60,37,82,66" data-keep="" data-detail="999654777635888666770075">
         <img src="/grasp-site/assets/concepts/panels/427/1.webp" width="900" height="600" alt="GLM sends a first model request and one line appears in the ledger" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I asked for a summary and then a rewrite. Where does that run&#x27;s usage come from?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>I asked for a summary and then a rewrite. Where does that run&#x27;s usage come from?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,33,39,81" data-keep="" data-detail="898547595305493405196743">
         <img src="/grasp-site/assets/concepts/panels/427/2.webp" width="900" height="600" alt="ChatGPT puts input, output and cache measurements for each call on separate ledger entries" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The upstream model reports usage by turn. The ledger appends an entry for each contribution.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="-1" data-side="left"><i class="concept-panel__portrait" aria-hidden="true" style="background-image:url(/grasp-site/assets/concepts/panels/001/1.webp);background-size:277.4% auto;background-position:31.0% 26.0%"></i><p><span class="sr-only">ChatGPT: </span>The upstream model reports usage by turn. The ledger appends an entry for each contribution.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,22,27,52;32,46,46,77" data-keep="" data-detail="883323961100766113975324">
         <img src="/grasp-site/assets/concepts/panels/427/3.webp" width="900" height="600" alt="GLM opens both entries within one run and filters by turn and model" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I can inspect the two turns and then group usage by model or by run.</p></div><div class="concept-panel__evidence"><p>Example ledger</p><pre><code>Turn 1 · 600 input · 120 output
-Turn 2 · 780 input · 160 output</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">GLM: </span>I can inspect the two turns and then group usage by model or by run.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example ledger</p><pre><code>Turn 1 · 600 input · 120 output
+Turn 2 · 780 input · 160 output</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,29,27,62;73,41,94,70" data-keep="" data-detail="664466860033462278992576">
         <img src="/grasp-site/assets/concepts/panels/427/4.webp" width="900" height="600" alt="ChatGPT totals the two contributions and points back to the preserved original entries" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The rollup gives total usage for the run, and you can still inspect each turn&#x27;s contribution.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">ChatGPT: </span>The rollup gives total usage for the run, and you can still inspect each turn&#x27;s contribution.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../426/">Previous concept</a><a href="../428/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

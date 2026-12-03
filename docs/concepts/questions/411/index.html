@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>从沙箱只放行任务要走的路</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="21,35,43,62;62,36,82,63" data-keep="" data-detail="865053818334675592971067">
         <img src="/grasp-site/assets/concepts/panels/411/1.webp" width="900" height="600" alt="Kimi 给订单任务摊开一张空网络清单，Gemini 将 Git、模型、DNS 和回连的标记一一摆上" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先把订单任务真正需要的地址、端口和凭据列清楚。它还得解析域名，也要回连 Grasp。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>先把订单任务真正需要的地址、端口和凭据列清楚。它还得解析域名，也要回连 Grasp。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="76,40,91,72" data-keep="" data-detail="677786933037830289585289">
         <img src="/grasp-site/assets/concepts/panels/411/2.webp" width="900" height="600" alt="Gemini 用细连线连接沙箱和四个已标记端点，其余门保持关闭" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我按这个部署后端写最小放行范围，先从测试沙箱试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right"><p><span class="sr-only">Gemini：</span>我按这个部署后端写最小放行范围，先从测试沙箱试。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,43,30,80" data-keep="" data-detail="565776233403580104999795">
         <img src="/grasp-site/assets/concepts/panels/411/3.webp" width="900" height="600" alt="Kimi 在测试机逐项检查 DNS、拉代码、模型调用和回连，四张卡由灰转绿" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>DNS 能解析，仓库能拉，模型和回连也有真实响应。</p></div><div class="concept-panel__evidence"><p>按任务核验</p><pre><code>DNS · Git · 模型 · Grasp 回连</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>DNS 能解析，仓库能拉，模型和回连也有真实响应。</p></div></div></div><figcaption class="concept-panel__evidence"><p>按任务核验</p><pre><code>DNS · Git · 模型 · Grasp 回连</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,38,29,62;75,41,95,66" data-keep="" data-detail="354320162025762189860069">
         <img src="/grasp-site/assets/concepts/panels/411/4.webp" width="900" height="600" alt="Gemini 看见工作台上不相关的线路仍未接通，用图标表示预期边界" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>再确认不相关地址维持原有访问边界。下一种任务需要加路时，再按清单补。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Gemini：</span>再确认不相关地址维持原有访问边界。下一种任务需要加路时，再按清单补。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../410/">上一个概念</a><a href="../412/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

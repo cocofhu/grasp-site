@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>同一个接口里，401 和 404 各查什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="29,36,49,62;55,35,77,60" data-keep="" data-detail="988464745376894096943074">
         <img src="/grasp-site/assets/concepts/panels/473/1.webp" width="900" height="600" alt="Grok 将两个失败回执放在桌面，一个在门锁前一个在找运行的目录中" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>同一条调用有时回 401，有时回 404。我先查哪边？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>同一条调用有时回 401，有时回 404。我先查哪边？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="14,35,29,72;74,35,89,69" data-keep="" data-detail="975678430419570545441393">
         <img src="/grasp-site/assets/concepts/panels/473/2.webp" width="900" height="600" alt="Kimi 在请求入口对照 Bearer 头和有效测试 Key，授权门由红变绿" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>401 先查有没有带有效的 Bearer Key。</p></div><div class="concept-panel__evidence"><p>授权</p><pre><code>401 → 校验 Bearer Key</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>401 先查有没有带有效的 Bearer Key。</p></div></div></div><figcaption class="concept-panel__evidence"><p>授权</p><pre><code>401 → 校验 Bearer Key</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,35,31,69;72,32,88,67" data-keep="" data-detail="576237760344670079882595">
         <img src="/grasp-site/assets/concepts/panels/473/3.webp" width="900" height="600" alt="Grok 用通过授权的请求查询，发现纸上的运行编号对不上所属工作流" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这次 Key 有效，运行却隶属另一工作流。我还要核对 ID 和 Key 的归属。</p></div><div class="concept-panel__evidence"><p>资源查找</p><pre><code>404 → 校验资源 ID 与工作流归属</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Grok：</span>这次 Key 有效，运行却隶属另一工作流。我还要核对 ID 和 Key 的归属。</p></div></div></div><figcaption class="concept-panel__evidence"><p>资源查找</p><pre><code>404 → 校验资源 ID 与工作流归属</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,24,39,51;64,27,87,53" data-keep="" data-detail="444407644029043297469978">
         <img src="/grasp-site/assets/concepts/panels/473/4.webp" width="900" height="600" alt="Kimi 用正确工作流的受控测试 Key 查询其所属运行并显示结果" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>ID 查不到和归属不对都可能回 404。用这份 Key 对应的工作流去验证。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Kimi：</span>ID 查不到和归属不对都可能回 404。用这份 Key 对应的工作流去验证。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../472/">上一个概念</a><a href="../474/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

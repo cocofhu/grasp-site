@@ -247,7 +247,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘需要检查一张图和一个三维场景。",
+          "MiniMax 需要检查一张图和一个三维场景。",
           "MiniMax needs to check an image and a 3D scene."
         ],
         "say": [
@@ -273,7 +273,7 @@
       },
       {
         "alt": [
-          "海螺娘在桌面打开程序，用键鼠准备一张截图。",
+          "MiniMax 在桌面打开程序，用键鼠准备一张截图。",
           "MiniMax opens an app on the desktop and prepares a screenshot."
         ],
         "say": [

@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,16 +45,24 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>增加控制面副本前，先找共享状态</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="19,46,38,73;76,42,92,68" data-keep="" data-detail="552237931260896077795077">
         <img src="/grasp-site/assets/concepts/panels/370/1.webp" width="900" height="600" alt="大肥鱼开两台 Grasp 控制台，在第一台上传文件，第二台的附件格空白" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>加了第二个实例，切过去就看不到刚上传的附件。两个实例现在各存一份？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek：</span>加了第二个实例，切过去就看不到刚上传的附件。两个实例现在各存一份？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,41,24,78;78,32,97,74" data-keep="" data-detail="981278912153682045740036">
         <img src="/grasp-site/assets/concepts/panels/370/2.webp" width="900" height="600" alt="千问把两台机器接向同一个数据库和允许一致写入的附件存储" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先盘点持久状态。数据库和附件得有一致的读写方案，两台都要能看到同一份记录。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>先盘点持久状态。数据库和附件得有一致的读写方案，两台都要能看到同一份记录。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,23,38,50;73,27,93,52" data-keep="" data-detail="751046764066792389512419">
         <img src="/grasp-site/assets/concepts/panels/370/3.webp" width="900" height="600" alt="大肥鱼用同一台笔记本从两个控制台连接 SSH，第一张钥匙与第二张外形对不上" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>附件两边能看到了。换副本连 SSH，怎么提示主机密钥变了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">DeepSeek：</span>附件两边能看到了。换副本连 SSH，怎么提示主机密钥变了？</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,28,32,52;69,25,91,50" data-keep="" data-detail="642092773058793297024312">
         <img src="/grasp-site/assets/concepts/panels/370/4.webp" width="900" height="600" alt="千问把稳定的主机密钥配给两个入口，然后同时派同一个任务检查只执行一次" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>启用 SSH 网关的副本要共享主机密钥。上线前再验证两个实例同时处理任务时的行为。</p></div><div class="concept-panel__evidence"><p>演练三项</p><pre><code>附件跨副本可读
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">千问：</span>启用 SSH 网关的副本要共享主机密钥。上线前再验证两个实例同时处理任务时的行为。</p></div></div></div><figcaption class="concept-panel__evidence"><p>演练三项</p><pre><code>附件跨副本可读
 SSH 指纹一致
-同一次任务的并发执行符合预期</code></pre></div></figcaption></figure></li></ol>
+同一次任务的并发执行符合预期</code></pre></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../369/">上一个概念</a><a href="../371/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

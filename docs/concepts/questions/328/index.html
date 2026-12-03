@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>部署时提示端口被占用，去哪儿看？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="32,35,53,70" data-keep="" data-detail="589113922482599941774400">
         <img src="/grasp-site/assets/concepts/panels/328/1.webp" width="900" height="600" alt="Grok 第二次启动时报监听地址冲突。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>第二套服务想用 8080，启动时报告端口占用。先查哪套在监听。</p></div><div class="concept-panel__evidence"><p>启动失败示例</p><pre><code>listen tcp :8080: bind: address already in use</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>第二套服务想用 8080，启动时报告端口占用。先查哪套在监听。</p></div></div></div><figcaption class="concept-panel__evidence"><p>启动失败示例</p><pre><code>listen tcp :8080: bind: address already in use</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="25,35,38,63" data-keep="" data-detail="272545664543393095298302">
         <img src="/grasp-site/assets/concepts/panels/328/2.webp" width="900" height="600" alt="Kimi 从主机检查两个实际监听服务。" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>从宿主机查 8080 和 8899 的监听服务，确认谁在用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>从宿主机查 8080 和 8899 的监听服务，确认谁在用。</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="32,34,52,69" data-keep="" data-detail="887101843631489795794700">
         <img src="/grasp-site/assets/concepts/panels/328/3.webp" width="900" height="600" alt="Grok 给这个部署选一个空闲的端口。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>8080 是现有服务在用。我核实 18080 空闲，只把这次部署换到这个端口。</p></div><div class="concept-panel__evidence"><p>本例的端口选择</p><pre><code>现有部署：8080
-本次部署：18080</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Grok：</span>8080 是现有服务在用。我核实 18080 空闲，只把这次部署换到这个端口。</p></div></div></div><figcaption class="concept-panel__evidence"><p>本例的端口选择</p><pre><code>现有部署：8080
+本次部署：18080</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="18,34,40,62" data-keep="" data-detail="345215913927675807658403">
         <img src="/grasp-site/assets/concepts/panels/328/4.webp" width="900" height="600" alt="Kimi 核对改端口后的代理、回连和健康检查。" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>同步检查各处代理地址、沙箱回连和健康目标，再开最小任务。</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">Kimi：</span>同步检查各处代理地址、沙箱回连和健康目标，再开最小任务。</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../327/">上一个概念</a><a href="../329/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

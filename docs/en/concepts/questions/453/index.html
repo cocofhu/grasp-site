@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why does the preview return 503 when the agent turn ends?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,43,26,66;77,41,89,64" data-keep="" data-detail="040037933589686357077990">
         <img src="/grasp-site/assets/concepts/panels/453/1.webp" width="900" height="600" alt="DeepSeek Whale has the app preview open while GLM sits at the terminal running the service." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The app preview worked just now. As soon as the turn ended, I got 503.</p></div><div class="concept-panel__evidence"><p>Browser · example</p><pre><code>503 Service Unavailable</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>The app preview worked just now. As soon as the turn ended, I got 503.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Browser · example</p><pre><code>503 Service Unavailable</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="17,41,28,65;81,42,93,64" data-keep="" data-detail="454337850139560249487876">
         <img src="/grasp-site/assets/concepts/panels/453/2.webp" width="900" height="600" alt="GLM closes the terminal and the attached app indicator goes dark." decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Check the sandbox&#x27;s process status and service logs. The development server may have stopped with the turn&#x27;s terminal.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">GLM: </span>Check the sandbox&#x27;s process status and service logs. The development server may have stopped with the turn&#x27;s terminal.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="11,22,42,60;62,22,92,55" data-keep="" data-detail="804968454558355698001100">
         <img src="/grasp-site/assets/concepts/panels/453/3.webp" width="900" height="600" alt="DeepSeek Whale sees that closing the terminal cut the same connection." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The port stopped listening at the same time the terminal exited.</p></div><div class="concept-panel__evidence"><p>Sandbox state · example</p><pre><code>Original terminal exited
-No process listening on the app port</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>The port stopped listening at the same time the terminal exited.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Sandbox state · example</p><pre><code>Original terminal exited
+No process listening on the app port</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,36,27,57;81,35,90,53" data-keep="" data-detail="641207943219575436540003">
         <img src="/grasp-site/assets/concepts/panels/453/4.webp" width="900" height="600" alt="GLM starts the app from the separate service bench and the preview returns." decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I restarted it using this deployment&#x27;s supported background service and registered the preview port. Try it now.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">GLM: </span>I restarted it using this deployment&#x27;s supported background service and registered the preview port. Try it now.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../452/">Previous concept</a><a href="../454/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

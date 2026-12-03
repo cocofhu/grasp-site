@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,15 +45,23 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Browser sessions and API keys serve different callers</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,43,25,64;33,37,41,48;84,47,96,65" data-keep="" data-detail="742335645536787539830109">
         <img src="/grasp-site/assets/concepts/panels/462/1.webp" width="900" height="600" alt="MiniMax holds a browser session card and a small key labeled for one workflow" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The pipeline needs to call /v1. Should I give it my browser cookie?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>The pipeline needs to call /v1. Should I give it my browser cookie?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="12,53,22,73;19,21,24,28;64,19,69,26;81,50,92,70" data-keep="" data-detail="593556250527410759453249">
         <img src="/grasp-site/assets/concepts/panels/462/2.webp" width="900" height="600" alt="Qwen keeps the user session in the browser and gives the pipeline a key for one workflow entry point" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The browser cookie represents your signed-in account. Give the external system an API key bound to its own workflow.</p></div><div class="concept-panel__evidence"><p>Two types of authorization</p><pre><code>Browser cookie → signed-in account
-/v1 API key → its workflow and runs</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="3" data-side="right"><p><span class="sr-only">Qwen: </span>The browser cookie represents your signed-in account. Give the external system an API key bound to its own workflow.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Two types of authorization</p><pre><code>Browser cookie → signed-in account
+/v1 API key → its workflow and runs</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="10,41,24,63;81,43,94,64" data-keep="" data-detail="406103437617755439953379">
         <img src="/grasp-site/assets/concepts/panels/462/3.webp" width="900" height="600" alt="MiniMax uses the key to open results for its own workflow while another workflow stays locked" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>It can read runs for its own workflow. The other project&#x27;s runs are inaccessible.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">MiniMax: </span>It can read runs for its own workflow. The other project&#x27;s runs are inaccessible.</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="7,43,23,64;27,28,35,38;80,47,95,66" data-keep="" data-detail="330404364676652159643479">
         <img src="/grasp-site/assets/concepts/panels/462/4.webp" width="900" height="600" alt="Qwen removes one test pipeline key while the user&#x27;s browser session continues to work" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Issue separate keys for separate callers. Revoke the relevant key when a caller retires; browser sessions have their own lifecycle.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="2" data-side="right"><p><span class="sr-only">Qwen: </span>Issue separate keys for separate callers. Revoke the relevant key when a caller retires; browser sessions have their own lifecycle.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../461/">Previous concept</a><a href="../463/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

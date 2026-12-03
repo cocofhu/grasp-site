@@ -12,7 +12,8 @@
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -44,14 +45,22 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why the page loads while the terminal disconnects</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="24,54,45,80;58,43,80,72" data-keep="" data-detail="870018594737666895696048">
         <img src="/grasp-site/assets/concepts/panels/368/1.webp" width="900" height="600" alt="DeepSeek opens the order preview but sees a broken connection on the adjacent terminal" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I can open the page, but the terminal disconnects immediately. Did I miss something in the reverse proxy?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>I can open the page, but the terminal disconnects immediately. Did I miss something in the reverse proxy?</p></div></div></div></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="6,53,21,90;79,39,96,75" data-keep="" data-detail="951238745053623168965046">
         <img src="/grasp-site/assets/concepts/panels/368/2.webp" width="900" height="600" alt="Qwen checks the original host tag and a bidirectional long-lived connection at the proxy" decoding="async">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>First check that the proxy preserves the right Host and supports WebSocket upgrades. If the handshake works, check for a premature close.</p></div><div class="concept-panel__evidence"><p>Example browser devtools</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>First check that the proxy preserves the right Host and supports WebSocket upgrades. If the handshake works, check for a premature close.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example browser devtools</p><pre><code>101 Switching Protocols</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="13,53,24,78;77,48,95,70" data-keep="" data-detail="700113921216877678984348">
         <img src="/grasp-site/assets/concepts/panels/368/3.webp" width="900" height="600" alt="DeepSeek waits as the terminal remains connected, then drops a file into the upload area and hits a different error" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The terminal now stays connected. Uploading a large attachment gets a 413 from the proxy.</p></div><div class="concept-panel__evidence"><p>Example upload failure</p><pre><code>413 Payload Too Large</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left"><p><span class="sr-only">DeepSeek: </span>The terminal now stays connected. Uploading a large attachment gets a 413 from the proxy.</p></div></div></div><figcaption class="concept-panel__evidence"><p>Example upload failure</p><pre><code>413 Payload Too Large</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="9,50,27,74;79,45,98,70" data-keep="" data-detail="201106833377894169898369">
         <img src="/grasp-site/assets/concepts/panels/368/4.webp" width="900" height="600" alt="Qwen moves from the terminal setting to a separate upload limit control and sees the upload finish" decoding="async" loading="lazy">
-        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>For that error, check the proxy&#x27;s request size limit. Set it to the size the workflow needs and retry the same file.</p></div></figcaption></figure></li></ol>
+        <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right"><p><span class="sr-only">Qwen: </span>For that error, check the proxy&#x27;s request size limit. Set it to the size the workflow needs and retry the same file.</p></div></div></div></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../367/">Previous concept</a><a href="../369/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

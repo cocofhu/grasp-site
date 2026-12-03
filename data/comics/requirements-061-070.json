@@ -287,7 +287,7 @@
     "panels": [
       {
         "alt": [
-          "海螺娘在旧截图上用红笔圈出位置。",
+          "MiniMax 在旧截图上用红笔圈出位置。",
           "MiniMax circles the intended spot on an old screenshot."
         ],
         "say": [
@@ -313,7 +313,7 @@
       },
       {
         "alt": [
-          "海螺娘在同一条消息中给出要发生的动作。",
+          "MiniMax 在同一条消息中给出要发生的动作。",
           "MiniMax adds the expected behavior to the same message."
         ],
         "say": [

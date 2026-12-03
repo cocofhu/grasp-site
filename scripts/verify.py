@@ -8,7 +8,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-from assemble import COMICS, NUMBERED_STORIES
+from assemble import COMICS, NUMBERED_STORIES, SPEAKERS, lettering_data
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,9 +115,22 @@ def verify_episode(slug, content, panel_count):
     assert f'data-panels="{panel_count}"' in content and content.count('class="concept-panel"') == panel_count, slug
     assert 'class="concept-panel__balloon"' in content and '<details' not in content, slug
     assert 'class="concept-answer"' not in content, slug
+    assert f'src="{BASE}/js/comic-lettering.js"' in content and '娘' not in content, slug
+    frames = content.split('<figure class="concept-panel">')[1:]
+    for frame, layout in zip(frames, lettering_data()['panels'][slug], strict=True):
+        scene, rest = frame.split('<div class="concept-panel__dialogue">', 1)
+        speech = rest.split('</figure>', 1)[0].split('<figcaption', 1)[0]
+        assert 'class="concept-panel__ink"' in scene and '<img ' in scene, slug
+        assert '<b>' not in speech and '<strong>' not in speech, slug
+        voices = [int(n) for n in re.findall(r'class="concept-panel__balloon" data-face="(-?\d+)"', speech)]
+        assert voices == layout['voices'] and speech.count('class="sr-only"') == len(voices), slug
+        assert speech.count('class="concept-panel__portrait"') == voices.count(-1), slug
+        assert all(n == -1 or 0 <= n < len(layout['faces']) for n in voices), slug
+        assert all(0 <= l < r <= 100 and 0 <= t < b <= 100 for l,t,r,b in layout['faces'] + layout.get('keep', [])), slug
+        assert re.fullmatch(r'[0-9]{24}', layout['detail']), slug
     for index in range(1, panel_count + 1):
         path = f'assets/concepts/panels/{slug}/{index}.webp'
-        assert content.count(f'{BASE}/{path}') == 1, path
+        assert content.count(f'<img src="{BASE}/{path}"') == 1, path
         panel = (PUBLISH / path).read_bytes()
         assert panel[:4] == b'RIFF' and panel[8:12] == b'WEBP' and len(panel) > 5000, path
 
@@ -125,6 +138,13 @@ def verify_episode(slug, content, panel_count):
 def verify(require_all, all_comics):
     assert not (PUBLISH / 'CNAME').exists()
     assert (PUBLISH / 'index.html').is_file() and (PUBLISH / '.nojekyll').is_file()
+    for name, folder in (('comic-lettering.js', 'js'), ('concept-library.css', 'css')):
+        assert (PUBLISH / folder / name).read_bytes() == (ROOT / 'site' / name).read_bytes(), name
+    portraits = lettering_data()['portraits']
+    assert portraits.keys() == SPEAKERS.keys()
+    for source, size, x, y in portraits.values():
+        assert (PUBLISH / 'assets/concepts/panels' / (source + '.webp')).is_file()
+        assert size >= 100 and 0 <= x <= 100 and 0 <= y <= 100
     translations = sorted(number for file in (ROOT / 'data/english').glob('*.json') for number in json.loads(file.read_text()))
     assert len(translations) == len(set(translations)) and set(translations) <= set(NUMBERS)
     zh = verify_menu('', NUMBERS)
