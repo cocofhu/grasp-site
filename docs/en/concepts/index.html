@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Concept Comics · Grasp</title>
-  <meta name="description" content="Explore Grasp by topic, from running a task to deployment and operations.">
+  <meta name="description" content="See where an agent changes code, then explore previews, workflows, and deployment.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/">
   <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=reader">
+  <link rel="stylesheet" href="/grasp-site/css/concept-index.css">
+  <script src="/grasp-site/js/concept-index.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
   <script src="/grasp-site/js/docs.js" defer></script>
@@ -42,85 +44,63 @@
       </div>
     </div>
   </header>
-  <main id="main" class="concept-shell concept-settings">
-      <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
-      <div><h1>Concept Comics</h1><p>Explore Grasp by topic, from running a task to deployment and operations.</p></div></div>
-      <section class="concept-settings-section" id="environment" aria-labelledby="title-environment">
-          <header><h2 id="title-environment">Runtime environments</h2><p>See where code runs and how workspaces are isolated.</p></header>
-          <ul class="concept-settings-rows"><li class="concept-settings-row">
-      <a href="q-why-sandbox/"><div class="concept-settings-copy"><strong>Why use a sandbox?</strong><p>Each run has its own copy of the code. If you delete a file in one run, the other copy stays intact.</p></div><img src="/grasp-site/assets/concepts/q-why-sandbox-panels.webp" alt="" width="1110" height="370" decoding="async"></a>
-    </li><li class="concept-settings-row">
-      <a href="q-e2b-sandbox/"><div class="concept-settings-copy"><strong>What is an E2B sandbox?</strong><p>The agent runs in an isolated Linux microVM. You open the preview in your own browser.</p></div><img src="/grasp-site/assets/concepts/q-e2b-sandbox-panels.webp" alt="" width="1110" height="370" decoding="async"></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/sandbox/"><div class="concept-settings-copy"><strong>Sandboxes and workspaces</strong><p>Understand isolation, shared files, resource ownership, and the sandbox lifecycle.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/e2b/"><div class="concept-settings-copy"><strong>E2B templates and recovery</strong><p>Build a template, configure networking, and learn how pause and resume work.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/clusters/"><div class="concept-settings-copy"><strong>Kubernetes and Tencent Cloud AGS</strong><p>Choose and connect a sandbox backend that can scale.</p></div></a>
-    </li></ul>
-        </section><section class="concept-settings-section" id="getting-started" aria-labelledby="title-getting-started">
-          <header><h2 id="title-getting-started">Getting started</h2><p>Sign in and complete your first change that you can verify.</p></header>
-          <ul class="concept-settings-rows"><li class="concept-settings-row">
-      <a href="topics/basics/"><div class="concept-settings-copy"><strong>Grasp fundamentals</strong><p>What Grasp does, when to use it, what it costs, and how it is licensed.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/setup/"><div class="concept-settings-copy"><strong>First sign-in and model setup</strong><p>Set up your workspace, model accounts, tools, and credentials.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/solo/"><div class="concept-settings-copy"><strong>Solo sessions</strong><p>Run one task, from creating the session to opening the preview.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/requirements/"><div class="concept-settings-copy"><strong>Requirements and feedback</strong><p>Describe the change, provide examples, and define what success looks like.</p></div></a>
-    </li></ul>
-        </section><section class="concept-settings-section" id="projects" aria-labelledby="title-projects">
-          <header><h2 id="title-projects">Projects and verification</h2><p>Connect a repository, inspect changes, and open a preview.</p></header>
-          <ul class="concept-settings-rows"><li class="concept-settings-row">
-      <a href="topics/repositories/"><div class="concept-settings-copy"><strong>Repositories and Git access</strong><p>Register projects, work with branches, and configure Git access.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/references/"><div class="concept-settings-copy"><strong>References and attachments</strong><p>Give an agent the project files, tasks, and supporting material it needs.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/changes/"><div class="concept-settings-copy"><strong>Changes and artifacts</strong><p>Inspect file diffs, test reports, and downloadable outputs.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/preview/"><div class="concept-settings-copy"><strong>Previews and local IDEs</strong><p>Verify results in the browser, mark up the interface, or take over in your editor.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/sessions/"><div class="concept-settings-copy"><strong>Sessions and model switching</strong><p>Pause, retry, switch models, and preserve work in progress.</p></div></a>
-    </li></ul>
-        </section><section class="concept-settings-section" id="team" aria-labelledby="title-team">
-          <header><h2 id="title-team">Workflows and teams</h2><p>Turn a one-off task into a repeatable, reviewable team process.</p></header>
-          <ul class="concept-settings-rows"><li class="concept-settings-row">
-      <a href="topics/workflows/"><div class="concept-settings-copy"><strong>Workflows</strong><p>Turn a one-off task into a reusable delivery process.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/nodes/"><div class="concept-settings-copy"><strong>Nodes, variables, and connections</strong><p>Define each step&#x27;s inputs, outputs, and routing conditions.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/runs/"><div class="concept-settings-copy"><strong>Runs and handover</strong><p>Track runs, handle retries and timeouts, and take over when needed.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/reviews/"><div class="concept-settings-copy"><strong>Reviews and delivery</strong><p>Ask a teammate to verify a change, share a review, and deliver the code.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/agents/"><div class="concept-settings-copy"><strong>Agent Studio</strong><p>Configure agent roles, tools, and how a team shares the work.</p></div></a>
-    </li></ul>
-        </section><section class="concept-settings-section" id="deployment" aria-labelledby="title-deployment">
-          <header><h2 id="title-deployment">Deployment and operations</h2><p>Configure Grasp, maintain its runtime, and connect existing systems.</p></header>
-          <ul class="concept-settings-rows"><li class="concept-settings-row">
-      <a href="topics/architecture/"><div class="concept-settings-copy"><strong>System architecture</strong><p>Trace a request from the browser through the Grasp server and gateway to the sandbox.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/docker/"><div class="concept-settings-copy"><strong>Docker deployment</strong><p>Start Grasp with Compose and understand which settings take precedence.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/backup/"><div class="concept-settings-copy"><strong>Capacity, archiving, and recovery</strong><p>Plan resources and retention, then verify workspace recovery.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/security/"><div class="concept-settings-copy"><strong>Accounts and permissions</strong><p>Understand the boundaries around users, secrets, networks, and external access.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/audit/"><div class="concept-settings-copy"><strong>Notifications, usage, and auditing</strong><p>Track work through the board, notifications, usage records, and the audit log.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/troubleshooting/"><div class="concept-settings-copy"><strong>Troubleshooting</strong><p>Identify where startup, authorization, execution, preview, or delivery went wrong.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/api/"><div class="concept-settings-copy"><strong>Workflow API</strong><p>Trigger workflows from an external system and read their status and results.</p></div></a>
-    </li><li class="concept-settings-row">
-      <a href="topics/rollout/"><div class="concept-settings-copy"><strong>Pilots, upgrades, and contributions</strong><p>Try Grasp with a team, plan upgrades, and contribute to the open-source project.</p></div></a>
-    </li></ul>
-        </section>
+  <main id="main" class="concept-index">
+      <div class="catalog-intro"><div class="catalog-wrap">
+        <header class="catalog-masthead"><div><h1>Concept Comics</h1><p>See where an agent changes code, then explore previews, workflows, and deployment.</p></div>
+          <a class="catalog-jump" href="#topics"><i class="catalog-icon" data-icon="list" aria-hidden="true"></i>Browse topics</a>
+        </header>
+        <section class="catalog-covers" aria-label="Sandbox introductions"><a class="catalog-cover" data-story="q-why-sandbox" href="q-why-sandbox/" aria-labelledby="cover-q-why-sandbox" aria-describedby="intro-q-why-sandbox">
+          <div class="catalog-cover__copy">
+            <h2 id="cover-q-why-sandbox">Why use a sandbox?</h2>
+            <p id="intro-q-why-sandbox">Delete a file in one workspace and the other still has its own copy.</p>
+            <span class="catalog-cover__read"><i class="catalog-icon" data-icon="book" aria-hidden="true"></i>Read comic</span>
+          </div>
+          <figure class="catalog-cover__frame">
+            <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" alt="Claude deletes the wrong file at her desk. DeepSeek holds up her intact copy." width="900" height="900" decoding="async">
+            <figcaption>Wrong file!</figcaption>
+          </figure>
+        </a><a class="catalog-cover" data-story="q-e2b-sandbox" href="q-e2b-sandbox/" aria-labelledby="cover-q-e2b-sandbox" aria-describedby="intro-q-e2b-sandbox">
+          <div class="catalog-cover__copy">
+            <h2 id="cover-q-e2b-sandbox">What is an E2B sandbox?</h2>
+            <p id="intro-q-e2b-sandbox">The agent works in its own Linux machine. You check the result in your browser.</p>
+            <span class="catalog-cover__read"><i class="catalog-icon" data-icon="book" aria-hidden="true"></i>Read comic</span>
+          </div>
+          <figure class="catalog-cover__frame">
+            <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/2.webp" alt="Beside the template, Claude uses a terminal to work on project files inside a separate virtual machine." width="900" height="900" decoding="async">
+            <figcaption>Tests run here!</figcaption>
+          </figure>
+        </a></section>
+      </div></div>
+      <section class="catalog-directory" id="topics" aria-labelledby="directory-title"><div class="catalog-wrap directory-layout">
+        <div class="directory-sidebar"><h2 id="directory-title">Topic directory</h2>
+          <nav class="directory-links" aria-labelledby="directory-title"><a id="tab-getting-started" href="#getting-started"><i class="catalog-icon" data-icon="getting-started" aria-hidden="true"></i>Getting started</a><a id="tab-environment" href="#environment"><i class="catalog-icon" data-icon="environment" aria-hidden="true"></i>Runtime environments</a><a id="tab-projects" href="#projects"><i class="catalog-icon" data-icon="projects" aria-hidden="true"></i>Projects and verification</a><a id="tab-team" href="#team"><i class="catalog-icon" data-icon="team" aria-hidden="true"></i>Workflows and teams</a><a id="tab-deployment" href="#deployment"><i class="catalog-icon" data-icon="deployment" aria-hidden="true"></i>Deployment and operations</a></nav>
+        </div>
+        <div class="directory-groups"><section class="directory-group" id="getting-started" aria-labelledby="title-getting-started">
+          <header><h3 id="title-getting-started">Getting started</h3><p>Sign in and complete your first change that you can verify.</p></header>
+          <ul><li><a href="topics/basics/"><strong>Grasp fundamentals</strong><span>What Grasp does, when to use it, what it costs, and how it is licensed.</span></a></li><li><a href="topics/setup/"><strong>First sign-in and model setup</strong><span>Set up your workspace, model accounts, tools, and credentials.</span></a></li><li><a href="topics/solo/"><strong>Solo sessions</strong><span>Run one task, from creating the session to opening the preview.</span></a></li><li><a href="topics/requirements/"><strong>Requirements and feedback</strong><span>Describe the change, provide examples, and define what success looks like.</span></a></li></ul>
+        </section><section class="directory-group" id="environment" aria-labelledby="title-environment">
+          <header><h3 id="title-environment">Runtime environments</h3><p>See where code runs and how workspaces are isolated.</p></header>
+          <ul><li><a href="topics/sandbox/"><strong>Sandboxes and workspaces</strong><span>Understand isolation, shared files, resource ownership, and the sandbox lifecycle.</span></a></li><li><a href="topics/e2b/"><strong>E2B templates and recovery</strong><span>Build a template, configure networking, and learn how pause and resume work.</span></a></li><li><a href="topics/clusters/"><strong>Kubernetes and Tencent Cloud AGS</strong><span>Choose and connect a sandbox backend that can scale.</span></a></li></ul>
+        </section><section class="directory-group" id="projects" aria-labelledby="title-projects">
+          <header><h3 id="title-projects">Projects and verification</h3><p>Connect a repository, inspect changes, and open a preview.</p></header>
+          <ul><li><a href="topics/repositories/"><strong>Repositories and Git access</strong><span>Register projects, work with branches, and configure Git access.</span></a></li><li><a href="topics/references/"><strong>References and attachments</strong><span>Give an agent the project files, tasks, and supporting material it needs.</span></a></li><li><a href="topics/changes/"><strong>Changes and artifacts</strong><span>Inspect file diffs, test reports, and downloadable outputs.</span></a></li><li><a href="topics/preview/"><strong>Previews and local IDEs</strong><span>Verify results in the browser, mark up the interface, or take over in your editor.</span></a></li><li><a href="topics/sessions/"><strong>Sessions and model switching</strong><span>Pause, retry, switch models, and preserve work in progress.</span></a></li></ul>
+        </section><section class="directory-group" id="team" aria-labelledby="title-team">
+          <header><h3 id="title-team">Workflows and teams</h3><p>Turn a one-off task into a repeatable, reviewable team process.</p></header>
+          <ul><li><a href="topics/workflows/"><strong>Workflows</strong><span>Turn a one-off task into a reusable delivery process.</span></a></li><li><a href="topics/nodes/"><strong>Nodes, variables, and connections</strong><span>Define each step&#x27;s inputs, outputs, and routing conditions.</span></a></li><li><a href="topics/runs/"><strong>Runs and handover</strong><span>Track runs, handle retries and timeouts, and take over when needed.</span></a></li><li><a href="topics/reviews/"><strong>Reviews and delivery</strong><span>Ask a teammate to verify a change, share a review, and deliver the code.</span></a></li><li><a href="topics/agents/"><strong>Agent Studio</strong><span>Configure agent roles, tools, and how a team shares the work.</span></a></li></ul>
+        </section><section class="directory-group" id="deployment" aria-labelledby="title-deployment">
+          <header><h3 id="title-deployment">Deployment and operations</h3><p>Configure Grasp, maintain its runtime, and connect existing systems.</p></header>
+          <ul><li><a href="topics/architecture/"><strong>System architecture</strong><span>Trace a request from the browser through the Grasp server and gateway to the sandbox.</span></a></li><li><a href="topics/docker/"><strong>Docker deployment</strong><span>Start Grasp with Compose and understand which settings take precedence.</span></a></li><li><a href="topics/backup/"><strong>Capacity, archiving, and recovery</strong><span>Plan resources and retention, then verify workspace recovery.</span></a></li><li><a href="topics/security/"><strong>Accounts and permissions</strong><span>Understand the boundaries around users, secrets, networks, and external access.</span></a></li><li><a href="topics/audit/"><strong>Notifications, usage, and auditing</strong><span>Track work through the board, notifications, usage records, and the audit log.</span></a></li><li><a href="topics/troubleshooting/"><strong>Troubleshooting</strong><span>Identify where startup, authorization, execution, preview, or delivery went wrong.</span></a></li><li><a href="topics/api/"><strong>Workflow API</strong><span>Trigger workflows from an external system and read their status and results.</span></a></li><li><a href="topics/rollout/"><strong>Pilots, upgrades, and contributions</strong><span>Try Grasp with a team, plan upgrades, and contribute to the open-source project.</span></a></li></ul>
+        </section></div>
+      </div></section>
     </main>
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="Related links">
-      <a href="/grasp-site/en/">Grasp home</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a>
-      <a href="https://github.com/cocofhu/grasp">Grasp source</a><a href="https://github.com/cocofhu/grasp-site">Site source</a>
-      <a href="/grasp-site/en/concepts/credits/">Characters and sources</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="/grasp-site/en/" aria-label="Grasp home"><img src="/grasp-site/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="Related links">
+      <div><h2>Documentation</h2>
+        <a href="/grasp-site/en/help/">Help Center</a><a href="/grasp-site/en/guide/quick-start/">Quickstart</a></div>
+      <div><h2>Project and credits</h2>
+        <a href="https://github.com/cocofhu/grasp">Grasp source</a><a href="https://github.com/cocofhu/grasp-site">Site source</a>
+        <a href="/grasp-site/en/concepts/credits/">Characters and sources</a></div>
     </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"

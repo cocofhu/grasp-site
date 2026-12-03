@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>沙箱一直「准备中」，怎么找出卡在哪一步？ · Grasp</title>
-  <meta name="description" content="先看网关等待哪个阶段，再看沙箱启动日志最早报错。镜像拉取、引导包下载、凭据注入和仓库克隆各有不同提示，按阶段处理。">
+  <meta name="description" content="先在运行详情里看启动时间，再到网关日志里找同一次启动。有沙箱 ID 时，用 `sandbox_id` 筛选。找到最后成功的一步，再读下一步的第一条错误。比如 E2B 已经开好机器，下载运行时包却报 `Could not resolve host`，就先核对下载地址，再检查沙箱能否解析这个域名。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/448/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/448/">
   <link rel="alternate" hreflang="en" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/448/">
   <link rel="icon" href="/grasp-site/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/grasp-site/css/tokens.css">
   <link rel="stylesheet" href="/grasp-site/css/site.css">
-  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=lettering">
+  <link rel="stylesheet" href="/grasp-site/css/concept-library.css?v=reader">
   <script src="/grasp-site/js/comic-lettering.js" defer></script>
   <noscript><style>[data-search-open] { display: none; }</style></noscript>
   <script src="/grasp-site/js/locale.js" defer></script>
@@ -44,33 +44,37 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>沙箱一直「准备中」，怎么找出卡在哪一步？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="25,37,45,64;60,31,78,54" data-keep="11,62,32,90;42,71,56,91" data-detail="345121536732358790009551">
-        <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok 在进度圈前准备重启，Kimi 按住她的手，让她先看网关。" decoding="async">
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>沙箱一直「准备中」，怎么找出卡在哪一步？</h1><p class="concept-lead">先在运行详情里看启动时间，再到网关日志里找同一次启动。有沙箱 ID 时，用 <code>sandbox_id</code> 筛选。找到最后成功的一步，再读下一步的第一条错误。比如 E2B 已经开好机器，下载运行时包却报 <code>Could not resolve host</code>，就先核对下载地址，再检查沙箱能否解析这个域名。</p><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="23,47,41,68;54,45,72,66" data-keep="5,69,29,92;86,42,98,68" data-detail="510013767465678874439796">
+        <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok 对着一直转圈的屏幕想重启。Kimi 指向这次运行的日志。" decoding="async">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="20,14"><p><span class="sr-only">Grok：</span>一直在转……要重启吗？</p></div><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="74,13"><p><span class="sr-only">Kimi：</span>先记下运行 ID。看网关等在哪步，再找那一步的第一条报错。</p></div></div></div><figcaption class="concept-panel__evidence"><p>Grasp · 运行详情</p><pre><code>状态：准备中
-等待就绪默认上限：20 分钟</code></pre></figcaption></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="77,28,97,80;6,34,28,66" data-keep="45,34,63,60" data-detail="442596861269730445690748">
-        <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="透过工作台的窗户，Kimi 看见镜像还在入口外，沙箱的屏幕没有亮。" decoding="async">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="22,14"><p><span class="sr-only">Grok：</span>还在准备。要重启吗？</p></div><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="71,13"><p><span class="sr-only">Kimi：</span>先记下启动时间，去网关日志找这一次。</p></div></div></div><figcaption class="concept-panel__evidence"><p>排障示例 · 运行详情</p><pre><code>状态：准备中
+等待就绪的默认上限：20 分钟</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="22,45,41,71" data-keep="65,45,95,69;53,58,71,77" data-detail="510023833442888995587558">
+        <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="Kimi 对照实例记录，用手指点出下载日志中最早的一行错误。" decoding="async"><samp class="concept-monitor" data-style="error" aria-hidden="true" style="--screen-x:82%;--screen-y:0.59">curl: (6)</samp>
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="left" data-spot="36,15"><p><span class="sr-only">Kimi：</span>镜像还没拉下来。先核对镜像名，再查节点到仓库的网络和拉取凭据。</p></div></div></div><figcaption class="concept-panel__evidence"><p>Kubernetes · 拉取镜像的事件示例</p><pre><code>ErrImagePull
-ImagePullBackOff</code></pre></figcaption></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="19,33,37,61;67,29,87,54" data-keep="42,58,68,98;75,46,97,74" data-detail="561336711236996360403130">
-        <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="沙箱屏幕这次亮了，Kimi 拆开运行时包，发现应有的清单页缺失。" decoding="async" loading="lazy">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="29,13"><p><span class="sr-only">Kimi：</span>实例开起来了。下载包时说「无法解析主机名」，先查域名。</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B 引导日志 · 错误示例</p><pre><code>curl: (6) Could not resolve host: runtmie.example.test</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="63,42,79,70" data-keep="6,59,32,72;34,60,61,73" data-detail="500154335543629976415796">
+        <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="Grok 将错误里的域名和部署配置逐字对照，找到了拼反的两个字母。" decoding="async" loading="lazy"><samp class="concept-monitor" data-style="paper" aria-hidden="true" style="--screen-x:18%;--screen-y:0.65">runtime</samp><samp class="concept-monitor" data-style="error" aria-hidden="true" style="--screen-x:49%;--screen-y:0.66">runtmie</samp>
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="23,10"><p><span class="sr-only">Grok：</span>包到了，却读不到清单。核对一下运行时包和镜像的版本。</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log</p><pre><code>grasp-bootstrap: 下载运行时包 …
-grasp-bootstrap: 运行时包无效（不是 tgz 或缺少 MANIFEST）</code></pre></figcaption></figure></li><li><figure class="concept-panel">
-        <div class="concept-panel__scene" data-faces="26,29,51,62;59,29,84,60" data-keep="41,75,82,97" data-detail="465556166558099888231220">
-        <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Grok 和 Kimi 顺着沙箱的网线找到断开的另一端。" decoding="async" loading="lazy">
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="right" data-spot="76,16"><p><span class="sr-only">Grok：</span>找到了！下载地址把 runtime 拼成了 runtmie。</p></div></div></div><figcaption class="concept-panel__evidence"><p>对照部署中约定的地址 · 示例</p><pre><code>runtmie.example.test → runtime.example.test</code></pre></figcaption></figure></li><li><figure class="concept-panel">
+        <div class="concept-panel__scene" data-faces="15,47,27,67;74,43,89,67" data-keep="30,46,46,62;49,35,70,66" data-detail="500055643475694597567976">
+        <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Kimi 在沙箱里验证域名解析，Grok 在另一台电脑确认新运行已经就绪。" decoding="async" loading="lazy">
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
-        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="1" data-side="right" data-spot="79,11"><p><span class="sr-only">Kimi：</span>域名没解析出来！先在沙箱里查 DNS。连接超时才查路由和防火墙。</p></div></div></div><figcaption class="concept-panel__evidence"><p>E2B · 下载运行时包时的错误示例</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></figcaption></figure></li></ol><p class="concept-afterword">E2B 卡在创建阶段时，先核对所选模板和创建结果。Compose 部署可以先看 <code>docker compose logs gateway</code>。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。</p><p class="concept-reference"><a href="/grasp-site/help/troubleshooting/#diagnose">查看故障阶段对照</a></p>
-      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../447/">上一个概念</a><a href="../449/">下一个概念</a></nav>
+        <div class="concept-panel__dialogue"><div class="concept-panel__balloon" data-face="0" data-side="left" data-spot="22,14"><p><span class="sr-only">Kimi：</span>地址改好后，沙箱里能查到它了。再开一次运行，已经就绪。</p></div></div></div><figcaption class="concept-panel__evidence"><p>在沙箱里验证 · 请换成实际域名</p><pre><code>getent hosts runtime.example.test
+新运行：就绪</code></pre></figcaption></figure></li></ol><section class="concept-signals"><h2>启动时还可能看到的错误</h2><dl><div><dt><code>ImagePullBackOff</code></dt><dd>Kubernetes 还没拉到镜像。打开该 Pod 的事件，按具体报错查镜像名称、拉取权限或镜像仓库连通性。</dd></div><div><dt><code>grasp-bootstrap</code> · <code>MANIFEST</code></dt><dd>脚本已经收到了下载内容，但它不是预期的压缩包，或包里缺少清单。核对下载地址实际返回的文件和 Grasp 提供的运行时包。</dd></div></dl></section><p class="concept-afterword">Compose 部署可以从 <code>docker compose logs gateway</code> 查起。E2B 的引导脚本报错退出时，网关会尝试附上 <code>/run/grasp-e2b/bootstrap.log</code> 的末尾 20 行。</p><p class="concept-reference"><a href="/grasp-site/help/troubleshooting/#diagnose">查看 Grasp 分阶段排障说明</a></p><nav class="reader-turn" aria-label="漫画阅读导航">
+      <a class="reader-next" href="/grasp-site/concepts/questions/449/" rel="next"><div><span>下一篇</span><strong>PVC 一直 Pending，先看什么？</strong></div><img src="/grasp-site/assets/concepts/panels/449/1.webp" width="900" height="600" loading="lazy" decoding="async" alt=""></a>
+      <div class="reader-back"><a class="reader-prev" href="/grasp-site/concepts/questions/447/" rel="prev"><span>上一篇</span><strong>多个仓库一起克隆，怎么找到先失败的那个？</strong></a><a class="reader-contents" href="/grasp-site/concepts/#deployment">主题目录</a></div>
+    </nav>
     </main>
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="相关链接">
-      <a href="/grasp-site/">Grasp 主页</a><a href="/grasp-site/guide/quick-start/">快速上手</a>
-      <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
-      <a href="/grasp-site/concepts/credits/">角色与图源</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="/grasp-site/" aria-label="Grasp 主页"><img src="/grasp-site/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="相关链接">
+      <div><h2>文档</h2>
+        <a href="/grasp-site/help/">帮助中心</a><a href="/grasp-site/guide/quick-start/">快速上手</a></div>
+      <div><h2>项目与图源</h2>
+        <a href="https://github.com/cocofhu/grasp">Grasp 源码</a><a href="https://github.com/cocofhu/grasp-site">本站源码</a>
+        <a href="/grasp-site/concepts/credits/">角色与图源</a></div>
     </nav>
   </div></footer>
   <dialog class="search-dialog" aria-labelledby="search-label"

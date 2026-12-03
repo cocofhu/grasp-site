@@ -27,8 +27,8 @@
     ["rollout", "Pilots, upgrades, and contributions", "Try Grasp with a team, plan upgrades, and contribute to the open-source project."]
   ],
   "groups": [
-    ["environment", "Runtime environments", "See where code runs and how workspaces are isolated.", [5, 18, 19]],
     ["getting-started", "Getting started", "Sign in and complete your first change that you can verify.", [1, 2, 3, 4]],
+    ["environment", "Runtime environments", "See where code runs and how workspaces are isolated.", [5, 18, 19]],
     ["projects", "Projects and verification", "Connect a repository, inspect changes, and open a preview.", [6, 7, 8, 9, 10]],
     ["team", "Workflows and teams", "Turn a one-off task into a repeatable, reviewable team process.", [11, 12, 13, 14, 15]],
     ["deployment", "Deployment and operations", "Configure Grasp, maintain its runtime, and connect existing systems.", [16, 17, 20, 21, 22, 23, 24, 25]]

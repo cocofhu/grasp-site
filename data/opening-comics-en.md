@@ -1,49 +1,53 @@
-# Grasp Sandbox Comics
+# Grasp sandbox comic scripts
 
 ## Overview
 
-Follow DeepSeek and Claude as they add an export button to an orders page. See where the agent works, what a mistake can affect, and how you can verify the result.
+Follow two changes to see what a sandbox isolates, then follow one run from the user's browser to the agent's computer.
 
 ## Why use a sandbox?
 
 **Introduction**
 
-To make a change, an agent needs to read and write files, install dependencies, and run commands. A sandbox gives each run its own environment, so those actions first affect that run's project copy and processes. Two runs can start with the same repository and work separately. Within a single run, implementation and testing share the same workspace.
+A coding agent makes real changes. It writes files, installs dependencies, and runs commands. Grasp gives each independent run its own sandbox, with a working copy of the project and its own processes. Two tasks can try different changes to the same source code. Tests within a run see the files that run just changed.
 
 **Panel 1 · DeepSeek**
 
-“Same orders page. If I delete a file, will my teammate lose it too?”
+“You add export. I’ll add filters. What if one of us deletes the wrong file?”
 
 **Panel 2 · Claude**
 
-“Look! I deleted my export copy. Filters has its own run, so that copy is safe.”
+“I deleted the export copy. Yours is still here! Each sandbox has its own workspace.”
 
 **Panel 3 · Claude**
 
-“Tests use the code I just changed. Let’s filter for unshipped orders and check the CSV.”
+“I’ll undo that in my copy, run the tests, then send you the change to review.”
 
 **External access**
 
-A sandbox isolates the execution environment. Pushing to Git and writing to a database still depend on the permissions granted by those services. When separate changes land on the same branch, check for merge conflicts.
+The sandbox isolates local files and processes. If a task receives credentials that can push to Git or write to a database, it can still change those external resources.
+
+**References** [How Grasp manages sandbox lifecycles](/help/sandbox-lifecycle/)
 
 ## What is an E2B sandbox?
 
 **Introduction**
 
-E2B provides isolated Linux microVMs on demand. Think of one as a small computer dedicated to a task. When you choose E2B, Grasp asks the gateway to start a machine from a template with common tools. The agent checks out code, edits files, and runs tests there. You can follow along, open a preview, and verify the result in Grasp.
+E2B is a service that gives AI agents isolated places to run code. Each E2B sandbox is a Linux microVM started on demand, with its own kernel and filesystem. When you select E2B, the Grasp gateway starts one from a template. The agent edits files, runs commands, and tests the project there. You see the results in your browser.
 
 **Panel 1 · DeepSeek**
 
-“Which computer actually runs my export task?”
+“I clicked Run in my browser. What does E2B start for this task?”
 
 **Panel 2 · Claude**
 
-“This one! Grasp starts an isolated Linux machine from an E2B template. I run my code and tests here.”
+“A separate Linux VM! The template supplies my tools. I edit the code and run tests here.”
 
 **Panel 3 · DeepSeek**
 
-“The app runs there. I open its preview here and check which orders made it into the CSV.”
+“The app runs there. I click Export in my own browser and get the two rows I expected.”
 
 **Pause and resume**
 
-Grasp can save an idle E2B sandbox's state and pause it to free compute resources, depending on your settings. When the sandbox resumes, it can pick up from the saved files and processes. External network connections need to be reestablished.
+Grasp can be configured to pause idle E2B sandboxes. A native pause preserves the filesystem and process memory. Work can continue after resume, and network connections need to be established again.
+
+**References** [E2B's guide to sandboxes and templates](https://docs.e2b.dev/) · [Deploy E2B with Grasp](/help/deploy-e2b/)

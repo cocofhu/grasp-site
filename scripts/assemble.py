@@ -8,6 +8,7 @@ import shutil
 from functools import lru_cache
 from html import escape
 from pathlib import Path
+from typing import NamedTuple
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,22 +30,30 @@ SPEAKERS = {
 LABELS = {
     'zh-CN': {
         'title': '概念图解',
-        'description': '按主题查看 Grasp 的工作方式、运行环境和部署说明。',
-        'summaries': ['两次运行各用一份代码。误删文件时，另一份副本仍可打开。', 'AI 在一台隔离的 Linux 微虚拟机里运行。你用自己的浏览器打开预览。'],
+        'description': '先看看 AI 在哪里改代码，再按主题了解预览、工作流和部署。',
+        'summaries': ['在一个工作区删错文件，另一个工作区的副本还在。', 'AI 在独立的 Linux 小电脑里改代码，你在浏览器里看结果。'],
+        'cover_lines': ['删错了！', '在这儿测试！'],
+        'openings': '沙箱入门漫画', 'read_comic': '阅读漫画', 'directory': '主题目录', 'browse': '浏览主题',
         'jump': '跳到正文', 'home': 'Grasp 主页', 'quick': '快速上手', 'grasp': 'Grasp 源码',
         'source': '本站源码', 'credits': '角色与图源', 'related': '相关链接', 'breadcrumb': '页面位置',
         'location': '沙箱漫画', 'comic': '漫画分镜',
-        'sequence': '相邻概念', 'prev': '上一个概念', 'next': '下一个概念', 'copy': '复制', 'copied': '已复制',
+        'sequence': '漫画阅读导航', 'prev': '上一篇', 'next': '下一篇', 'prev_chapter': '上一章', 'next_chapter': '下一章',
+        'browse_again': '继续浏览', 'docs': '文档', 'help': '帮助中心', 'about': '项目与图源',
+        'copy': '复制', 'copied': '已复制',
         'copy_error': '无法访问剪贴板，请手动选择并复制。',
     },
     'en': {
         'title': 'Concept Comics',
-        'description': 'Explore Grasp by topic, from running a task to deployment and operations.',
-        'summaries': ['Each run has its own copy of the code. If you delete a file in one run, the other copy stays intact.', 'The agent runs in an isolated Linux microVM. You open the preview in your own browser.'],
+        'description': 'See where an agent changes code, then explore previews, workflows, and deployment.',
+        'summaries': ['Delete a file in one workspace and the other still has its own copy.', 'The agent works in its own Linux machine. You check the result in your browser.'],
+        'cover_lines': ['Wrong file!', 'Tests run here!'],
+        'openings': 'Sandbox introductions', 'read_comic': 'Read comic', 'directory': 'Topic directory', 'browse': 'Browse topics',
         'jump': 'Skip to content', 'home': 'Grasp home', 'quick': 'Quickstart', 'grasp': 'Grasp source',
         'source': 'Site source', 'credits': 'Characters and sources', 'related': 'Related links', 'breadcrumb': 'Page location',
         'location': 'Sandbox comics', 'comic': 'Comic panels',
-        'sequence': 'Adjacent concepts', 'prev': 'Previous concept', 'next': 'Next concept', 'copy': 'Copy', 'copied': 'Copied',
+        'sequence': 'Comic navigation', 'prev': 'Previous comic', 'next': 'Next comic', 'prev_chapter': 'Previous chapter', 'next_chapter': 'Next chapter',
+        'browse_again': 'Keep exploring', 'docs': 'Documentation', 'help': 'Help Center', 'about': 'Project and credits',
+        'copy': 'Copy', 'copied': 'Copied',
         'copy_error': 'Clipboard unavailable. Select and copy the text manually.',
     },
 }
@@ -119,14 +128,15 @@ def opening_comics(lang):
         speaker_ids = {names[lang == 'en']: key for key, names in SPEAKERS.items()}
         dialogue = [(speaker_ids[label.split(' · ')[1]], words) for label, words in parts[1:4]]
         effects = (
-            ['两人准备改同一个订单页。', '导出工作区的文件进了废纸篓，筛选工作区的副本留在原处。', 'Claude 就地打开了测试导出的表格。'],
-            ['DeepSeek 在浏览器提交导出需求。', 'Claude 在隔开的 E2B 沙箱里运行应用。', 'DeepSeek 在自己的浏览器打开预览，核对导出结果。'],
+            ['DeepSeek 和 Claude 分别拿到同一个项目的工作副本。', 'Claude 在自己的工作台删错了文件，DeepSeek 手里的另一份仍然完好。', 'Claude 在原工作台恢复文件，测试显示通过。'],
+            ['DeepSeek 在自己的笔记本上启动任务。', '模板旁的一台独立虚拟机里，Claude 用终端处理项目文件。', 'DeepSeek 在自己的浏览器导出两行订单，Claude 的应用仍在远端运行。'],
         ) if lang != 'en' else (
-            ['Two people are preparing to work on the same orders page.', 'A file lands in the export workspace’s bin while the filter workspace keeps its own copy.', 'Claude checks the exported spreadsheet at the same workbench.'],
-            ['DeepSeek hands off the export request in her browser.', 'Claude runs the app inside the separate E2B sandbox.', 'DeepSeek opens the preview in her own browser and verifies the export.'],
+            ['DeepSeek and Claude each receive a working copy of the same project.', 'Claude deletes the wrong file at her desk. DeepSeek holds up her intact copy.', 'Claude restores the file at the same workbench and her test passes.'],
+            ['DeepSeek starts the task from her laptop.', 'Beside the template, Claude uses a terminal to work on project files inside a separate virtual machine.', 'DeepSeek exports two order rows in her browser while the application keeps running remotely.'],
         )
         panels = [{'alt': alt, 'say': [(speaker, text.strip('「」“”'))]} for alt, (speaker, text) in zip(effects[i], dialogue, strict=True)]
-        yield slug, title, LABELS[lang]['summaries'][i], panels, parts[4][1]
+        links = re.findall(r'\[([^]]+)\]\(([^)]+)\)', body)
+        yield slug, title, LABELS[lang]['summaries'][i], panels, parts[4][1], parts[0][1], links
 
 
 @lru_cache(maxsize=2)
@@ -154,6 +164,8 @@ def html_page(base, site_url, lang, route, title, description, content, translat
         language_tags += f'\n  <link rel="alternate" hreflang="en" href="{en_url}">'
     robots = '<meta name="robots" content="noindex">\n  ' if lang == 'en' and not translated else ''
     lettering = f'\n  <script src="{base}/js/comic-lettering.js" defer></script>' if 'class="concept-panels"' in content else ''
+    catalog_assets = (f'\n  <link rel="stylesheet" href="{base}/css/concept-index.css">'
+                      f'\n  <script src="{base}/js/concept-index.js" defer></script>') if route == '/concepts/' else ''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -167,7 +179,7 @@ def html_page(base, site_url, lang, route, title, description, content, translat
   {robots}<link rel="icon" href="{base}/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{base}/css/tokens.css">
   <link rel="stylesheet" href="{base}/css/site.css">
-  <link rel="stylesheet" href="{base}/css/concept-library.css?v=lettering">{lettering}
+  <link rel="stylesheet" href="{base}/css/concept-library.css?v=reader">{lettering}{catalog_assets}
   <noscript><style>[data-search-open] {{ display: none; }}</style></noscript>
   <script src="{base}/js/locale.js" defer></script>
   <script src="{base}/js/docs.js" defer></script>
@@ -176,11 +188,14 @@ def html_page(base, site_url, lang, route, title, description, content, translat
   <a class="skip-link" href="#main">{labels['jump']}</a>
   {header}
   {content}
-  <footer class="concept-footer"><div class="concept-shell">
-    <nav aria-label="{labels['related']}">
-      <a href="{locale_base}/">{labels['home']}</a><a href="{locale_base}/guide/quick-start/">{labels['quick']}</a>
-      <a href="https://github.com/cocofhu/grasp">{labels['grasp']}</a><a href="https://github.com/cocofhu/grasp-site">{labels['source']}</a>
-      <a href="{locale_base}/concepts/credits/">{labels['credits']}</a>
+  <footer class="concept-footer"><div class="concept-footer__inner">
+    <a class="brand" href="{locale_base}/" aria-label="{labels['home']}"><img src="{base}/assets/logo-mark.svg" width="32" height="32" alt="">Grasp</a>
+    <nav class="concept-footer__links" aria-label="{labels['related']}">
+      <div><h2>{labels['docs']}</h2>
+        <a href="{locale_base}/help/">{labels['help']}</a><a href="{locale_base}/guide/quick-start/">{labels['quick']}</a></div>
+      <div><h2>{labels['about']}</h2>
+        <a href="https://github.com/cocofhu/grasp">{labels['grasp']}</a><a href="https://github.com/cocofhu/grasp-site">{labels['source']}</a>
+        <a href="{locale_base}/concepts/credits/">{labels['credits']}</a></div>
     </nav>
   </div></footer>
   {search}
@@ -194,11 +209,9 @@ def settings_heading(title, description):
       <div><h1>{escape(title)}</h1><p>{escape(description)}</p></div></div>'''
 
 
-def settings_row(href, title, description='', art='', number=None):
-    text = f'<p>{escape(description)}</p>' if description else ''
-    mark = f' data-concept-id="{number}"' if number else ''
-    return f'''<li class="concept-settings-row"{mark}>
-      <a href="{href}"><div class="concept-settings-copy"><strong>{inline(title)}</strong>{text}</div>{art}</a>
+def settings_row(href, title, number):
+    return f'''<li class="concept-settings-row" data-concept-id="{number}">
+      <a href="{href}"><div class="concept-settings-copy"><strong>{inline(title)}</strong></div></a>
     </li>'''
 
 
@@ -211,26 +224,48 @@ def breadcrumb(lang, href='../../', tail=''):
 def catalog(base, site_url, lang):
     labels = LABELS[lang]
     title, description = labels['title'], labels['description']
-    comics = [settings_row(f'{slug}/', name, summary, f'<img src="{base}/assets/concepts/{slug}-panels.webp" alt="" width="1110" height="370" decoding="async">')
-              for slug, name, summary, _, _ in opening_comics(lang)]
-    sections = []
+    covers = []
+    for (slug, name, summary, panels, *_), line in zip(opening_comics(lang), labels['cover_lines'], strict=True):
+        covers.append(f'''<a class="catalog-cover" data-story="{slug}" href="{slug}/" aria-labelledby="cover-{slug}" aria-describedby="intro-{slug}">
+          <div class="catalog-cover__copy">
+            <h2 id="cover-{slug}">{escape(name)}</h2>
+            <p id="intro-{slug}">{escape(summary)}</p>
+            <span class="catalog-cover__read"><i class="catalog-icon" data-icon="book" aria-hidden="true"></i>{labels['read_comic']}</span>
+          </div>
+          <figure class="catalog-cover__frame">
+            <img src="{base}/assets/concepts/panels/{slug}/2.webp" alt="{escape(panels[1]['alt'])}" width="900" height="900" decoding="async">
+            <figcaption>{escape(line)}</figcaption>
+          </figure>
+        </a>''')
+    links, groups = [], []
     for slug, group, summary, members in TOPICS[lang]['groups']:
-        rows = list(comics) if slug == 'environment' else []
+        links.append(f'''<a id="tab-{slug}" href="#{slug}"><i class="catalog-icon" data-icon="{slug}" aria-hidden="true"></i>{escape(group)}</a>''')
+        rows = []
         for chapter in members:
             topic, name, detail = TOPICS[lang]['chapters'][chapter - 1]
-            rows.append(settings_row(f'topics/{topic}/', name, detail))
-        sections.append(f'''<section class="concept-settings-section" id="{slug}" aria-labelledby="title-{slug}">
-          <header><h2 id="title-{slug}">{escape(group)}</h2><p>{escape(summary)}</p></header>
-          <ul class="concept-settings-rows">{''.join(rows)}</ul>
+            rows.append(f'''<li><a href="topics/{topic}/"><strong>{escape(name)}</strong><span>{escape(detail)}</span></a></li>''')
+        groups.append(f'''<section class="directory-group" id="{slug}" aria-labelledby="title-{slug}">
+          <header><h3 id="title-{slug}">{escape(group)}</h3><p>{escape(summary)}</p></header>
+          <ul>{''.join(rows)}</ul>
         </section>''')
-    content = f'''<main id="main" class="concept-shell concept-settings">
-      {settings_heading(title, description)}
-      {''.join(sections)}
+    content = f'''<main id="main" class="concept-index">
+      <div class="catalog-intro"><div class="catalog-wrap">
+        <header class="catalog-masthead"><div><h1>{escape(title)}</h1><p>{escape(description)}</p></div>
+          <a class="catalog-jump" href="#topics"><i class="catalog-icon" data-icon="list" aria-hidden="true"></i>{labels['browse']}</a>
+        </header>
+        <section class="catalog-covers" aria-label="{labels['openings']}">{''.join(covers)}</section>
+      </div></div>
+      <section class="catalog-directory" id="topics" aria-labelledby="directory-title"><div class="catalog-wrap directory-layout">
+        <div class="directory-sidebar"><h2 id="directory-title">{labels['directory']}</h2>
+          <nav class="directory-links" aria-labelledby="directory-title">{''.join(links)}</nav>
+        </div>
+        <div class="directory-groups">{''.join(groups)}</div>
+      </div></section>
     </main>'''
     return html_page(base, site_url, lang, '/concepts/', title, description, content)
 
 
-def topic_page(base, site_url, lang, chapter, items, boarded):
+def topic_page(base, site_url, lang, chapter, items, boarded, group, navigation):
     slug, title, description = chapter
     rows = []
     for item in items:
@@ -244,9 +279,9 @@ def topic_page(base, site_url, lang, chapter, items, boarded):
     content_list = f'<ul class="concept-settings-section concept-settings-rows" aria-label="{escape(title)}">{"".join(rows)}</ul>' if rows else ''
     fallback = f'<p><a href="{base}/concepts/topics/{slug}/" hreflang="zh-CN">Read the full topic in Chinese</a></p>' if len(rows) < len(items) else ''
     content = f'''<main id="main" class="concept-shell concept-settings">
-      {breadcrumb(lang)}
+      {breadcrumb(lang, f'../../#{group}')}
       {settings_heading(title, description)}
-      {content_list}{fallback}
+      {content_list}{fallback}{navigation}
     </main>'''
     return html_page(base, site_url, lang, f'/concepts/topics/{slug}/', title, description, content)
 
@@ -260,6 +295,8 @@ def local_panels(edition, lang):
         }
         if evidence := frame.get('evidence'):
             panel['evidence'] = evidence['label'][loc], [pair[loc] for pair in evidence['lines']]
+        if screen := frame.get('screen'):
+            panel['screen'] = screen
         yield panel
 
 
@@ -297,6 +334,9 @@ def panel_grid(base, lang, slug, panels):
             voices.append(f'<div class="concept-panel__balloon" data-face="{face}" data-side="{side}"{hint}>'
                           f'{portrait}<p><span class="sr-only">{escape(name)}{separator}</span>{inline(line)}</p></div>')
         evidence_html = ''
+        monitor = ''.join(f'<samp class="concept-monitor" data-style="{escape(tone)}" aria-hidden="true" '
+                          f'style="--screen-x:{x}%;--screen-y:{y / 100}">{escape(text)}</samp>'
+                          for x, y, tone, text in frame.get('screen', []))
         if evidence := frame.get('evidence'):
             label, lines = evidence
             code = '\n'.join(escape(line) for line in lines)
@@ -304,14 +344,72 @@ def panel_grid(base, lang, slug, panels):
         loading = ' loading="lazy"' if index > 2 else ''
         frames.append(f'''<li><figure class="concept-panel">
         <div class="concept-panel__scene" data-faces="{rectangles(placement['faces'])}" data-keep="{rectangles(placement.get('keep', []))}" data-detail="{placement['detail']}">
-        <img src="{src}" width="{panel_width}" height="{panel_height}" alt="{escape(frame['alt'])}" decoding="async"{loading}>
+        <img src="{src}" width="{panel_width}" height="{panel_height}" alt="{escape(frame['alt'])}" decoding="async"{loading}>{monitor}
         <svg class="concept-panel__ink" aria-hidden="true" focusable="false"></svg>
         <div class="concept-panel__dialogue">{''.join(voices)}</div></div>{evidence_html}</figure></li>''')
     label = LABELS[lang]['comic']
     return f'<ol class="concept-panels" data-panels="{len(frames)}" aria-label="{label}" role="list">{"".join(frames)}</ol>'
 
 
-def details(base, site_url, lang, question, prev, following, boarded):
+class ReadingEntry(NamedTuple):
+    path: str
+    title: str
+    chapter: str
+    group: str
+    panel: str = ''
+
+
+def reading_nav(base, lang, current, previous, following, chapters=False):
+    labels = LABELS[lang]
+    root = base + prefixed(lang, '/concepts/')
+    back = ''
+    if previous:
+        caption = labels['prev_chapter'] if chapters else labels['prev']
+        back = (f'<a class="reader-prev" href="{root}{previous.path}" rel="prev">'
+                f'<span>{caption}</span><strong>{inline(previous.title)}</strong></a>')
+    contents = (f'<a class="reader-contents" href="{root}#{current.group}">{labels["directory"]}</a>'
+                if following else '')
+    picture = ''
+    if following:
+        href, title, relation = root + following.path, following.title, ' rel="next"'
+        caption = labels['next_chapter'] if chapters else labels['next']
+        if not chapters and following.chapter != current.chapter:
+            caption = f'{labels["next_chapter"]} · {following.chapter}'
+        if following.panel:
+            height = 900 if following.panel in COMICS else 600
+            picture = (f'<img src="{base}/assets/concepts/panels/{following.panel}/1.webp" '
+                       f'width="900" height="{height}" loading="lazy" decoding="async" alt="">')
+    else:
+        href, title, relation, caption = root + '#topics', labels['directory'], '', labels['browse_again']
+    return f'''<nav class="reader-turn" aria-label="{labels['sequence']}">
+      <a class="reader-next" href="{href}"{relation}><div><span>{escape(caption)}</span><strong>{inline(title)}</strong></div>{picture}</a>
+      <div class="reader-back">{back}{contents}</div>
+    </nav>'''
+
+
+def book_navigation(base, lang, boarded, groups, openings):
+    chapters = TOPICS[lang]['chapters']
+    chapter_entries = [ReadingEntry(f'topics/{slug}/', title, title, groups[index]) for index, (slug, title, _) in enumerate(chapters, 1)]
+    stories = [ReadingEntry(f'{slug}/', title, LABELS[lang]['location'], 'environment', slug) for slug, title, *_ in openings]
+    for item in QUESTIONS:
+        number = item['id']
+        if lang == 'en' and number not in ENGLISH:
+            continue
+        chapter = chapter_entries[item['chapter'] - 1]
+        title = ENGLISH[number][0] if lang == 'en' else item['question']
+        if number in boarded:
+            title = NUMBERED_STORIES[number]['title'][lang == 'en']
+        stories.append(ReadingEntry(f'questions/{number}/', title, chapter.title, chapter.group, number if number in boarded else ''))
+    result = {}
+    for entries, is_chapter in ((stories, False), (chapter_entries, True)):
+        for index, entry in enumerate(entries):
+            previous = entries[index - 1] if index else None
+            following = entries[index + 1] if index + 1 < len(entries) else None
+            result[entry.path] = reading_nav(base, lang, entry, previous, following, chapters=is_chapter)
+    return result
+
+
+def details(base, site_url, lang, question, boarded, navigation):
     number = question['id']
     route = f'/concepts/questions/{number}/'
     topic, topic_name, _ = TOPICS[lang]['chapters'][question['chapter'] - 1]
@@ -328,34 +426,39 @@ def details(base, site_url, lang, question, prev, following, boarded):
         loc = lang == 'en'
         title = edition['title'][loc]
         explanation = panel_grid(base, lang, number, local_panels(edition, lang))
+        if lead := edition.get('answer'):
+            answer = lead[loc]
+            explanation = f'<p class="concept-lead">{inline(answer)}</p>' + explanation
+        if signals := edition.get('signals'):
+            heading = 'Other startup errors' if loc else '启动时还可能看到的错误'
+            rows = ''.join(f'<div><dt>{inline(signal)}</dt><dd>{inline(meaning[loc])}</dd></div>' for signal, meaning in signals)
+            explanation += f'<section class="concept-signals"><h2>{heading}</h2><dl>{rows}</dl></section>'
         if afterword := edition.get('afterword'):
             explanation += f'<p class="concept-afterword">{inline(afterword[loc])}</p>'
         if reference := edition.get('reference'):
             route_path, *label = reference
             explanation += f'<p class="concept-reference"><a href="{base}{prefixed(lang, route_path)}">{escape(label[loc])}</a></p>'
-    if lang == 'en':
-        prev = prev if prev in ENGLISH else None
-        following = following if following in ENGLISH else None
-    labels = LABELS[lang]
-    previous = f'<a href="../{prev}/">{labels["prev"]}</a>' if prev else '<span></span>'
-    next_item = f'<a href="../{following}/">{labels["next"]}</a>' if following else '<span></span>'
     body = f'''<main id="main" class="concept-shell concept-reading">
-      {bread}<h1>{inline(title)}</h1>{explanation}
-      <nav class="concept-reading__pager" aria-label="{labels['sequence']}">{previous}{next_item}</nav>
+      {bread}<h1>{inline(title)}</h1>{explanation}{navigation}
     </main>'''
     translated = number in ENGLISH
     return html_page(base, site_url, lang, route, title, answer, body, translated=translated)
 
 
-def story(base, site_url, lang, slug, title, description, panels, afterword):
+def story(base, site_url, lang, slug, title, description, panels, afterword, lead, links, navigation):
     labels = LABELS[lang]
+    references = []
+    for label, url in links:
+        href = base + prefixed(lang, url) if url.startswith('/') else url
+        references.append(f'<a href="{escape(href)}">{escape(label)}</a>')
     body = f'''<main id="main" class="concept-shell concept-reading">
       {breadcrumb(lang, '../', labels['location'])}
-      <h1>{escape(title)}</h1>
+      <h1>{escape(title)}</h1><p class="concept-lead">{inline(lead)}</p>
       {panel_grid(base, lang, slug, panels)}
       <p class="concept-afterword">{inline(afterword)}</p>
+      <p class="concept-reference">{' · '.join(references)}</p>{navigation}
     </main>'''
-    return html_page(base, site_url, lang, f'/concepts/{slug}/', title, description, body)
+    return html_page(base, site_url, lang, f'/concepts/{slug}/', title, lead, body)
 
 
 def credits(base, site_url, lang):
@@ -453,16 +556,20 @@ def build_locale(base, site_url, lang, ready, boarded):
     write(folder / 'images.json', json.dumps(index, separators=(',', ':')) + '\n')
     write(folder / 'index.html', catalog(base, site_url, lang))
     assert sorted(chapter for _, _, _, members in TOPICS[lang]['groups'] for chapter in members) == list(range(1, 26))
+    groups = {chapter: group for group, _, _, members in TOPICS[lang]['groups'] for chapter in members}
+    openings = list(opening_comics(lang))
+    nav = book_navigation(base, lang, boarded, groups, openings)
     for chapter_number, chapter in enumerate(TOPICS[lang]['chapters'], start=1):
         items = [item for item in QUESTIONS if item['chapter'] == chapter_number]
         assert len(items) == 20
-        write(folder / f'topics/{chapter[0]}/index.html', topic_page(base, site_url, lang, chapter, items, boarded))
-        for i, item in enumerate(items):
-            prev = items[i - 1]['id'] if i else None
-            following = items[i + 1]['id'] if i + 1 < len(items) else None
-            write(folder / f'questions/{item["id"]}/index.html', details(base, site_url, lang, item, prev, following, boarded))
-    for item in opening_comics(lang):
-        write(folder / f'{item[0]}/index.html', story(base, site_url, lang, *item))
+        chapter_path = f'topics/{chapter[0]}/'
+        write(folder / chapter_path / 'index.html', topic_page(base, site_url, lang, chapter, items, boarded, groups[chapter_number], nav[chapter_path]))
+        for item in items:
+            page_path = f'questions/{item["id"]}/'
+            write(folder / page_path / 'index.html', details(base, site_url, lang, item, boarded, nav.get(page_path, '')))
+    for item in openings:
+        page_path = f'{item[0]}/'
+        write(folder / page_path / 'index.html', story(base, site_url, lang, *item, navigation=nav[page_path]))
     write(folder / 'credits/index.html', credits(base, site_url, lang))
 
 
@@ -502,6 +609,8 @@ def main():
         build_locale(base, site_url, lang, ready, boarded)
     copy_asset(ROOT / 'site/concept-library.css', PUBLISH / 'css/concept-library.css')
     copy_asset(ROOT / 'site/comic-lettering.js', PUBLISH / 'js/comic-lettering.js')
+    copy_asset(ROOT / 'site/concept-index.css', PUBLISH / 'css/concept-index.css')
+    copy_asset(ROOT / 'site/concept-index.js', PUBLISH / 'js/concept-index.js')
     print(f'{len(QUESTIONS)} concepts, {len(ENGLISH)} translated, {len(boarded)} numbered comic episodes in both languages')
 
 
