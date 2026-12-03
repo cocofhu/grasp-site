@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>镜像地址后面跟标签（:v4.x.x）和跟固定摘要（@sha256:...）有什么区别，生产环境为什么推荐用摘要锁死？ · Grasp</title>
+  <title>镜像标签和摘要，哪个能找回完全一样的镜像？ · Grasp</title>
   <meta name="description" content="标签方便识别发布名，可以随仓库内容变化。摘要指向确定的内容。生产记录摘要，后续重部署或回滚时能得到同一个镜像。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/326/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/326/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>镜像地址后面跟标签（:v4.x.x）和跟固定摘要（@sha256:...）有什么区别，生产环境为什么推荐用摘要锁死？</h1><p class="concept-answer">标签方便识别发布名，可以随仓库内容变化。摘要指向确定的内容。生产记录摘要，后续重部署或回滚时能得到同一个镜像。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>镜像标签和摘要，哪个能找回完全一样的镜像？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/1.webp" width="900" height="600" alt="豆包两次拉同一标签，发现包里的内容变了。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我还叫它 release，为什么重部署的镜像不同？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/2.webp" width="900" height="600" alt="Kimi 区分纸面发布标签和盖章的内容摘要。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>标签方便识别发布名，但可能指到新的内容。摘要指向确定内容。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/3.webp" width="900" height="600" alt="豆包在生产部署记录中保留收到的摘要。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我在部署记录写镜像摘要，以后能拿回这一份。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/4.webp" width="900" height="600" alt="Kimi 用原摘要进行试回滚并核对版本。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>重部署或回滚时按摘要核对，确认取到的是当时验证的镜像。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../325/">上一个概念</a><a href="../327/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

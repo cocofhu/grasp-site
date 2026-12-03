@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How should I plan concurrency when many sandboxes stay running? · Grasp</title>
+  <title>Include long-lived sandboxes in capacity planning · Grasp</title>
   <meta name="description" content="Count long-lived environments as fixed usage. Add expected peak task concurrency and room for cold starts. Docker and Kubernetes usually require explicit release, and E2B keep-alive also holds a slot.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/383/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/383/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>How should I plan concurrency when many sandboxes stay running?</h1><p class="concept-answer">Count long-lived environments as fixed usage. Add expected peak task concurrency and room for cold starts. Docker and Kubernetes usually require explicit release, and E2B keep-alive also holds a slot.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Include long-lived sandboxes in capacity planning</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/1.webp" width="900" height="600" alt="GLM sees two workbenches still on overnight and receives a stack of morning jobs" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>We keep two around continuously and get eight extra jobs at peak. Should I set the limit to eight?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/2.webp" width="900" height="600" alt="Kimi places two retained and eight peak-use cards on the board, leaving one spare slot for cold starts" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Add steady use and peak concurrency, then leave headroom for provisioning and releasing.</p></div><div class="concept-panel__evidence"><p>Example estimate</p><pre><code>2 retained + 8 peak concurrent + startup headroom</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/3.webp" width="900" height="600" alt="GLM checks Docker and Kubernetes workers and sees both still connected to capacity" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The Docker and Kubernetes workers still have slots. I&#x27;ll release sessions we no longer need through the normal flow.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/4.webp" width="900" height="600" alt="Kimi checks an E2B worker explicitly kept alive and sees it still in an amber capacity slot" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>An E2B instance explicitly kept alive counts too. Run a peak exercise and adjust the plan from actual usage.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../382/">Previous concept</a><a href="../384/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

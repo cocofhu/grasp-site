@@ -1,0 +1,734 @@
+{
+  "431": {
+    "title": [
+      "模型没报用量时，数字该怎么读",
+      "Read usage totals when some turns were unreported"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 打开两条运行的用量并排对照，其中一个回合的格子显示空白",
+          "GLM compares two runs and notices one turn has a blank usage cell"
+        ],
+        "say": [
+          [
+            "glm",
+            "这轮没显示数字，所以是零 Token 吗？",
+            "This turn has no number. Does that mean it used zero tokens?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 给空白格贴上缺失标记，把显示 0 的演示格放在旁边对照",
+          "ChatGPT labels the blank as missing and shows a separate example that explicitly reports zero"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "上游没上报，就记作缺失。只有确实上报零时，账里才有数字 0。",
+            "An unreported turn is marked missing. A recorded zero requires the provider to actually report zero."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "回合对照",
+            "Turn comparison"
+          ],
+          "lines": [
+            [
+              "上报 0：已知数字",
+              "Reported 0: known value"
+            ],
+            [
+              "未上报：缺失",
+              "Unreported: missing"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 从表里加和有数字的回合，缺失回合在纸上保留标记",
+          "GLM totals only turns with numbers and keeps the missing markers on the sheet"
+        ],
+        "say": [
+          [
+            "glm",
+            "这份合计只覆盖已有数据。我在报告上留出缺失回合数。",
+            "The total only covers recorded data. I'll include the number of missing turns in the report."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在两次运行的比较表标出覆盖率差异，以提示何时无法精确排序",
+          "ChatGPT flags unequal reporting coverage on the comparison rather than ranking the two runs precisely"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "缺记录较多的运行，先注明覆盖范围，再决定能不能精确比较。",
+            "When a run has lots of missing entries, show the available coverage before deciding whether a precise comparison is possible."
+          ]
+        ]
+      }
+    ]
+  },
+  "432": {
+    "title": [
+      "给模型定价，四个字段用同一口径",
+      "Price each token category in the same currency and unit"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 把服务商的一张价目表带到模型单价设置，手里还拿着单位尺",
+          "ChatGPT brings a provider price sheet to model pricing settings with a unit ruler"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "输入和输出的价格不一样，我从哪里录进去？",
+            "Input and output have different prices. Where do I enter those?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 在单价设置先选币种，再用单位卡对齐每一百万 Token",
+          "GLM selects the currency first and aligns the source prices to one million tokens"
+        ],
+        "say": [
+          [
+            "glm",
+            "先选币种。把服务商给的价格换算到每 100 万 Token。",
+            "Choose the currency first. Convert the provider prices to the rate per million tokens."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 分别给四个表格格子填价，指向缓存读写不一样的费率",
+          "ChatGPT fills separate fields for the four categories and points at different cache rates"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "输入、输出、缓存读、缓存写各填一格。",
+            "Fill a separate field for input, output, cache reads, and cache writes."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "定价字段",
+            "Pricing fields"
+          ],
+          "lines": [
+            [
+              "币种",
+              "Currency"
+            ],
+            [
+              "每 100 万 Token：输入 / 输出 / 缓存读 / 缓存写",
+              "Per million tokens: input / output / cache read / cache write"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 用一个已知回合验算费用，两个估值映射到同一计价尺",
+          "GLM calculates the cost of a known turn and compares estimates on the same currency and unit scale"
+        ],
+        "say": [
+          [
+            "glm",
+            "拿一轮有明细的用量验算。要比较两个结果，保持币种和单位一致。",
+            "Check the calculation against a turn with usage details. Keep currency and units consistent when comparing estimates."
+          ]
+        ]
+      }
+    ]
+  },
+  "433": {
+    "title": [
+      "历史费用也会按现价重算",
+      "Historical cost estimates use the current configured rates"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 拿昨天导出的估价与今天的同一日期报告对照，原始用量数未动",
+          "GLM compares a past estimate to today's report for the same dates and sees the token counts unchanged"
+        ],
+        "say": [
+          [
+            "glm",
+            "同一段历史的 Token 一样，今天估出来的费用变了。哪里改了？",
+            "The same period has the same token count, but today's estimated cost changed. Why?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在账本旁打开可编辑价格表，将同一用量卡沿计算线接到当前单价",
+          "ChatGPT traces a fixed usage entry from the ledger to the current editable price table"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "账本存的是数量。打开用量报表时，应用按当前单价计算费用。",
+            "The ledger stores quantities. The report estimates cost using the prices configured when you view it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "固定与可变",
+            "Fixed and variable"
+          ],
+          "lines": [
+            [
+              "账本：Token 数量",
+              "Ledger: token quantities"
+            ],
+            [
+              "费用估算：查询时的单价",
+              "Cost estimate: rates at query time"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 用旧价和新价各算同一组 Token，把两个估算结果分别贴档",
+          "GLM calculates the same usage at the old and new rates and labels both estimates"
+        ],
+        "say": [
+          [
+            "glm",
+            "同一批 Token 用两个价就有两个估值。我导出时记上当时的单价和币种。",
+            "The same tokens produce two estimates at different rates. I'll record the rates and currency used for each export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在两个估算旁打开服务商账单进行对账",
+          "ChatGPT opens the provider bill beside the two estimates for reconciliation"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "正式对账回到服务商账单。报表里的数字跟着你配置的估算口径走。",
+            "Use the provider's invoice for reconciliation. These report numbers follow your configured estimation rates."
+          ]
+        ]
+      }
+    ]
+  },
+  "434": {
+    "title": [
+      "找不到价格时，用量仍有记录",
+      "Usage stays visible when a model has no price"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 在统计页看到一条新模型有 Token 计数而费用格留白",
+          "ChatGPT sees a token count for a new model while its cost cell is blank"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这模型已经跑了，为什么能看到 Token，费用总计没包含它？",
+            "This model ran, and it shows tokens. Why isn't it in the cost total?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 对照用量里的模型全名和价格表只写了别名的条目",
+          "GLM compares the full model name in the ledger with a nickname in the price table"
+        ],
+        "say": [
+          [
+            "glm",
+            "账本有用量，价格没配置到这个名字。先拿完整模型名查。",
+            "The ledger has usage, but there is no price for that name. Start with the full model name."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 把真实模型全名和大小写不同的示例放在匹配线路，看先走精确一支",
+          "ChatGPT tests the model's full name and a case variant while the matching path prioritizes exact spelling"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "它先找完整名称，再做不区分大小写的匹配。改个昵称不会自动变成同一个名。",
+            "It checks for an exact name first, then tries a case-insensitive match. An unrelated nickname will not become a match."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "计价匹配",
+            "Pricing lookup"
+          ],
+          "lines": [
+            [
+              "完整名称 → 不区分大小写匹配",
+              "Exact name → case-insensitive match"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 填写正确名称和单价后重新打开同一张报表，原始用量相同而费用出现",
+          "GLM adds a rate under the correct name and opens the same report to find cost alongside unchanged usage"
+        ],
+        "say": [
+          [
+            "glm",
+            "补齐价格后重新查。要留意哪些模型仍有用量但没有计价。",
+            "Reopen the report after adding the price. Check for any other models with usage and no rate."
+          ]
+        ]
+      }
+    ]
+  },
+  "435": {
+    "title": [
+      "把未知模型用量归组，再去找真实模型",
+      "Group unknown-model usage and trace the real model separately"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在一条完成回合旁找到未知模型标签，旁边仍有 Token 计量条",
+          "GLM finds an unknown-model label next to a completed turn that still has token counts"
+        ],
+        "say": [
+          [
+            "glm",
+            "这条记了 Token，但模型名是未知。统计时能放到一组吗？",
+            "This entry has a token count but no model name. Can I group it in the report?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 打开回合信息和供应商记录并排查同一请求标识",
+          "ChatGPT compares reply details and provider records for the same request"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "要找真实模型，先查回复、会话记录和服务商侧的请求数据。",
+            "To find the actual model, check the reply details, session records, and provider request data."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 将统计显示名填入设置，未知条目归到命名组，原始纸卡仍挂未知标签",
+          "GLM sets a reporting display name, groups unknown entries under it, and leaves the raw entries marked unknown"
+        ],
+        "say": [
+          [
+            "glm",
+            "报表可以用配置的显示名归组。原始回合还是记作未知。",
+            "The report can group them under a configured display name. The original turns are still recorded as unknown."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "配置字段",
+            "Configuration field"
+          ],
+          "lines": [
+            [
+              "unknownModelDisplayName",
+              "unknownModelDisplayName"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "ChatGPT 给命名组标上估算说明，继续保留供应商核对记录",
+          "ChatGPT labels the group as an estimate and keeps the provider lookup evidence beside it"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "统计能按匹配价格估算。要说是哪台模型，仍以能核验的记录为准。",
+            "The report can estimate cost using matching prices. Use verifiable records to identify the actual model."
+          ]
+        ]
+      }
+    ]
+  },
+  "436": {
+    "title": [
+      "模型费用和沙箱账单分别看",
+      "Separate model usage from sandbox resource costs"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 看见一份偏低的模型 Token 账和一份高于预期的云账单",
+          "ChatGPT compares a small token summary with a larger-than-expected cloud bill"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这天模型没生成很多字，怎么云资源账还升高了？",
+            "The model generated very little that day. Why did cloud resource charges go up?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 将 Token 账与计算、内存、存储的云计量板彻底拆成两张",
+          "GLM puts token usage and cloud compute, memory, and storage on separate ledgers"
+        ],
+        "say": [
+          [
+            "glm",
+            "模型账看 Token。沙箱账看算力、内存、存储和运行时长。两张都要对。",
+            "Model charges follow tokens. Sandbox charges follow compute, memory, storage, and time. Check both sets of records."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在更长的云时间线上圈出保活的夜晚、等待人工的任务和一个大快照",
+          "ChatGPT circles overnight keepalive, a human wait, and a large snapshot on the cloud timeline"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这台等人工时还保活，附近又做了一个大快照。我去对云侧用量对应时段。",
+            "This sandbox stayed alive while waiting on a person and later took a large snapshot. I'll check that time in the cloud report."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "云侧核对项",
+            "Cloud usage checks"
+          ],
+          "lines": [
+            [
+              "保活时段 · 等待时的资源状态 · 快照大小",
+              "Keepalive time · resource state during waits · snapshot size"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 把模型账和云账分别订回交付报告，两块计量表都能从原记录查到",
+          "GLM files both ledgers with the run report and keeps links to both original usage records"
+        ],
+        "say": [
+          [
+            "glm",
+            "找到各自来源后，才知道应该调整模型上下文，还是沙箱保活和归档策略。",
+            "With both sources identified, we can tell whether to adjust model context, sandbox keepalive, or archiving."
+          ]
+        ]
+      }
+    ]
+  },
+  "437": {
+    "title": [
+      "昨天谁发布了这个工作流",
+      "Find who published a workflow yesterday"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 打开今天的流程画布，发现发布版本换了一个编号",
+          "Grok opens today's workflow and notices the published version changed"
+        ],
+        "say": [
+          [
+            "grok",
+            "这个流程今天跑的版本变了。我想查昨天谁发布的。",
+            "The workflow runs a different version today. Who published it yesterday?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开设置中的审计，把日期缩到昨天并点选发布类操作",
+          "Kimi opens Audit under Settings and filters for yesterday's publish actions"
+        ],
+        "say": [
+          [
+            "kimi",
+            "在「设置 → 审计」选昨天，再筛工作流发布。",
+            "In Settings → Audit, choose yesterday and filter for workflow publishing."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 指向命中的单条记录，操作人、资源名和时间各有对应格",
+          "Grok points to a matching row with actor, resource, and timestamp"
+        ],
+        "say": [
+          [
+            "grok",
+            "找到了操作人、资源和时间。我用记录里的流程去查实际版本。",
+            "I found the actor, resource, and time. I'll match the workflow to the published version."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "审计记录对照",
+            "Audit record checklist"
+          ],
+          "lines": [
+            [
+              "操作人 · 资源 · 时间 → 实际版本",
+              "Actor · resource · time → published version"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 在版本页定位同时间的发布记录，并将审计行和发布版本并排核对",
+          "Kimi locates the matching release on the version screen and verifies it side by side with the audit row"
+        ],
+        "say": [
+          [
+            "kimi",
+            "发布记录和版本对应得上。查全局设置变更也可按日期和操作类型找。",
+            "The audit entry matches the version. The same date-and-action filters help with global settings changes."
+          ]
+        ]
+      }
+    ]
+  },
+  "438": {
+    "title": [
+      "查 API 启动来源，要对上外部运行记录",
+      "Match an API-triggered run to the external caller"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 指向两张看似同样的运行卡，一张有用户标记另一张有钥匙图标",
+          "Grok compares two similar run cards, one with a user marker and one with a key symbol"
+        ],
+        "say": [
+          [
+            "grok",
+            "这一条没有显示登录用户名，怎么看是哪套流水线启动的？",
+            "This run doesn't show a signed-in user. How can I tell which pipeline started it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开审计，展示网页登录的一行和工作流 API Key 调用的一行",
+          "Kimi shows separate audit rows for a signed-in web action and a workflow API key call"
+        ],
+        "say": [
+          [
+            "kimi",
+            "网页登录操作可显示当前用户。外部 API 这里标的是工作流 API Key 类调用。",
+            "Web actions can show the signed-in user. An external call is marked as a workflow API-key action."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 拿出运行 ID 搜索外部流水线自己的构建记录，两侧匹配到同号",
+          "Grok looks up the run ID in the external pipeline's build records and matches it on both sides"
+        ],
+        "say": [
+          [
+            "grok",
+            "我拿运行 ID 去流水线日志对号。这里对应到构建 842。",
+            "I'll match the run ID in the pipeline's own log. It belongs to build 842."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "关联示例",
+            "Example correlation"
+          ],
+          "lines": [
+            [
+              "Grasp run-73 ↔ 外部构建 build-842",
+              "Grasp run-73 ↔ external build-842"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 将匹配的运行和触发者记录放进追踪档案，并保留有各自来源的两张卡",
+          "Kimi files the matched run and caller while retaining both original records"
+        ],
+        "say": [
+          [
+            "kimi",
+            "把两边记录一起保存。以后就能查到具体是哪套系统发的。",
+            "Keep both records linked so the team can identify the specific caller later."
+          ]
+        ]
+      }
+    ]
+  },
+  "439": {
+    "title": [
+      "审计已遮密钥，分享前还得检查证据",
+      "Check audit exports for sensitive material before sharing"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在运行审计中打开密钥字段被遮盖的一行，旁边的工具日志还没看",
+          "Kimi opens a masked secret field in audit while the attached tool log remains unchecked"
+        ],
+        "say": [
+          [
+            "kimi",
+            "运行环境值标了密钥，审计里已经遮盖。附件和工具输出也一起检查吗？",
+            "The secret environment value is masked in audit. Do I still need to review the attachments and tool output?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 展开提示词、工具输出和截图，指向未经过同一遮盖的内容",
+          "Grok opens prompts, tool output and screenshots and points at content outside the structured mask"
+        ],
+        "say": [
+          [
+            "grok",
+            "要。结构化字段会遮盖；日志、路径、提示词和截图都可能带进别的信息。",
+            "Yes. The structured field gets masked. Logs, paths, prompts and screenshots can still contain other sensitive details."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 逐个遮去截图和日志中的凭据信息，并删除不需要的附件",
+          "Kimi redacts sensitive portions of screenshots and logs and removes an unnecessary attachment"
+        ],
+        "say": [
+          [
+            "kimi",
+            "我只留定位需要的行，把凭据、用户标识和附件里无关的内容去掉。",
+            "I'll keep the lines needed for investigation and remove credentials, user identifiers and unrelated attachment content."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开导出的副本检查遮盖实际生效，才放进共享资料夹",
+          "Grok opens the exported copy to verify the redactions before placing it in the shared folder"
+        ],
+        "say": [
+          [
+            "grok",
+            "最后打开导出副本检查实际内容。确认干净了再分享。",
+            "Open the exported copy for a final inspection before sharing it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "导出检查",
+            "Export review"
+          ],
+          "lines": [
+            [
+              "提示词 · 工具输出 · 日志 · 路径 · 截图 · 附件",
+              "Prompts · tool output · logs · paths · screenshots · attachments"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "440": {
+    "title": [
+      "把事故审计缩到一条能复查的时间线",
+      "Narrow an incident export to a traceable timeline"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 面对一长页审计事件，手上只拿着故障发生的一张运行卡",
+          "Grok faces a long audit list with one incident run card in hand"
+        ],
+        "say": [
+          [
+            "grok",
+            "团队想找那次失败的根因，要不要把一天的审计全导出来？",
+            "The team needs to investigate a failure. Should I export the whole day's audit log?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在时间轴标明故障窗口并输入运行标识，列表缩短",
+          "Kimi marks the incident window and filters by the run identifier, shrinking the list"
+        ],
+        "say": [
+          [
+            "kimi",
+            "先锁定当时的时间区间和运行 ID。再筛操作类型、调用方与结果。",
+            "Start by narrowing the incident window and run ID. Then filter by action, caller, and result."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "筛选次序",
+            "Filter sequence"
+          ],
+          "lines": [
+            [
+              "时间范围 → 运行标识 → 操作、调用方和结果",
+              "Time window → run identifier → action, caller and result"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 把故障前后必要的一小段事件放进导出夹，每条事件仍可关联时间",
+          "Grok keeps the relevant events before and after the failure with timestamps intact"
+        ],
+        "say": [
+          [
+            "grok",
+            "我留了失败前后的必要条目，能看出来哪次操作先发生。",
+            "I kept the essential events around the failure so the order is still visible."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查副本里的用户和凭据细节，遮盖后在时间线上验证因果信息仍可追溯",
+          "Kimi redacts the copy and confirms the remaining timeline is still traceable"
+        ],
+        "say": [
+          [
+            "kimi",
+            "分享前检查敏感字段。去掉它们后，保留足够的时间和运行上下文。",
+            "Review sensitive fields before sharing and keep enough time and run context to follow the incident."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -47,17 +47,17 @@
       <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
       <div><h1>Docker 部署</h1><p>用 Compose 启动并理解配置和覆盖顺序。</p></div></div>
       <ul class="concept-settings-section concept-settings-rows" aria-label="Docker 部署"><li class="concept-settings-row" data-concept-id="321">
-      <a href="../../questions/321/"><div class="concept-settings-copy"><strong>在一台 Linux 主机上用官方 ./start.sh -d 跑起来之前，机器需要满足哪些硬前提（架构、Git、Docker、Docker Compose）？</strong></div></a>
+      <a href="../../questions/321/"><div class="concept-settings-copy"><strong>用官方 Docker 发布栈，主机先准备什么？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="322">
       <a href="../../questions/322/"><div class="concept-settings-copy"><strong>Docker「镜像（Image）」和正在跑的「容器（Container）」是什么关系？为什么删掉容器再建，持久化目录里的数据还在？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="323">
       <a href="../../questions/323/"><div class="concept-settings-copy"><strong>发布启动脚本（./start.sh -d）、源码开发栈（./start.sh dev -d）和生产 Docker Compose 覆盖文件分别适合什么阶段？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="324">
-      <a href="../../questions/324/"><div class="concept-settings-copy"><strong>./start.sh -d 启动后网页已经能打开了，为什么第一次发起任务时还要等一会儿（按需拉取沙箱镜像）？怎么提前预热（./start.sh pull）？</strong></div></a>
+      <a href="../../questions/324/"><div class="concept-settings-copy"><strong>首页开了，第一次任务为什么还要等镜像？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="325">
-      <a href="../../questions/325/"><div class="concept-settings-copy"><strong>准备正式给团队使用时，为什么 Grasp、Gateway 和沙箱镜像最好锁定在同一套可验证的版本上？</strong></div></a>
+      <a href="../../questions/325/"><div class="concept-settings-copy"><strong>为什么服务端、网关和镜像要锁成一套？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="326">
-      <a href="../../questions/326/"><div class="concept-settings-copy"><strong>镜像地址后面跟标签（:v4.x.x）和跟固定摘要（@sha256:...）有什么区别，生产环境为什么推荐用摘要锁死？</strong></div></a>
+      <a href="../../questions/326/"><div class="concept-settings-copy"><strong>镜像标签和摘要，哪个能找回完全一样的镜像？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="327">
       <a href="../../questions/327/"><div class="concept-settings-copy"><strong>启动完为什么要同时检查 Grasp 的 8080/api/health 和 Gateway 的 8899/healthz 两个健康检查地址？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="328">
@@ -65,7 +65,7 @@
     </li><li class="concept-settings-row" data-concept-id="329">
       <a href="../../questions/329/"><div class="concept-settings-copy"><strong>Docker 驱动的网关挂载了 /var/run/docker.sock，且沙箱默认支持 DinD（特权容器），这对宿主机安全边界意味着什么？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="330">
-      <a href="../../questions/330/"><div class="concept-settings-copy"><strong>什么样的团队和信任范围适合用单机 Docker 部署，什么时候应该换成隔离更强的 E2B 微虚拟机？</strong></div></a>
+      <a href="../../questions/330/"><div class="concept-settings-copy"><strong>Docker 和微虚拟机，怎么按团队信任范围选？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="331">
       <a href="../../questions/331/"><div class="concept-settings-copy"><strong>容器里填地址时写 127.0.0.1 经常踩坑，在 host 网络模式和 bridge 网络模式下它分别指向谁？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="332">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在网关 API 层面，K8s 驱动的 Stop（缩容保留 PVC）和 Destroy（删工作负载与 PVC）有什么区别？在 Grasp 界面点「停止」归档后会怎么处理存储？ · Grasp</title>
+  <title>停止、销毁和保存并停止 · Grasp</title>
   <meta name="description" content="底层网关 Stop 缩容并保留 PVC，Destroy 删对应工作负载和卷等资源。Grasp 界面的保存并停止先完成工作区归档，之后可走清理并在恢复时重建。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/372/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/372/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>在网关 API 层面，K8s 驱动的 Stop（缩容保留 PVC）和 Destroy（删工作负载与 PVC）有什么区别？在 Grasp 界面点「停止」归档后会怎么处理存储？</h1><p class="concept-answer">底层网关 Stop 缩容并保留 PVC，Destroy 删对应工作负载和卷等资源。Grasp 界面的保存并停止先完成工作区归档，之后可走清理并在恢复时重建。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>停止、销毁和保存并停止</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/1.webp" width="900" height="600" alt="大肥鱼按下底层网关左侧停止键，任务机熄灯但磁盘仍留在托盘上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我直接调用网关 Stop，任务不占计算资源了，工作卷还在。</p></div><div class="concept-panel__evidence"><p>Kubernetes 网关操作</p><pre><code>Stop → 缩容，保留 PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/2.webp" width="900" height="600" alt="千问按另一个演示沙箱的红色销毁键，机器和对应的卷一起离开架子" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>调用 Destroy 会清对应的工作负载和 PVC。底层磁盘怎么回收，还要看卷策略。</p></div><div class="concept-panel__evidence"><p>网关操作示例</p><pre><code>Destroy → 删除工作负载和 PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/3.webp" width="900" height="600" alt="大肥鱼回到 Grasp 卡片点击保存并停止，一份工作区压缩档先送进档案柜" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我在 Grasp 里选「保存并停止」。这一回先把工作区归档，再清理跑任务的资源。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/4.webp" width="900" height="600" alt="千问从档案柜取出同一份工作区压缩档，恢复到新启动的机器上" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>恢复后检查你刚改的文件。新环境能从归档接回项目。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../371/">上一个概念</a><a href="../373/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

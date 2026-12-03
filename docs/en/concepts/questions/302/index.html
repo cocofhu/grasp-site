@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What decides the next workflow node and whether an approval gate can proceed? · Grasp</title>
+  <title>What decides the next step once a workflow starts? · Grasp</title>
   <meta name="description" content="The Grasp state machine uses the published canvas and the node&#x27;s result to choose the next step. At an approval gate, an authorized person selects an action and the engine follows the matching exit.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/302/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/302/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What decides the next workflow node and whether an approval gate can proceed?</h1><p class="concept-answer">The Grasp state machine uses the published canvas and the node&#x27;s result to choose the next step. At an approval gate, an authorized person selects an action and the engine follows the matching exit.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What decides the next step once a workflow starts?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/1.webp" width="900" height="600" alt="Grok sees two possible routes after a test." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Testing just finished. What decides whether to proceed or rework?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/2.webp" width="900" height="600" alt="Kimi inspects the published workflow and the test result." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grasp&#x27;s state machine uses the published workflow and node result to choose the next step.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/3.webp" width="900" height="600" alt="Grok waits at a human gate for an authorized decision." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This run needs approval. It waits at the gate for someone allowed to decide.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/4.webp" width="900" height="600" alt="Kimi sees Return selected and the run take its corresponding edge." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Once submitted, the state machine follows the edge configured for that action.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../301/">Previous concept</a><a href="../303/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

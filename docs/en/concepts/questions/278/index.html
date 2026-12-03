@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I tell whether delivery committed locally but did not push to the remote? · Grasp</title>
+  <title>How do I verify whether a handoff actually pushed the branch? · Grasp</title>
   <meta name="description" content="Compare the reported remote branch and PR or MR link with the push events in the run log. If needed, open the repository host and look for the exact commit on the intended remote branch.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/278/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/278/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">Reviews and delivery</a></nav><h1>How can I tell whether delivery committed locally but did not push to the remote?</h1><p class="concept-answer">Compare the reported remote branch and PR or MR link with the push events in the run log. If needed, open the repository host and look for the exact commit on the intended remote branch.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">Reviews and delivery</a></nav><h1>How do I verify whether a handoff actually pushed the branch?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/1.webp" width="900" height="600" alt="Grok sees a working branch in delivery but no merge-request link." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I see a branch name but no PR link. Did the code reach the remote?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/2.webp" width="900" height="600" alt="Kimi checks the remote branch and available link in the delivery artifacts." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Start with the remote branch and any PR or MR link in the delivery artifact.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/3.webp" width="900" height="600" alt="Grok finds the actual push result in the logs." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The log records the push result. I&#x27;ll check the specific commit it names.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/4.webp" width="900" height="600" alt="Kimi checks that commit on the target remote branch." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Verify the commit on the remote branch if needed. Check push and PR creation separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../277/">Previous concept</a><a href="../279/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

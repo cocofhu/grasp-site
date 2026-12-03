@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同样是停掉再恢复，为什么有的沙箱（Docker/K8s）恢复后需要重新启动服务，有的（E2B）连内存里的程序都能接着跑？ · Grasp</title>
+  <title>恢复沙箱时，文件和正在跑的进程都会回来吗？ · Grasp</title>
   <meta name="description" content="Docker/K8s 的常规恢复是重建容器再恢复工作区文件，旧进程内存已不存在。E2B 的内存暂停或相应快照可保留进程状态，原先的外部网络连接仍需重建。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/096/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/096/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>同样是停掉再恢复，为什么有的沙箱（Docker/K8s）恢复后需要重新启动服务，有的（E2B）连内存里的程序都能接着跑？</h1><p class="concept-answer">Docker/K8s 的常规恢复是重建容器再恢复工作区文件，旧进程内存已不存在。E2B 的内存暂停或相应快照可保留进程状态，原先的外部网络连接仍需重建。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>恢复沙箱时，文件和正在跑的进程都会回来吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/1.webp" width="900" height="600" alt="Kimi 拿着保存的目录和正在跑测试的记录。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我保存了一次工作。恢复后文件和这个测试进程都还在吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/2.webp" width="900" height="600" alt="GLM 在新容器里放回原工作区，终端进程重新启动。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>Docker 或 K8s 常规恢复会重建容器和还原工作区。之前进程的内存不会接回来。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/3.webp" width="900" height="600" alt="Kimi 观察原生暂停恢复的一台 E2B 机器。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>E2B 内存暂停或相应快照可以保留进程状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/4.webp" width="900" height="600" alt="GLM 把已经断开的外部连接重新接上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>回来先核对服务与进程。原先的外部网络连接需要重新建立。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../095/">上一个概念</a><a href="../097/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

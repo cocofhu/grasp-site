@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在远程桌面里粘贴本机文字（上限 128 KiB）有什么技巧？为什么在桌面里的终端粘贴要勾选「终端粘贴（Ctrl+Shift+V）」，且按 Ctrl+C 中断命令不会清掉本机粘贴？ · Grasp</title>
+  <title>怎样把本机剪贴板粘到云桌面或终端？ · Grasp</title>
   <meta name="description" content="先让远程画面有焦点，再用剪贴板入口把最多 128 KiB 文本送入沙箱。终端要勾选终端粘贴或用对应快捷键，`Ctrl+C` 是中断远程命令，和本机剪贴板分开。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/177/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/177/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">预览与本地 IDE</a></nav><h1>在远程桌面里粘贴本机文字（上限 128 KiB）有什么技巧？为什么在桌面里的终端粘贴要勾选「终端粘贴（Ctrl+Shift+V）」，且按 Ctrl+C 中断命令不会清掉本机粘贴？</h1><p class="concept-answer">先让远程画面有焦点，再用剪贴板入口把最多 128 KiB 文本送入沙箱。终端要勾选终端粘贴或用对应快捷键，<code>Ctrl+C</code> 是中断远程命令，和本机剪贴板分开。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">预览与本地 IDE</a></nav><h1>怎样把本机剪贴板粘到云桌面或终端？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/177/1.webp" width="900" height="600" alt="Grok 在笔记本复制一段测试文本。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我在本机复制了文字，想送进沙箱。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/177/2.webp" width="900" height="600" alt="Kimi 先把焦点给远程画面，再打开剪贴板入口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先让远程画面有焦点，从剪贴板入口送文本。大小上限 128 KiB。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/177/3.webp" width="900" height="600" alt="Grok 在远程终端选择对应的粘贴方式。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>终端要启用终端粘贴，或用终端对应的快捷键。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/177/4.webp" width="900" height="600" alt="Kimi 区分剪贴板动作和正在运行命令的停止动作。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>远程终端的 Ctrl+C 中断命令。复制本机文本时要在本机界面完成。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../176/">上一个概念</a><a href="../178/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why do Docker or Kubernetes usually need services restarted after recovery, while E2B can resume running processes? · Grasp</title>
+  <title>Does resuming bring back files and running processes? · Grasp</title>
   <meta name="description" content="Standard Docker or Kubernetes recovery rebuilds a container and restores workspace files. The previous processes and memory are gone. E2B&#x27;s in-memory pause or a suitable snapshot can preserve process state. Existing external connections still have to be reestablished.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/096/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/096/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Why do Docker or Kubernetes usually need services restarted after recovery, while E2B can resume running processes?</h1><p class="concept-answer">Standard Docker or Kubernetes recovery rebuilds a container and restores workspace files. The previous processes and memory are gone. E2B&#x27;s in-memory pause or a suitable snapshot can preserve process state. Existing external connections still have to be reestablished.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Does resuming bring back files and running processes?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/1.webp" width="900" height="600" alt="Kimi holds the saved directory and the record of a running test." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I saved the task. Do the files and the running test both come back?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/2.webp" width="900" height="600" alt="GLM restores the workspace to a new container and starts the terminal process again." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Ordinary Docker or K8s recovery rebuilds the container and restores workspace files. Previous process memory is gone.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/3.webp" width="900" height="600" alt="Kimi watches a natively paused E2B sandbox resume." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>An E2B memory pause or compatible snapshot can preserve process state.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/096/4.webp" width="900" height="600" alt="GLM reconnects a dropped external connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Check the services and processes after resuming. Reestablish the external network connections.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../095/">Previous concept</a><a href="../097/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

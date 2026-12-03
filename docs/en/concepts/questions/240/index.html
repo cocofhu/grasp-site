@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I test that the passing path and the failure or rollback path reach the right nodes? · Grasp</title>
+  <title>How do I verify success, failure, and rollback before publishing? · Grasp</title>
   <meta name="description" content="Use the same test repository for a passing scenario and for a failure or rollback scenario. Check each timeline destination, approval state, attempt count, and resulting artifacts before publishing.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/240/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/240/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>How can I test that the passing path and the failure or rollback path reach the right nodes?</h1><p class="concept-answer">Use the same test repository for a passing scenario and for a failure or rollback scenario. Check each timeline destination, approval state, attempt count, and resulting artifacts before publishing.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>How do I verify success, failure, and rollback before publishing?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/1.webp" width="900" height="600" alt="Doubao picks a simple test repository for the new workflow." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The workflow is ready. I&#x27;ll test its routes using the same test repository.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/2.webp" width="900" height="600" alt="Claude runs a passing case through approval and output." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Run one passing case first. Check review status, outcome, and artifacts.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/3.webp" width="900" height="600" alt="Doubao reruns with a case that fails or triggers rollback." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Run a deliberately failing or rollback case. Verify the next node and attempt count.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/4.webp" width="900" height="600" alt="Claude places each actual timeline beside the corresponding evidence." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Make sure each path has its required evidence and matches the expected timeline before publishing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../239/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

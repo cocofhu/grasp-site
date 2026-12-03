@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>全局沙箱上限（max_sandboxes）同时统计哪些东西？Solo、工作流和 Agent 对话测试共用这一个池子吗？ · Grasp</title>
+  <title>谁拿走了最后一个沙箱名额 · Grasp</title>
   <meta name="description" content="全局上限包含需要占用沙箱的 Solo、工作流和 Agent 对话测试等用途。新建、正在用和未确认释放的沙箱都会消耗池中名额。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/381/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/381/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>全局沙箱上限（max_sandboxes）同时统计哪些东西？Solo、工作流和 Agent 对话测试共用这一个池子吗？</h1><p class="concept-answer">全局上限包含需要占用沙箱的 Solo、工作流和 Agent 对话测试等用途。新建、正在用和未确认释放的沙箱都会消耗池中名额。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>谁拿走了最后一个沙箱名额</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/1.webp" width="900" height="600" alt="GLM 看着三张卡分别亮起 Solo、流程和聊天测试，容量表三格都满" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我只开了一个 Solo，怎么仪表一下显示三个沙箱？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/2.webp" width="900" height="600" alt="Kimi 沿计量表插槽拉出三条线，分别通向正在启动、在运行和正在释放的任务" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>要沙箱的工作流、Agent 对话测试也用同一个池。创建中、运行中、还没确认释放都算。</p></div><div class="concept-panel__evidence"><p>容量实例</p><pre><code>上限 3
+Solo：运行中
+工作流：创建中
+Agent 测试：释放中</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/3.webp" width="900" height="600" alt="GLM 把一张新的运行卡放到等候队列，盯着最后一格的释放信号" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>第四笔先排队。刚点停止的那台还没退回名额。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/4.webp" width="900" height="600" alt="Kimi 收到释放确认，最后一格闪过空槽后新任务被取走" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>等后端确认释放，新任务才能拿走这一个名额。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../382/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

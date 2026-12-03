@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do StorageClass and reclaim policy affect a sandbox workspace volume? · Grasp</title>
+  <title>What happens to the disk after volume release · Grasp</title>
   <meta name="description" content="The StorageClass controls where and how storage is provisioned. The reclaim policy controls whether the backing volume is retained or removed after the claim is released. Quotas and scheduling also affect what volume size the sandbox can use.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/366/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/366/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How do StorageClass and reclaim policy affect a sandbox workspace volume?</h1><p class="concept-answer">The StorageClass controls where and how storage is provisioned. The reclaim policy controls whether the backing volume is retained or removed after the claim is released. Quotas and scheduling also affect what volume size the sandbox can use.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>What happens to the disk after volume release</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/1.webp" width="900" height="600" alt="DeepSeek points at two identical disks and wants one reserved for longer retention" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>After deleting the sandbox, can I still recover files from its disk?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/2.webp" width="900" height="600" alt="Qwen feeds a request into a storage selector showing different placement areas and a size gauge" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Start with the StorageClass. It controls provisioning and placement. Quotas and scheduling still affect whether the volume can be provisioned.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/3.webp" width="900" height="600" alt="DeepSeek releases the claim on the left and places its retained physical disk on a shelf" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>This volume uses Retain. The underlying disk remains after the claim is released.</p></div><div class="concept-panel__evidence"><p>Retained volume</p><pre><code>persistentVolumeReclaimPolicy: Retain</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/4.webp" width="900" height="600" alt="Qwen points at the empty slot after releasing the right claim, then copies important files into a separate archive" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The other volume uses Delete. I&#x27;d save long-term files as artifacts or back them up first.</p></div><div class="concept-panel__evidence"><p>Deleted volume</p><pre><code>persistentVolumeReclaimPolicy: Delete</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../365/">Previous concept</a><a href="../367/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

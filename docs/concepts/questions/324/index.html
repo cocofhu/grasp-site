@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>./start.sh -d 启动后网页已经能打开了，为什么第一次发起任务时还要等一会儿（按需拉取沙箱镜像）？怎么提前预热（./start.sh pull）？ · Grasp</title>
+  <title>首页开了，第一次任务为什么还要等镜像？ · Grasp</title>
   <meta name="description" content="控制面起来时还没有任务用沙箱，网关可在第一次创建时才拉镜像。发布栈可按指南预拉，避免首次请求同时承担镜像下载。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/324/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/324/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>./start.sh -d 启动后网页已经能打开了，为什么第一次发起任务时还要等一会儿（按需拉取沙箱镜像）？怎么提前预热（./start.sh pull）？</h1><p class="concept-answer">控制面起来时还没有任务用沙箱，网关可在第一次创建时才拉镜像。发布栈可按指南预拉，避免首次请求同时承担镜像下载。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>首页开了，第一次任务为什么还要等镜像？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/1.webp" width="900" height="600" alt="大肥鱼看到主页已经显示，首次运行却在等。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>站已经开了。为什么第一项任务还要下载东西？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/2.webp" width="900" height="600" alt="Claude 分开显示已经运行的控制面与尚未创建的任务沙箱。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>控制面起来时，任务沙箱可能还没有创建。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/3.webp" width="900" height="600" alt="大肥鱼从第一次沙箱创建的记录看到拉镜像。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>网关现在才拉沙箱镜像。第一次请求多承担了这一步。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/4.webp" width="900" height="600" alt="Claude 按发布指南准备指定镜像，下一次创建更早进入启动。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>需要减少首次等待时，对照发布指南提前拉取那个沙箱镜像。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../323/">上一个概念</a><a href="../325/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

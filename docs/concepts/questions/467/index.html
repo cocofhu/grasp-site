@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>请求里的 trigger 和 tags 怎么配合使用，才能把一次 Grasp 运行和外部工单号、PR 号或构建编号绑死在一起？ · Grasp</title>
+  <title>给构建和运行贴上相同追踪号 · Grasp</title>
   <meta name="description" content="`trigger` 记录启动来源类型，`tags` 可贴外部工单或构建编号。外部系统另外保存外部编号与 Grasp 运行 ID 的对应关系，便于追踪。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/467/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/467/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>请求里的 trigger 和 tags 怎么配合使用，才能把一次 Grasp 运行和外部工单号、PR 号或构建编号绑死在一起？</h1><p class="concept-answer"><code>trigger</code> 记录启动来源类型，<code>tags</code> 可贴外部工单或构建编号。外部系统另外保存外部编号与 Grasp 运行 ID 的对应关系，便于追踪。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>给构建和运行贴上相同追踪号</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/467/1.webp" width="900" height="600" alt="千问拿着构建号走到一排同名运行，发现只看任务名称无法分辨" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>两条流水线开了同样的任务，怎么找到刚才那次构建？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/467/2.webp" width="900" height="600" alt="MiniMax 将来源类型卡和外部编号标签分别贴到请求上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>用 trigger 记录来源类型，用 tags 填工单号或构建编号。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/467/3.webp" width="900" height="600" alt="千问在返回回执上找到独立运行 ID，将它与构建号一块登记进外部记录" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>拿到运行 ID 后，把它和外部构建号存在流水线自己的日志。</p></div><div class="concept-panel__evidence"><p>追踪示例</p><pre><code>构建 build-842 ↔ 运行 run-73</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/467/4.webp" width="900" height="600" alt="MiniMax 从构建 842 的卡回到准确的 Grasp 运行，再将结果传回同一构建" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>以后直接按这条对应关系查。标签便于搜索，运行 ID 用来精确定位。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../466/">上一个概念</a><a href="../468/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

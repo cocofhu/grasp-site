@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>gateway_transport 设为直连（direct）时，Grasp 服务端怎样连到沙箱的终端、IDE 和预览端口？ · Grasp</title>
+  <title>直连模式下，Grasp 怎么到沙箱的 SSH 和 IDE？ · Grasp</title>
   <meta name="description" content="Grasp 取得网关返回的沙箱服务地址后，直接连接端点来使用 SSH、会话、IDE 等功能。浏览器能否打开预览还取决于专门的暴露配置。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/314/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/314/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>gateway_transport 设为直连（direct）时，Grasp 服务端怎样连到沙箱的终端、IDE 和预览端口？</h1><p class="concept-answer">Grasp 取得网关返回的沙箱服务地址后，直接连接端点来使用 SSH、会话、IDE 等功能。浏览器能否打开预览还取决于专门的暴露配置。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>直连模式下，Grasp 怎么到沙箱的 SSH 和 IDE？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/1.webp" width="900" height="600" alt="豆包打开网关的返回信息。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>网关已经创建了环境。接下来工具怎样连？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/2.webp" width="900" height="600" alt="Kimi 从网关返回值中找到实际沙箱端点。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Grasp 取得地址后，可以直接连相应服务端点。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/3.webp" width="900" height="600" alt="豆包从可访问的端点打开 SSH、会话和 IDE。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这些功能用各自的沙箱端点。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/4.webp" width="900" height="600" alt="Kimi 在另一条浏览器路径确认应用预览的暴露设置。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>浏览器能否打开应用预览，还要看专门的暴露配置。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../313/">上一个概念</a><a href="../315/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

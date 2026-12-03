@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why might the public browser URL differ from the sandbox&#x27;s server.mcp_advertise URL? · Grasp</title>
+  <title>Can browser access and the sandbox callback use different addresses? · Grasp</title>
   <meta name="description" content="The public entry point has to work from users&#x27; browsers. The callback entry point must be reachable from sandboxes for runtime and configuration downloads and MCP. On a private network, the two paths can use distinct DNS and access rules.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/312/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/312/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Why might the public browser URL differ from the sandbox&#x27;s server.mcp_advertise URL?</h1><p class="concept-answer">The public entry point has to work from users&#x27; browsers. The callback entry point must be reachable from sandboxes for runtime and configuration downloads and MCP. On a private network, the two paths can use distinct DNS and access rules.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Can browser access and the sandbox callback use different addresses?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/312/1.webp" width="900" height="600" alt="DeepSeek Whale opens the team&#x27;s site in her browser." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The site works in my browser. Should the sandbox use the same address?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/312/2.webp" width="900" height="600" alt="Claude points out the separate callback path from the actual sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>People need an address reachable by their browsers. The sandbox needs an address reachable from inside its own network.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/312/3.webp" width="900" height="600" alt="DeepSeek Whale tests the runtime and tool routes from the guest." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The sandbox path must reach the runtime, config bundles, and MCP.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/312/4.webp" width="900" height="600" alt="Claude checks the two DNS and access paths separately in a private network." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A private deployment can use different DNS and permissions for each path. Verify them separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../311/">Previous concept</a><a href="../313/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

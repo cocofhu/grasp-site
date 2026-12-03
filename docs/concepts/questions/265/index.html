@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>走到「交付前最终审批」时，怎样同时对照应用预览、样例 CSV、测试报告和「更改」Diff 做闭环确认？ · Grasp</title>
+  <title>复审导出功能时，按什么顺序核对？ · Grasp</title>
   <meta name="description" content="先用测试账号跑一遍预览，再核对下载的 CSV 是否符合过滤规则。然后看报告的通过、失败、跳过，最后检查代码差异是否只覆盖约定范围。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/265/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/265/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">审批与交付</a></nav><h1>走到「交付前最终审批」时，怎样同时对照应用预览、样例 CSV、测试报告和「更改」Diff 做闭环确认？</h1><p class="concept-answer">先用测试账号跑一遍预览，再核对下载的 CSV 是否符合过滤规则。然后看报告的通过、失败、跳过，最后检查代码差异是否只覆盖约定范围。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">审批与交付</a></nav><h1>复审导出功能时，按什么顺序核对？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/265/1.webp" width="900" height="600" alt="大肥鱼拿着测试账号和可操作的订单预览。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我先用测试账号走筛选与下载。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/265/2.webp" width="900" height="600" alt="Claude 核对下载的两条和预览筛选条件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>打开 CSV，确认只有筛选命中的订单、列格式也对。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/265/3.webp" width="900" height="600" alt="大肥鱼阅读报告中的通过、失败和跳过。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我看了哪些测了、哪些没测。关键权限用例还得补跑。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/265/4.webp" width="900" height="600" alt="Claude 最后用差异确认只有约定范围内的改动。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>最后读代码差异，确认只改约定范围。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../264/">上一个概念</a><a href="../266/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

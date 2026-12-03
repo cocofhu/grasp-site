@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>连线上的 when 条件表达式支持写哪些判断（如比较变量 vars.x、检查产物 exists(&quot;spec.md&quot;)、读 JSON 字段 json(&quot;report.json&quot;).coverage &gt;= 80）？ · Grasp</title>
+  <title>工作流条件能检查哪些运行数据？ · Grasp</title>
   <meta name="description" content="可比较运行变量和上游节点输出，也能判断产物是否存在或读 JSON 字段。例如用 `exists(&quot;spec.md&quot;)` 检查规格，或读报告的覆盖率和失败数做判断。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/232/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/232/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>连线上的 when 条件表达式支持写哪些判断（如比较变量 vars.x、检查产物 exists(&quot;spec.md&quot;)、读 JSON 字段 json(&quot;report.json&quot;).coverage &gt;= 80）？</h1><p class="concept-answer">可比较运行变量和上游节点输出，也能判断产物是否存在或读 JSON 字段。例如用 <code>exists(&quot;spec.md&quot;)</code> 检查规格，或读报告的覆盖率和失败数做判断。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>工作流条件能检查哪些运行数据？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/1.webp" width="900" height="600" alt="Grok 给出缺规格的一次运行。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>缺文件时我想拦住交付，条件可以怎么检查？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/2.webp" width="900" height="600" alt="Kimi 在条件中读取产物存在性。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>可以检测产物是否存在。比如检查规格。</p></div><div class="concept-panel__evidence"><p>示例条件</p><pre><code>exists(&quot;spec.md&quot;)</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/3.webp" width="900" height="600" alt="Grok 把同一报告的覆盖率与失败数拿来比较。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>还可以读变量、上游输出或报告 JSON 字段。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/4.webp" width="900" height="600" alt="Kimi 用真实样例同时测缺文件和有文件。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>为缺文件和正确文件各验一次。实际路线要与预期一致。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../231/">上一个概念</a><a href="../233/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

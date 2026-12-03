@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What Kubernetes resources does Grasp create for the control plane and for each sandbox? · Grasp</title>
+  <title>Keep the control plane running and start sandboxes as needed · Grasp</title>
   <meta name="description" content="The control plane usually comprises Grasp and gateway Deployments, Services, and persistent volumes. For an individual task, the gateway creates a separate sandbox workload, network service, and workspace volume.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/361/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/361/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>What Kubernetes resources does Grasp create for the control plane and for each sandbox?</h1><p class="concept-answer">The control plane usually comprises Grasp and gateway Deployments, Services, and persistent volumes. For an individual task, the gateway creates a separate sandbox workload, network service, and workspace volume.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Keep the control plane running and start sandboxes as needed</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/1.webp" width="900" height="600" alt="Qwen fixes two always-on consoles to the wall while DeepSeek puts the first task in a tray" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Grasp and the gateway are deployed. Let&#x27;s start the first order-page task.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/2.webp" width="900" height="600" alt="DeepSeek watches the gateway light up a separate machine, disk and port just for the order task" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>A worker appeared when I clicked Start. Does it get its own disk too?</p></div><div class="concept-panel__evidence"><p>Example task resources</p><pre><code>Deployment/sandbox-orders
+Service/sandbox-orders
+PersistentVolumeClaim/sandbox-orders</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/3.webp" width="900" height="600" alt="Qwen starts another task; its own computer and disk light up while the first set stays on" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Yes. Start a search task and the gateway provisions a different set.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/4.webp" width="900" height="600" alt="DeepSeek turns from the two workers back to the single dashboard showing both jobs in progress" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The jobs work separately, and I can track both on the same dashboard.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../362/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

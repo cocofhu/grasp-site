@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Can one workflow exit start two branches in parallel, and why can it have only one unconditional success connection? · Grasp</title>
+  <title>Can one exit send the run to two default next nodes? · Grasp</title>
   <meta name="description" content="The engine selects one next step each time it routes. A single unconditional success connection gives an exit an unambiguous default destination. Start separate runs for tasks you want to execute in parallel.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/235/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/235/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>Can one workflow exit start two branches in parallel, and why can it have only one unconditional success connection?</h1><p class="concept-answer">The engine selects one next step each time it routes. A single unconditional success connection gives an exit an unambiguous default destination. Start separate runs for tasks you want to execute in parallel.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>Can one exit send the run to two default next nodes?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/235/1.webp" width="900" height="600" alt="Doubao wants one completion exit to launch both testing and a documentation step." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;d like both to start immediately. Can this exit have two default edges?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/235/2.webp" width="900" height="600" alt="Claude points to the one route selected by the engine." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Each transition chooses one next step. An exit allows one unconditional success edge.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/235/3.webp" width="900" height="600" alt="Doubao turns independent work into separate runs." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>If they can run independently, I&#x27;ll give them separate runs with their own progress.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/235/4.webp" width="900" height="600" alt="Claude keeps a single workflow route for work that has dependencies." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Keep dependent work in one ordered workflow and verify the intended next node.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../234/">Previous concept</a><a href="../236/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

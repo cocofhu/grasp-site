@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>工作流下一步该跳去哪个节点、能不能通过门禁，是由沙箱里的 AI 决定，还是由 Grasp 服务端（FSM 引擎）决定？ · Grasp</title>
+  <title>画布跑起来后，谁决定下一步？ · Grasp</title>
   <meta name="description" content="Grasp 的状态机根据已发布画布和节点结果决定下一步。门禁等有权限的人提交决定，再沿对应出口流转。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/302/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/302/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>工作流下一步该跳去哪个节点、能不能通过门禁，是由沙箱里的 AI 决定，还是由 Grasp 服务端（FSM 引擎）决定？</h1><p class="concept-answer">Grasp 的状态机根据已发布画布和节点结果决定下一步。门禁等有权限的人提交决定，再沿对应出口流转。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>画布跑起来后，谁决定下一步？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/1.webp" width="900" height="600" alt="Grok 在测试完成现场看到两条可能路径。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>测试刚结束。哪一段决定继续还是返工？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/2.webp" width="900" height="600" alt="Kimi 查看发布的画布和测试结果。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Grasp 的状态机读已发布画布和节点结果，选下一步。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/3.webp" width="900" height="600" alt="Grok 在人工门禁等待有权的人做决定。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这次要人签字。任务停在门禁，等待有权限的操作者。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/302/4.webp" width="900" height="600" alt="Kimi 看到人实际选了退回，运行走对应的线。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>决定提交后，状态机沿这个动作配置的出口流转。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../301/">上一个概念</a><a href="../303/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

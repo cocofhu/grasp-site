@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does the Kubernetes example separate grasp-system from grasp-sandboxes? · Grasp</title>
+  <title>Use separate namespaces to control access and quotas · Grasp</title>
   <meta name="description" content="Separate namespaces let you manage control-plane and task permissions, network policies, and quotas independently. The management services can have a different access boundary from project workloads.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/362/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/362/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why does the Kubernetes example separate grasp-system from grasp-sandboxes?</h1><p class="concept-answer">Separate namespaces let you manage control-plane and task permissions, network policies, and quotas independently. The management services can have a different access boundary from project workloads.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Use separate namespaces to control access and quotas</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/1.webp" width="900" height="600" alt="DeepSeek puts task computers in the console room where resource signs get mixed up" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I put the console and tasks in one namespace. Where do I set a limit just for tasks?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/2.webp" width="900" height="600" alt="Qwen separates the room into two doors, leaving the consoles behind one and task computers behind the other" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Put the control plane and task workloads in separate namespaces. Each can have its own access, networking, and quotas.</p></div><div class="concept-panel__evidence"><p>Example namespaces</p><pre><code>grasp-control · control plane
+grasp-sandboxes · task sandboxes</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/3.webp" width="900" height="600" alt="DeepSeek rolls an additional worker toward the sandbox room where its quota gauge reaches the limit while the console stays lit" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I set a quota for the task room only. The new job hits that quota, and the console is still up.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/4.webp" width="900" height="600" alt="Qwen adjusts separate access-key, network and compute cards at the task-room door" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Use the same boundary for role bindings and network policy. Allow the resources the tasks actually need.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../361/">Previous concept</a><a href="../363/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

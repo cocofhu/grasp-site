@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>接入官方 E2B Cloud 和接入自托管 E2B，在 API 地址、流量代理与内网互通上的主要配置差别是什么？ · Grasp</title>
+  <title>托管 E2B 和自托管，连接配置差在哪里？ · Grasp</title>
   <meta name="description" content="托管 E2B 用其服务签发的 Key 和 API 地址。自托管需指向自己的控制面和流量代理，并按本地策略配置内网可达。两者都要验证实际 guest 到 Grasp 的回连。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/348/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/348/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>接入官方 E2B Cloud 和接入自托管 E2B，在 API 地址、流量代理与内网互通上的主要配置差别是什么？</h1><p class="concept-answer">托管 E2B 用其服务签发的 Key 和 API 地址。自托管需指向自己的控制面和流量代理，并按本地策略配置内网可达。两者都要验证实际 guest 到 Grasp 的回连。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>托管 E2B 和自托管，连接配置差在哪里？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/1.webp" width="900" height="600" alt="大肥鱼要在两套 E2B 部署里选择。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>一套用托管服务，另一套是我们自己的内网。网关填什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/2.webp" width="900" height="600" alt="Claude 从托管服务取到该服务签发的凭据和地址。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>托管用服务商发的 Key 和 API 地址。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/3.webp" width="900" height="600" alt="大肥鱼核对自托管控制面和流量代理的可达性。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>自托管指向我们的控制面和流量代理，按本地策略配可达性。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/4.webp" width="900" height="600" alt="Claude 从两类沙箱内分别尝试回连 Grasp。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>两套都要从实际来宾机验证能回连 Grasp。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../347/">上一个概念</a><a href="../349/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱启动报「镜像能力等级（IMAGE_LEVEL）不足（退出码 4）」时，说明什么？为什么平时改沙箱逻辑不用重打镜像、只有升了 IMAGE_LEVEL 才必须换新镜像？ · Grasp</title>
+  <title>引导退出码 4 指向镜像能力等级 · Grasp</title>
   <meta name="description" content="退出码 4 表示当前环境镜像的能力等级低于运行时包要求。只改运行逻辑通常更新服务端，变更系统工具、基础依赖或能力等级时需要匹配的新镜像。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/490/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/490/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>沙箱启动报「镜像能力等级（IMAGE_LEVEL）不足（退出码 4）」时，说明什么？为什么平时改沙箱逻辑不用重打镜像、只有升了 IMAGE_LEVEL 才必须换新镜像？</h1><p class="concept-answer">退出码 4 表示当前环境镜像的能力等级低于运行时包要求。只改运行逻辑通常更新服务端，变更系统工具、基础依赖或能力等级时需要匹配的新镜像。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">试点、升级与贡献</a></nav><h1>引导退出码 4 指向镜像能力等级</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/1.webp" width="900" height="600" alt="大肥鱼启动一台使用旧镜像的工作台，运行时安装口显示一条失败信息" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>引导脚本退出码 4。这是运行时包没下载到吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/2.webp" width="900" height="600" alt="Claude 大小姐把镜像等级卡和运行时最低要求摆成高低两个刻度" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这代表镜像能力等级低于运行时包要求。先对照两边的 IMAGE_LEVEL。</p></div><div class="concept-panel__evidence"><p>示例对比</p><pre><code>环境镜像等级：2
+运行时包要求：至少 3
+退出码：4</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/3.webp" width="900" height="600" alt="大肥鱼将装有新版系统工具的兼容镜像放进测试工作台，重新启动" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这次包依赖新系统工具，我换上匹配的镜像，重新走引导。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/4.webp" width="900" height="600" alt="Claude 大小姐打开启动成功的任务，将下一张纯运行逻辑改动的卡送到服务端栏" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>启动通过。只改运行逻辑通常发服务端；系统工具、依赖或等级变化才换对应镜像。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../489/">上一个概念</a><a href="../491/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

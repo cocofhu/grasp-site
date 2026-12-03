@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do Kubernetes gateway Stop and Destroy differ, and what does Save and Stop in Grasp do? · Grasp</title>
+  <title>Stop, destroy, and save then stop · Grasp</title>
   <meta name="description" content="Gateway Stop scales the workload down and keeps its PVC. Destroy removes the workload and associated resources, including the claim. Grasp&#x27;s Save and Stop creates a workspace archive before cleanup and can recreate the environment during recovery.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/372/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/372/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How do Kubernetes gateway Stop and Destroy differ, and what does Save and Stop in Grasp do?</h1><p class="concept-answer">Gateway Stop scales the workload down and keeps its PVC. Destroy removes the workload and associated resources, including the claim. Grasp&#x27;s Save and Stop creates a workspace archive before cleanup and can recreate the environment during recovery.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Stop, destroy, and save then stop</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/1.webp" width="900" height="600" alt="DeepSeek presses gateway Stop; the task machine powers off but its disk remains in the tray" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I called Stop on the gateway. The machine stopped using compute, and its workspace volume stayed.</p></div><div class="concept-panel__evidence"><p>Kubernetes gateway operation</p><pre><code>Stop → scale down, keep PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/2.webp" width="900" height="600" alt="Qwen demonstrates Destroy on a different sandbox; its machine and claim both leave the rack" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Destroy removes the workload and PVC. The volume policy determines what happens to the underlying disk.</p></div><div class="concept-panel__evidence"><p>Example gateway operation</p><pre><code>Destroy → remove workload and PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/3.webp" width="900" height="600" alt="DeepSeek chooses Save and stop in Grasp; a workspace archive is put in a cupboard first" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I chose Save and stop in Grasp. This time it archives the workspace before cleaning up its runtime resources.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/372/4.webp" width="900" height="600" alt="Qwen takes the archive from the cupboard and restores it onto a newly started machine" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>After resuming, check your changed file. The new environment can rebuild the workspace from the archive.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../371/">Previous concept</a><a href="../373/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

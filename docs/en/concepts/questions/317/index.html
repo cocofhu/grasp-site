@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can one Grasp deployment use Docker, Kubernetes, and E2B if each gateway runs one driver? · Grasp</title>
+  <title>Can one Grasp connect to several sandbox backends? · Grasp</title>
   <meta name="description" content="Deploy a gateway instance per driver, then register each as a named connection in Grasp. Each connection holds its own address, authorization, and configuration.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/317/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/317/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How can one Grasp deployment use Docker, Kubernetes, and E2B if each gateway runs one driver?</h1><p class="concept-answer">Deploy a gateway instance per driver, then register each as a named connection in Grasp. Each connection holds its own address, authorization, and configuration.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Can one Grasp connect to several sandbox backends?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/1.webp" width="900" height="600" alt="Doubao wants the team to use local Docker and cloud templates." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Can tasks on different backends share the same Grasp deployment?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/2.webp" width="900" height="600" alt="Qwen sets up separate gateway instances with one driver each." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Deploy separate gateway instances for the different drivers.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/3.webp" width="900" height="600" alt="Doubao adds two separate named connections in Grasp." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll register each address, credential, and configuration under a clear name.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/4.webp" width="900" height="600" alt="Qwen tests separate tasks through both connections." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Start a small task through each connection and verify the intended backend starts.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../316/">Previous concept</a><a href="../318/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What happens to active and queued tasks when I lower the global sandbox limit? · Grasp</title>
+  <title>What keeps running when the limit goes down · Grasp</title>
   <meta name="description" content="Active sandboxes can continue. The lower cap applies to new creations and restores, so waiting tasks must wait until occupied slots fall within the new capacity.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/384/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/384/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What happens to active and queued tasks when I lower the global sandbox limit?</h1><p class="concept-answer">Active sandboxes can continue. The lower cap applies to new creations and restores, so waiting tasks must wait until occupied slots fall within the new capacity.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What keeps running when the limit goes down</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/1.webp" width="900" height="600" alt="GLM lowers the capacity slider from three to two while three workers are active" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Three workers are running. If I lower the limit to two, will one be kicked out immediately?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/2.webp" width="900" height="600" alt="Kimi points at three lit workers and keeps a new launch and a resume request waiting" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Current jobs continue. The limit applies to future launches and resumes.</p></div><div class="concept-panel__evidence"><p>At the time of the change</p><pre><code>In use: 3
+New limit: 2
+New launches and resumes: waiting</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/3.webp" width="900" height="600" alt="GLM sees the first worker finish, leaving two still lit and the queue waiting" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The first job finished, and we are still at the limit. There is no free slot yet.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/4.webp" width="900" height="600" alt="Kimi waits for the second release confirmation and sends a queued request to the newly available worker" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Once usage drops to one, a slot opens and a queued request becomes eligible.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../383/">Previous concept</a><a href="../385/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

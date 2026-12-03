@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What shared state should I address before moving the single-replica Kubernetes example to high availability? · Grasp</title>
+  <title>Find shared state before adding control-plane replicas · Grasp</title>
   <meta name="description" content="Plan a shared external database, shared attachment storage with consistent writes, and other persisted state. When using the SSH gateway, replicas need the same host key. Test what happens when multiple replicas process work concurrently.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/370/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/370/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>What shared state should I address before moving the single-replica Kubernetes example to high availability?</h1><p class="concept-answer">Plan a shared external database, shared attachment storage with consistent writes, and other persisted state. When using the SSH gateway, replicas need the same host key. Test what happens when multiple replicas process work concurrently.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Find shared state before adding control-plane replicas</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/1.webp" width="900" height="600" alt="DeepSeek opens two Grasp replicas, uploads on the first, and finds an empty attachment slot on the second" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I added a second instance and it can&#x27;t see the attachment I just uploaded. Are they storing state separately?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/2.webp" width="900" height="600" alt="Qwen connects both machines to one database and a shared attachment store that supports consistent writes" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Inventory persistent state first. Both replicas must be able to read the same database and attachment records consistently.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/3.webp" width="900" height="600" alt="DeepSeek connects to SSH through both replicas and sees their host-key fingerprints differ" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The attachment shows up on both now. Why does SSH warn that the host key changed when I switch replicas?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/4.webp" width="900" height="600" alt="Qwen installs the same stable host key on both gateways and checks that two simultaneous task requests yield one execution" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Replicas running the SSH gateway need the same host key. Before rollout, verify what happens when two replicas process task work concurrently.</p></div><div class="concept-panel__evidence"><p>Three checks</p><pre><code>Attachment readable through either replica
+SSH fingerprint consistent
+Concurrent task execution matches expectations</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../369/">Previous concept</a><a href="../371/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

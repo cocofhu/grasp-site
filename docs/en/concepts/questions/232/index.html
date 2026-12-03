@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What can a connection&#x27;s when condition check? · Grasp</title>
+  <title>Which run data can a workflow condition check? · Grasp</title>
   <meta name="description" content="It can compare runtime variables or upstream outputs, check for an artifact, or read fields from JSON. For example, `exists(&quot;spec.md&quot;)` checks for the specification. Coverage and failing-case counts from a test report can also determine which path runs.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/232/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/232/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>What can a connection&#x27;s when condition check?</h1><p class="concept-answer">It can compare runtime variables or upstream outputs, check for an artifact, or read fields from JSON. For example, <code>exists(&quot;spec.md&quot;)</code> checks for the specification. Coverage and failing-case counts from a test report can also determine which path runs.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>Which run data can a workflow condition check?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/1.webp" width="900" height="600" alt="Grok prepares a run with its specification missing." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I want to block delivery if a file is missing. What can the condition check?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/2.webp" width="900" height="600" alt="Kimi checks for the artifact from a condition." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A condition can check whether an artifact exists, such as the spec.</p></div><div class="concept-panel__evidence"><p>Example condition</p><pre><code>exists(&quot;spec.md&quot;)</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/3.webp" width="900" height="600" alt="Grok compares coverage and failures from the same report." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>It can also read run variables, upstream outputs, or fields in an artifact&#x27;s JSON.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/232/4.webp" width="900" height="600" alt="Kimi tests with real examples, one with the spec and one without." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Test both the missing-file and present-file cases. Verify the routes match what you intended.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../231/">Previous concept</a><a href="../233/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

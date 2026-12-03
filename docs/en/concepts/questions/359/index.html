@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why check for separate snapshot support before enabling multiple recovery points? · Grasp</title>
+  <title>Why do I see two different IDs after a snapshot restore? · Grasp</title>
   <meta name="description" content="Multiple recovery points depend on the provider&#x27;s separate snapshot API. When Grasp creates a new provider instance from a snapshot, the provider instance ID changes. Grasp retains its own logical sandbox identity for tracking.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/359/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/359/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why check for separate snapshot support before enabling multiple recovery points?</h1><p class="concept-answer">Multiple recovery points depend on the provider&#x27;s separate snapshot API. When Grasp creates a new provider instance from a snapshot, the provider instance ID changes. Grasp retains its own logical sandbox identity for tracking.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why do I see two different IDs after a snapshot restore?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/1.webp" width="900" height="600" alt="Grok restores a snapshot and sees a new provider instance ID." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The provider instance ID changed, but Grasp still shows the same task.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/2.webp" width="900" height="600" alt="Kimi verifies that the backend supports independent snapshots." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Multiple recovery points need provider snapshot support. Restoring one can start a new instance.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/3.webp" width="900" height="600" alt="Grok compares the provider instance IDs before and after restore." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The provider assigned a new ID when the instance started.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/4.webp" width="900" height="600" alt="Kimi traces both provider instances within the same Grasp sandbox record." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The Grasp sandbox stays traceable. Use its record to find both provider instances.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../358/">Previous concept</a><a href="../360/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

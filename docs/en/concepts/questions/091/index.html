@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does a sandbox preview differ from the production site? Could it contain real customer data? · Grasp</title>
+  <title>How does Preview relate to the production site? · Grasp</title>
   <meta name="description" content="A preview usually opens a test app running in the sandbox. Production serves real users. The preview&#x27;s data depends on the APIs and databases it connects to. Use a test environment or sanitized samples for acceptance checks.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/091/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/091/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>How does a sandbox preview differ from the production site? Could it contain real customer data?</h1><p class="concept-answer">A preview usually opens a test app running in the sandbox. Production serves real users. The preview&#x27;s data depends on the APIs and databases it connects to. Use a test environment or sanitized samples for acceptance checks.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>How does Preview relate to the production site?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/1.webp" width="900" height="600" alt="DeepSeek Whale opens a preview, then checks the live site separately." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The preview has Export. Can customers on the live site see it yet?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/2.webp" width="900" height="600" alt="Claude points to the sandbox app and production deployment in different places." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Preview shows the version running in this sandbox. Customers use the version deployed to production.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/3.webp" width="900" height="600" alt="She notices that preview data depends on which database the app uses." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll check what Preview connects to before running an export against customer data.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/4.webp" width="900" height="600" alt="Claude connects the preview to test orders and hands it back for review." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Review using a test database or redacted samples. Release to production through the team&#x27;s deployment flow.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../090/">Previous concept</a><a href="../092/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

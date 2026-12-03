@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can a sandbox reach a private test API or artifact registry with minimal network access? · Grasp</title>
+  <title>Allow the outbound connections a task actually needs · Grasp</title>
   <meta name="description" content="List the actual destinations, ports, DNS needs, and credentials for the task. Configure the narrowest approved access for those destinations on your backend, then test it from a sandbox. Keep the ordinary restrictions on other destinations.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/411/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/411/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>How can a sandbox reach a private test API or artifact registry with minimal network access?</h1><p class="concept-answer">List the actual destinations, ports, DNS needs, and credentials for the task. Configure the narrowest approved access for those destinations on your backend, then test it from a sandbox. Keep the ordinary restrictions on other destinations.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Allow the outbound connections a task actually needs</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/1.webp" width="900" height="600" alt="Kimi opens a blank network checklist while Gemini lays out Git, model, DNS and callback tokens" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>List the addresses, ports and credentials the order task actually needs. Include DNS and the Grasp callback.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/2.webp" width="900" height="600" alt="Gemini connects the sandbox to four marked destinations and leaves the remaining doors closed" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I&#x27;ll configure the narrowest rules for this backend and try them from a test sandbox.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/3.webp" width="900" height="600" alt="Kimi checks DNS, Git, the model call and the callback from the test worker, turning four cards green" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>DNS resolves, Git pulls, and both the model and callback returned a response.</p></div><div class="concept-panel__evidence"><p>Verify for this task</p><pre><code>DNS · Git · model · Grasp callback</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/4.webp" width="900" height="600" alt="Gemini sees an unrelated network route stays disconnected and marks that result as expected" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Confirm unrelated destinations still have their original access restrictions. Extend the list only when another task needs it.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../410/">Previous concept</a><a href="../412/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

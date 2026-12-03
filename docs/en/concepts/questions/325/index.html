@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why pin Grasp, the gateway, and the sandbox image to a verified release combination? · Grasp</title>
+  <title>Why pin the server, gateway, and sandbox image as a tested set? · Grasp</title>
   <meta name="description" content="The three components need compatible protocols and capability levels. Use a release combination that has been tested together and record the image digests so you can identify the exact deployment when diagnosing a problem.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/325/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/325/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why pin Grasp, the gateway, and the sandbox image to a verified release combination?</h1><p class="concept-answer">The three components need compatible protocols and capability levels. Use a release combination that has been tested together and record the image digests so you can identify the exact deployment when diagnosing a problem.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why pin the server, gateway, and sandbox image as a tested set?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/325/1.webp" width="900" height="600" alt="Grok mixes a gateway and image from different releases and sees a startup issue." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The homepage loads, but the sandbox reports a capability mismatch.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/325/2.webp" width="900" height="600" alt="Kimi compares protocol and capability versions across the components." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The three must agree on protocols and capability levels. Use a release combination you&#x27;ve tested.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/325/3.webp" width="900" height="600" alt="Grok records the image digest for each component." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll record the digest for every image actually running.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/325/4.webp" width="900" height="600" alt="Kimi reruns a real task on the pinned combination." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Verify with one real task. If it fails later, the records identify the exact combination.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../324/">Previous concept</a><a href="../326/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

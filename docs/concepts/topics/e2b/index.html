@@ -47,9 +47,9 @@
       <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
       <div><h1>E2B 模板与恢复</h1><p>构建模板，配置网络并理解暂停和恢复。</p></div></div>
       <ul class="concept-settings-section concept-settings-rows" aria-label="E2B 模板与恢复"><li class="concept-settings-row" data-concept-id="341">
-      <a href="../../questions/341/"><div class="concept-settings-copy"><strong>在 E2B 里，「模板（Template）」「沙箱实例（Sandbox）」和「快照（Snapshot）」三者分别相当于什么？</strong></div></a>
+      <a href="../../questions/341/"><div class="concept-settings-copy"><strong>E2B 的模板、实例和快照，各是什么？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="342">
-      <a href="../../questions/342/"><div class="concept-settings-copy"><strong>用 prepare-template.py 给 Grasp 制作 E2B 模板时，为什么要从 @sha256: 固定摘要的基础环境镜像构建？</strong></div></a>
+      <a href="../../questions/342/"><div class="concept-settings-copy"><strong>构建 E2B 模板时，为什么用镜像摘要固定来源？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="343">
       <a href="../../questions/343/"><div class="concept-settings-copy"><strong>哪些东西应该提前打进 E2B 模板里，哪些 Grasp 逻辑会在沙箱每次开机时通过运行时包动态下发？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="344">
@@ -57,33 +57,33 @@
     </li><li class="concept-settings-row" data-concept-id="345">
       <a href="../../questions/345/"><div class="concept-settings-copy"><strong>同时配了普通开发模板和云桌面模板（desktop，建议 ≥ 4 CPU / 8192 MiB / 30 GiB）时，Grasp 怎么选出本次该用的那一份？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="346">
-      <a href="../../questions/346/"><div class="concept-settings-copy"><strong>prepare-template.py 自带的模板探针测试会检查哪些关键项（依赖工具、架构、可用工作区磁盘空间）？</strong></div></a>
+      <a href="../../questions/346/"><div class="concept-settings-copy"><strong>E2B 模板探针到底验证了什么？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="347">
-      <a href="../../questions/347/"><div class="concept-settings-copy"><strong>模板探针通过了，为什么还要从 Grasp 网页跑一次真实的模型对话和页面预览才算验收完成？</strong></div></a>
+      <a href="../../questions/347/"><div class="concept-settings-copy"><strong>模板探针通过，还要验哪些 Grasp 链路？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="348">
-      <a href="../../questions/348/"><div class="concept-settings-copy"><strong>接入官方 E2B Cloud 和接入自托管 E2B，在 API 地址、流量代理与内网互通上的主要配置差别是什么？</strong></div></a>
+      <a href="../../questions/348/"><div class="concept-settings-copy"><strong>托管 E2B 和自托管，连接配置差在哪里？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="349">
       <a href="../../questions/349/"><div class="concept-settings-copy"><strong>E2B 平台的 API Key，和 Grasp 控制面与 sandbox-gateway 之间通信的共享密钥，各自保护哪一段连接？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="350">
-      <a href="../../questions/350/"><div class="concept-settings-copy"><strong>照着 compose.e2b.yaml 部署时，为什么要求 Grasp 控制面和 E2B 网关部署在同一台机器并共享宿主机网络？</strong></div></a>
+      <a href="../../questions/350/"><div class="concept-settings-copy"><strong>为什么 E2B 网关把端点映射在宿主机回环地址？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="351">
       <a href="../../questions/351/"><div class="concept-settings-copy"><strong>E2B 默认拦截私网 IP（RFC1918），如果自托管 E2B 沙箱需要访问公司内网 Git 或 mcp_advertise，应该在哪里放行（orchestrator 的 ALLOW_SANDBOX_INTERNAL_CIDRS 并重建容器）？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="352">
       <a href="../../questions/352/"><div class="concept-settings-copy"><strong>为 E2B 沙箱单独暴露控制面回连入口时，反向代理应该把路径严格收窄到哪三条（/mcp/、/sandbox-inject/、GET /embed-api/origin/&lt;runID&gt;），避免把整个管理后台暴露出去？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="353">
-      <a href="../../questions/353/"><div class="concept-settings-copy"><strong>E2B 沙箱开启自动空闲回收（idle_ttl_minutes 默认 360 分钟）后，到底从哪一刻开始倒计时？网页开着、预览开着会续期吗？</strong></div></a>
+      <a href="../../questions/353/"><div class="concept-settings-copy"><strong>E2B 空闲计时，从哪一刻开始？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="354">
       <a href="../../questions/354/"><div class="concept-settings-copy"><strong>哪一种连接会真正暂停 E2B 的空闲回收倒计时（经 Grasp SSH 网关连着的本地 IDE）？断开后又怎么重新计时？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="355">
       <a href="../../questions/355/"><div class="concept-settings-copy"><strong>E2B 沙箱特有的「空闲内存归还（memory_trim：10 分钟清缓存、每 30 分钟 &gt; 1 GiB 再清）」和宿主机页面缓存限制（memory-cap）有什么用？勾选了「永不自动回收」它还会执行吗？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="356">
-      <a href="../../questions/356/"><div class="concept-settings-copy"><strong>工作流在人工门禁等人审批了一整晚，E2B 沙箱自动暂停释放算力后，第二天点批准任务能无缝接着跑吗？</strong></div></a>
+      <a href="../../questions/356/"><div class="concept-settings-copy"><strong>等审批时沙箱暂停，批准后怎么接着跑？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="357">
       <a href="../../questions/357/"><div class="concept-settings-copy"><strong>从 E2B 热暂停恢复后，内存里的进程状态回来了，但为什么原本连着的外部 TCP/HTTP 长连接还是需要重连？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="358">
       <a href="../../questions/358/"><div class="concept-settings-copy"><strong>solo_backup.keep 设为 1（E2B 原生暂停）和设为 &gt; 1（调用独立快照 API 保留多恢复点）在底层行为上有什么差别？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="359">
-      <a href="../../questions/359/"><div class="concept-settings-copy"><strong>在开启多恢复点（keep &gt; 1）前，为什么要先确认目标 E2B 服务商支持独立快照接口？从快照拉起新实例时，Grasp 沙箱 ID 和服务商实例 ID 谁变谁不变？</strong></div></a>
+      <a href="../../questions/359/"><div class="concept-settings-copy"><strong>从快照起新实例，为什么会看到两个不同的 ID？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="360">
       <a href="../../questions/360/"><div class="concept-settings-copy"><strong>上线 E2B 沙箱前，怎样设计一次「改文件 + 起后台服务 → 暂停 → 恢复 → 核对文件与进程」的完整演练？</strong></div></a>
     </li></ul>

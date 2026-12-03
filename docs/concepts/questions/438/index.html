@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>审计日志里的调用方字段，怎样帮你一眼区分「某某员工在网页上点的」还是「某条 CI 流水线用工作流 API Key 调的」？ · Grasp</title>
+  <title>查 API 启动来源，要对上外部运行记录 · Grasp</title>
   <meta name="description" content="网页操作可显示登录用户，外部 API 则标为工作流 API Key 类调用。想再确定是哪条流水线，需要把运行 ID 对到外部系统自己的记录。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/438/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/438/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>审计日志里的调用方字段，怎样帮你一眼区分「某某员工在网页上点的」还是「某条 CI 流水线用工作流 API Key 调的」？</h1><p class="concept-answer">网页操作可显示登录用户，外部 API 则标为工作流 API Key 类调用。想再确定是哪条流水线，需要把运行 ID 对到外部系统自己的记录。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>查 API 启动来源，要对上外部运行记录</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/1.webp" width="900" height="600" alt="Grok 指向两张看似同样的运行卡，一张有用户标记另一张有钥匙图标" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这一条没有显示登录用户名，怎么看是哪套流水线启动的？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/2.webp" width="900" height="600" alt="Kimi 打开审计，展示网页登录的一行和工作流 API Key 调用的一行" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>网页登录操作可显示当前用户。外部 API 这里标的是工作流 API Key 类调用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/3.webp" width="900" height="600" alt="Grok 拿出运行 ID 搜索外部流水线自己的构建记录，两侧匹配到同号" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我拿运行 ID 去流水线日志对号。这里对应到构建 842。</p></div><div class="concept-panel__evidence"><p>关联示例</p><pre><code>Grasp run-73 ↔ 外部构建 build-842</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/4.webp" width="900" height="600" alt="Kimi 将匹配的运行和触发者记录放进追踪档案，并保留有各自来源的两张卡" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>把两边记录一起保存。以后就能查到具体是哪套系统发的。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../437/">上一个概念</a><a href="../439/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

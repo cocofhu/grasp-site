@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What S3 permissions are needed for workspace backups, and why might MinIO need path_style? · Grasp</title>
+  <title>Scope workspace archive permissions to a bucket prefix · Grasp</title>
   <meta name="description" content="Grant `PutObject`, `GetObject`, `DeleteObject`, and `AbortMultipartUpload` on the intended bucket prefix. These cover writes, reads, cleanup, and canceling incomplete multipart uploads. `path_style: true` puts the bucket in the URL path for MinIO deployments without bucket subdomain DNS.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/390/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/390/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What S3 permissions are needed for workspace backups, and why might MinIO need path_style?</h1><p class="concept-answer">Grant <code>PutObject</code>, <code>GetObject</code>, <code>DeleteObject</code>, and <code>AbortMultipartUpload</code> on the intended bucket prefix. These cover writes, reads, cleanup, and canceling incomplete multipart uploads. <code>path_style: true</code> puts the bucket in the URL path for MinIO deployments without bucket subdomain DNS.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Scope workspace archive permissions to a bucket prefix</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/390/1.webp" width="900" height="600" alt="GLM lifts a key for the whole store even though the archive uses only one shelf" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Workspace archives go to S3. Should I give it access to the whole storage account?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/390/2.webp" width="900" height="600" alt="Kimi uses a narrow key for the archive prefix to write, read, delete and abort an incomplete upload" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grant the four actions on the archive prefix: write, read for restore, delete old points, and abort multipart uploads.</p></div><div class="concept-panel__evidence"><p>Bucket prefix object actions</p><pre><code>s3:PutObject
+s3:GetObject
+s3:DeleteObject
+s3:AbortMultipartUpload</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/390/3.webp" width="900" height="600" alt="GLM has no bucket-specific hostname on local MinIO and moves the bucket name from host to path" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>This MinIO setup doesn&#x27;t have bucket subdomains. I&#x27;ll turn on path-style access.</p></div><div class="concept-panel__evidence"><p>Example path-style URL</p><pre><code>https://storage.example.invalid/archives/grasp/task-a.tgz</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/390/4.webp" width="900" height="600" alt="Kimi restores from the saved archive and sees the neighboring prefix remain locked" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use a test task to verify save, restore and cleanup, then confirm the account cannot reach a neighboring prefix.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../389/">Previous concept</a><a href="../391/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

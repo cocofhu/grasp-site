@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does MaxAttempts do on a rollback connection? · Grasp</title>
+  <title>What is the difference between a rollback limit of zero and two? · Grasp</title>
   <meta name="description" content="A positive value caps the number of rollbacks. Once that budget is used, the connection becomes unavailable. Zero leaves this check without a finite cap. Configure a finite limit and an appropriate failure exit for tests that might keep failing.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/253/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/253/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What does MaxAttempts do on a rollback connection?</h1><p class="concept-answer">A positive value caps the number of rollbacks. Once that budget is used, the connection becomes unavailable. Zero leaves this check without a finite cap. Configure a finite limit and an appropriate failure exit for tests that might keep failing.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What is the difference between a rollback limit of zero and two?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/1.webp" width="900" height="600" alt="Grok sees the failing sample return to the same station repeatedly." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I put zero for the rollback limit. Why does it keep going back?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/2.webp" width="900" height="600" alt="Kimi shows that zero does not impose a finite rollback limit." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Zero means this check has no finite limit. A positive number caps attempts.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/3.webp" width="900" height="600" alt="Grok sets a finite limit and connects a failure route." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll set it to two and add a route for when that budget runs out.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/4.webp" width="900" height="600" alt="Kimi uses a persistently failing case to verify rollback becomes unavailable." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>After the budget runs out, the rollback edge is unavailable. Verify the next step with a repeated-failure test.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../252/">Previous concept</a><a href="../254/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Should a branch read a node output or structured JSON to check coverage and test failures? · Grasp</title>
+  <title>Should a branch read a node output or a JSON report? · Grasp</title>
   <meta name="description" content="Use a node output when the step reliably exposes a single verdict or coverage value. Read structured JSON when you need several measures from the underlying report. Test the field names and missing-field behavior with real examples.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/236/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/236/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>Should a branch read a node output or structured JSON to check coverage and test failures?</h1><p class="concept-answer">Use a node output when the step reliably exposes a single verdict or coverage value. Read structured JSON when you need several measures from the underlying report. Test the field names and missing-field behavior with real examples.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>Should a branch read a node output or a JSON report?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/1.webp" width="900" height="600" alt="DeepSeek Whale has a short pass result and a full report." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I only need the pass result to route the run. Do I need to reread the whole report?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/2.webp" width="900" height="600" alt="Claude passes the stable single value to the condition." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use the node output when it already provides a stable decision or coverage value.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/3.webp" width="900" height="600" alt="DeepSeek Whale opens several JSON fields for a more complex check." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>When I need both failure count and coverage, I&#x27;ll read those fields from the structured JSON.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/4.webp" width="900" height="600" alt="Claude tests the route with complete and missing-field reports." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use real samples to verify field names and missing-field behavior.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../235/">Previous concept</a><a href="../237/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

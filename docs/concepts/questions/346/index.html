@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>prepare-template.py 自带的模板探针测试会检查哪些关键项（依赖工具、架构、可用工作区磁盘空间）？ · Grasp</title>
+  <title>E2B 模板探针到底验证了什么？ · Grasp</title>
   <meta name="description" content="探针创建一台临时实例，检查架构、CPU 和内存、编码与引导工具、能力等级，以及实际可用的工作区空间。它验证的是模板能用。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/346/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/346/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>prepare-template.py 自带的模板探针测试会检查哪些关键项（依赖工具、架构、可用工作区磁盘空间）？</h1><p class="concept-answer">探针创建一台临时实例，检查架构、CPU 和内存、编码与引导工具、能力等级，以及实际可用的工作区空间。它验证的是模板能用。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>E2B 模板探针到底验证了什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/346/1.webp" width="900" height="600" alt="Grok 刚做完一份模板，想先试单台机器。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我先验证模板本身。探针会跑什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/346/2.webp" width="900" height="600" alt="Kimi 启动一台临时来宾机检查架构和资源。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>它创建临时实例，核对架构、CPU、内存和实际工作区空间。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/346/3.webp" width="900" height="600" alt="Grok 在同一实例验证编码工具、引导和能力等级。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>还会检查编码与引导工具，以及能力等级。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/346/4.webp" width="900" height="600" alt="Kimi 保存结果后进入真实链路测试准备。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这一步证明模板能启动并具备所需环境。再用 Grasp 跑一次真实任务。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../345/">上一个概念</a><a href="../347/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

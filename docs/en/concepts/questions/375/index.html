@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does the Tencent Cloud AGS image include envd, and what should the probe verify? · Grasp</title>
+  <title>Why the image starts but the gateway cannot initialize it · Grasp</title>
   <meta name="description" content="AGS needs a working `envd` in the image so the gateway can initialize and operate instances. Use `ags.Dockerfile` to install the compatible version. Check that the actual executable reports version 0.3.0 or later using the release probe.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/375/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/375/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why does the Tencent Cloud AGS image include envd, and what should the probe verify?</h1><p class="concept-answer">AGS needs a working <code>envd</code> in the image so the gateway can initialize and operate instances. Use <code>ags.Dockerfile</code> to install the compatible version. Check that the actual executable reports version 0.3.0 or later using the release probe.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why the image starts but the gateway cannot initialize it</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/1.webp" width="900" height="600" alt="MiniMax sees an AGS worker power on but cannot connect the gateway&#x27;s initialization lead" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The instance exists, but the gateway can&#x27;t initialize it. What&#x27;s missing if the image boots?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/2.webp" width="900" height="600" alt="Doubao opens the image&#x27;s toolbox and finds an empty slot where envd belongs" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The gateway uses envd to initialize and operate the instance. Install a compatible version in the image and make sure it runs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/3.webp" width="900" height="600" alt="MiniMax installs the envd component in a new image and reads its version on a test bench" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I&#x27;ll run the release probe against the new image and check the version that actually starts.</p></div><div class="concept-panel__evidence"><p>Verify both</p><pre><code>envd actually runs
+Version matches the AGS guide</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/4.webp" width="900" height="600" alt="Doubao starts a test instance, connects the gateway lead, and opens a session successfully" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The session is ready. Now the image is ready to go into the production tool.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../374/">Previous concept</a><a href="../376/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

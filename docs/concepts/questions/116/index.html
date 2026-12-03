@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同一个沙箱里的两个仓库，能不能各自使用不同的 Git 提交署名和不同的访问凭据？ · Grasp</title>
+  <title>同一个沙箱的两个仓库，可以各用一套授权和署名吗？ · Grasp</title>
   <meta name="description" content="可以。同一沙箱内每份仓库记录都能选择自己的访问凭据和提交署名。克隆、SSH/HTTPS 授权和 Git 提交按目标仓库匹配。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/116/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/116/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>同一个沙箱里的两个仓库，能不能各自使用不同的 Git 提交署名和不同的访问凭据？</h1><p class="concept-answer">可以。同一沙箱内每份仓库记录都能选择自己的访问凭据和提交署名。克隆、SSH/HTTPS 授权和 Git 提交按目标仓库匹配。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>同一个沙箱的两个仓库，可以各用一套授权和署名吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/1.webp" width="900" height="600" alt="豆包拿着不同团队负责的两份项目。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这个沙箱有前端和 API。两边的访问账号、提交署名不同。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/2.webp" width="900" height="600" alt="GLM 将两套封好的凭据分别摆在各仓库旁。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>可以在各自仓库记录选对应授权和署名。克隆时按目标仓库匹配。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/3.webp" width="900" height="600" alt="豆包在前端目录查当前提交署名，再到 API 检查。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我分别进两个目录，确认作者和远端访问是预期的组合。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/4.webp" width="900" height="600" alt="GLM 分别收下按各自身份交付的两个提交。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这样可以按各组规则交付每个仓库。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../115/">上一个概念</a><a href="../117/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

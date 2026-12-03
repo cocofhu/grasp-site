@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>用 prepare-template.py 给 Grasp 制作 E2B 模板时，为什么要从 @sha256: 固定摘要的基础环境镜像构建？ · Grasp</title>
+  <title>构建 E2B 模板时，为什么用镜像摘要固定来源？ · Grasp</title>
   <meta name="description" content="固定摘要让相同模板构建使用相同环境镜像，便于复现和回滚。只用可移动标签时，稍后拉到的基础镜像可能已经变了。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/342/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/342/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>用 prepare-template.py 给 Grasp 制作 E2B 模板时，为什么要从 @sha256: 固定摘要的基础环境镜像构建？</h1><p class="concept-answer">固定摘要让相同模板构建使用相同环境镜像，便于复现和回滚。只用可移动标签时，稍后拉到的基础镜像可能已经变了。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>构建 E2B 模板时，为什么用镜像摘要固定来源？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/1.webp" width="900" height="600" alt="Grok 重建同名模板，发现里面工具版本变了。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我重建用了同一个标签，怎么工具不同？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/2.webp" width="900" height="600" alt="Kimi 把可变标签和固定内容标识分开。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>标签可被更新。用确定的镜像摘要，模板构建才会用回同一原料。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/3.webp" width="900" height="600" alt="Grok 把本次测试过的摘要与模板构建记录保存在一起。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我把镜像摘要和模板版本一并记录。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/4.webp" width="900" height="600" alt="Kimi 用相同摘要重建，核对一个实际工具版本。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用这份记录复现或回滚，再检查实际工具版本。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../341/">上一个概念</a><a href="../343/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

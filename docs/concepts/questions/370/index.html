@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>官方 K8s 单副本 SQLite（Recreate）示例想升级成高可用多副本前，必须先把哪三块依赖改造成共享状态（外部数据库、共享附件目录、host_key_path 等）？ · Grasp</title>
+  <title>增加控制面副本前，先找共享状态 · Grasp</title>
   <meta name="description" content="先为控制面评估共享的外部数据库、支持一致写入的附件目录和其他持久状态。开 SSH 网关时多个副本还须共享主机密钥，并验证任务并发语义。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/370/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/370/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>官方 K8s 单副本 SQLite（Recreate）示例想升级成高可用多副本前，必须先把哪三块依赖改造成共享状态（外部数据库、共享附件目录、host_key_path 等）？</h1><p class="concept-answer">先为控制面评估共享的外部数据库、支持一致写入的附件目录和其他持久状态。开 SSH 网关时多个副本还须共享主机密钥，并验证任务并发语义。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>增加控制面副本前，先找共享状态</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/1.webp" width="900" height="600" alt="大肥鱼开两台 Grasp 控制台，在第一台上传文件，第二台的附件格空白" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>加了第二个实例，切过去就看不到刚上传的附件。两个实例现在各存一份？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/2.webp" width="900" height="600" alt="千问把两台机器接向同一个数据库和允许一致写入的附件存储" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先盘点持久状态。数据库和附件得有一致的读写方案，两台都要能看到同一份记录。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/3.webp" width="900" height="600" alt="大肥鱼用同一台笔记本从两个控制台连接 SSH，第一张钥匙与第二张外形对不上" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>附件两边能看到了。换副本连 SSH，怎么提示主机密钥变了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/370/4.webp" width="900" height="600" alt="千问把稳定的主机密钥配给两个入口，然后同时派同一个任务检查只执行一次" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>启用 SSH 网关的副本要共享主机密钥。上线前再验证两个实例同时处理任务时的行为。</p></div><div class="concept-panel__evidence"><p>演练三项</p><pre><code>附件跨副本可读
+SSH 指纹一致
+同一次任务的并发执行符合预期</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../369/">上一个概念</a><a href="../371/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does the compose.e2b.yaml example run Grasp and the E2B gateway on one host? · Grasp</title>
+  <title>Why does the E2B gateway map guest endpoints to host loopback? · Grasp</title>
   <meta name="description" content="In the reference Compose deployment the gateway maps instance endpoints to the host&#x27;s loopback address. Grasp and the gateway share that host network so Grasp can reach the mapped endpoints.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/350/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/350/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why does the compose.e2b.yaml example run Grasp and the E2B gateway on one host?</h1><p class="concept-answer">In the reference Compose deployment the gateway maps instance endpoints to the host&#x27;s loopback address. Grasp and the gateway share that host network so Grasp can reach the mapped endpoints.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why does the E2B gateway map guest endpoints to host loopback?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/350/1.webp" width="900" height="600" alt="Doubao sees that the example deployment returned a loopback endpoint." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The sandbox endpoint is loopback. Which machine can reach it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/350/2.webp" width="900" height="600" alt="Kimi shows the gateway mapping the guest endpoint onto the host." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>In the reference deployment, the E2B gateway maps guest endpoints onto host loopback.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/350/3.webp" width="900" height="600" alt="Doubao checks whether Grasp and the gateway share the host&#x27;s network." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>In this layout, Grasp and the gateway share that host network to reach the endpoint.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/350/4.webp" width="900" height="600" alt="Kimi verifies the expected endpoint from where Grasp runs." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Test the endpoint from the Grasp process&#x27;s network and check it against the deployment.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../349/">Previous concept</a><a href="../351/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

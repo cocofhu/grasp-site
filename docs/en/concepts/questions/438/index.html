@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does Audit distinguish a website user from a CI workflow API call? · Grasp</title>
+  <title>Match an API-triggered run to the external caller · Grasp</title>
   <meta name="description" content="Website actions can identify the signed-in user. External requests are identified as workflow API key calls. Match the Grasp run ID to the CI system&#x27;s records to locate the exact pipeline.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/438/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/438/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>How does Audit distinguish a website user from a CI workflow API call?</h1><p class="concept-answer">Website actions can identify the signed-in user. External requests are identified as workflow API key calls. Match the Grasp run ID to the CI system&#x27;s records to locate the exact pipeline.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Match an API-triggered run to the external caller</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/1.webp" width="900" height="600" alt="Grok compares two similar run cards, one with a user marker and one with a key symbol" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>This run doesn&#x27;t show a signed-in user. How can I tell which pipeline started it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/2.webp" width="900" height="600" alt="Kimi shows separate audit rows for a signed-in web action and a workflow API key call" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Web actions can show the signed-in user. An external call is marked as a workflow API-key action.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/3.webp" width="900" height="600" alt="Grok looks up the run ID in the external pipeline&#x27;s build records and matches it on both sides" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll match the run ID in the pipeline&#x27;s own log. It belongs to build 842.</p></div><div class="concept-panel__evidence"><p>Example correlation</p><pre><code>Grasp run-73 ↔ external build-842</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/438/4.webp" width="900" height="600" alt="Kimi files the matched run and caller while retaining both original records" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Keep both records linked so the team can identify the specific caller later.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../437/">Previous concept</a><a href="../439/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

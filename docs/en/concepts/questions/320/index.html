@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What three connections explain Grasp&#x27;s architecture on a whiteboard? · Grasp</title>
+  <title>Which connections belong in a minimal Grasp deployment sketch? · Grasp</title>
   <meta name="description" content="Draw the browser connecting to Grasp, Grasp managing sandboxes through the gateway, and the sandbox connecting back to Grasp for its runtime and MCP. Draw Git and the model service as sandbox dependencies.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/320/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/320/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What three connections explain Grasp&#x27;s architecture on a whiteboard?</h1><p class="concept-answer">Draw the browser connecting to Grasp, Grasp managing sandboxes through the gateway, and the sandbox connecting back to Grasp for its runtime and MCP. Draw Git and the model service as sandbox dependencies.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Which connections belong in a minimal Grasp deployment sketch?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/1.webp" width="900" height="600" alt="DeepSeek Whale follows the first connection from the browser to Grasp." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>First, the user&#x27;s browser connects to Grasp.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/2.webp" width="900" height="600" alt="Claude sends a sandbox creation request from Grasp to the gateway." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Second, Grasp manages sandboxes through the gateway.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/3.webp" width="900" height="600" alt="DeepSeek Whale follows the sandbox-initiated runtime and MCP path back to Grasp." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Third, the sandbox connects back for the runtime and MCP.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/4.webp" width="900" height="600" alt="Claude places the model endpoint and Git among the sandbox dependencies." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Add models and Git as sandbox dependencies. Mark where each connection begins.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../319/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

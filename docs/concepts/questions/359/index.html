@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在开启多恢复点（keep &gt; 1）前，为什么要先确认目标 E2B 服务商支持独立快照接口？从快照拉起新实例时，Grasp 沙箱 ID 和服务商实例 ID 谁变谁不变？ · Grasp</title>
+  <title>从快照起新实例，为什么会看到两个不同的 ID？ · Grasp</title>
   <meta name="description" content="多恢复点需要服务商真正支持独立快照接口。由快照启动新实例时，服务商实例 ID 会改变，Grasp 自己记录的沙箱身份保持可追踪。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/359/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/359/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>在开启多恢复点（keep &gt; 1）前，为什么要先确认目标 E2B 服务商支持独立快照接口？从快照拉起新实例时，Grasp 沙箱 ID 和服务商实例 ID 谁变谁不变？</h1><p class="concept-answer">多恢复点需要服务商真正支持独立快照接口。由快照启动新实例时，服务商实例 ID 会改变，Grasp 自己记录的沙箱身份保持可追踪。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>从快照起新实例，为什么会看到两个不同的 ID？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/1.webp" width="900" height="600" alt="Grok 从以前的快照恢复后看到一个新服务商实例编号。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>报告里的服务商实例 ID 变了，Grasp 还是原任务。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/2.webp" width="900" height="600" alt="Kimi 先确认后端支持独立快照接口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>多恢复点要服务商支持独立快照。用这个快照可以启动新实例。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/3.webp" width="900" height="600" alt="Grok 对照恢复前后的服务商实例 ID。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>启动新实例时，服务商给了新 ID。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/359/4.webp" width="900" height="600" alt="Kimi 从 Grasp 沙箱记录追到两个实际实例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Grasp 记录的沙箱身份可继续追踪。从同一记录找前后实例。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../358/">上一个概念</a><a href="../360/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

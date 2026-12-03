@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>引用一条很长的旧会话时，AI 一开始会看到整段全文还是摘要？想查更早的细节 AI 会调用什么工具（read_reference）？ · Grasp</title>
+  <title>引用很长的旧会话，怎么找一条原文？ · Grasp</title>
   <meta name="description" content="Agent 先得到被引用会话的需求摘要。要看更早的原文，可用 `read_reference` 分页读快照，并指出它依据了哪条历史记录。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/125/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/125/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/references/">引用与附件</a></nav><h1>引用一条很长的旧会话时，AI 一开始会看到整段全文还是摘要？想查更早的细节 AI 会调用什么工具（read_reference）？</h1><p class="concept-answer">Agent 先得到被引用会话的需求摘要。要看更早的原文，可用 <code>read_reference</code> 分页读快照，并指出它依据了哪条历史记录。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/references/">引用与附件</a></nav><h1>引用很长的旧会话，怎么找一条原文？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/125/1.webp" width="900" height="600" alt="Grok 用简短摘要引用一份很长的会话。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我引用了旧会话。决定订单列的原话在哪？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/125/2.webp" width="900" height="600" alt="Kimi 先看作为本轮背景的需求摘要。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Agent 先拿到引用会话的需求摘要。先用它找主题。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/125/3.webp" width="900" height="600" alt="Kimi 从有页签的历史记录逐页找原文。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>需要早期原文时，可以用 read_reference 分页读这份快照。</p></div><div class="concept-panel__evidence"><p>历史原文工具</p><pre><code>read_reference</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/125/4.webp" width="900" height="600" alt="Grok 将找到的那条原始决定和当前规则对照。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我请 Agent 说明用了哪条历史记录，再核对这轮是否仍适用。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../124/">上一个概念</a><a href="../126/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

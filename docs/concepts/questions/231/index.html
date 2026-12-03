@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>画布上 success（成功）、failure（失败）、rollback（回滚）三种连线各自在什么情况下被触发？ · Grasp</title>
+  <title>成功边、失败边、回滚边分别把任务带到哪？ · Grasp</title>
   <meta name="description" content="成功边用于条件满足的正常推进，失败边用于处理失败后的替代路径。回滚边回到指定前置节点，可恢复目标检查点记录的变量并受尝试次数约束。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/231/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/231/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>画布上 success（成功）、failure（失败）、rollback（回滚）三种连线各自在什么情况下被触发？</h1><p class="concept-answer">成功边用于条件满足的正常推进，失败边用于处理失败后的替代路径。回滚边回到指定前置节点，可恢复目标检查点记录的变量并受尝试次数约束。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>成功边、失败边、回滚边分别把任务带到哪？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/1.webp" width="900" height="600" alt="豆包在测试结束位置看到三种出口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>同样放在测试后面，这几条边接下去有什么不同？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/2.webp" width="900" height="600" alt="Claude 将达标票送到验收，将错误票送到补救。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>成功边用于正常推进。失败边接失败后的处理步骤。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/3.webp" width="900" height="600" alt="豆包沿回滚路线回到先前的检查点。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>回滚边回到指定前置节点，可以恢复那个检查点记录的变量。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/4.webp" width="900" height="600" alt="Claude 查看失败重试的尝试次数。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>回滚受尝试次数限制。用测试运行核对变量与实际回退位置。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../230/">上一个概念</a><a href="../232/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

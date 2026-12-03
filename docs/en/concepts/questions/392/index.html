@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When should I use SQLite, MySQL, or PostgreSQL? · Grasp</title>
+  <title>Choose a database for evaluation or production · Grasp</title>
   <meta name="description" content="SQLite can suit a single-instance trial. Consider MySQL or PostgreSQL when production already has a shared database service. Choose based on your operations capacity, concurrency, and recovery requirements.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/392/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/392/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>When should I use SQLite, MySQL, or PostgreSQL?</h1><p class="concept-answer">SQLite can suit a single-instance trial. Consider MySQL or PostgreSQL when production already has a shared database service. Choose based on your operations capacity, concurrency, and recovery requirements.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Choose a database for evaluation or production</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/1.webp" width="900" height="600" alt="ChatGPT sets down a compact local trial with a single database file beside it" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I&#x27;m evaluating alone on my computer. Do I need a separate database service?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/2.webp" width="900" height="600" alt="Claude opens a trial task on a single computer with its database file" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>SQLite is fine for a single-instance evaluation. Start by trying the task, preview, and review flow.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/3.webp" width="900" height="600" alt="ChatGPT points to the team&#x27;s existing shared database as several workstations prepare to connect" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>For the team rollout, we already operate PostgreSQL and have a backup and restore process.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/4.webp" width="900" height="600" alt="Claude checks concurrency and a restore exercise before choosing the team&#x27;s database" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Choose by concurrency and recovery needs. MySQL is another option for production when you already operate it.</p></div><div class="concept-panel__evidence"><p>Selection criteria</p><pre><code>Operations · concurrency · recovery objectives</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../391/">Previous concept</a><a href="../393/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>我在浏览器输入框点发送后，一条消息经过哪几跳才真正送进沙箱里的编码工具（WSP / ACP 桥接）？ · Grasp</title>
+  <title>我发一句话，经过哪些连接才到 Agent？ · Grasp</title>
   <meta name="description" content="浏览器把任务送到 Grasp 服务。服务经 WSP 连接沙箱的会话进程，沙箱桥接层再用 ACP 或该工具的适配方式把输入交给编码工具。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/303/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/303/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>我在浏览器输入框点发送后，一条消息经过哪几跳才真正送进沙箱里的编码工具（WSP / ACP 桥接）？</h1><p class="concept-answer">浏览器把任务送到 Grasp 服务。服务经 WSP 连接沙箱的会话进程，沙箱桥接层再用 ACP 或该工具的适配方式把输入交给编码工具。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>我发一句话，经过哪些连接才到 Agent？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/1.webp" width="900" height="600" alt="大肥鱼从浏览器发送一句只读请求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我点了发送，输入怎么到沙箱里的编码工具？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/2.webp" width="900" height="600" alt="Claude 在 Grasp 服务接收浏览器请求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>浏览器先把任务送给 Grasp 服务。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/3.webp" width="900" height="600" alt="大肥鱼沿服务一侧看到它连接沙箱会话进程。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>服务经 WSP 接到沙箱里的会话进程。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/4.webp" width="900" height="600" alt="Claude 看桥接层把输入送进工具再看到回复。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>沙箱桥接再用 ACP 或对应适配方式交给编码工具。</p></div><div class="concept-panel__evidence"><p>两段连接</p><pre><code>Grasp → WSP → 沙箱会话
+沙箱桥接 → ACP / 适配协议 → 编码工具</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../302/">上一个概念</a><a href="../304/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

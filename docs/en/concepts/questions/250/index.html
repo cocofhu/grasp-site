@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What happens when a named failure exit has no connection? · Grasp</title>
+  <title>Why didn&#x27;t a named failure return to implementation automatically? · Grasp</title>
   <meta name="description" content="Grasp matches a named failure against connections for that exit. If there is no match, the result has no routing destination. Connect that exit explicitly to implementation if that is where the business failure should go.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/250/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/250/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What happens when a named failure exit has no connection?</h1><p class="concept-answer">Grasp matches a named failure against connections for that exit. If there is no match, the result has no routing destination. Connect that exit explicitly to implementation if that is where the business failure should go.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>Why didn&#x27;t a named failure return to implementation automatically?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/1.webp" width="900" height="600" alt="DeepSeek Whale sees a named failure but no next step in the timeline." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>It reported Permission failure. I expected it to return to implementation.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/2.webp" width="900" height="600" alt="Claude checks the connector for that named result." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A named failure matches its own exit. Without a matching edge there is no route target.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/3.webp" width="900" height="600" alt="DeepSeek Whale explicitly connects that exit to implementation." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll connect Permission failure to implementation and rerun the same failing case.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/4.webp" width="900" height="600" alt="Claude confirms both the selected output and next node are correct." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Compare the report&#x27;s outcome name with the next timeline entry. It now returns to implementation.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../249/">Previous concept</a><a href="../251/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

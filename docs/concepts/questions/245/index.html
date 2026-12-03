@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>怎么核对测试评审节点真正测的是实现节点刚写完的代码，而不是旧分支？ · Grasp</title>
+  <title>怎么确认测试的是刚实现的那份代码？ · Grasp</title>
   <meta name="description" content="在测试节点核对实际仓库、分支、基线和变更版本，再跑能检出新行为的用例。报告记下对应运行和实现产物，验证来源容易追踪。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/245/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/245/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>怎么核对测试评审节点真正测的是实现节点刚写完的代码，而不是旧分支？</h1><p class="concept-answer">在测试节点核对实际仓库、分支、基线和变更版本，再跑能检出新行为的用例。报告记下对应运行和实现产物，验证来源容易追踪。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>怎么确认测试的是刚实现的那份代码？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/245/1.webp" width="900" height="600" alt="大肥鱼收到报告通过，还想核对本次源码。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>报告说通过。我怎么确认它测的是刚改好的版本？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/245/2.webp" width="900" height="600" alt="Claude 在测试节点核对仓库、分支、基线和改动。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先确认实际仓库、分支、基线，以及本次实现的改动版本。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/245/3.webp" width="900" height="600" alt="大肥鱼跑了一条专门验证新增导出规则的样例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>再选会检出新行为的用例，这条必须包括第二页订单。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/245/4.webp" width="900" height="600" alt="Claude 把报告标到正确运行和实现产物。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>报告记下本次运行和实现材料。以后能核对测试针对哪份代码。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../244/">上一个概念</a><a href="../246/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>什么样的团队和信任范围适合用单机 Docker 部署，什么时候应该换成隔离更强的 E2B 微虚拟机？ · Grasp</title>
+  <title>Docker 和微虚拟机，怎么按团队信任范围选？ · Grasp</title>
   <meta name="description" content="内部同一信任范围、已有 Linux 主机时，Docker 容易试跑。需要更强的任务间隔离或专用内核边界时，可以评估微虚拟机，仍要核对网络、权限与资源限制。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/330/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/330/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>什么样的团队和信任范围适合用单机 Docker 部署，什么时候应该换成隔离更强的 E2B 微虚拟机？</h1><p class="concept-answer">内部同一信任范围、已有 Linux 主机时，Docker 容易试跑。需要更强的任务间隔离或专用内核边界时，可以评估微虚拟机，仍要核对网络、权限与资源限制。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>Docker 和微虚拟机，怎么按团队信任范围选？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/1.webp" width="900" height="600" alt="大肥鱼准备给同组做一次内部试运行。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我们已有 Linux 主机，先给同组试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/2.webp" width="900" height="600" alt="Claude 在同一信任范围用 Docker 跑一项小任务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>同一信任范围加现成主机，Docker 往往容易试跑。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/3.webp" width="900" height="600" alt="大肥鱼在另一方案检查不同任务之间的内核边界。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>另一组任务需要更强隔离，我评估微虚拟机。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/4.webp" width="900" height="600" alt="Claude 用试运行核对网络、权限和资源限制。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>逐项验证网络、权限和资源限制，再决定这类任务放哪儿。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../329/">上一个概念</a><a href="../331/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

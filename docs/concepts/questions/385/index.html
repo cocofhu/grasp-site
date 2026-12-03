@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱里同时跑着 Coding Agent、前端构建和 Chromium 浏览器，怎么按项目体量预估每张工作台要分多少内存？ · Grasp</title>
+  <title>给沙箱选内存，先看同时工作的峰值 · Grasp</title>
   <meta name="description" content="用典型项目在实测环境分开看 CLI、构建和浏览器的内存峰值，叠加可能同时工作的情况并留出余量。小规模试跑后再定模板或网关规格。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/385/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/385/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>沙箱里同时跑着 Coding Agent、前端构建和 Chromium 浏览器，怎么按项目体量预估每张工作台要分多少内存？</h1><p class="concept-answer">用典型项目在实测环境分开看 CLI、构建和浏览器的内存峰值，叠加可能同时工作的情况并留出余量。小规模试跑后再定模板或网关规格。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>给沙箱选内存，先看同时工作的峰值</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/1.webp" width="900" height="600" alt="GLM 给命令行、构建、浏览器三张卡贴上同一个低内存标签，构建开始时指针升高" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>聊天单独跑得动，为什么一打开预览再打包就被杀了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/2.webp" width="900" height="600" alt="Kimi 用同一个典型项目把三条内存曲线分别测出来" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>分开测 Agent CLI、构建和浏览器的峰值，用一份平时真会跑的项目。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/3.webp" width="900" height="600" alt="GLM 让构建和浏览器同时工作，三条曲线叠在时间轴的同一段" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>构建这一分钟和预览重在一起，合计峰值远高于只聊天的时候。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/4.webp" width="900" height="600" alt="Kimi 调高测试模板预算到峰值上方，重复相同任务直到报告和预览同时成功" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>给这段并发留余量，再小规模试跑。通过后才改默认模板规格。</p></div><div class="concept-panel__evidence"><p>测试组合示例</p><pre><code>Agent CLI + npm run build + 浏览器预览</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../384/">上一个概念</a><a href="../386/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

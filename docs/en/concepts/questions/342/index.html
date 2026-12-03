@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why build an E2B template from a base image pinned by digest? · Grasp</title>
+  <title>Why pin the image digest when building an E2B template? · Grasp</title>
   <meta name="description" content="The pinned digest makes repeated builds use the same environment image and helps reproduce or roll back a template. A movable image tag can resolve to different content later.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/342/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/342/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why build an E2B template from a base image pinned by digest?</h1><p class="concept-answer">The pinned digest makes repeated builds use the same environment image and helps reproduce or roll back a template. A movable image tag can resolve to different content later.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>Why pin the image digest when building an E2B template?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/1.webp" width="900" height="600" alt="Grok rebuilds a same-named template and gets different tool versions." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The same tag rebuilt with different tools. Why?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/2.webp" width="900" height="600" alt="Kimi separates a movable label from an identifier for exact contents." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A tag can move. Pinning a digest makes the build use the same base image.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/3.webp" width="900" height="600" alt="Grok records the tested digest with the template build." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll record the image digest with the template build version.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/342/4.webp" width="900" height="600" alt="Kimi rebuilds with the same digest and checks an installed tool version." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use that record to reproduce or roll back, then check actual tool versions.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../341/">Previous concept</a><a href="../343/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

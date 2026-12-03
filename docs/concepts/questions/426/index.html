@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>管理员怎么在「设置 → 常规」里配置全局品牌名称与首页副标题，让团队内部打开时一眼认出这是自家环境？ · Grasp</title>
+  <title>用产品名认出当前环境 · Grasp</title>
   <meta name="description" content="管理员从「设置 → 常规」填写产品名和首页副标题后保存，打开首页和侧栏核对。它们用于环境辨认，底层运行配置继续按自己的设置。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/426/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/426/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>管理员怎么在「设置 → 常规」里配置全局品牌名称与首页副标题，让团队内部打开时一眼认出这是自家环境？</h1><p class="concept-answer">管理员从「设置 → 常规」填写产品名和首页副标题后保存，打开首页和侧栏核对。它们用于环境辨认，底层运行配置继续按自己的设置。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>用产品名认出当前环境</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/426/1.webp" width="900" height="600" alt="MiniMax 打开两台看起来相同的 Grasp，差点把测试工单提交到生产" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>测试站和生产看起来一模一样，我差点把试跑发错地方。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/426/2.webp" width="900" height="600" alt="千问用管理员打开常规设置，为测试站填写明显不同的产品名与副标题" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>在「设置 → 常规」改测试站产品名和首页副标题。</p></div><div class="concept-panel__evidence"><p>配置示例</p><pre><code>产品名：Grasp 测试站
+首页副标题：使用测试仓库</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/426/3.webp" width="900" height="600" alt="MiniMax 保存后打开首页对照两个页面，侧栏和首页明确出现同一个环境标签" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>首页和侧栏都好认了。我可以确认当前是在测试站。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/426/4.webp" width="900" height="600" alt="千问再打开运行设置核对其定义的后端，指向原本单独的配置盒" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>环境名称是给团队辨认的。沙箱和模型照各自的运行设置配置。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../425/">上一个概念</a><a href="../427/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

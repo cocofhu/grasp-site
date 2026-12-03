@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does Usage count, and why is tokenledger append-only? · Grasp</title>
+  <title>How model usage gets recorded · Grasp</title>
   <meta name="description" content="Usage reports upstream model tokens, usually including inputs, outputs, and cache counts. The append-only ledger preserves each reported contribution so it can be grouped by turn, model, or run.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/427/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/427/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>What does Usage count, and why is tokenledger append-only?</h1><p class="concept-answer">Usage reports upstream model tokens, usually including inputs, outputs, and cache counts. The append-only ledger preserves each reported contribution so it can be grouped by turn, model, or run.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>How model usage gets recorded</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/427/1.webp" width="900" height="600" alt="GLM sends a first model request and one line appears in the ledger" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I asked for a summary and then a rewrite. Where does that run&#x27;s usage come from?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/427/2.webp" width="900" height="600" alt="ChatGPT puts input, output and cache measurements for each call on separate ledger entries" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The upstream model reports usage by turn. The ledger appends an entry for each contribution.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/427/3.webp" width="900" height="600" alt="GLM opens both entries within one run and filters by turn and model" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I can inspect the two turns and then group usage by model or by run.</p></div><div class="concept-panel__evidence"><p>Example ledger</p><pre><code>Turn 1 · 600 input · 120 output
+Turn 2 · 780 input · 160 output</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/427/4.webp" width="900" height="600" alt="ChatGPT totals the two contributions and points back to the preserved original entries" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The rollup gives total usage for the run, and you can still inspect each turn&#x27;s contribution.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../426/">Previous concept</a><a href="../428/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does a message travel from the browser to a coding tool in the sandbox? · Grasp</title>
+  <title>Which connections carry my message to the coding agent? · Grasp</title>
   <meta name="description" content="The browser sends it to the Grasp server. The server connects to the sandbox conversation process over WSP. The bridge in the sandbox passes the input to the coding tool using ACP or the tool&#x27;s own adapter.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/303/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/303/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How does a message travel from the browser to a coding tool in the sandbox?</h1><p class="concept-answer">The browser sends it to the Grasp server. The server connects to the sandbox conversation process over WSP. The bridge in the sandbox passes the input to the coding tool using ACP or the tool&#x27;s own adapter.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Which connections carry my message to the coding agent?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/1.webp" width="900" height="600" alt="DeepSeek Whale sends a short read-only request from her browser." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I selected Send. How does the message reach the coding tool?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/2.webp" width="900" height="600" alt="Claude receives the browser request at the Grasp service." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The browser sends the task to the Grasp service first.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/3.webp" width="900" height="600" alt="DeepSeek Whale follows the service connection into the sandbox session." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The service connects to the sandbox session process over WSP.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/303/4.webp" width="900" height="600" alt="Claude sees the bridge pass the request to the tool and receive its reply." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The sandbox bridge then passes input to the coding tool via ACP or its adapter.</p></div><div class="concept-panel__evidence"><p>Two connections</p><pre><code>Grasp → WSP → sandbox session
+Sandbox bridge → ACP or adapter → coding tool</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../302/">Previous concept</a><a href="../304/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

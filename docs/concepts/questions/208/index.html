@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>既然实现 Agent 自己也会跑测试，为什么还要单独设一个「测试评审（TestReview）」角色独立把关？ · Grasp</title>
+  <title>实现已经自测，还要独立评审什么？ · Grasp</title>
   <meta name="description" content="实现节点的自测检查做法是否能跑。独立测试评审按规格重新试关键路径，写下失败、未覆盖和风险，避免只验证实现者已经想过的情况。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/208/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/208/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">工作流</a></nav><h1>既然实现 Agent 自己也会跑测试，为什么还要单独设一个「测试评审（TestReview）」角色独立把关？</h1><p class="concept-answer">实现节点的自测检查做法是否能跑。独立测试评审按规格重新试关键路径，写下失败、未覆盖和风险，避免只验证实现者已经想过的情况。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">工作流</a></nav><h1>实现已经自测，还要独立评审什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/208/1.webp" width="900" height="600" alt="豆包递上自己试过的导出文件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我用管理员账号试过，导出能下。还要再测吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/208/2.webp" width="900" height="600" alt="Kimi 根据验收规格换成普通部门账号。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>自测确认实现能跑。独立评审按规格再走关键路径。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/208/3.webp" width="900" height="600" alt="Kimi 发现退回了另一个部门的订单。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>普通部门账号导出了别部门订单。管理员自测没有覆盖这条。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/208/4.webp" width="900" height="600" alt="豆包收下写明失败和未覆盖情况的报告。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我按报告修权限，再让评审重新走这个路径。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../207/">上一个概念</a><a href="../209/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

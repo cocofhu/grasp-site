@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What order does Grasp use for rollback, failure routing, and in-place retries? · Grasp</title>
+  <title>In what order are rollback, failure routing, and in-place retries tried? · Grasp</title>
   <meta name="description" content="For an ordinary failure, the engine tries an applicable rollback connection first and then a failure connection. If neither applies, it considers an in-place retry. A named failure routes using its own exit.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/249/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/249/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What order does Grasp use for rollback, failure routing, and in-place retries?</h1><p class="concept-answer">For an ordinary failure, the engine tries an applicable rollback connection first and then a failure connection. If neither applies, it considers an in-place retry. A named failure routes using its own exit.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>In what order are rollback, failure routing, and in-place retries tried?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/1.webp" width="900" height="600" alt="Grok sees several possible routes following a failed test." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Both rollback and failure edges are configured. Which is tried first?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/2.webp" width="900" height="600" alt="Kimi routes an ordinary failure to an available rollback edge first." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>For an ordinary failure, try usable rollback first, then a failure edge.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/3.webp" width="900" height="600" alt="Grok checks in-place retry after neither route matches." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Only if neither route applies does the engine consider an in-place retry.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/4.webp" width="900" height="600" alt="Kimi shows a named failure using its own connector." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Named failures match their specific exits. Verify each path in the timeline.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../248/">Previous concept</a><a href="../250/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

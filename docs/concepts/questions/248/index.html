@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>底层模型接口突然短暂抖动报错时，引擎的「原地自动重试（默认最多 3 次）」在什么条件下会触发，什么确定性错误绝不会重试？ · Grasp</title>
+  <title>什么时候故障会在同一个节点原地重试？ · Grasp</title>
   <meta name="description" content="在没有可走的失败或回滚路径且故障被标为可恢复时，会按预算原地再试，默认最多 3 次。已有明确的结构化产物缺失、业务拒绝或无法刷新授权等确定性问题需要先处理原因。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/248/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/248/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>底层模型接口突然短暂抖动报错时，引擎的「原地自动重试（默认最多 3 次）」在什么条件下会触发，什么确定性错误绝不会重试？</h1><p class="concept-answer">在没有可走的失败或回滚路径且故障被标为可恢复时，会按预算原地再试，默认最多 3 次。已有明确的结构化产物缺失、业务拒绝或无法刷新授权等确定性问题需要先处理原因。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>什么时候故障会在同一个节点原地重试？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/248/1.webp" width="900" height="600" alt="豆包面对两次失败，一次短暂错误，一次固定缺产物。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这两个都失败了，为什么只重试一个？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/248/2.webp" width="900" height="600" alt="Kimi 检查可恢复标记和有无失败或回滚路径。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>没有可走的失败或回滚边、并且故障可恢复时，才会按预算原地再试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/248/3.webp" width="900" height="600" alt="豆包从时间线数同一节点的尝试次数。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这条没有替代路线。默认最多再试 3 次。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/248/4.webp" width="900" height="600" alt="Kimi 对需要补齐产物或修授权的案例先处理原因。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>缺结构化产物、业务拒绝或没法刷新授权，先解决确定的原因。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../247/">上一个概念</a><a href="../249/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

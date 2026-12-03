@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent 写完规格或测试报告后，是怎么通过 Run 级独立令牌把产物交回 Grasp 服务端（grasp-tool MCP）的？ · Grasp</title>
+  <title>Agent 交一个产物，服务器怎么知道属于哪次运行？ · Grasp</title>
   <meta name="description" content="在有写入能力的节点，Agent 调用 `grasp-tool` 里对应的产物工具。受当前运行范围限制的令牌用来验证归属，服务端保存产物内容和版本供人检查。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/305/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/305/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>Agent 写完规格或测试报告后，是怎么通过 Run 级独立令牌把产物交回 Grasp 服务端（grasp-tool MCP）的？</h1><p class="concept-answer">在有写入能力的节点，Agent 调用 <code>grasp-tool</code> 里对应的产物工具。受当前运行范围限制的令牌用来验证归属，服务端保存产物内容和版本供人检查。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>Agent 交一个产物，服务器怎么知道属于哪次运行？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/1.webp" width="900" height="600" alt="大肥鱼在实现运行看到一份报告待上传。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我生成的报告要怎么进本次产物列表？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/2.webp" width="900" height="600" alt="Claude 从有写权限的节点用平台工具登记报告。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>有写入能力的节点通过 grasp-tool 调用对应的产物工具。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/3.webp" width="900" height="600" alt="大肥鱼查看运行令牌的限定归属，不把值显示出来。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>服务端用当前运行范围的令牌验证归属。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/4.webp" width="900" height="600" alt="Claude 在产物页打开已经保存的报告版本。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>内容和版本由服务端保存，验收时从本次运行打开。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../304/">上一个概念</a><a href="../306/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

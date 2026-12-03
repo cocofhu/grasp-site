@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What do input, output, cacheRead, and cacheWrite tokens tell me? · Grasp</title>
+  <title>Read the four token counters in a model turn · Grasp</title>
   <meta name="description" content="Input measures context sent to the model. Output measures the generated content. Cache reads show reused context and cache writes show context stored in cache. Review all four with the pricing and the way your prompts build context.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/428/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/428/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>What do input, output, cacheRead, and cacheWrite tokens tell me?</h1><p class="concept-answer">Input measures context sent to the model. Output measures the generated content. Cache reads show reused context and cache writes show context stored in cache. Review all four with the pricing and the way your prompts build context.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Read the four token counters in a model turn</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/428/1.webp" width="900" height="600" alt="ChatGPT opens one turn and lays out its context and generated answer cards" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>One reply shows four token counters. What are the other two besides input and output?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/428/2.webp" width="900" height="600" alt="GLM connects sent context and generated answer to their own meters and isolates reusable context" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Input reflects context sent with the request. Output reflects what the model generates.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/428/3.webp" width="900" height="600" alt="ChatGPT retrieves shared context from a reuse shelf and stores another piece for a future call" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Cache reads show reused context. Cache writes show what was stored in the cache this time.</p></div><div class="concept-panel__evidence"><p>Four counters</p><pre><code>Input · output · cache read · cache write</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/428/4.webp" width="900" height="600" alt="GLM compares all four counters with the price table and context-strategy experiment" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Compare all four against pricing and context choices. Output alone tells only part of the story.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../427/">Previous concept</a><a href="../429/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在 Docker / K8s 上因为不会自动空闲回收，或者在 E2B 上勾了「永不自动回收」，做团队容量规划时要怎么算并发余量？ · Grasp</title>
+  <title>一直保活的工作台要算进容量 · Grasp</title>
   <meta name="description" content="把长时间留着的沙箱算进固定占用，再估高峰任务数和冷启动余量。Docker/K8s 通常要主动释放，E2B 显式保活也会持续占名额。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/383/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/383/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>在 Docker / K8s 上因为不会自动空闲回收，或者在 E2B 上勾了「永不自动回收」，做团队容量规划时要怎么算并发余量？</h1><p class="concept-answer">把长时间留着的沙箱算进固定占用，再估高峰任务数和冷启动余量。Docker/K8s 通常要主动释放，E2B 显式保活也会持续占名额。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>一直保活的工作台要算进容量</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/1.webp" width="900" height="600" alt="GLM 绘出两张一夜未关的工作台，又收到一叠早晨任务卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>平时两台长期留着，上午最忙时还来八个任务。上限就设八？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/2.webp" width="900" height="600" alt="Kimi 把两张保留卡和八张高峰卡排在容量板上，再预留一个启动空槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先加上固定占用，再加高峰并发，给冷启动和释放时间留点余量。</p></div><div class="concept-panel__evidence"><p>估算示例</p><pre><code>2 台常驻 + 8 台高峰并发 + 冷启动余量</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/3.webp" width="900" height="600" alt="GLM 去查看两个 Docker 与 K8s 任务机器并发现仍插着容量插头" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>Docker 和 K8s 的任务还在挂着。我让不再需要的会话走正常释放。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/383/4.webp" width="900" height="600" alt="Kimi 检查另一台明确设为保活的 E2B 工作台，它仍占一个橙色容量格" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>E2B 如果显式保活也一样要算。跑一轮高峰，再用实际占用修正计划。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../382/">上一个概念</a><a href="../384/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

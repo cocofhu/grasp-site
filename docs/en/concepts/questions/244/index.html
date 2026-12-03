@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does one workflow run execute one node at a time and reuse the same sandbox? · Grasp</title>
+  <title>Can nodes edit the same workspace in parallel? · Grasp</title>
   <meta name="description" content="The engine advances through one active node at a time. That run reuses its sandbox so the next step can access the earlier changes and the steps take turns using the same workspace.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/244/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/244/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>Why does one workflow run execute one node at a time and reuse the same sandbox?</h1><p class="concept-answer">The engine advances through one active node at a time. That run reuses its sandbox so the next step can access the earlier changes and the steps take turns using the same workspace.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>Can nodes edit the same workspace in parallel?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/1.webp" width="900" height="600" alt="Doubao sees two pending steps for the same workspace." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Implementation is still editing. Can testing enter the same directory now?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/2.webp" width="900" height="600" alt="Claude gives one node the workbench at a time." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The engine advances one active node at a time.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/3.webp" width="900" height="600" alt="Doubao waits until implementation saves, then tests at the same bench." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Testing reuses the sandbox and sees the files implementation saved.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/4.webp" width="900" height="600" alt="Claude sends two independent changes to separate workspaces." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Sequential steps avoid competing for one workspace. Start separate runs for independent work.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../243/">Previous concept</a><a href="../245/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

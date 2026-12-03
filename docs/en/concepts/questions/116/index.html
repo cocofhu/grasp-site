@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Can two repositories in the same sandbox use different credentials and Git author identities? · Grasp</title>
+  <title>Can repos in one sandbox use different credentials and authorship? · Grasp</title>
   <meta name="description" content="Yes. Each repository record can have its own access credentials and commit identity. Clone operations, SSH or HTTPS authentication, and Git commits use the settings that match the target repository.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/116/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/116/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Can two repositories in the same sandbox use different credentials and Git author identities?</h1><p class="concept-answer">Yes. Each repository record can have its own access credentials and commit identity. Clone operations, SSH or HTTPS authentication, and Git commits use the settings that match the target repository.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Can repos in one sandbox use different credentials and authorship?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/1.webp" width="900" height="600" alt="Doubao brings two repositories owned by different teams." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>This sandbox has a frontend and an API, with different access accounts and commit identities.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/2.webp" width="900" height="600" alt="GLM places each sealed credential beside its own repository." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Set the credential and author in each repository record. Clone matches them to the target repo.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/3.webp" width="900" height="600" alt="Doubao checks commit identity in the frontend directory, then in the API directory." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll check both directories for the expected author and remote access.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/116/4.webp" width="900" height="600" alt="GLM receives two commits, one per configured identity." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Each repository can now be delivered under its own team&#x27;s rules.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../115/">Previous concept</a><a href="../117/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么说 Grasp 画布上的连线是「硬约束」——测试失败会自动退回实现，不是靠祈祷 AI 自觉？ · Grasp</title>
+  <title>怎样让测试失败真的回到实现？ · Grasp</title>
   <meta name="description" content="引擎根据节点结果和条件选择下一条边。要测试失败退回实现，就在「不通过」出口配置那条边，并用一次故意失败的测试验证它。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/204/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/204/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">工作流</a></nav><h1>为什么说 Grasp 画布上的连线是「硬约束」——测试失败会自动退回实现，不是靠祈祷 AI 自觉？</h1><p class="concept-answer">引擎根据节点结果和条件选择下一条边。要测试失败退回实现，就在「不通过」出口配置那条边，并用一次故意失败的测试验证它。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">工作流</a></nav><h1>怎样让测试失败真的回到实现？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/1.webp" width="900" height="600" alt="大肥鱼在测试节点拿到一个失败结果，却看见任务还在往前。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>测试没通过，怎么还是到了审批？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/2.webp" width="900" height="600" alt="Claude 打开测试节点的失败出口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>检查引擎会读到什么结果，以及「不通过」出口连到哪。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/3.webp" width="900" height="600" alt="大肥鱼将失败结果的线接回实现节点。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>不通过连实现，通过连人工验收。</p></div><div class="concept-panel__evidence"><p>两个出口</p><pre><code>不通过 → 实现
+通过 → 人工验收</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/4.webp" width="900" height="600" alt="Claude 用一个故意会失败的样例检查实际路径。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>故意让一条测试失败，看时间线是否真的回到实现。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../203/">上一个概念</a><a href="../205/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

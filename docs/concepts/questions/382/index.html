@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么一个还在「创建中」或「释放中」的沙箱就已经占着名额，会导致新任务排队？ · Grasp</title>
+  <title>创建和释放的过渡时间也占名额 · Grasp</title>
   <meta name="description" content="创建已经承诺算力，释放中的资源还没有确认退回。提前算入名额可以避免峰值时重复分配，把后续任务放在队列等可用资源。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/382/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/382/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>为什么一个还在「创建中」或「释放中」的沙箱就已经占着名额，会导致新任务排队？</h1><p class="concept-answer">创建已经承诺算力，释放中的资源还没有确认退回。提前算入名额可以避免峰值时重复分配，把后续任务放在队列等可用资源。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>创建和释放的过渡时间也占名额</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/1.webp" width="900" height="600" alt="GLM 同时按了两个开始按钮，两张创建卡已插进仅有的两个算力槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>两台还在启动，一台都没就绪。我再开一台会怎么样？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/2.webp" width="900" height="600" alt="Kimi 把第三张卡送进队列，指向已插入的两个容量插槽" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>创建已经预留了算力。第三台等一个名额空出来，避免瞬间分超。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/3.webp" width="900" height="600" alt="GLM 取消第一张卡，容量格仍亮橙色，后端转运轨道尚未清空" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我点取消了，状态还是「释放中」。这时仍然不能算空闲。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/4.webp" width="900" height="600" alt="Kimi 收到回收的绿色回执后移开旧卡，第三张卡从队列落到释放的槽里" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>拿到释放确认，再把这个名额分给排队任务。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../381/">上一个概念</a><a href="../383/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

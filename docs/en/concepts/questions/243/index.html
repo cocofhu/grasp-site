@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do the current node on the canvas and the timeline tell me why a run is waiting? · Grasp</title>
+  <title>What does the canvas show that the timeline doesn&#x27;t? · Grasp</title>
   <meta name="description" content="The canvas highlights the current node. The timeline shows the exits already taken, prior failures, and retries. Read them together to distinguish a pending approval, a sandbox wait, and a failed step.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/243/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/243/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How do the current node on the canvas and the timeline tell me why a run is waiting?</h1><p class="concept-answer">The canvas highlights the current node. The timeline shows the exits already taken, prior failures, and retries. Read them together to distinguish a pending approval, a sandbox wait, and a failed step.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>What does the canvas show that the timeline doesn&#x27;t?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/1.webp" width="900" height="600" alt="DeepSeek Whale sees one active node highlighted." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Only Testing is highlighted. Did it fail and retry before this?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/2.webp" width="900" height="600" alt="Claude points to the highlighted node and opens the earlier events." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The canvas shows the current node. The timeline explains earlier exits, failures, and retries.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/3.webp" width="900" height="600" alt="DeepSeek Whale finds a previous return to implementation in the timeline." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>It failed, returned to implementation, and is now testing again.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/4.webp" width="900" height="600" alt="Claude uses both views to distinguish review, environment wait, and failure." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use both views to tell waiting for review or a sandbox from actual failure.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../242/">Previous concept</a><a href="../244/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

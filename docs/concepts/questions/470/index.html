@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>轮询 GET /v1/runs/{id} 会遇到哪 6 种运行状态（queued、running、waiting_human、completed、failed、cancelled），分别该怎么处理？ · Grasp</title>
+  <title>不同运行状态，外部系统下一步做什么 · Grasp</title>
   <meta name="description" content="排队和运行继续等，等待人工通知负责人处理。完成时取输出，失败时收集错误，取消时结束外部等待。前两类与等待人工都还可能推进。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/470/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/470/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>轮询 GET /v1/runs/{id} 会遇到哪 6 种运行状态（queued、running、waiting_human、completed、failed、cancelled），分别该怎么处理？</h1><p class="concept-answer">排队和运行继续等，等待人工通知负责人处理。完成时取输出，失败时收集错误，取消时结束外部等待。前两类与等待人工都还可能推进。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>不同运行状态，外部系统下一步做什么</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/1.webp" width="900" height="600" alt="千问在外部监控桌看到一条刚提交的运行由排队变运行，工作灯亮起" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>任务还是排队或正在跑。外部系统保持等待，定时查状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/2.webp" width="900" height="600" alt="MiniMax 看见同一任务进黄色人工等待，拿起当前节点和负责人卡片" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>现在等人了。我通知负责人，用 Grasp 处理这次决定。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/3.webp" width="900" height="600" alt="千问桌上出现三种最终出口，分别交出报告、故障记录和结束标记" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>完成就取输出，失败就收集错误，取消就结束外部等待。</p></div><div class="concept-panel__evidence"><p>终态与动作</p><pre><code>完成 → 取输出
+失败 → 收集错误
+取消 → 结束等待</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/4.webp" width="900" height="600" alt="MiniMax 看到同一运行经人工处理后继续并产生报告，监控终于停止轮询" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>这次人工处理后继续跑，最后才结束。以后按终态决定什么时候停止查询。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../469/">上一个概念</a><a href="../471/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

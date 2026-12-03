@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What changes when connecting Grasp to self-hosted E2B instead of E2B Cloud? · Grasp</title>
+  <title>How does connection setup differ for hosted and self-hosted E2B? · Grasp</title>
   <meta name="description" content="For managed E2B, use the API endpoint and key supplied by the provider. For self-hosted E2B, configure your control plane and traffic proxy and use your own approved private routes. In both cases, test the callback from a real guest to Grasp.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/348/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/348/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>What changes when connecting Grasp to self-hosted E2B instead of E2B Cloud?</h1><p class="concept-answer">For managed E2B, use the API endpoint and key supplied by the provider. For self-hosted E2B, configure your control plane and traffic proxy and use your own approved private routes. In both cases, test the callback from a real guest to Grasp.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B templates and recovery</a></nav><h1>How does connection setup differ for hosted and self-hosted E2B?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/1.webp" width="900" height="600" alt="DeepSeek Whale compares two E2B deployments." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>One is hosted and one is in our network. What does the gateway need?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/2.webp" width="900" height="600" alt="Claude configures the service-issued credential and API address for hosted E2B." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>For hosted E2B, use the provider&#x27;s key and API address.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/3.webp" width="900" height="600" alt="DeepSeek Whale verifies the self-hosted control plane and traffic proxy." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Point self-hosted E2B at our control plane and traffic proxy, with reachability set by local policy.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/348/4.webp" width="900" height="600" alt="Claude tests callback connectivity from both kinds of sandbox." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>In either setup, test the callback from the actual guest to Grasp.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../347/">Previous concept</a><a href="../349/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

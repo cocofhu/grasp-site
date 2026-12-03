@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>每个 sandbox-gateway 实例只能加载一种驱动，一套 Grasp 怎么同时挂载 Docker、K8s、E2B 多个运行环境？ · Grasp</title>
+  <title>同一个 Grasp 能接多种沙箱后端吗？ · Grasp</title>
   <meta name="description" content="分别部署运行单一驱动的网关实例，再在同一 Grasp 登记多个命名连接。每个连接保存相应地址、授权和配置。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/317/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/317/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>每个 sandbox-gateway 实例只能加载一种驱动，一套 Grasp 怎么同时挂载 Docker、K8s、E2B 多个运行环境？</h1><p class="concept-answer">分别部署运行单一驱动的网关实例，再在同一 Grasp 登记多个命名连接。每个连接保存相应地址、授权和配置。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>同一个 Grasp 能接多种沙箱后端吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/1.webp" width="900" height="600" alt="豆包设想团队同时用本地 Docker 和一套云模板。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>不同任务用不同环境，可以都接进同一套吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/2.webp" width="900" height="600" alt="千问将两个单一驱动的网关实例分别部署。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>分别部署使用不同驱动的网关实例。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/3.webp" width="900" height="600" alt="豆包在 Grasp 创建两个独立的命名连接。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我分别登记地址、授权和配置，给每条连接一个清楚的名字。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/317/4.webp" width="900" height="600" alt="千问从各连接试跑互相独立的真实任务。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>分别建一条最小任务，核对实际启动的是所选后端。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../316/">上一个概念</a><a href="../318/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

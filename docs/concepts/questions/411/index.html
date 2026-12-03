@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>需要让沙箱访问公司内网测试接口或制品库时，怎样按最小必要原则收窄网络出口，而不是把整个内网敞开？ · Grasp</title>
+  <title>从沙箱只放行任务要走的路 · Grasp</title>
   <meta name="description" content="先列清任务确实依赖的地址、端口、DNS 和凭据。按部署后端对这些目标做最小允许范围，再用测试沙箱验证必要链路，其他地址维持原有访问边界。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/411/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/411/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>需要让沙箱访问公司内网测试接口或制品库时，怎样按最小必要原则收窄网络出口，而不是把整个内网敞开？</h1><p class="concept-answer">先列清任务确实依赖的地址、端口、DNS 和凭据。按部署后端对这些目标做最小允许范围，再用测试沙箱验证必要链路，其他地址维持原有访问边界。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>从沙箱只放行任务要走的路</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/1.webp" width="900" height="600" alt="Kimi 给订单任务摊开一张空网络清单，Gemini 将 Git、模型、DNS 和回连的标记一一摆上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先把订单任务真正需要的地址、端口和凭据列清楚。它还得解析域名，也要回连 Grasp。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/2.webp" width="900" height="600" alt="Gemini 用细连线连接沙箱和四个已标记端点，其余门保持关闭" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我按这个部署后端写最小放行范围，先从测试沙箱试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/3.webp" width="900" height="600" alt="Kimi 在测试机逐项检查 DNS、拉代码、模型调用和回连，四张卡由灰转绿" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>DNS 能解析，仓库能拉，模型和回连也有真实响应。</p></div><div class="concept-panel__evidence"><p>按任务核验</p><pre><code>DNS · Git · 模型 · Grasp 回连</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/411/4.webp" width="900" height="600" alt="Gemini 看见工作台上不相关的线路仍未接通，用图标表示预期边界" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>再确认不相关地址维持原有访问边界。下一种任务需要加路时，再按清单补。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../410/">上一个概念</a><a href="../412/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

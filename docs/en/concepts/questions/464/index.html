@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why give each caller its own named workflow key, and what if one is lost? · Grasp</title>
+  <title>Copy a new API key while it is visible · Grasp</title>
   <meta name="description" content="A name for each caller makes its key easier to rotate or revoke independently. Grasp reveals the complete key when it is created. If it is lost, create and securely store a replacement, then revoke the old key.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/464/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/464/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Why give each caller its own named workflow key, and what if one is lost?</h1><p class="concept-answer">A name for each caller makes its key easier to rotate or revoke independently. Grasp reveals the complete key when it is created. If it is lost, create and securely store a replacement, then revoke the old key.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Copy a new API key while it is visible</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/1.webp" width="900" height="600" alt="MiniMax opens details on an old, unnamed key and sees only its identifying fragment" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I lost the full key. The existing entry shows only a fragment.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/2.webp" width="900" height="600" alt="Qwen names a replacement for its caller and sees the full value once at creation" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The full value is shown only at creation. Name its replacement for the caller and save it directly to controlled secret storage.</p></div><div class="concept-panel__evidence"><p>Example key names</p><pre><code>Order checks CI · production
+Order checks CI · staging</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/3.webp" width="900" height="600" alt="MiniMax updates the pipeline to read the replacement from secret storage and sees a test run succeed" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The pipeline uses the replacement and its test call succeeds.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/4.webp" width="900" height="600" alt="Qwen revokes the lost key and verifies that the replacement is the one still accepted" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Revoke the old key and verify that each caller uses its own.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../463/">Previous concept</a><a href="../465/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

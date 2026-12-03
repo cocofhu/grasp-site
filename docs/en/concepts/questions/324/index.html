@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can the first task take longer after the site starts, and can I preload the image? · Grasp</title>
+  <title>Why does the first task still pull an image after the homepage loads? · Grasp</title>
   <meta name="description" content="A running control plane may have no active sandbox yet. The gateway can pull the image on its first creation request. Use the release guide&#x27;s `./start.sh pull` command to preload the images ahead of that first task.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/324/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/324/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why can the first task take longer after the site starts, and can I preload the image?</h1><p class="concept-answer">A running control plane may have no active sandbox yet. The gateway can pull the image on its first creation request. Use the release guide&#x27;s <code>./start.sh pull</code> command to preload the images ahead of that first task.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Why does the first task still pull an image after the homepage loads?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/1.webp" width="900" height="600" alt="DeepSeek Whale sees the homepage load while the first task waits." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The site already works. Why does the first task need a download?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/2.webp" width="900" height="600" alt="Claude shows the running control plane separately from the sandbox that hasn&#x27;t been created yet." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The control plane can start before any task sandbox exists.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/3.webp" width="900" height="600" alt="DeepSeek Whale sees the image pull in the first sandbox&#x27;s startup events." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The gateway is pulling the sandbox image now. The first task has to wait for it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/324/4.webp" width="900" height="600" alt="Claude preloads the supported image and sees the next task reach startup sooner." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>To reduce first-run wait, pre-pull the intended sandbox image using the release guide.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../323/">Previous concept</a><a href="../325/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

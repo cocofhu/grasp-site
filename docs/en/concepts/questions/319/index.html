@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What happens to existing Docker sandboxes when the default gateway changes to E2B? · Grasp</title>
+  <title>Does changing the default gateway move existing sandboxes? · Grasp</title>
   <meta name="description" content="Existing sandbox IDs remain bound to their original gateway. New sandboxes use the new default. Keep the old gateway ID and address available until the tasks that still reference it have ended or been migrated.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/319/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/319/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What happens to existing Docker sandboxes when the default gateway changes to E2B?</h1><p class="concept-answer">Existing sandbox IDs remain bound to their original gateway. New sandboxes use the new default. Keep the old gateway ID and address available until the tasks that still reference it have ended or been migrated.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Does changing the default gateway move existing sandboxes?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/1.webp" width="900" height="600" alt="Grok prepares to switch new tasks to a different backend." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I switched the default gateway. Can existing tasks still connect?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/2.webp" width="900" height="600" alt="Kimi finds the original gateway ID in the existing task record." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Existing sandbox IDs remain bound to the original gateway. The new default applies to newly created sandboxes.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/3.webp" width="900" height="600" alt="Grok starts a separate task and verifies the new gateway binding." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll start a new run and compare. The two runs use different gateway bindings.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/4.webp" width="900" height="600" alt="Kimi keeps the old gateway available until its active tasks can finish." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Keep the original gateway ID and address until the tasks that reference it finish or migrate.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../318/">Previous concept</a><a href="../320/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

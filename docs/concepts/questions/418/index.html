@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>启用内置 SSH 网关（默认 :2222）后，普通成员和管理员各自能连进哪些沙箱？开启 ssh_gateway.admins_only 会变成什么样？ · Grasp</title>
+  <title>哪位成员能连哪台 SSH 沙箱 · Grasp</title>
   <meta name="description" content="普通成员可连自己所属 Solo 会话的沙箱，管理员可连更广范围的沙箱。开启 `admins_only` 后，只接受管理员通过 SSH 网关接入。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/418/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/418/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>启用内置 SSH 网关（默认 :2222）后，普通成员和管理员各自能连进哪些沙箱？开启 ssh_gateway.admins_only 会变成什么样？</h1><p class="concept-answer">普通成员可连自己所属 Solo 会话的沙箱，管理员可连更广范围的沙箱。开启 <code>admins_only</code> 后，只接受管理员通过 SSH 网关接入。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>哪位成员能连哪台 SSH 沙箱</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/1.webp" width="900" height="600" alt="Gemini 拿自己的成员钥匙连接工作台，旁边另一位账号的机器没有响应" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我的 Solo 沙箱能 SSH，另一个账号的同一条命令没进去。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/2.webp" width="900" height="600" alt="Kimi 对照账号和工作台的卡片，将普通成员路径与管理员路径分开" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>普通成员能连自己所属 Solo 会话的沙箱。管理员可接入更广范围。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/3.webp" width="900" height="600" alt="Gemini 用测试部署打开仅管理员开关后再次尝试，自己的成员 SSH 变为拒绝" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我开了仅管理员模式。成员连自己的那台也被拒绝了。</p></div><div class="concept-panel__evidence"><p>网关模式</p><pre><code>admins_only → 只接受管理员</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/4.webp" width="900" height="600" alt="Kimi 用已授权管理员账号连通测试机，写下两种配置的实际行为" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>管理员连接通过。把两类账号的结果都记下来，团队就知道该用哪个入口。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../417/">上一个概念</a><a href="../419/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

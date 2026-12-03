@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>If one selected repository fails to clone, will the workflow keep running? · Grasp</title>
+  <title>What happens if one of several selected repos fails to clone? · Grasp</title>
   <meta name="description" content="Sandbox initialization fails explicitly if any selected repository cannot be cloned. Identify the affected repository and branch, correct the issue, and restart the task.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/120/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/120/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>If one selected repository fails to clone, will the workflow keep running?</h1><p class="concept-answer">Sandbox initialization fails explicitly if any selected repository cannot be cloned. Identify the affected repository and branch, correct the issue, and restart the task.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>What happens if one of several selected repos fails to clone?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/120/1.webp" width="900" height="600" alt="Grok sees the frontend copy arrive but an error on the API checkout." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The frontend cloned, but the API failed. Will the task keep going?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/120/2.webp" width="900" height="600" alt="Kimi points to the run stopped at initialization." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Any selected repository failing to clone causes sandbox initialization to fail.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/120/3.webp" width="900" height="600" alt="Grok opens the first clone error and identifies the repo and branch." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The first failure names orders-api on release. I&#x27;ll check that branch and its credential first.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/120/4.webp" width="900" height="600" alt="After the fix, Kimi sees that both checkouts succeeded." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>After the fix, restart and confirm every selected repo checked out before continuing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../119/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么建议给不同调用方（如 GitHub Actions、客服工单机器人）各建一把独立命名的 Key？创建时明文只展示一次，丢了怎么办？ · Grasp</title>
+  <title>完整 Key 只在创建时可见 · Grasp</title>
   <meta name="description" content="按调用方命名 Key 便于单独更新和停用。完整 Key 只在创建时显示，遗失时创建替代 Key 并把原 Key 吊销，保存到受控的密钥存储。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/464/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/464/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>为什么建议给不同调用方（如 GitHub Actions、客服工单机器人）各建一把独立命名的 Key？创建时明文只展示一次，丢了怎么办？</h1><p class="concept-answer">按调用方命名 Key 便于单独更新和停用。完整 Key 只在创建时显示，遗失时创建替代 Key 并把原 Key 吊销，保存到受控的密钥存储。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>完整 Key 只在创建时可见</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/1.webp" width="900" height="600" alt="MiniMax 拿着一张无名旧钥匙卡，在列表重开详情时只看到部分标记" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我找不到完整 Key 了，点开已有记录只看到一小段。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/2.webp" width="900" height="600" alt="千问给新钥匙写上调用方名字，生成时出现一张可一次性保存的完整卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>完整值只在创建时显示。按调用方命名替代 Key，创建时收进受控密钥库。</p></div><div class="concept-panel__evidence"><p>命名示例</p><pre><code>CI 订单检查 · 生产
+CI 订单检查 · 测试</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/3.webp" width="900" height="600" alt="MiniMax 让流水线从密钥库取新钥匙，演练运行成功" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>流水线已切新 Key，测试调用也成功。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/464/4.webp" width="900" height="600" alt="千问把遗失的旧钥匙标为吊销，验证仅新钥匙仍能通过" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>吊销旧 Key，再核对调用方都已用自己的那把。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../463/">上一个概念</a><a href="../465/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

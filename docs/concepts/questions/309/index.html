@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>给 5 人小团队和 50 人研发部选沙箱后端，应该按哪四个维度（现有机器/集群、安全隔离、内网访问、成本）做决定？ · Grasp</title>
+  <title>选沙箱后端时，先拿什么真实需求比较？ · Grasp</title>
   <meta name="description" content="先看现有 Linux 主机、集群和运维人力，再看不同团队是否互信、需访问哪些内网服务、峰值并发和成本。用一个真实任务试跑后再选部署方式。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/309/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/309/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>给 5 人小团队和 50 人研发部选沙箱后端，应该按哪四个维度（现有机器/集群、安全隔离、内网访问、成本）做决定？</h1><p class="concept-answer">先看现有 Linux 主机、集群和运维人力，再看不同团队是否互信、需访问哪些内网服务、峰值并发和成本。用一个真实任务试跑后再选部署方式。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>选沙箱后端时，先拿什么真实需求比较？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/309/1.webp" width="900" height="600" alt="大肥鱼准备给两个团队部署一个共同环境。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我们有一台 Linux 主机，也能用集群。先从哪选？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/309/2.webp" width="900" height="600" alt="Claude 先列已有运维资源和实际操作窗口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先看已有主机、集群和能维护的人员。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/309/3.webp" width="900" height="600" alt="大肥鱼对照两组权限、内网依赖和峰值并发。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>再看团队是否互信、要连哪些内网服务、峰值和成本。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/309/4.webp" width="900" height="600" alt="Claude 拿一项真实任务轮流在候选环境检查。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用一项真实任务试跑和验收，观察结果后再定后端。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../308/">上一个概念</a><a href="../310/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

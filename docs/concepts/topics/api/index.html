@@ -47,25 +47,25 @@
       <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
       <div><h1>工作流 API</h1><p>从外部系统触发工作流，读取状态和结果。</p></div></div>
       <ul class="concept-settings-section concept-settings-rows" aria-label="工作流 API"><li class="concept-settings-row" data-concept-id="461">
-      <a href="../../questions/461/"><div class="concept-settings-copy"><strong>哪些典型业务场景适合让 CI/CD、工单系统（Jira/飞书/GitHub Actions）或内部研发平台自动调 Grasp 跑工作流？</strong></div></a>
+      <a href="../../questions/461/"><div class="concept-settings-copy"><strong>让已有流水线交给 Grasp 执行</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="462">
       <a href="../../questions/462/"><div class="concept-settings-copy"><strong>为什么外部系统调 /v1/... 必须用「工作流 API Key」，而不能复用网页登录 Cookie，且不支持跨所有工作流的全局超级 Key？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="463">
-      <a href="../../questions/463/"><div class="concept-settings-copy"><strong>发布好一条工作流后，去哪儿查看它对外暴露的参数格式，并生成专属的工作流 API Key？</strong></div></a>
+      <a href="../../questions/463/"><div class="concept-settings-copy"><strong>发布后去哪里查接口字段</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="464">
-      <a href="../../questions/464/"><div class="concept-settings-copy"><strong>为什么建议给不同调用方（如 GitHub Actions、客服工单机器人）各建一把独立命名的 Key？创建时明文只展示一次，丢了怎么办？</strong></div></a>
+      <a href="../../questions/464/"><div class="concept-settings-copy"><strong>完整 Key 只在创建时可见</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="465">
-      <a href="../../questions/465/"><div class="concept-settings-copy"><strong>某条旧流水线不用了，怎样只吊销它那一把 Key，而不影响其他调用方继续触发同一条工作流？</strong></div></a>
+      <a href="../../questions/465/"><div class="concept-settings-copy"><strong>停用一条流水线的 Key</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="466">
       <a href="../../questions/466/"><div class="concept-settings-copy"><strong>调 POST /v1/workflows/{id}/runs 时，请求体里的 inputs 字段是怎样对应到画布输入节点里勾选了「询问」的变量的？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="467">
-      <a href="../../questions/467/"><div class="concept-settings-copy"><strong>请求里的 trigger 和 tags 怎么配合使用，才能把一次 Grasp 运行和外部工单号、PR 号或构建编号绑死在一起？</strong></div></a>
+      <a href="../../questions/467/"><div class="concept-settings-copy"><strong>给构建和运行贴上相同追踪号</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="468">
       <a href="../../questions/468/"><div class="concept-settings-copy"><strong>外部系统需要给本次运行传入一条临时环境变量（如测试环境令牌），什么时候该标 secret: true？它受不受禁止覆盖认证密钥的约束？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="469">
-      <a href="../../questions/469/"><div class="concept-settings-copy"><strong>发起接口返回 run_id 和 queued 后，调用方系统至少应该持久化存下哪几个字段以便后续追踪？</strong></div></a>
+      <a href="../../questions/469/"><div class="concept-settings-copy"><strong>发起之后，保存回执里的运行 ID</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="470">
-      <a href="../../questions/470/"><div class="concept-settings-copy"><strong>轮询 GET /v1/runs/{id} 会遇到哪 6 种运行状态（queued、running、waiting_human、completed、failed、cancelled），分别该怎么处理？</strong></div></a>
+      <a href="../../questions/470/"><div class="concept-settings-copy"><strong>不同运行状态，外部系统下一步做什么</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="471">
       <a href="../../questions/471/"><div class="concept-settings-copy"><strong>CI 轮询发现运行进入 waiting_human（等待人工门禁）时，怎么通过消息通知把审批负责人直接带到 Grasp 对应页面？为什么外部 API 故意不支持绕过界面直接调接口批准？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="472">

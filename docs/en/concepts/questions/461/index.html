@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When should CI, a ticketing system, or an internal platform start a Grasp workflow? · Grasp</title>
+  <title>Hand work from your existing pipeline to Grasp · Grasp</title>
   <meta name="description" content="Use the API when an existing system needs to trigger a published workflow consistently. The external system supplies inputs and reads the result, while Grasp executes the workflow, including its human approval gates.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/461/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/461/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>When should CI, a ticketing system, or an internal platform start a Grasp workflow?</h1><p class="concept-answer">Use the API when an existing system needs to trigger a published workflow consistently. The external system supplies inputs and reads the result, while Grasp executes the workflow, including its human approval gates.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Hand work from your existing pipeline to Grasp</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/1.webp" width="900" height="600" alt="MiniMax recopies a ticket identifier by hand between two systems" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I launch the same Grasp workflow by hand after every build. Can the pipeline send the request?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/2.webp" width="900" height="600" alt="Qwen places a published workflow in the receiving slot as the external system submits a ticket with inputs" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Use the workflow API when the pipeline needs to trigger a published workflow reliably and pass in its inputs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/3.webp" width="900" height="600" alt="MiniMax looks up the same run ID externally while the Grasp workflow advances to a human decision gate" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The pipeline has a run ID to track. Grasp still waits for the responsible person at the gate.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/4.webp" width="900" height="600" alt="Qwen collects the report after approval as the external system retrieves the result by run ID" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The external system submits inputs and retrieves the result. Grasp handles execution and human gates.</p></div><div class="concept-panel__evidence"><p>Who&#x27;s doing what</p><pre><code>CI or tickets → submit inputs
+Grasp → execute and handle gates
+External system → look up by run ID</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../462/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

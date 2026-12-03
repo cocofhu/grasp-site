@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>发起接口返回 run_id 和 queued 后，调用方系统至少应该持久化存下哪几个字段以便后续追踪？ · Grasp</title>
+  <title>发起之后，保存回执里的运行 ID · Grasp</title>
   <meta name="description" content="将 `run_id` 和初始状态，与工作流 ID、外部请求标识及启动时间一起持久化。下一次按运行 ID 查询或取消。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/469/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/469/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>发起接口返回 run_id 和 queued 后，调用方系统至少应该持久化存下哪几个字段以便后续追踪？</h1><p class="concept-answer">将 <code>run_id</code> 和初始状态，与工作流 ID、外部请求标识及启动时间一起持久化。下一次按运行 ID 查询或取消。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>发起之后，保存回执里的运行 ID</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/469/1.webp" width="900" height="600" alt="MiniMax 刚从 CI 点击开始，收到一张带两个数据格的回执" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>启动请求返回两项。我下一次要查哪一项？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/469/2.webp" width="900" height="600" alt="千问把回执的运行编号和初始状态分别写到外部请求登记表" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>保留 run_id 和初始状态，和这笔请求的工单号一起存。</p></div><div class="concept-panel__evidence"><p>回执示例</p><pre><code>run_id: run-73
+status: queued</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/469/3.webp" width="900" height="600" alt="MiniMax 将工作流号和启动时间加在同一条记录旁，刷新页面后回执仍留在登记册" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我加上工作流 ID 和启动时间。流水线重启之后还能找到这次运行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/469/4.webp" width="900" height="600" alt="千问依同一运行 ID 打开查询卡，显示只操作这条任务" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>下次查状态或取消都用这个运行 ID，别靠同名任务猜。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../468/">上一个概念</a><a href="../470/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

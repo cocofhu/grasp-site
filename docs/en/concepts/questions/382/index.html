@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why do sandboxes that are starting or shutting down use capacity slots? · Grasp</title>
+  <title>Provisioning and releasing still use capacity · Grasp</title>
   <meta name="description" content="Starting already commits capacity. Releasing capacity is only certain once cleanup finishes. Counting both states keeps the system from assigning the same capacity twice and puts new tasks in the queue until a slot is available.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/382/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/382/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Why do sandboxes that are starting or shutting down use capacity slots?</h1><p class="concept-answer">Starting already commits capacity. Releasing capacity is only certain once cleanup finishes. Counting both states keeps the system from assigning the same capacity twice and puts new tasks in the queue until a slot is available.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Provisioning and releasing still use capacity</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/1.webp" width="900" height="600" alt="GLM starts two jobs; their provisioning cards occupy both available capacity slots" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Both are still starting. What happens if I start a third?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/2.webp" width="900" height="600" alt="Kimi puts the third card on a queue and points at the two reserved slots" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Provisioning reserves compute. The third job waits for a free slot so a burst can&#x27;t overbook it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/3.webp" width="900" height="600" alt="GLM cancels the first card while the slot remains amber and provider cleanup is still in progress" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I canceled it, but it still says Releasing. That slot isn&#x27;t free yet.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/382/4.webp" width="900" height="600" alt="Kimi receives a green release receipt, removes the old card, and moves the next queued job into the slot" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Give the slot to the queued job once release is confirmed.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../381/">Previous concept</a><a href="../383/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

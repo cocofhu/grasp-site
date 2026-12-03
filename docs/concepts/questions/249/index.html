@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>节点真正失败后，「回滚边（rollback）」「失败边（failure）」「原地自动重试」三者的真实执行优先级顺序是什么？ · Grasp</title>
+  <title>节点失败后，回滚、失败边和原地重试怎么排序？ · Grasp</title>
   <meta name="description" content="普通失败先尝试可用的回滚边，再走失败边，两者没有合适出口时才评估原地重试。具名失败按它自己的出口单独匹配。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/249/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/249/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>节点真正失败后，「回滚边（rollback）」「失败边（failure）」「原地自动重试」三者的真实执行优先级顺序是什么？</h1><p class="concept-answer">普通失败先尝试可用的回滚边，再走失败边，两者没有合适出口时才评估原地重试。具名失败按它自己的出口单独匹配。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>节点失败后，回滚、失败边和原地重试怎么排序？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/1.webp" width="900" height="600" alt="Grok 看见测试失败后有几种可能去向。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>既有回滚也有失败边，哪条会先走？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/2.webp" width="900" height="600" alt="Kimi 将普通失败先送到可用的回滚路径。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>普通失败先找可用回滚，再看失败边。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/3.webp" width="900" height="600" alt="Grok 看见两个出口都没匹配才检查原地重试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>都没有合适出口时，才评估能不能原地再试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/249/4.webp" width="900" height="600" alt="Kimi 将具名失败放到专门的出口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>具名失败单独按那个出口配。用时间线验证每类都到了预计节点。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../248/">上一个概念</a><a href="../250/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

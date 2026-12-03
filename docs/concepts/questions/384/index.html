@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>把全局容量上限调低后，已经在跑的沙箱会被强杀吗？对新发起和待恢复的任务有什么影响？ · Grasp</title>
+  <title>调低上限，谁会继续工作 · Grasp</title>
   <meta name="description" content="调低上限会影响之后的新建和恢复，现有运行可继续。只有等已用名额降到允许范围，排队或待恢复的任务才继续获得资格。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/384/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/384/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>把全局容量上限调低后，已经在跑的沙箱会被强杀吗？对新发起和待恢复的任务有什么影响？</h1><p class="concept-answer">调低上限会影响之后的新建和恢复，现有运行可继续。只有等已用名额降到允许范围，排队或待恢复的任务才继续获得资格。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>调低上限，谁会继续工作</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/1.webp" width="900" height="600" alt="GLM 在已有三个工作台亮着时，把容量滑块从三往二挪" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>三台还在跑。我把上限改成二，会当场挤掉一台吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/2.webp" width="900" height="600" alt="Kimi 指着仍亮的三台机器，让一个新建请求和一个恢复请求留在等候线" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>现有运行继续。这个上限约束之后的新建和恢复。</p></div><div class="concept-panel__evidence"><p>调低当下</p><pre><code>已占用：3
+新上限：2
+新建与恢复：等待</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/3.webp" width="900" height="600" alt="GLM 看第一台完成熄灯，两台仍亮，队列继续等" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>第一台收工后还在上限上，队列仍然没有空位。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/384/4.webp" width="900" height="600" alt="Kimi 等到第二台完成并确认释放，将排队请求放上一个空台" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>降到一台时才空出名额，排队请求才重新有机会启动。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../383/">上一个概念</a><a href="../385/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How should an API caller handle the six run states? · Grasp</title>
+  <title>What the caller should do for each run status · Grasp</title>
   <meta name="description" content="For `queued` or `running`, keep waiting. For `waiting_human`, notify the person who can act. For `completed`, collect outputs. On `failed`, collect the error. On `cancelled`, stop waiting.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/470/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/470/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How should an API caller handle the six run states?</h1><p class="concept-answer">For <code>queued</code> or <code>running</code>, keep waiting. For <code>waiting_human</code>, notify the person who can act. For <code>completed</code>, collect outputs. On <code>failed</code>, collect the error. On <code>cancelled</code>, stop waiting.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>What the caller should do for each run status</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/1.webp" width="900" height="600" alt="Qwen sees a new run go from queued to running on the caller&#x27;s monitor" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>For queued or running, the caller keeps waiting and checks again later.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/2.webp" width="900" height="600" alt="MiniMax sees a human wait and lifts the current node and responsible reviewer cards" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Now it&#x27;s waiting for a person. I&#x27;ll notify the owner to make the decision in Grasp.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/3.webp" width="900" height="600" alt="Qwen separates three terminal outcomes into a report, error record, and cancellation marker" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>On completion retrieve outputs, on failure collect the error, and on cancellation end the external wait.</p></div><div class="concept-panel__evidence"><p>Terminal outcomes</p><pre><code>Completed → fetch outputs
+Failed → collect error
+Canceled → stop waiting</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/470/4.webp" width="900" height="600" alt="MiniMax sees the approved run resume and produce a report, then stops polling" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>This run continued after the human decision. Use a terminal status to decide when to stop polling.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../469/">Previous concept</a><a href="../471/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

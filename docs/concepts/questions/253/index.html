@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>连线上的「最多尝试次数（MaxAttempts）」有什么用？如果不设上限，测试一直不通过会发生什么？ · Grasp</title>
+  <title>回滚次数上限，填 0 和填 2 有什么差别？ · Grasp</title>
   <meta name="description" content="正数上限限制回滚次数，耗尽后该回滚边就不可用。值为 0 时这条检查没有有限上限，应配好失败出口与有限次数，避免用例持续失败时反复跑。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/253/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/253/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>连线上的「最多尝试次数（MaxAttempts）」有什么用？如果不设上限，测试一直不通过会发生什么？</h1><p class="concept-answer">正数上限限制回滚次数，耗尽后该回滚边就不可用。值为 0 时这条检查没有有限上限，应配好失败出口与有限次数，避免用例持续失败时反复跑。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>回滚次数上限，填 0 和填 2 有什么差别？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/1.webp" width="900" height="600" alt="Grok 看到失败样例反复回到同一工作台。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我给回滚次数填 0。为什么它还能反复回去？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/2.webp" width="900" height="600" alt="Kimi 展示回滚计数中零值没有有限上限。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>0 表示这个检查没有有限上限。正数才限制次数。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/3.webp" width="900" height="600" alt="Grok 改为有限次数并连上失败处理。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我设 2 次，补上耗尽后的失败路径。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/253/4.webp" width="900" height="600" alt="Kimi 用持续失败用例验证不再选择回滚边。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>配额耗尽，这条回滚边就不可用。用一次重复失败测试核对实际去向。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../252/">上一个概念</a><a href="../254/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

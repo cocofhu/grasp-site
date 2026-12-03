@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When does a workflow follow a success, failure, or rollback connection? · Grasp</title>
+  <title>Where do success, failure, and rollback edges lead? · Grasp</title>
   <meta name="description" content="A success connection advances the run when its conditions match. A failure connection handles a failed result. A rollback connection returns to an earlier node and can restore the variables at its checkpoint, subject to the retry limit.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/231/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/231/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>When does a workflow follow a success, failure, or rollback connection?</h1><p class="concept-answer">A success connection advances the run when its conditions match. A failure connection handles a failed result. A rollback connection returns to an earlier node and can restore the variables at its checkpoint, subject to the retry limit.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>Where do success, failure, and rollback edges lead?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/1.webp" width="900" height="600" alt="Doubao finds three route types at the end of testing." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>All these edges follow the test. How do their routes differ?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/2.webp" width="900" height="600" alt="Claude sends a passing ticket to review and a failed ticket to remediation." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A success edge moves work forward. A failure edge routes to failure handling.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/3.webp" width="900" height="600" alt="Doubao follows rollback to an earlier checkpoint." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Rollback returns to the specified earlier node and can restore its saved variables.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/231/4.webp" width="900" height="600" alt="Claude checks how many rollback attempts were used." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Rollback has an attempt limit. Verify the variables and the actual return point in a test run.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../230/">Previous concept</a><a href="../232/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

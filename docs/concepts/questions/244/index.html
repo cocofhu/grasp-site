@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同一次工作流运行里，为什么同一时刻只有一个节点在跑，且所有节点都共用同一个沙箱？ · Grasp</title>
+  <title>同一次运行的节点能并行改一个工作区吗？ · Grasp</title>
   <meta name="description" content="当前引擎按单活跃节点顺序推进。同一运行复用沙箱，让后一步能看到前一步留下的变化，也避免一个运行内多个节点同时争用同一工作区。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/244/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/244/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>同一次工作流运行里，为什么同一时刻只有一个节点在跑，且所有节点都共用同一个沙箱？</h1><p class="concept-answer">当前引擎按单活跃节点顺序推进。同一运行复用沙箱，让后一步能看到前一步留下的变化，也避免一个运行内多个节点同时争用同一工作区。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>同一次运行的节点能并行改一个工作区吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/1.webp" width="900" height="600" alt="豆包在同一工作区看到两张尚待执行的任务。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>实现还没做完，测试能不能同时进同一目录？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/2.webp" width="900" height="600" alt="Claude 把执行台一次交给一个节点。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>目前按单活跃节点顺序推进，一次由当前节点操作。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/3.webp" width="900" height="600" alt="豆包等实现保存文件后在原桌开始测试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>测试接着用同一沙箱，读得到刚才写好的文件。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/244/4.webp" width="900" height="600" alt="Claude 把两个互不依赖的任务送到独立工作间。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>顺序推进避免节点同时争用一份工作区。独立任务可以另开运行。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../243/">上一个概念</a><a href="../245/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

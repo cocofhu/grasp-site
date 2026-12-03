@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which sandboxes can members and administrators reach through the built-in SSH gateway? · Grasp</title>
+  <title>Which users can access which sandboxes over SSH · Grasp</title>
   <meta name="description" content="Ordinary members can reach sandboxes for their own Solo sessions. Administrators can reach a broader set. With `ssh_gateway.admins_only` enabled, the SSH gateway accepts administrator access only.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/418/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/418/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Which sandboxes can members and administrators reach through the built-in SSH gateway?</h1><p class="concept-answer">Ordinary members can reach sandboxes for their own Solo sessions. Administrators can reach a broader set. With <code>ssh_gateway.admins_only</code> enabled, the SSH gateway accepts administrator access only.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/security/">Accounts and permissions</a></nav><h1>Which users can access which sandboxes over SSH</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/1.webp" width="900" height="600" alt="Gemini connects to her own worker with a member key while a different account&#x27;s worker remains locked" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I can SSH into my Solo sandbox. The same command doesn&#x27;t let me into another user&#x27;s.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/2.webp" width="900" height="600" alt="Kimi matches account and worker cards and separates member and admin rules" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Members can connect to sandboxes in their own Solo sessions. Administrators have broader access.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/3.webp" width="900" height="600" alt="Gemini enables admin-only mode in a test deployment and sees her own member SSH connection denied" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I enabled admin-only mode. The member account can no longer SSH even to its own worker.</p></div><div class="concept-panel__evidence"><p>Gateway mode</p><pre><code>admins_only → administrators only</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/418/4.webp" width="900" height="600" alt="Kimi connects as an authorized admin and records the observed behavior for both settings" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The admin connection passes. Record what each account type can do so the team knows which entry point to use.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../417/">Previous concept</a><a href="../419/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

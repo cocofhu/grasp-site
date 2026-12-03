@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么默认工作流把「需求澄清」和「代码实现」拆成两个节点，而不是让一个 Agent 从头干到尾？ · Grasp</title>
+  <title>为什么把澄清和实现分成两步？ · Grasp</title>
   <meta name="description" content="澄清负责确认需求与验收条件，实现负责按它改代码。把两者分开，可以在写入发生前让人发现范围或规则理解错了。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/207/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/207/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">工作流</a></nav><h1>为什么默认工作流把「需求澄清」和「代码实现」拆成两个节点，而不是让一个 Agent 从头干到尾？</h1><p class="concept-answer">澄清负责确认需求与验收条件，实现负责按它改代码。把两者分开，可以在写入发生前让人发现范围或规则理解错了。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">工作流</a></nav><h1>为什么把澄清和实现分成两步？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/207/1.webp" width="900" height="600" alt="大肥鱼提出一个范围含糊的订单导出。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>需求写了「导出订单」。我还没决定其他部门的订单怎么办。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/207/2.webp" width="900" height="600" alt="Claude 在写入前提出谁有权查看。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>澄清先确认业务范围和验收条件。没有确认时，把这个问题交给人。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/207/3.webp" width="900" height="600" alt="大肥鱼指出只能导出本部门，签在确认纸上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>规则定为只导本部门。先让我确认这一句，再开工。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/207/4.webp" width="900" height="600" alt="Claude 拿着已确认的规则回到实现台。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>实现从已确认需求写代码。这样还没写文件时就能纠正理解。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../206/">上一个概念</a><a href="../208/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

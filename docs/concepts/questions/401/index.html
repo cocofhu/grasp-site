@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>部署模式 server.deployment_mode 的三档（development、local-demo、production）各自触发哪些安全收紧？ · Grasp</title>
+  <title>开发、试用、团队使用各选什么模式 · Grasp</title>
   <meta name="description" content="`development` 用于本地源码开发，`local-demo` 用于本机试用，`production` 用于共享或远程部署。生产要求显式凭据加密密钥，并对通配子域名预览施加 HTTPS 与独立根域要求。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/401/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/401/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>部署模式 server.deployment_mode 的三档（development、local-demo、production）各自触发哪些安全收紧？</h1><p class="concept-answer"><code>development</code> 用于本地源码开发，<code>local-demo</code> 用于本机试用，<code>production</code> 用于共享或远程部署。生产要求显式凭据加密密钥，并对通配子域名预览施加 HTTPS 与独立根域要求。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/security/">账号与权限</a></nav><h1>开发、试用、团队使用各选什么模式</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/401/1.webp" width="900" height="600" alt="豆包在电脑左侧修改 Grasp 源码，旁边有一个只打开本机页面的小演示盒" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我一边改源码，一边给同事在我电脑上演示。两个都用同一种启动模式吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/401/2.webp" width="900" height="600" alt="Claude 大小姐把源码台卡和本机演示台卡放到不同槽，分别启动成功" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>源码开发用 development。本机自己试用，用 local-demo。</p></div><div class="concept-panel__evidence"><p>模式</p><pre><code>development · 源码开发
+local-demo · 本机试用</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/401/3.webp" width="900" height="600" alt="豆包把第三台机器推到共享入口，发现生产设置缺一项加密密钥" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>那正式开给同事远程登录就用 production。我先补上明确配置的加密密钥。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/401/4.webp" width="900" height="600" alt="Claude 大小姐在生产机前核验主站和预览的两个域名及 HTTPS 图标，再打开预览" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>若用通配子域名做预览，核对 HTTPS 和独立根域，再用团队账号验收。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../402/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>如果一个节点是沿着「具名出口（例如 fail）」退出的，但该出口没有连线，引擎会退回去走普通失败边吗？ · Grasp</title>
+  <title>具名失败没有接线，为什么没自动回实现？ · Grasp</title>
   <meta name="description" content="具名失败先匹配该出口的连线，找不到时这步路由没有目标。要让业务失败确实回到实现，给那个出口显式接线。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/250/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/250/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>如果一个节点是沿着「具名出口（例如 fail）」退出的，但该出口没有连线，引擎会退回去走普通失败边吗？</h1><p class="concept-answer">具名失败先匹配该出口的连线，找不到时这步路由没有目标。要让业务失败确实回到实现，给那个出口显式接线。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>具名失败没有接线，为什么没自动回实现？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/1.webp" width="900" height="600" alt="大肥鱼看见报告有业务失败结果，时间线却没找到下一步。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>它选了「权限失败」。我以为会自动回实现。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/2.webp" width="900" height="600" alt="Claude 检查那一个具名出口的接线。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>具名失败按自己的出口匹配。没找到接线，这个路由就没有目标。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/3.webp" width="900" height="600" alt="大肥鱼为对应出口显式接回实现。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我给权限失败出口接实现，然后用同一失败样例跑一遍。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/250/4.webp" width="900" height="600" alt="Claude 确认输出名和下一节点都正确。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>对照报告结果名和时间线下一步。现在确实回实现了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../249/">上一个概念</a><a href="../251/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

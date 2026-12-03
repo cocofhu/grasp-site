@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>给腾讯云 AGS 构建镜像时，为什么要套一层 ags.Dockerfile 注入腾讯版 envd 并用探针校验 envd &gt;= 0.3.0？ · Grasp</title>
+  <title>镜像能启动，为什么网关还进不去 · Grasp</title>
   <meta name="description" content="AGS 依赖镜像里能运行的 `envd`，网关需要它做实例初始化与操作。把合适版本装进镜像，按发布探针验证实际可执行版本，再正式用这份工具。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/375/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/375/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>给腾讯云 AGS 构建镜像时，为什么要套一层 ags.Dockerfile 注入腾讯版 envd 并用探针校验 envd &gt;= 0.3.0？</h1><p class="concept-answer">AGS 依赖镜像里能运行的 <code>envd</code>，网关需要它做实例初始化与操作。把合适版本装进镜像，按发布探针验证实际可执行版本，再正式用这份工具。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>镜像能启动，为什么网关还进不去</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/1.webp" width="900" height="600" alt="MiniMax 看着 AGS 工作机通电，但网关手里的连线接头插不进去" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>实例已创建，网关却做不了初始化。镜像能开机还少什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/2.webp" width="900" height="600" alt="豆包打开镜像工具箱，envd 对应的槽位空着" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>网关靠 envd 来初始化和操作实例。得把合适版本装进镜像，并确认它能执行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/3.webp" width="900" height="600" alt="MiniMax 将 envd 部件装进新镜像箱，用测试台读取版本，版本灯亮" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>我先用这份新镜像跑发布探针，确认实际启动的是我们需要的版本。</p></div><div class="concept-panel__evidence"><p>验证要拿到</p><pre><code>envd 实际可执行
+版本符合 AGS 接入指南</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/375/4.webp" width="900" height="600" alt="豆包重新启动一个测试实例，网关插头接成功并新建可打开的会话" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>会话就绪了。现在才适合把这份镜像放进正式用的工具。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../374/">上一个概念</a><a href="../376/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

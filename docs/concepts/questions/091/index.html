@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱里启动的预览页面，和真实用户访问的线上生产网站有什么区别？会有真实线上数据吗？ · Grasp</title>
+  <title>沙箱预览和生产网站有什么关系？ · Grasp</title>
   <meta name="description" content="预览通常打开沙箱里启动的测试应用，生产网站是线上用户实际访问的部署。预览读到什么数据由连接的接口和数据库决定。做验收应连接测试环境或使用脱敏样例。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/091/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/091/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>沙箱里启动的预览页面，和真实用户访问的线上生产网站有什么区别？会有真实线上数据吗？</h1><p class="concept-answer">预览通常打开沙箱里启动的测试应用，生产网站是线上用户实际访问的部署。预览读到什么数据由连接的接口和数据库决定。做验收应连接测试环境或使用脱敏样例。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>沙箱预览和生产网站有什么关系？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/1.webp" width="900" height="600" alt="大肥鱼先打开测试应用的预览，再看自己的线上页面。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>预览里多了导出按钮，线上顾客也能看见了吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/2.webp" width="900" height="600" alt="Claude 将沙箱里启动的应用与生产部署分开。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>预览显示这次沙箱里跑起来的版本。顾客访问的是线上已部署版本。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/3.webp" width="900" height="600" alt="她发现预览里的数据取决于连上的数据库。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>那我先核对预览连到哪里，避免用真实顾客资料做下载试验。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/091/4.webp" width="900" height="600" alt="Claude 将预览接到测试订单后交她验收。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用测试库或脱敏样例验收。线上发布按团队流程另做。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../090/">上一个概念</a><a href="../092/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

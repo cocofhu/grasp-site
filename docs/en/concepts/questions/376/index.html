@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What CAM and storage requirements should I check for Tencent Cloud AGS? · Grasp</title>
+  <title>Configure a role and disk size for an AGS desktop template · Grasp</title>
   <meta name="description" content="Configure the image-pull CAM role and the TCR read-only permission described in the Grasp guide. The provider exposes 1, 5, 10, and 20 GiB tiers. The Grasp example caps `diskGi` at 19 GiB and uses at least 10 GiB for desktop. Verify against your deployment version.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/376/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/376/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>What CAM and storage requirements should I check for Tencent Cloud AGS?</h1><p class="concept-answer">Configure the image-pull CAM role and the TCR read-only permission described in the Grasp guide. The provider exposes 1, 5, 10, and 20 GiB tiers. The Grasp example caps <code>diskGi</code> at 19 GiB and uses at least 10 GiB for desktop. Verify against your deployment version.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Configure a role and disk size for an AGS desktop template</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/376/1.webp" width="900" height="600" alt="Doubao sees an image crate blocked at the private registry door while the desktop machine stays off" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>AGS can&#x27;t pull our private image. Which permission should we configure first?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/376/2.webp" width="900" height="600" alt="MiniMax opens the registry read door with a dedicated role key; the write door stays locked" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Configure the CAM pull role from the integration guide with the TCR read permission it needs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/376/3.webp" width="900" height="600" alt="Doubao tries a small disk at the desktop worker, hits the size check, and swaps in a larger one" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The image pulls now. The desktop template needs at least 10 GiB. The platform options and the gateway example show different numbers.</p></div><div class="concept-panel__evidence"><p>Values in the guide</p><pre><code>Platform tiers: 1 / 5 / 10 / 20 GiB
+Gateway example maximum: 19 GiB
+Desktop template minimum: 10 GiB</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/376/4.webp" width="900" height="600" alt="MiniMax checks the current guide and validates both the running desktop and its disk report" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Check the guide for your target version. Pull the image, start a desktop, and confirm the space the instance actually received.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../375/">Previous concept</a><a href="../377/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

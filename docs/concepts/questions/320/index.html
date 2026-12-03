@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>如果要在白板上给架构师画一张 Grasp 拓扑图，怎样用三条核心连线讲清「人进控制面」「控制面管网关」「沙箱回连 MCP」？ · Grasp</title>
+  <title>画出 Grasp 部署，最少标出哪几条实际连接？ · Grasp</title>
   <meta name="description" content="画三条箭头。用户浏览器进入 Grasp。Grasp 向网关管理沙箱。沙箱主动回连 Grasp 取运行时和调用 MCP。模型或 Git 则画在沙箱依赖边上。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/320/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/320/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>如果要在白板上给架构师画一张 Grasp 拓扑图，怎样用三条核心连线讲清「人进控制面」「控制面管网关」「沙箱回连 MCP」？</h1><p class="concept-answer">画三条箭头。用户浏览器进入 Grasp。Grasp 向网关管理沙箱。沙箱主动回连 Grasp 取运行时和调用 MCP。模型或 Git 则画在沙箱依赖边上。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>画出 Grasp 部署，最少标出哪几条实际连接？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/1.webp" width="900" height="600" alt="大肥鱼先从用户浏览器沿一条线走到 Grasp。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>第一条，使用者的浏览器进入 Grasp。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/2.webp" width="900" height="600" alt="Claude 从控制服务交出创建请求给网关。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>第二条，Grasp 向网关管理沙箱。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/3.webp" width="900" height="600" alt="大肥鱼查看沙箱主动取运行时和 MCP 的反向路径。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>第三条，从沙箱回连 Grasp 取运行时和用 MCP。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/320/4.webp" width="900" height="600" alt="Claude 将模型服务和 Git 放在沙箱需要访问的一侧。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>模型或 Git 放在沙箱依赖这一侧。画线时标清发起方。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../319/">上一个概念</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

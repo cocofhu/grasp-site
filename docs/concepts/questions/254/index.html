@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>回滚或失败时系统写入的 last_error 变量，怎样通过连线携带（Carry）传给下一轮实现节点，避免它重犯同样的错？ · Grasp</title>
+  <title>返工时，怎样把失败原因带回实现？ · Grasp</title>
   <meta name="description" content="失败会把原因写入 `last_error`。在回滚边指定携带该变量，让返回的节点指令读取它，再附上失败报告或实际输出作为证据。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/254/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/254/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>回滚或失败时系统写入的 last_error 变量，怎样通过连线携带（Carry）传给下一轮实现节点，避免它重犯同样的错？</h1><p class="concept-answer">失败会把原因写入 <code>last_error</code>。在回滚边指定携带该变量，让返回的节点指令读取它，再附上失败报告或实际输出作为证据。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>返工时，怎样把失败原因带回实现？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/1.webp" width="900" height="600" alt="大肥鱼手里有原始测试报错，还没递回实现。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>它回到实现了。怎样让它知道测试到底为什么失败？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/2.webp" width="900" height="600" alt="Claude 从本次运行找到保存了原因的变量。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>失败原因写进 last_error。配置回滚边时带上它。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/3.webp" width="900" height="600" alt="大肥鱼同时附原始失败报告和复现输出。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>实现提示读取 last_error，再看对应报告和实际 CSV。</p></div><div class="concept-panel__evidence"><p>返工输入</p><pre><code>last_error + 失败报告 + 实际输出</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/4.webp" width="900" height="600" alt="Claude 按同一失败证据复现之后再修改。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先用这份证据复现，改完再复测原用例。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../253/">上一个概念</a><a href="../255/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

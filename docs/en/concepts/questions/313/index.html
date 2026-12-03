@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do auto, subdomain, direct, and none expose an application preview? · Grasp</title>
+  <title>How do auto, subdomain, direct, and none preview modes work? · Grasp</title>
   <meta name="description" content="`auto` selects an available route based on reachability and configuration. `subdomain` uses a wildcard domain. `direct` needs a reachable endpoint and the named connection settings. `none` disables preview exposure through this feature. Some deployments use Grasp&#x27;s path proxy.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/313/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/313/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How do auto, subdomain, direct, and none expose an application preview?</h1><p class="concept-answer"><code>auto</code> selects an available route based on reachability and configuration. <code>subdomain</code> uses a wildcard domain. <code>direct</code> needs a reachable endpoint and the named connection settings. <code>none</code> disables preview exposure through this feature. Some deployments use Grasp&#x27;s path proxy.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How do auto, subdomain, direct, and none preview modes work?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/313/1.webp" width="900" height="600" alt="Grok wants to open the app in a browser and sees several exposure options." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Which path should the browser use for Preview?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/313/2.webp" width="900" height="600" alt="Kimi compares automatic selection with a wildcard-subdomain route." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>auto chooses an entry based on configuration and reachability. Subdomain mode routes through a wildcard domain.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/313/3.webp" width="900" height="600" alt="Grok checks a directly reachable address on the named connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Direct access needs a reachable address and named-connection settings. none disables that exposure method.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/313/4.webp" width="900" height="600" alt="Kimi separately tests the Grasp path proxy on a deployment that uses it." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Some deployments use Grasp&#x27;s path proxy. Verify the path your deployment actually uses from the browser.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../312/">Previous concept</a><a href="../314/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

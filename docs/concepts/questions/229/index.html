@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>「人工门禁节点」上配置的「批准」「打回修改」等按钮，是怎样和画布上的连线一一对应的？ · Grasp</title>
+  <title>审批的「批准」「打回」怎样接到不同节点？ · Grasp</title>
   <meta name="description" content="每个门禁动作有一个 ID，点击后会记录该动作并从对应出口继续。配置时要把批准、打回各接到实际应执行的节点。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/229/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/229/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>「人工门禁节点」上配置的「批准」「打回修改」等按钮，是怎样和画布上的连线一一对应的？</h1><p class="concept-answer">每个门禁动作有一个 ID，点击后会记录该动作并从对应出口继续。配置时要把批准、打回各接到实际应执行的节点。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>审批的「批准」「打回」怎样接到不同节点？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/229/1.webp" width="900" height="600" alt="大肥鱼看到审批卡上有两个动作。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我要通过就交付，打回就让它修。如何让两个按钮走对路？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/229/2.webp" width="900" height="600" alt="Claude 分别为两个动作核对 ID 和出口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>每个门禁动作有自己的 ID。点击会记录该动作，从对应出口继续。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/229/3.webp" width="900" height="600" alt="大肥鱼把批准与打回分别接线。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>批准接交付，打回接实现。我要分别试一次。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/229/4.webp" width="900" height="600" alt="Claude 从时间线对照记录的动作和实际下一节点。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>在运行时间线上核对动作和实际路径，两项都对才算通过。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../228/">上一个概念</a><a href="../230/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

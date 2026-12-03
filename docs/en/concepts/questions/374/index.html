@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does Tencent Cloud AGS use the E2B driver with a different dialect? · Grasp</title>
+  <title>How AGS uses the E2B driver · Grasp</title>
   <meta name="description" content="AGS exposes a compatible interface. The E2B driver uses `e2b.dialect: tencent-ags` to accommodate its behavior. AGS assigns the sandbox address, so leave the self-hosted proxy field `sandboxURL` empty as shown in the guide.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/374/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/374/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why does Tencent Cloud AGS use the E2B driver with a different dialect?</h1><p class="concept-answer">AGS exposes a compatible interface. The E2B driver uses <code>e2b.dialect: tencent-ags</code> to accommodate its behavior. AGS assigns the sandbox address, so leave the self-hosted proxy field <code>sandboxURL</code> empty as shown in the guide.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How AGS uses the E2B driver</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/374/1.webp" width="900" height="600" alt="MiniMax compares an existing E2B driver card with an AGS interface and takes out a configuration slip" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>If I pick Tencent Cloud AGS, do I need a different gateway driver?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/374/2.webp" width="900" height="600" alt="Doubao plugs the E2B driver into the AGS interface with a dialect adapter and sees the link turn green" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Grasp reuses the E2B driver with the <code>tencent-ags</code> dialect for AGS.</p></div><div class="concept-panel__evidence"><p>Gateway choice</p><pre><code>Driver: E2B
+Dialect: tencent-ags</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/374/3.webp" width="900" height="600" alt="MiniMax leaves the self-hosted proxy slot blank as AGS assigns an address to the new machine" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>I&#x27;ll leave the self-hosted proxy fields blank as the guide directs. AGS assigns the address when the instance starts.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/374/4.webp" width="900" height="600" alt="Doubao opens a test page in the new sandbox through its assigned address" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The new task starts and its web preview works. The assigned address identifies the instance.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../373/">Previous concept</a><a href="../375/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

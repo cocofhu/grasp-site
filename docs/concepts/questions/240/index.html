@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>正式发布一条带条件分支的工作流前，怎么分别验证「通过路径」和「不通过/回滚路径」都确实连对了目标？ · Grasp</title>
+  <title>发布前，怎样验通过、失败与回滚三类路径？ · Grasp</title>
   <meta name="description" content="用同一套测试仓库分别跑一次通过和一次失败或回滚的场景。核对时间线目标、人工状态、尝试次数和每条路径交出的产物，再发布给团队。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/240/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/240/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>正式发布一条带条件分支的工作流前，怎么分别验证「通过路径」和「不通过/回滚路径」都确实连对了目标？</h1><p class="concept-answer">用同一套测试仓库分别跑一次通过和一次失败或回滚的场景。核对时间线目标、人工状态、尝试次数和每条路径交出的产物，再发布给团队。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>发布前，怎样验通过、失败与回滚三类路径？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/1.webp" width="900" height="600" alt="豆包为新流程选一个简单的测试仓库。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>流程搭完了。我先用同一套测试仓库验证所有出口。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/2.webp" width="900" height="600" alt="Claude 让一条通过场景完整到达人工与输出。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先跑一次通过。看人工状态、结果和交付产物。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/3.webp" width="900" height="600" alt="豆包重跑一个会失败或触发回滚的用例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>再跑故意失败或回滚的样例，核对下一节点和尝试次数。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/240/4.webp" width="900" height="600" alt="Claude 将各条时间线的真实路径和对应证据放在一起。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>确认每条都交齐自己的材料，时间线与预期一致，再发布。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../239/">上一个概念</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

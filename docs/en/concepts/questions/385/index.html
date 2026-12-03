@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I size sandbox memory for a coding agent, frontend build, and Chromium? · Grasp</title>
+  <title>Size sandbox memory from overlapping work · Grasp</title>
   <meta name="description" content="Measure each component&#x27;s memory peak on a representative project. Account for periods when they run together and leave headroom. Use a small trial to choose a template or gateway size.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/385/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/385/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>How do I size sandbox memory for a coding agent, frontend build, and Chromium?</h1><p class="concept-answer">Measure each component&#x27;s memory peak on a representative project. Account for periods when they run together and leave headroom. Use a small trial to choose a template or gateway size.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Size sandbox memory from overlapping work</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/1.webp" width="900" height="600" alt="GLM gives the CLI, build and browser one small memory budget, then the gauge spikes when a build starts" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The CLI works on its own. Why does it get killed when I open preview and run a build?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/2.webp" width="900" height="600" alt="Kimi measures separate memory traces for the CLI, build, and browser using the representative project" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Measure the peaks for the agent CLI, build, and browser on a project people actually use.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/3.webp" width="900" height="600" alt="GLM runs the build while the browser is active so peaks overlap on a shared timeline" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>During that minute the build and preview overlap. The combined peak is much higher than during chat alone.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/385/4.webp" width="900" height="600" alt="Kimi sets a test template above the observed peak and reruns the same job until the report and preview both succeed" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Leave headroom for that overlap and run a small pilot before changing the default template.</p></div><div class="concept-panel__evidence"><p>Example test workload</p><pre><code>Agent CLI + npm run build + browser preview</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../384/">Previous concept</a><a href="../386/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

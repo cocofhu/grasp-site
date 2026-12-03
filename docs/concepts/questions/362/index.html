@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么官方 K8s 示例要把控制面放进 grasp-system，把沙箱单独隔离在 grasp-sandboxes 命名空间？ · Grasp</title>
+  <title>两间房分开管权限和配额 · Grasp</title>
   <meta name="description" content="区分控制面和实际执行任务的命名空间，便于把权限、网络和资源配额分别收紧。控制服务不用与项目容器混在同一个访问范围内。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/362/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/362/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>为什么官方 K8s 示例要把控制面放进 grasp-system，把沙箱单独隔离在 grasp-sandboxes 命名空间？</h1><p class="concept-answer">区分控制面和实际执行任务的命名空间，便于把权限、网络和资源配额分别收紧。控制服务不用与项目容器混在同一个访问范围内。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>两间房分开管权限和配额</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/1.webp" width="900" height="600" alt="大肥鱼把任务电脑和控制台搬进同一个房间，杂乱的资源标牌混在架子上" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我把控制台和任务都放在一个命名空间。现在想单独给任务限额，该改哪里？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/2.webp" width="900" height="600" alt="千问把房间划为两个门，一个保留控制台另一个摆多台任务电脑" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>给控制台和执行任务各建一个命名空间，权限、网络和配额可以分别设。</p></div><div class="concept-panel__evidence"><p>示例命名空间</p><pre><code>grasp-control · 控制面
+grasp-sandboxes · 任务沙箱</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/3.webp" width="900" height="600" alt="大肥鱼把额外的任务机推向沙箱房，资源计量表到顶，控制室持续亮灯" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我只给任务那间房设了配额。新任务超额，控制台还开着。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/362/4.webp" width="900" height="600" alt="千问在任务房门口调整三张分别代表钥匙、网络、算力的配置卡" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>再按同样的边界收紧角色授权和网络规则，按任务真正用到的资源放行。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../361/">上一个概念</a><a href="../363/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

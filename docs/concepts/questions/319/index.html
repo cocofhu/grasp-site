@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>把默认网关从 Docker 切成 E2B 后，之前还在跑或已暂停的旧 Docker 沙箱会找不到家吗？为什么有沙箱在用时不要随便改网关 ID？ · Grasp</title>
+  <title>换默认网关，已经存在的沙箱会一起换吗？ · Grasp</title>
   <meta name="description" content="已有沙箱的 ID 持续绑定原网关，新建才走新的默认连接。保留原网关 ID 和地址，直到仍引用它的任务按计划结束或迁移。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/319/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/319/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>把默认网关从 Docker 切成 E2B 后，之前还在跑或已暂停的旧 Docker 沙箱会找不到家吗？为什么有沙箱在用时不要随便改网关 ID？</h1><p class="concept-answer">已有沙箱的 ID 持续绑定原网关，新建才走新的默认连接。保留原网关 ID 和地址，直到仍引用它的任务按计划结束或迁移。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>换默认网关，已经存在的沙箱会一起换吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/1.webp" width="900" height="600" alt="Grok 准备把新任务迁到另一个后端。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我切了默认网关。旧任务还连得到吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/2.webp" width="900" height="600" alt="Kimi 在旧任务记录中找到原网关标识。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>已有沙箱 ID 继续绑定原网关。改默认作用于新建的沙箱。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/3.webp" width="900" height="600" alt="Grok 启动独立的新任务，对照绑定的新网关。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我新建一条对照，两次任务的网关不同。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/319/4.webp" width="900" height="600" alt="Kimi 将原网关保留到现有任务有序结束。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>原网关 ID 和地址先保留。仍引用它的任务结束或迁移后再处理。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../318/">上一个概念</a><a href="../320/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

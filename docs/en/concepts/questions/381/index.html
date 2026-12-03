@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What uses the global max_sandboxes pool? · Grasp</title>
+  <title>Who took the last sandbox slot? · Grasp</title>
   <meta name="description" content="Solo sessions, workflow runs, and Agent Studio conversation tests draw from the same global pool when they need a sandbox. New, active, and not yet confirmed released environments all occupy slots.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/381/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/381/">
@@ -43,7 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What uses the global max_sandboxes pool?</h1><p class="concept-answer">Solo sessions, workflow runs, and Agent Studio conversation tests draw from the same global pool when they need a sandbox. New, active, and not yet confirmed released environments all occupy slots.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Who took the last sandbox slot?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/1.webp" width="900" height="600" alt="GLM sees cards for solo, workflow and chat testing fill the three capacity slots" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I opened only one solo session. Why does the meter show three sandboxes?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/2.webp" width="900" height="600" alt="Kimi follows the three slots to a starting, a running and a releasing sandbox" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Workflows and agent chat tests that need a sandbox use the same pool. Starting, running, and not-yet-released instances all count.</p></div><div class="concept-panel__evidence"><p>Example capacity</p><pre><code>Limit 3
+Solo: running
+Workflow: starting
+Agent test: releasing</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/3.webp" width="900" height="600" alt="GLM puts a new run card in the queue and watches the final slot for release" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The fourth job queues. The one I just stopped hasn&#x27;t returned its slot yet.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/381/4.webp" width="900" height="600" alt="Kimi receives a release receipt; the last slot clears and the next queued task moves in" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The next job can take the slot once the provider confirms release.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../382/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

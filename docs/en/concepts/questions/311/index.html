@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does grasp-bootstrap.sh download from GRASP_RUNTIME_URL at startup? · Grasp</title>
+  <title>What does the launcher do when a sandbox starts? · Grasp</title>
   <meta name="description" content="The bootstrap script fetches and validates the runtime bundle, then injects configuration, clones the project, and starts services. A download or validation error fails sandbox startup and leaves logs for diagnosis. The new environment image expects the runtime URL from Grasp.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/311/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/311/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What does grasp-bootstrap.sh download from GRASP_RUNTIME_URL at startup?</h1><p class="concept-answer">The bootstrap script fetches and validates the runtime bundle, then injects configuration, clones the project, and starts services. A download or validation error fails sandbox startup and leaves logs for diagnosis. The new environment image expects the runtime URL from Grasp.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What does the launcher do when a sandbox starts?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/311/1.webp" width="900" height="600" alt="DeepSeek Whale sees the sandbox power on before the project appears." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The sandbox is on. Why isn&#x27;t the project ready?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/311/2.webp" width="900" height="600" alt="Claude checks where the launcher gets the runtime bundle." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The launcher downloads the runtime bundle from GRASP_RUNTIME_URL and verifies it.</p></div><div class="concept-panel__evidence"><p>Bundle location</p><pre><code>GRASP_RUNTIME_URL</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/311/3.webp" width="900" height="600" alt="DeepSeek Whale sees configuration, checkout, and services start after bundle verification." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The bundle is ready. Then it injects configuration, clones the project, and starts services.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/311/4.webp" width="900" height="600" alt="Claude finds the first download or validation error in a separate failure case." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A download or validation error stops startup. Find the earliest matching error in the startup log.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../310/">Previous concept</a><a href="../312/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

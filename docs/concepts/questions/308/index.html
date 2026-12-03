@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Docker 容器、Kubernetes Pod、E2B 微虚拟机和腾讯云 AGS 这四类沙箱，在隔离级别、启动方式和运维门槛上有什么区别？ · Grasp</title>
+  <title>Docker、K8s、E2B 和 AGS 用的是什么环境？ · Grasp</title>
   <meta name="description" content="Docker 用本机容器，Kubernetes 由集群调度 Pod。E2B 通过模板提供微虚拟机，腾讯云 AGS 走兼容 E2B 的云接口。资源规格、网络和隔离取决于具体部署及信任边界。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/308/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/308/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>Docker 容器、Kubernetes Pod、E2B 微虚拟机和腾讯云 AGS 这四类沙箱，在隔离级别、启动方式和运维门槛上有什么区别？</h1><p class="concept-answer">Docker 用本机容器，Kubernetes 由集群调度 Pod。E2B 通过模板提供微虚拟机，腾讯云 AGS 走兼容 E2B 的云接口。资源规格、网络和隔离取决于具体部署及信任边界。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>Docker、K8s、E2B 和 AGS 用的是什么环境？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/1.webp" width="900" height="600" alt="豆包对照自己的 Linux 主机与团队集群。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>已有主机和集群，都可以用来给 Agent 跑任务吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/2.webp" width="900" height="600" alt="千问在本机启动容器，在集群对照调度出来的 Pod。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>Docker 用本机容器。Kubernetes 由集群调度 Pod。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/3.webp" width="900" height="600" alt="豆包检查两类云沙箱的启动入口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>E2B 从模板启动微虚拟机。腾讯云 AGS 经兼容 E2B 的云接口。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/4.webp" width="900" height="600" alt="千问把测试环境的资源与网络要求摆在一起核对。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>规格、网络和隔离，按实际配置和信任边界比较。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../307/">上一个概念</a><a href="../309/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

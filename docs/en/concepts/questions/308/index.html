@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do Docker, Kubernetes, E2B, and Tencent Cloud AGS sandboxes differ? · Grasp</title>
+  <title>What kind of environment does each sandbox backend provide? · Grasp</title>
   <meta name="description" content="Docker runs local containers. Kubernetes schedules pods on a cluster. E2B starts template-based microVMs. Tencent Cloud AGS uses its E2B-compatible cloud interface. Resource sizing, networking, and isolation depend on the deployment and trust boundary.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/308/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/308/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How do Docker, Kubernetes, E2B, and Tencent Cloud AGS sandboxes differ?</h1><p class="concept-answer">Docker runs local containers. Kubernetes schedules pods on a cluster. E2B starts template-based microVMs. Tencent Cloud AGS uses its E2B-compatible cloud interface. Resource sizing, networking, and isolation depend on the deployment and trust boundary.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>What kind of environment does each sandbox backend provide?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/1.webp" width="900" height="600" alt="Doubao compares a Linux host with the team&#x27;s cluster." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Can both our host and cluster run agent tasks?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/2.webp" width="900" height="600" alt="Qwen compares a local container with a Pod scheduled in the cluster." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Docker uses containers on the host. Kubernetes schedules Pods in a cluster.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/3.webp" width="900" height="600" alt="Doubao opens the launch options for two cloud sandboxes." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>E2B starts microVMs from templates. Tencent Cloud AGS uses an E2B-compatible cloud API.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/308/4.webp" width="900" height="600" alt="Qwen compares the available resources and networking requirements." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Compare resources, networking, and isolation for the actual deployment and trust boundary.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../307/">Previous concept</a><a href="../309/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

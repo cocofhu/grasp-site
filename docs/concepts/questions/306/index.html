@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱里的工具输出、进度和错误回到 Grasp 后，前端页面怎么做到断线重连也不丢状态？ · Grasp</title>
+  <title>刷新或重新联网，为什么能接上之前的进度？ · Grasp</title>
   <meta name="description" content="输出事件先回 Grasp 并持久化，会话控制器保留回合状态。浏览器重连时从服务端重建进度，再接收新事件。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/306/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/306/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>沙箱里的工具输出、进度和错误回到 Grasp 后，前端页面怎么做到断线重连也不丢状态？</h1><p class="concept-answer">输出事件先回 Grasp 并持久化，会话控制器保留回合状态。浏览器重连时从服务端重建进度，再接收新事件。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>刷新或重新联网，为什么能接上之前的进度？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/306/1.webp" width="900" height="600" alt="Grok 浏览器掉线，来宾机仍传回输出。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我的网页断开了。中间那些工具事件去哪了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/306/2.webp" width="900" height="600" alt="Kimi 在控制服务看到输出事件被依次保存。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>输出先回到 Grasp 并持久化。会话控制器保存回合状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/306/3.webp" width="900" height="600" alt="Grok 重开同一运行，之前的几个事件逐一出现。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我重开后看见前面做过的事，再接到最新一步。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/306/4.webp" width="900" height="600" alt="Kimi 对照服务端保存的最后一笔与页面显示。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>重连由服务端重建进度，再接收后续事件。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../305/">上一个概念</a><a href="../307/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

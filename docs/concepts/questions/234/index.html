@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>连线上什么 when 条件都没填（或写 default）时，运行时怎么理解这条边？ · Grasp</title>
+  <title>连线条件留空或填 default，表示什么？ · Grasp</title>
   <meta name="description" content="留空或填 `default` 表示不额外限制这条边。它仍要符合出口与连线类型，选择结果由引擎的路由规则决定。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/234/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/234/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>连线上什么 when 条件都没填（或写 default）时，运行时怎么理解这条边？</h1><p class="concept-answer">留空或填 <code>default</code> 表示不额外限制这条边。它仍要符合出口与连线类型，选择结果由引擎的路由规则决定。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>连线条件留空或填 default，表示什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/234/1.webp" width="900" height="600" alt="Grok 看着一条留空条件的线，不确定它会不会通。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个条件留空，运行会怎么处理？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/234/2.webp" width="900" height="600" alt="Kimi 把空条件和 default 放在同一个示意。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>留空或填 default，都不额外限制这条边。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/234/3.webp" width="900" height="600" alt="Grok 确认这条边仍在正确出口与连线类型。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>还要核对出口和连线类型。不是画了线就必然从这里走。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/234/4.webp" width="900" height="600" alt="Kimi 在实际试运行中查看引擎选出的路线。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用一条普通结果试运行，到时间线确认引擎选中的边。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../233/">上一个概念</a><a href="../235/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

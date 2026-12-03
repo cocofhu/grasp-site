@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>选底层数据库时，单机试用的 SQLite 和生产复用的 MySQL / PostgreSQL 该怎么挑？ · Grasp</title>
+  <title>试用和生产，怎么选数据库 · Grasp</title>
   <meta name="description" content="单实例试用可用 SQLite，生产已有共享数据库服务时可以选 MySQL 或 PostgreSQL。依据现有运维能力、并发与恢复要求选择。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/392/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/392/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>选底层数据库时，单机试用的 SQLite 和生产复用的 MySQL / PostgreSQL 该怎么挑？</h1><p class="concept-answer">单实例试用可用 SQLite，生产已有共享数据库服务时可以选 MySQL 或 PostgreSQL。依据现有运维能力、并发与恢复要求选择。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">资源、归档与恢复</a></nav><h1>试用和生产，怎么选数据库</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/1.webp" width="900" height="600" alt="ChatGPT 把本机一体的体验盒放在桌上，一张简单的数据库文件卡紧贴盒子" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我只在电脑上一个人试用，先跑额外的数据库服务吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/2.webp" width="900" height="600" alt="Claude 大小姐在本机打开一个演示任务，把数据库文件留在同一台电脑" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>单实例试用可以用 SQLite。先体验任务、预览和审查这一条链路。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/3.webp" width="900" height="600" alt="ChatGPT 指向团队已有的共享数据库服务，多个工作台将连入" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>正式给团队用时，我们已有 PostgreSQL，备份和恢复都有人维护。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/392/4.webp" width="900" height="600" alt="Claude 大小姐在选择表检查并发和试恢复结果后签字" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>那就按并发和恢复要求选。已有共享服务的生产环境也可用 MySQL。</p></div><div class="concept-panel__evidence"><p>选型依据</p><pre><code>运维能力 · 并发 · 恢复目标</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../391/">上一个概念</a><a href="../393/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

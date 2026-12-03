@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why give the sandbox gateway a namespace-scoped RoleBinding? · Grasp</title>
+  <title>Give the gateway keys for its own work · Grasp</title>
   <meta name="description" content="The gateway needs to manage specific workloads, Services, Secrets, and volumes in the sandbox namespace and read Pods and logs. A namespace RoleBinding limits its service account to those responsibilities.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/363/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/363/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Why give the sandbox gateway a namespace-scoped RoleBinding?</h1><p class="concept-answer">The gateway needs to manage specific workloads, Services, Secrets, and volumes in the sandbox namespace and read Pods and logs. A namespace RoleBinding limits its service account to those responsibilities.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Give the gateway keys for its own work</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/1.webp" width="900" height="600" alt="DeepSeek lifts a bulky master key ring even though the gateway serves just one workroom" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The gateway creates sandboxes. Should I just give it cluster admin?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/2.webp" width="900" height="600" alt="Qwen returns the master keys and attaches a dedicated role card and key to the sandbox-room door" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Bind the gateway service account to a role in the sandbox namespace. Start with the resources it has to manage.</p></div><div class="concept-panel__evidence"><p>Gateway manages</p><pre><code>Deployment · Service · Secret · PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/3.webp" width="900" height="600" alt="DeepSeek starts a worker with the small key and retrieves a paper from the log window" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>It can create a task, and it can read its Pod and logs.</p></div><div class="concept-panel__evidence"><p>Gateway reads</p><pre><code>pods · pods/log</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/4.webp" width="900" height="600" alt="Qwen tries the same key on a neighboring office, which remains locked, and checks that result off" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Now try reading a Secret in a neighboring namespace. A denial confirms the key opens only the doors it needs.</p></div><div class="concept-panel__evidence"><p>Example verification</p><pre><code>Sandbox namespace · task operations allowed
+Neighboring namespace · Secret read denied</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../362/">Previous concept</a><a href="../364/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

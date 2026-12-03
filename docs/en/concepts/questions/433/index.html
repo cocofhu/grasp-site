@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can a price change affect yesterday&#x27;s estimated model costs? · Grasp</title>
+  <title>Historical cost estimates use the current configured rates · Grasp</title>
   <meta name="description" content="The token ledger stores quantities. Grasp estimates cost at query time using current model prices, so a price change can recalculate the estimate for the same past usage. Confirm actual charges with the provider.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/433/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/433/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Why can a price change affect yesterday&#x27;s estimated model costs?</h1><p class="concept-answer">The token ledger stores quantities. Grasp estimates cost at query time using current model prices, so a price change can recalculate the estimate for the same past usage. Confirm actual charges with the provider.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">Notifications, usage, and auditing</a></nav><h1>Historical cost estimates use the current configured rates</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/1.webp" width="900" height="600" alt="GLM compares a past estimate to today&#x27;s report for the same dates and sees the token counts unchanged" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The same period has the same token count, but today&#x27;s estimated cost changed. Why?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/2.webp" width="900" height="600" alt="ChatGPT traces a fixed usage entry from the ledger to the current editable price table" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The ledger stores quantities. The report estimates cost using the prices configured when you view it.</p></div><div class="concept-panel__evidence"><p>Fixed and variable</p><pre><code>Ledger: token quantities
+Cost estimate: rates at query time</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/3.webp" width="900" height="600" alt="GLM calculates the same usage at the old and new rates and labels both estimates" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The same tokens produce two estimates at different rates. I&#x27;ll record the rates and currency used for each export.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/4.webp" width="900" height="600" alt="ChatGPT opens the provider bill beside the two estimates for reconciliation" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Use the provider&#x27;s invoice for reconciliation. These report numbers follow your configured estimation rates.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../432/">Previous concept</a><a href="../434/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

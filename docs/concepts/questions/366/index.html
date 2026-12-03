@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>集群里的 StorageClass 和卷回收策略，怎样影响沙箱 25 GiB 工作区磁盘的自动创建与事后清理？ · Grasp</title>
+  <title>删掉卷申请以后，磁盘去哪 · Grasp</title>
   <meta name="description" content="StorageClass 决定卷怎么创建、在什么位置分配。卷回收策略决定释放 PVC 后底层磁盘保留还是删除。沙箱可用大小还受配额和调度条件影响。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/366/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/366/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>集群里的 StorageClass 和卷回收策略，怎样影响沙箱 25 GiB 工作区磁盘的自动创建与事后清理？</h1><p class="concept-answer">StorageClass 决定卷怎么创建、在什么位置分配。卷回收策略决定释放 PVC 后底层磁盘保留还是删除。沙箱可用大小还受配额和调度条件影响。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>删掉卷申请以后，磁盘去哪</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/1.webp" width="900" height="600" alt="大肥鱼指向两个一模一样的磁盘，想把其中一个专用于留档" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>沙箱删了以后，我还能从这块磁盘找回工作文件吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/2.webp" width="900" height="600" alt="千问把申请单送进对应的存储设备，显示不同落地区域和容量表" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先看 StorageClass。它负责卷的供应方式和落点，能不能分到还受配额、调度影响。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/3.webp" width="900" height="600" alt="大肥鱼释放左侧卷申请，把左侧实物盘贴上保留标志放回架子" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这块卷的回收策略是保留。释放申请后，底层磁盘还在。</p></div><div class="concept-panel__evidence"><p>保留策略</p><pre><code>persistentVolumeReclaimPolicy: Retain</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/366/4.webp" width="900" height="600" alt="千问释放右侧申请后指向空槽，再把要用的文件存进独立档案箱" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>另一块用 Delete。要长期留的文件，我会先存成产物或备份。</p></div><div class="concept-panel__evidence"><p>删除策略</p><pre><code>persistentVolumeReclaimPolicy: Delete</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../365/">上一个概念</a><a href="../367/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

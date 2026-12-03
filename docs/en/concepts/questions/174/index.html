@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does the shared `chrome-devtools` MCP do, and does the desktop follow the agent&#x27;s tab changes? · Grasp</title>
+  <title>What can browser MCP do, and why did the visible tab switch? · Grasp</title>
   <meta name="description" content="The browser MCP lets the agent control the sandbox browser, inspect pages, and take screenshots. Tabs the agent switches to normally come to the foreground. That switching is paused while the user has taken control of the desktop.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/174/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/174/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">Previews and local IDEs</a></nav><h1>What does the shared <code>chrome-devtools</code> MCP do, and does the desktop follow the agent&#x27;s tab changes?</h1><p class="concept-answer">The browser MCP lets the agent control the sandbox browser, inspect pages, and take screenshots. Tabs the agent switches to normally come to the foreground. That switching is paused while the user has taken control of the desktop.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">Previews and local IDEs</a></nav><h1>What can browser MCP do, and why did the visible tab switch?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/174/1.webp" width="900" height="600" alt="Gemini sees two tabs open on the sandbox desktop." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>The agent checked another page. Why did it switch to that tab in my view?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/174/2.webp" width="900" height="600" alt="Kimi uses the browser tools to inspect the page and take a screenshot." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Browser MCP can operate the sandbox browser, inspect pages, and take screenshots. A tab it switches to usually comes to the foreground.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/174/3.webp" width="900" height="600" alt="Gemini takes over the desktop and focuses on the current page." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I need this tab to stay visible while I&#x27;m in control.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/174/4.webp" width="900" height="600" alt="Kimi waits until control is returned before switching to another tab." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Automatic switching pauses during takeover. The agent can continue when you hand control back.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../173/">Previous concept</a><a href="../175/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

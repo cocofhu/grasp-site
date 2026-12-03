@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>当 Grasp 和沙箱不在同一张网、无法直连沙箱端口时，网关转发模式（gateway，v2 认证 TCP 通道）怎样打通访问？ · Grasp</title>
+  <title>经网关转发时，为什么反向代理要支持 WebSocket？ · Grasp</title>
   <meta name="description" content="网关模式让 Grasp 的连接通过带鉴权的 v2 数据通道转发，由网关连接沙箱端口。反向代理需要支持相应的 WebSocket 升级和长连接。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/315/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/315/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>当 Grasp 和沙箱不在同一张网、无法直连沙箱端口时，网关转发模式（gateway，v2 认证 TCP 通道）怎样打通访问？</h1><p class="concept-answer">网关模式让 Grasp 的连接通过带鉴权的 v2 数据通道转发，由网关连接沙箱端口。反向代理需要支持相应的 WebSocket 升级和长连接。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>经网关转发时，为什么反向代理要支持 WebSocket？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/315/1.webp" width="900" height="600" alt="大肥鱼开得了站点，却发现终端连接掉下去。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>首页正常。经过网关的终端连接怎么一开就掉？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/315/2.webp" width="900" height="600" alt="Claude 找到 Grasp 到网关的带鉴权数据通道。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>网关模式通过有鉴权的 v2 数据通道，由网关连接沙箱端口。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/315/3.webp" width="900" height="600" alt="大肥鱼对照代理里的 WebSocket 升级结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我查反向代理能否完成 WebSocket 升级、保持长连接。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/315/4.webp" width="900" height="600" alt="Claude 用同一条终端连接持续验证。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>连上后实际操作一会，确认不会被过早断开。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../314/">上一个概念</a><a href="../316/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

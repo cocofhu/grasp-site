@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does the Grasp server ask a sandbox gateway for a new environment? · Grasp</title>
+  <title>Why doesn&#x27;t a workflow need to know how each sandbox backend works? · Grasp</title>
   <meta name="description" content="Grasp manages task progress and delegates the sandbox lifecycle to the gateway. The gateway translates requests through the selected driver, such as Docker, Kubernetes, or E2B, so the workflow can use the same lifecycle interface across backends.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/304/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/304/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Why does the Grasp server ask a sandbox gateway for a new environment?</h1><p class="concept-answer">Grasp manages task progress and delegates the sandbox lifecycle to the gateway. The gateway translates requests through the selected driver, such as Docker, Kubernetes, or E2B, so the workflow can use the same lifecycle interface across backends.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Why doesn&#x27;t a workflow need to know how each sandbox backend works?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/1.webp" width="900" height="600" alt="Doubao brings one task to two sandbox backends for testing." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I want a different sandbox backend. Do I need a different workflow?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/2.webp" width="900" height="600" alt="Kimi hands the environment request from the run to the gateway." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grasp manages task progress and delegates the sandbox lifecycle to the gateway.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/3.webp" width="900" height="600" alt="Doubao sees the selected driver translate the create operation." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The gateway driver translates the same action for Docker, Kubernetes, or E2B.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/4.webp" width="900" height="600" alt="Kimi follows the same workflow in another validated environment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The workflow still describes the task and handoff. Verify the new environment with a real task.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../303/">Previous concept</a><a href="../305/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What is the difference between an image tag and a fixed image digest? · Grasp</title>
+  <title>Which lets me reproduce an exact image: tag or digest? · Grasp</title>
   <meta name="description" content="A tag labels a release and can be moved to different registry content. A digest identifies a specific image. Record the digest in production so a redeploy or rollback can use the same image content.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/326/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/326/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>What is the difference between an image tag and a fixed image digest?</h1><p class="concept-answer">A tag labels a release and can be moved to different registry content. A digest identifies a specific image. Record the digest in production so a redeploy or rollback can use the same image content.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>Which lets me reproduce an exact image: tag or digest?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/1.webp" width="900" height="600" alt="Doubao pulls the same tag twice and finds the content changed." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The tag is still release. Why is the redeployed image different?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/2.webp" width="900" height="600" alt="Kimi compares a release label with a fingerprint of its contents." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A tag names a release, but it can move. A digest identifies exact contents.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/3.webp" width="900" height="600" alt="Doubao records the digest used in production." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll record the image digest so I can retrieve that exact one.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/326/4.webp" width="900" height="600" alt="Kimi tests a rollback by selecting the recorded digest." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>On redeployment or rollback, check the digest to confirm you&#x27;re using the image you tested.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../325/">Previous concept</a><a href="../327/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

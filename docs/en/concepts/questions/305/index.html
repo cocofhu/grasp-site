@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does an agent submit an artifact to the Grasp server using its run-scoped token? · Grasp</title>
+  <title>How does the server know which run a submitted artifact belongs to? · Grasp</title>
   <meta name="description" content="A node with write capability calls the relevant artifact action in `grasp-tool`. A token scoped to the current run authenticates the request. The server stores the artifact contents and version for review.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/305/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/305/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How does an agent submit an artifact to the Grasp server using its run-scoped token?</h1><p class="concept-answer">A node with write capability calls the relevant artifact action in <code>grasp-tool</code>. A token scoped to the current run authenticates the request. The server stores the artifact contents and version for review.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How does the server know which run a submitted artifact belongs to?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/1.webp" width="900" height="600" alt="DeepSeek Whale sees a report ready for submission in the run." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>How does this report appear in the current run&#x27;s artifacts?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/2.webp" width="900" height="600" alt="Claude registers the report with the platform tool from a node allowed to write." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A node with write capability uses the relevant artifact operation in grasp-tool.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/3.webp" width="900" height="600" alt="DeepSeek Whale checks the credential&#x27;s run scope without revealing its value." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The server verifies ownership with a token scoped to this run.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/305/4.webp" width="900" height="600" alt="Claude opens the stored report version from the artifacts page." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The service saves the contents and version. Open it from this run when reviewing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../304/">Previous concept</a><a href="../306/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

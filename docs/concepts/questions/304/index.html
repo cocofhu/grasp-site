@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp 服务端要一间新沙箱时，为什么要找 sandbox-gateway，而不是自己直接调 Docker 或 Kubernetes？ · Grasp</title>
+  <title>为什么工作流不用认识 Docker、K8s 和 E2B 的细节？ · Grasp</title>
   <meta name="description" content="Grasp 管任务进度，把沙箱的生命周期交给网关。网关按驱动转换成 Docker、Kubernetes 或 E2B 操作，使工作流不必理解每家后端的细节。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/304/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/304/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>Grasp 服务端要一间新沙箱时，为什么要找 sandbox-gateway，而不是自己直接调 Docker 或 Kubernetes？</h1><p class="concept-answer">Grasp 管任务进度，把沙箱的生命周期交给网关。网关按驱动转换成 Docker、Kubernetes 或 E2B 操作，使工作流不必理解每家后端的细节。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>为什么工作流不用认识 Docker、K8s 和 E2B 的细节？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/1.webp" width="900" height="600" alt="豆包拿同一条任务准备分别到两种后端验证。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我想换环境。流程是不是也得换一套写法？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/2.webp" width="900" height="600" alt="Kimi 把环境请求从任务时间线送到网关。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Grasp 管任务进度，把沙箱生命周期交给网关。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/3.webp" width="900" height="600" alt="豆包看对应驱动把创建动作转成后端理解的操作。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>网关按驱动分别调用 Docker、Kubernetes 或 E2B。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/304/4.webp" width="900" height="600" alt="Kimi 用同一流程在另一套已验证环境完成验收。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>流程仍描述业务和交付。换环境后用真实任务验证能力。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../303/">上一个概念</a><a href="../305/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

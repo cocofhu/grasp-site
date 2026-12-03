@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在一台 Linux 主机上用官方 ./start.sh -d 跑起来之前，机器需要满足哪些硬前提（架构、Git、Docker、Docker Compose）？ · Grasp</title>
+  <title>用官方 Docker 发布栈，主机先准备什么？ · Grasp</title>
   <meta name="description" content="准备与发布镜像兼容的 Linux 主机、Git、Docker Engine 和 Docker Compose v2，并确保能拉取镜像和访问服务。官方发布例以 Linux amd64 为基础。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/321/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/321/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>在一台 Linux 主机上用官方 ./start.sh -d 跑起来之前，机器需要满足哪些硬前提（架构、Git、Docker、Docker Compose）？</h1><p class="concept-answer">准备与发布镜像兼容的 Linux 主机、Git、Docker Engine 和 Docker Compose v2，并确保能拉取镜像和访问服务。官方发布例以 Linux amd64 为基础。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker 部署</a></nav><h1>用官方 Docker 发布栈，主机先准备什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/321/1.webp" width="900" height="600" alt="大肥鱼拿着第一次部署的预备单。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我准备拿一台机器启动发布版。先核对哪几件？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/321/2.webp" width="900" height="600" alt="Claude 在待选机器检查系统和处理器。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先选与镜像兼容的 Linux 主机。官方发布示例按 Linux amd64。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/321/3.webp" width="900" height="600" alt="大肥鱼检查 Git、Docker Engine 和 Compose v2。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我确认这三个工具在主机可用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/321/4.webp" width="900" height="600" alt="Claude 试拉所需镜像并核对浏览器可达的入口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>再检查能否拉取镜像，以及用户能否访问要开放的服务。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../322/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

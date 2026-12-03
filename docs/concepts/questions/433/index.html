@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么管理员今天调高了某个模型的单价，昨天那批历史运行的「估算费用」也会跟着一起变（查询时动态按现价计算）？ · Grasp</title>
+  <title>历史费用也会按现价重算 · Grasp</title>
   <meta name="description" content="账本保留的是 Token 数量，费用在查询时按当前模型单价计算。改价后，同一段历史用量的估值可以重算，正式账单仍需到服务商核对。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/433/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/433/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>为什么管理员今天调高了某个模型的单价，昨天那批历史运行的「估算费用」也会跟着一起变（查询时动态按现价计算）？</h1><p class="concept-answer">账本保留的是 Token 数量，费用在查询时按当前模型单价计算。改价后，同一段历史用量的估值可以重算，正式账单仍需到服务商核对。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/audit/">通知、用量与审计</a></nav><h1>历史费用也会按现价重算</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/1.webp" width="900" height="600" alt="GLM 拿昨天导出的估价与今天的同一日期报告对照，原始用量数未动" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>同一段历史的 Token 一样，今天估出来的费用变了。哪里改了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/2.webp" width="900" height="600" alt="ChatGPT 在账本旁打开可编辑价格表，将同一用量卡沿计算线接到当前单价" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>账本存的是数量。打开用量报表时，应用按当前单价计算费用。</p></div><div class="concept-panel__evidence"><p>固定与可变</p><pre><code>账本：Token 数量
+费用估算：查询时的单价</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/3.webp" width="900" height="600" alt="GLM 用旧价和新价各算同一组 Token，把两个估算结果分别贴档" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>同一批 Token 用两个价就有两个估值。我导出时记上当时的单价和币种。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/433/4.webp" width="900" height="600" alt="ChatGPT 在两个估算旁打开服务商账单进行对账" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>正式对账回到服务商账单。报表里的数字跟着你配置的估算口径走。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../432/">上一个概念</a><a href="../434/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

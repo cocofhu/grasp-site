@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When is a single-host Docker deployment suitable, and when should I evaluate E2B microVMs? · Grasp</title>
+  <title>How do I choose Docker or microVMs for my team&#x27;s workloads? · Grasp</title>
   <meta name="description" content="Docker is a straightforward starting point for a team sharing a trust boundary and an existing Linux host. Evaluate microVMs when workloads need stronger separation or a separate kernel boundary, and verify networking, permissions, and resource limits.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/330/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/330/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>When is a single-host Docker deployment suitable, and when should I evaluate E2B microVMs?</h1><p class="concept-answer">Docker is a straightforward starting point for a team sharing a trust boundary and an existing Linux host. Evaluate microVMs when workloads need stronger separation or a separate kernel boundary, and verify networking, permissions, and resource limits.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/docker/">Docker deployment</a></nav><h1>How do I choose Docker or microVMs for my team&#x27;s workloads?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/1.webp" width="900" height="600" alt="DeepSeek Whale prepares a trial for her own team." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>We already have a Linux host and want a trial for our own team.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/2.webp" width="900" height="600" alt="Claude runs a small Docker task within one trust boundary." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Docker is often easy to try when you have a host and a shared trust boundary.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/3.webp" width="900" height="600" alt="DeepSeek Whale evaluates kernel boundaries for a different set of tasks." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The other workloads need stronger separation, so I&#x27;ll evaluate microVMs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/330/4.webp" width="900" height="600" alt="Claude checks networking, permissions, and resources in trial runs." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Verify networking, permissions, and resource limits before assigning workloads.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../329/">Previous concept</a><a href="../331/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

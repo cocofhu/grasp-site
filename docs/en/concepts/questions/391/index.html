@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why do attachments and artifacts need a backup after workspace archives move to S3? · Grasp</title>
+  <title>The archive bucket has the workspace; where are attachments? · Grasp</title>
   <meta name="description" content="The S3 setting covers workspace archives. Historical attachments and artifact files remain under the application&#x27;s `storage.blobs_root`. Back up that persistent storage with the database.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/391/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/391/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Why do attachments and artifacts need a backup after workspace archives move to S3?</h1><p class="concept-answer">The S3 setting covers workspace archives. Historical attachments and artifact files remain under the application&#x27;s <code>storage.blobs_root</code>. Back up that persistent storage with the database.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>The archive bucket has the workspace; where are attachments?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/391/1.webp" width="900" height="600" alt="Claude retrieves a workspace archive from object storage while ChatGPT opens a chat with a missing image" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The workspace came back. Why is the order screenshot in the old chat still missing?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/391/2.webp" width="900" height="600" alt="ChatGPT traces the workspace and historical image to two different storage shelves" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>This S3 setting stores workspace archives. Historical attachments and artifact files still live in the application&#x27;s file store.</p></div><div class="concept-panel__evidence"><p>Two storage paths</p><pre><code>Workspace archives → S3
+Historical attachments and artifacts → storage.blobs_root</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/391/3.webp" width="900" height="600" alt="Claude matches the old chat attachment record to its file in the persistent volume backup" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>I&#x27;ll recover the attachment volume from the matching backup set, so the original database reference can find the file.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/391/4.webp" width="900" height="600" alt="ChatGPT reopens the screenshot and groups the database backup and attachment volume together" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The screenshot opens. Include both the database and this file volume in routine backups.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../390/">Previous concept</a><a href="../392/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

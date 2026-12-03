@@ -47,15 +47,15 @@
       <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
       <div><h1>资源、归档与恢复</h1><p>规划容量和保留策略，验证工作区能够恢复。</p></div></div>
       <ul class="concept-settings-section concept-settings-rows" aria-label="资源、归档与恢复"><li class="concept-settings-row" data-concept-id="381">
-      <a href="../../questions/381/"><div class="concept-settings-copy"><strong>全局沙箱上限（max_sandboxes）同时统计哪些东西？Solo、工作流和 Agent 对话测试共用这一个池子吗？</strong></div></a>
+      <a href="../../questions/381/"><div class="concept-settings-copy"><strong>谁拿走了最后一个沙箱名额</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="382">
-      <a href="../../questions/382/"><div class="concept-settings-copy"><strong>为什么一个还在「创建中」或「释放中」的沙箱就已经占着名额，会导致新任务排队？</strong></div></a>
+      <a href="../../questions/382/"><div class="concept-settings-copy"><strong>创建和释放的过渡时间也占名额</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="383">
-      <a href="../../questions/383/"><div class="concept-settings-copy"><strong>在 Docker / K8s 上因为不会自动空闲回收，或者在 E2B 上勾了「永不自动回收」，做团队容量规划时要怎么算并发余量？</strong></div></a>
+      <a href="../../questions/383/"><div class="concept-settings-copy"><strong>一直保活的工作台要算进容量</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="384">
-      <a href="../../questions/384/"><div class="concept-settings-copy"><strong>把全局容量上限调低后，已经在跑的沙箱会被强杀吗？对新发起和待恢复的任务有什么影响？</strong></div></a>
+      <a href="../../questions/384/"><div class="concept-settings-copy"><strong>调低上限，谁会继续工作</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="385">
-      <a href="../../questions/385/"><div class="concept-settings-copy"><strong>沙箱里同时跑着 Coding Agent、前端构建和 Chromium 浏览器，怎么按项目体量预估每张工作台要分多少内存？</strong></div></a>
+      <a href="../../questions/385/"><div class="concept-settings-copy"><strong>给沙箱选内存，先看同时工作的峰值</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="386">
       <a href="../../questions/386/"><div class="concept-settings-copy"><strong>Docker 和 K8s 沙箱堆满容量上限时，管理员和成员能用哪些常规手段安全腾出名额？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="387">
@@ -63,13 +63,13 @@
     </li><li class="concept-settings-row" data-concept-id="388">
       <a href="../../questions/388/"><div class="concept-settings-copy"><strong>冷停止归档后恢复时，哪些东西不会跟着回来（运行中的进程、内存、~/.vscode-server 等工作区外文件），需要提前记在复现说明里？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="389">
-      <a href="../../questions/389/"><div class="concept-settings-copy"><strong>单个工作区归档触发了大小上限（solo_backup.max_bytes 默认 4 GiB）或校验失败时，停止动作会直接删掉沙箱还是中止保护现场？</strong></div></a>
+      <a href="../../questions/389/"><div class="concept-settings-copy"><strong>保存失败时，先保住还在跑的工作区</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="390">
-      <a href="../../questions/390/"><div class="concept-settings-copy"><strong>把工作区归档切到 S3 兼容对象存储（AWS S3、MinIO、COS、OSS）需要开哪 4 个最小权限？MinIO 为什么要开 path_style: true？</strong></div></a>
+      <a href="../../questions/390/"><div class="concept-settings-copy"><strong>把备份权限收在一个桶前缀里</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="391">
-      <a href="../../questions/391/"><div class="concept-settings-copy"><strong>切到 S3 存工作区归档后，为什么历史消息附件和产物文件（storage.blobs_root）并不存在 S3 里，仍需单独做持久化备份？</strong></div></a>
+      <a href="../../questions/391/"><div class="concept-settings-copy"><strong>归档桶里有工作区，附件在哪里</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="392">
-      <a href="../../questions/392/"><div class="concept-settings-copy"><strong>选底层数据库时，单机试用的 SQLite 和生产复用的 MySQL / PostgreSQL 该怎么挑？</strong></div></a>
+      <a href="../../questions/392/"><div class="concept-settings-copy"><strong>试用和生产，怎么选数据库</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="393">
       <a href="../../questions/393/"><div class="concept-settings-copy"><strong>Grasp 服务端和 sandbox-gateway 如果共用同一台 MySQL / PostgreSQL 实例，为什么必须建两个独立数据库（因为两者的 sandboxes 表结构不同，绝不能混用同库）？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="394">
@@ -85,7 +85,7 @@
     </li><li class="concept-settings-row" data-concept-id="399">
       <a href="../../questions/399/"><div class="concept-settings-copy"><strong>把整套备份还原到一台全新的灾备环境后，应该按哪 5 步做恢复演练（登录 → 历史产物与图片 → 凭据解密 → 新建任务 → 沙箱恢复）？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="400">
-      <a href="../../questions/400/"><div class="concept-settings-copy"><strong>机器计划维护重启之前，哪些临时成果只活在当前沙箱里，必须提前提交远端或手动停止归档？</strong></div></a>
+      <a href="../../questions/400/"><div class="concept-settings-copy"><strong>换环境前，把没推的工作带走</strong></div></a>
     </li></ul>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

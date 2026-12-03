@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What does IMAGE_LEVEL exit code 4 mean? · Grasp</title>
+  <title>Bootstrap exit code 4 points to an image-level mismatch · Grasp</title>
   <meta name="description" content="The environment image&#x27;s capability level is lower than the runtime bundle requires. Runtime logic changes usually ship with the server. Changes to required system tools, base dependencies, or the capability level need a compatible image.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/490/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/490/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>What does IMAGE_LEVEL exit code 4 mean?</h1><p class="concept-answer">The environment image&#x27;s capability level is lower than the runtime bundle requires. Runtime logic changes usually ship with the server. Changes to required system tools, base dependencies, or the capability level need a compatible image.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/rollout/">Pilots, upgrades, and contributions</a></nav><h1>Bootstrap exit code 4 points to an image-level mismatch</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/1.webp" width="900" height="600" alt="DeepSeek starts a worker using an older image and sees the runtime installation fail" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The bootstrap exited with code 4. Did the download fail?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/2.webp" width="900" height="600" alt="Claude compares the image&#x27;s level card with a higher minimum on the runtime bundle" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>It means the image level is below the runtime bundle&#x27;s requirement. Compare the image level with the bundle minimum.</p></div><div class="concept-panel__evidence"><p>Example mismatch</p><pre><code>Environment image level: 2
+Runtime requires at least: 3
+Exit code: 4</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/3.webp" width="900" height="600" alt="DeepSeek equips the test worker with a compatible image containing the needed tools and restarts it" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>This bundle needs a new system tool. I&#x27;ll switch the worker to a matching image and rerun bootstrap.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/490/4.webp" width="900" height="600" alt="Claude checks the worker started and routes a separate runtime-only change to the server release track" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Startup passed. A runtime-only change usually goes out with the server. System tools, dependencies, or level changes call for a matching image.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../489/">Previous concept</a><a href="../491/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

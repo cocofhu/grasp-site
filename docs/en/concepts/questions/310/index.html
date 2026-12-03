@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does Grasp ship a sandbox environment image and a separate runtime bundle? · Grasp</title>
+  <title>Why separate the environment image from the runtime bundle? · Grasp</title>
   <meta name="description" content="The environment image includes the operating system, coding tools, and bootstrap program. Grasp delivers the bridge and service logic in a runtime bundle, so changes to that logic usually require only a runtime update.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/310/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/310/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Why does Grasp ship a sandbox environment image and a separate runtime bundle?</h1><p class="concept-answer">The environment image includes the operating system, coding tools, and bootstrap program. Grasp delivers the bridge and service logic in a runtime bundle, so changes to that logic usually require only a runtime update.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Why separate the environment image from the runtime bundle?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/310/1.webp" width="900" height="600" alt="DeepSeek Whale has an existing image with base tools installed." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I only changed the Grasp bridge logic. Do I need to rebuild the whole image?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/310/2.webp" width="900" height="600" alt="Claude opens the image with its OS, tools, and launcher." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The environment image holds the operating system, coding tools, and bootstrap launcher.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/310/3.webp" width="900" height="600" alt="DeepSeek Whale delivers a separate runtime bundle from the service." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The runtime bundle sent by Grasp carries the product&#x27;s bridge and service logic.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/310/4.webp" width="900" height="600" alt="Claude verifies the new bundle updates the service on the same base image." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>A runtime logic change usually needs a new bundle. Check the base image when the change adds system tools.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../309/">Previous concept</a><a href="../311/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

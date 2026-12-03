@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What happens if a workspace archive exceeds its size limit or fails validation? · Grasp</title>
+  <title>Keep the running workspace when archiving fails · Grasp</title>
   <meta name="description" content="Save and Stop fails and preserves the original workload. The default compressed size limit is 4 GiB through `solo_backup.max_bytes`. Check for oversized files or storage problems, then try saving again.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/389/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/389/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>What happens if a workspace archive exceeds its size limit or fails validation?</h1><p class="concept-answer">Save and Stop fails and preserves the original workload. The default compressed size limit is 4 GiB through <code>solo_backup.max_bytes</code>. Check for oversized files or storage problems, then try saving again.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/backup/">Capacity, archiving, and recovery</a></nav><h1>Keep the running workspace when archiving fails</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/389/1.webp" width="900" height="600" alt="GLM chooses Save and stop; the archive hits a size check while the worker stays on" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The archive is too large. Is my workspace with the latest edits still there?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/389/2.webp" width="900" height="600" alt="Kimi opens the changed file on the live worker and finds an oversized sample video written recently" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The save failed and the workload was preserved. Let&#x27;s start with the new sample video.</p></div><div class="concept-panel__evidence"><p>Example failed save</p><pre><code>Archive exceeds size limit
+Original workload retained</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/389/3.webp" width="900" height="600" alt="GLM stores the required video separately, removes the duplicate from the workspace, and tries saving again" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll store the sample separately, remove the duplicate, and retry the save.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/389/4.webp" width="900" height="600" alt="Kimi sees archive verification succeed and the worker shut down, with other storage failures kept on a separate card" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>This time the archive passed, then the workload stopped. If verification fails next time, check the archive store first.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../388/">Previous concept</a><a href="../390/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

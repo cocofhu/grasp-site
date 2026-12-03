@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>想根据测试报告里「覆盖率是否达标」或「有没有失败用例」决定流向，用节点输出还是用 json(&quot;...&quot;) 读结构化产物更稳？ · Grasp</title>
+  <title>分支读取节点输出，还是直接读 JSON 报告？ · Grasp</title>
   <meta name="description" content="如果节点已经稳定输出一个简洁判定或覆盖率字段，直接读节点输出最清楚。需要从报告复核多个数值时读结构化 JSON，并用真实样例验证字段名和缺字段处理。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/236/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/236/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>想根据测试报告里「覆盖率是否达标」或「有没有失败用例」决定流向，用节点输出还是用 json(&quot;...&quot;) 读结构化产物更稳？</h1><p class="concept-answer">如果节点已经稳定输出一个简洁判定或覆盖率字段，直接读节点输出最清楚。需要从报告复核多个数值时读结构化 JSON，并用真实样例验证字段名和缺字段处理。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>分支读取节点输出，还是直接读 JSON 报告？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/1.webp" width="900" height="600" alt="大肥鱼手里一张已有通过判定，另一份是完整报告。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我只按通过判定走下一步。还要从整份报告重新读吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/2.webp" width="900" height="600" alt="Claude 将稳定的单值结果交给条件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>节点已稳定输出简洁判定或覆盖率时，直接用这个输出。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/3.webp" width="900" height="600" alt="大肥鱼在另一次复杂检查展开报告中的数个字段。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>要同时核对失败数和覆盖率，我读结构化 JSON 的指定字段。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/236/4.webp" width="900" height="600" alt="Claude 用实际报告的完整与缺字段例检查路由。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用真实样例验字段名，并测试缺字段时的处理。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../235/">上一个概念</a><a href="../237/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

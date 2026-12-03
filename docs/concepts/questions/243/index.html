@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>运行详情页里的「画布高亮当前节点」和「执行时间线」，合起来怎么帮我 10 秒看懂任务卡在哪？ · Grasp</title>
+  <title>画布和时间线分别告诉我什么？ · Grasp</title>
   <meta name="description" content="画布高亮告诉你现在的节点，时间线解释此前走过哪些出口、哪次失败和有没有重试。两者结合才能区分在等人、等沙箱或真失败。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/243/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/243/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>运行详情页里的「画布高亮当前节点」和「执行时间线」，合起来怎么帮我 10 秒看懂任务卡在哪？</h1><p class="concept-answer">画布高亮告诉你现在的节点，时间线解释此前走过哪些出口、哪次失败和有没有重试。两者结合才能区分在等人、等沙箱或真失败。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">运行与接管</a></nav><h1>画布和时间线分别告诉我什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/1.webp" width="900" height="600" alt="大肥鱼在画布上看到当前节点亮着。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>画布只亮着测试。它刚才有没有失败重试？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/2.webp" width="900" height="600" alt="Claude 指向高亮节点，再翻开先前事件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>画布告诉你当前节点。时间线解释此前经过的出口、失败和重试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/3.webp" width="900" height="600" alt="大肥鱼从时间线查到此前返回过实现。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这里先失败，再回实现。现在是重新跑测试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/243/4.webp" width="900" height="600" alt="Claude 对照两处，验证等人、等环境和实际失败状态。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>两个一起看，才能区分在等人、等沙箱还是确实失败。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../242/">上一个概念</a><a href="../244/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

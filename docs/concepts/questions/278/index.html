@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>交付只完成了本地提交却没推上远端，怎么从交付产物和运行日志里快速看出来？ · Grasp</title>
+  <title>交付没给我完整结果，怎么确认代码到底推了没有？ · Grasp</title>
   <meta name="description" content="对照交付产物里的远端分支和 PR/MR 链接，并看日志里是否推送成功。必要时到托管平台检查该提交是否已出现在目标远端分支。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/278/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/278/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">审批与交付</a></nav><h1>交付只完成了本地提交却没推上远端，怎么从交付产物和运行日志里快速看出来？</h1><p class="concept-answer">对照交付产物里的远端分支和 PR/MR 链接，并看日志里是否推送成功。必要时到托管平台检查该提交是否已出现在目标远端分支。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/reviews/">审批与交付</a></nav><h1>交付没给我完整结果，怎么确认代码到底推了没有？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/1.webp" width="900" height="600" alt="Grok 看到交付页显示有工作分支，却没有链接。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我看到分支名，没有 PR 链接。代码是不是已经推到远端？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/2.webp" width="900" height="600" alt="Kimi 打开交付产物中的远端分支和实际链接。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先对照交付产物里的远端分支、PR/MR 链接。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/3.webp" width="900" height="600" alt="Grok 找出推送日志里真实的成功或拒绝。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>日志这里记录了推送结果，我核对对应的提交。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/278/4.webp" width="900" height="600" alt="Kimi 打开托管平台目标远端分支验证该提交。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>必要时到远端分支打开这笔提交。确认推送和开 PR 是两项结果。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../277/">上一个概念</a><a href="../279/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

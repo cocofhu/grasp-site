@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What are nodes and connections on the workflow canvas? · Grasp</title>
+  <title>Do the nodes and arrows in a workflow actually run? · Grasp</title>
   <meta name="description" content="A node is an action to run. A connection shows the path the workflow can take after a result such as success or failure. The canvas reads like a flowchart, and the engine actually follows its arrows.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/203/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/203/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">Workflows</a></nav><h1>What are nodes and connections on the workflow canvas?</h1><p class="concept-answer">A node is an action to run. A connection shows the path the workflow can take after a result such as success or failure. The canvas reads like a flowchart, and the engine actually follows its arrows.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">Workflows</a></nav><h1>Do the nodes and arrows in a workflow actually run?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/203/1.webp" width="900" height="600" alt="Grok has a hand-drawn flow beside the workflow canvas." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>It looks like my sketch. Are the arrows just there to explain it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/203/2.webp" width="900" height="600" alt="Kimi hands a test ticket to the active node." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A node is work to do, such as running the export test.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/203/3.webp" width="900" height="600" alt="Grok follows the failed test ticket back to implementation." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The edges determine where the run can go. This failure really sent it back to implementation.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/203/4.webp" width="900" height="600" alt="Kimi sends a passing result through human review." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Use the arrows to understand the path. At runtime, the engine follows the configured exits.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../202/">Previous concept</a><a href="../204/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

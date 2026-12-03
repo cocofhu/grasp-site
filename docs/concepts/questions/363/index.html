@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>给 sandbox-gateway 配的 ServiceAccount 为什么坚持用命名空间内最小 RoleBinding，而不要偷懒给 cluster-admin？ · Grasp</title>
+  <title>只给网关能管任务的钥匙 · Grasp</title>
   <meta name="description" content="网关只需在沙箱命名空间管理指定的工作负载、服务、密钥与卷，并读取 Pod 和日志。用命名空间 RoleBinding 让权限贴近实际职责。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/363/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/363/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>给 sandbox-gateway 配的 ServiceAccount 为什么坚持用命名空间内最小 RoleBinding，而不要偷懒给 cluster-admin？</h1><p class="concept-answer">网关只需在沙箱命名空间管理指定的工作负载、服务、密钥与卷，并读取 Pod 和日志。用命名空间 RoleBinding 让权限贴近实际职责。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>只给网关能管任务的钥匙</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/1.webp" width="900" height="600" alt="大肥鱼在钥匙墙举起一串全楼钥匙，网关只面对一间小工作室" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>网关要建沙箱，我把全群集管理员给它，省事吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/2.webp" width="900" height="600" alt="千问取下总钥匙，给沙箱房的门装上专属钥匙扣和角色卡" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>给网关的服务账号绑定沙箱命名空间里的角色。先列清它要管的资源。</p></div><div class="concept-panel__evidence"><p>网关要管理</p><pre><code>Deployment · Service · Secret · PVC</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/3.webp" width="900" height="600" alt="大肥鱼用小钥匙启动任务机，还能从旁边的日志窗口取下一张纸" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>能创建任务，也能看沙箱 Pod 和日志了。</p></div><div class="concept-panel__evidence"><p>网关要读取</p><pre><code>pods · pods/log</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/363/4.webp" width="900" height="600" alt="千问用同一把钥匙试办公隔壁的门，门保持上锁，指向测试清单打勾" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>现在再试着读相邻命名空间的 Secret。被拒绝，才证实这把钥匙没多开一扇门。</p></div><div class="concept-panel__evidence"><p>核验示例</p><pre><code>沙箱命名空间 · 允许任务操作
+相邻命名空间 · 读取 Secret 被拒绝</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../362/">上一个概念</a><a href="../364/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

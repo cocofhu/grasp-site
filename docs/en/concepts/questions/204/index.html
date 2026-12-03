@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can a workflow send a failed test back to implementation automatically? · Grasp</title>
+  <title>How do I make a failed test return to implementation? · Grasp</title>
   <meta name="description" content="The engine chooses the next connection using the node result and the configured conditions. Connect the test&#x27;s failed outcome to implementation, then check the route with a test you expect to fail.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/204/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/204/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">Workflows</a></nav><h1>How can a workflow send a failed test back to implementation automatically?</h1><p class="concept-answer">The engine chooses the next connection using the node result and the configured conditions. Connect the test&#x27;s failed outcome to implementation, then check the route with a test you expect to fail.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/workflows/">Workflows</a></nav><h1>How do I make a failed test return to implementation?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/1.webp" width="900" height="600" alt="DeepSeek Whale sees a failed test while the run continues forward." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The test failed. Why did it still reach approval?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/2.webp" width="900" height="600" alt="Claude opens the failure exit on the test node." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Check which result the engine receives and what the failure exit connects to.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/3.webp" width="900" height="600" alt="DeepSeek Whale connects the failure exit back to implementation." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Connect failure to Implementation and pass to human review.</p></div><div class="concept-panel__evidence"><p>Two exits</p><pre><code>Fail → Implementation
+Pass → Human review</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/204/4.webp" width="900" height="600" alt="Claude runs a deliberately failing sample to check the path." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Make one test fail deliberately, then verify the timeline returns to implementation.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../203/">Previous concept</a><a href="../205/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>哪些典型业务场景适合让 CI/CD、工单系统（Jira/飞书/GitHub Actions）或内部研发平台自动调 Grasp 跑工作流？ · Grasp</title>
+  <title>让已有流水线交给 Grasp 执行 · Grasp</title>
   <meta name="description" content="已有 CI、工单或内部平台需要稳定触发已发布流程时，可以用 API。外部系统负责提交输入和查询结果，Grasp 负责执行以及承接人工门禁。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/461/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/461/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>哪些典型业务场景适合让 CI/CD、工单系统（Jira/飞书/GitHub Actions）或内部研发平台自动调 Grasp 跑工作流？</h1><p class="concept-answer">已有 CI、工单或内部平台需要稳定触发已发布流程时，可以用 API。外部系统负责提交输入和查询结果，Grasp 负责执行以及承接人工门禁。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/api/">工作流 API</a></nav><h1>让已有流水线交给 Grasp 执行</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/1.webp" width="900" height="600" alt="MiniMax 在发布桌接到内部工单，手在两个系统间反复抄编号" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>每次构建好，我都来 Grasp 手动跑同一套流程。能让流水线把请求送过来吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/2.webp" width="900" height="600" alt="千问把发布后的流程卡放到接收槽，外部系统交来一张带输入的小工单" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>如果它要稳定触发已发布的流程，就用工作流 API 提交实际输入。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/3.webp" width="900" height="600" alt="MiniMax 在外部流水线沿同一个运行编号查询，Grasp 画布正推进到人的确认门" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>海螺娘</b><p>流水线拿到运行编号。我用它查结果，Grasp 这边照常等负责人决定。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/461/4.webp" width="900" height="600" alt="千问审批后从 Grasp 取出报告，外部系统用同一个编号取到结果" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>外部系统负责传入和查回。执行和人工门禁由 Grasp 承接。</p></div><div class="concept-panel__evidence"><p>职责顺序</p><pre><code>CI 或工单 → 提交输入
+Grasp → 执行与人工门禁
+外部系统 → 按运行 ID 查回</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../462/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

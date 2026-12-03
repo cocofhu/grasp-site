@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can a rollback carry last_error back to implementation? · Grasp</title>
+  <title>How can implementation see the failure reason after rollback? · Grasp</title>
   <meta name="description" content="A failure writes its reason to `last_error`. Add that variable to Carry on the rollback connection and have the destination node&#x27;s prompt read it. Include the failure report or actual output so implementation has the evidence.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/254/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/254/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How can a rollback carry last_error back to implementation?</h1><p class="concept-answer">A failure writes its reason to <code>last_error</code>. Add that variable to Carry on the rollback connection and have the destination node&#x27;s prompt read it. Include the failure report or actual output so implementation has the evidence.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/runs/">Runs and handover</a></nav><h1>How can implementation see the failure reason after rollback?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/1.webp" width="900" height="600" alt="DeepSeek Whale has a test error that implementation has not seen yet." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>It returned to implementation. How do I pass along the reason?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/2.webp" width="900" height="600" alt="Claude finds the run variable holding the failure reason." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The failure reason is stored in last_error. Include it on the rollback edge.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/3.webp" width="900" height="600" alt="DeepSeek Whale also attaches the original failure report and reproduction output." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Tell implementation to read last_error along with the corresponding report and actual CSV.</p></div><div class="concept-panel__evidence"><p>Rework input</p><pre><code>last_error + failure report + actual output</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/254/4.webp" width="900" height="600" alt="Claude reproduces the failure from the same evidence before editing." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Reproduce from that evidence, then rerun the original case after the fix.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../253/">Previous concept</a><a href="../255/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does Grasp connect to sandbox services when gateway_transport is direct? · Grasp</title>
+  <title>How does Grasp reach SSH and IDE services in direct mode? · Grasp</title>
   <meta name="description" content="Grasp takes the service addresses returned by the gateway and connects to those endpoints for SSH, sessions, or the IDE. A browser&#x27;s access to App Preview also depends on the preview exposure configuration.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/314/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/314/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How does Grasp connect to sandbox services when gateway_transport is direct?</h1><p class="concept-answer">Grasp takes the service addresses returned by the gateway and connects to those endpoints for SSH, sessions, or the IDE. A browser&#x27;s access to App Preview also depends on the preview exposure configuration.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>How does Grasp reach SSH and IDE services in direct mode?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/1.webp" width="900" height="600" alt="Doubao opens the sandbox service addresses returned by the gateway." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The gateway created the sandbox. How do the tools reach it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/2.webp" width="900" height="600" alt="Kimi finds the sandbox endpoint in the gateway response." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Grasp receives an address and connects directly to the corresponding service endpoint.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/3.webp" width="900" height="600" alt="Doubao opens SSH, the session, and IDE at their reachable endpoints." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>These functions use their corresponding sandbox endpoints.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/314/4.webp" width="900" height="600" alt="Kimi verifies browser preview exposure on its separate path." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Browser access to App Preview depends on its own exposure settings.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../313/">Previous concept</a><a href="../315/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

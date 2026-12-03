@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I revoke one retired pipeline&#x27;s key while the other callers keep working? · Grasp</title>
+  <title>Revoke a retired pipeline&#x27;s key without affecting the others · Grasp</title>
   <meta name="description" content="In the target workflow&#x27;s API Access settings, find the retired caller&#x27;s key by name and revoke it. Test that the old credential is refused. Other callers continue to use their own keys.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/465/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/465/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>How do I revoke one retired pipeline&#x27;s key while the other callers keep working?</h1><p class="concept-answer">In the target workflow&#x27;s API Access settings, find the retired caller&#x27;s key by name and revoke it. Test that the old credential is refused. Other callers continue to use their own keys.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/api/">Workflow API</a></nav><h1>Revoke a retired pipeline&#x27;s key without affecting the others</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/465/1.webp" width="900" height="600" alt="Qwen puts a retiring pipeline&#x27;s card on the handoff desk while others keep running" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The old build pipeline is retiring. Where do I remove just its access?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/465/2.webp" width="900" height="600" alt="MiniMax looks up the named key in the workflow API settings and compares it to active keys" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Find the retired caller&#x27;s key by name in that workflow&#x27;s API Access settings, verify it, and revoke it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/465/3.webp" width="900" height="600" alt="Qwen runs an authorization check using the old test key and sees a denial" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>I checked authorization with the old key and the request was denied.</p></div><div class="concept-panel__evidence"><p>Revocation test</p><pre><code>Retired pipeline key → denied
+Other caller&#x27;s separate key → accepted</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/465/4.webp" width="900" height="600" alt="MiniMax verifies an active pipeline can still start its own workflow and checks off the handoff" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>The other caller can still run with its own key. Keep both test results with the handoff.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../464/">Previous concept</a><a href="../466/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

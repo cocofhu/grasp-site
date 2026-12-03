@@ -1,0 +1,762 @@
+{
+  "481": {
+    "title": [
+      "第一次试点，选一件能验收的小事",
+      "Pick a small, testable job for your first pilot"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把大规模系统重写和一个订单页小改动两张卡放在试点桌",
+          "DeepSeek puts a system rewrite and a small order-page change on the pilot desk"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我们第一次用 Grasp，直接把整个订单系统交给它重做？",
+            "It's our first time with Grasp. Should we start with an entire rewrite of the orders system?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐挑起一张范围单一的测试工单，旁边只有三条虚构订单",
+          "Claude chooses one narrowly scoped ticket with three fictional orders beside it"
+        ],
+        "say": [
+          [
+            "claude",
+            "先挑一处小改动。给测试订单加筛选导出，结果和对错一眼能看清。",
+            "Start with a small change. Export filtered test orders so the team can easily tell whether it works."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "试点验收",
+            "Pilot acceptance"
+          ],
+          "lines": [
+            [
+              "输入：3 条测试订单",
+              "Input: 3 test orders"
+            ],
+            [
+              "筛选：待发货 2 条",
+              "Filter: 2 awaiting shipment"
+            ],
+            [
+              "结果：CSV 恰好 2 条数据",
+              "Result: exactly 2 data rows in CSV"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼在测试工作区执行第一次任务，将报告与原始测试数据放在一起",
+          "DeepSeek runs the pilot in a test workspace and sets the report beside the original sample data"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这份仓库可以恢复，样例数据也能重置。失败时就按同样的条件重跑。",
+            "The test repository and data can both be reset. If it fails, we can rerun the same case."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐让试点验收者对照订单和下载文件，顺带在表上记录配置耗时",
+          "Claude has a reviewer compare the orders and downloaded file while recording setup time"
+        ],
+        "say": [
+          [
+            "claude",
+            "先看一人能否在预览和报告里核对结果，再记录要花多少配置时间。",
+            "Check whether someone can verify the result from the preview and report, and record the time it took to set up."
+          ]
+        ]
+      }
+    ]
+  },
+  "482": {
+    "title": [
+      "故意导错一条，看流程会不会返工",
+      "Inject a wrong export result and see whether the workflow loops back"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼摆出三张虚构订单卡，选中两张待发货后下载三条红框数据的 CSV",
+          "DeepSeek selects two of three fictional orders and downloads a CSV that contains all three"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把第一版故意写错。只选两条待发货，CSV 却有三条。",
+            "I made the first version wrong on purpose. Two awaiting-shipment orders are selected, but the CSV has three."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "失败报告示例",
+            "Example test failure"
+          ],
+          "lines": [
+            [
+              "预期：ORD-101、ORD-103",
+              "Expected: ORD-101 and ORD-103"
+            ],
+            [
+              "实际：额外导出了 ORD-102",
+              "Actual: also exported ORD-102"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐把测试失败卡插进画布红色出口，路径回到实现节点",
+          "Claude puts the failed report into the workflow's red exit and follows it back to implementation"
+        ],
+        "say": [
+          [
+            "claude",
+            "报告说清预期和实际。现在看失败出口是否真的回到实现。",
+            "The report says exactly what differed. Now check whether the failure exit really goes back to implementation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼修正代码后在同一项目用同样三张订单重新跑测试",
+          "DeepSeek fixes the code and reruns the test against the same three orders"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只修导出用的筛选条件，再用原来的三条样例重跑。",
+            "I'll fix only the export filter and rerun against the original three sample orders."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在同一运行时间线放上先红后绿的两份测试记录，文件中只有两条",
+          "Claude shows a failed and passing report in the same run timeline, now with only two exported rows"
+        ],
+        "say": [
+          [
+            "claude",
+            "新文件只有两条。把首次失败和复测通过都留在运行里，返工过程才看得见。",
+            "The new file has two rows. Keep both the initial failure and the passing retest in the run, so the loop is visible."
+          ]
+        ]
+      }
+    ]
+  },
+  "483": {
+    "title": [
+      "亲手测一次两个沙箱会不会互相改到",
+      "Run an isolation check with two independent workspaces"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼从同一个测试仓库打开两台独立工作电脑，各有一份起始代码",
+          "DeepSeek starts two separate workstations from the same test repository"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我们从同一个仓库开两次运行，试试未提交改动会不会跑到另一边。",
+            "Let's start two runs from the same repository and see whether an uncommitted edit crosses over."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在第一台电脑的编辑器保存一张彩色标记文件，Git 显示未提交",
+          "Claude saves a distinct marker file at the first workstation and sees it is uncommitted"
+        ],
+        "say": [
+          [
+            "claude",
+            "我在 A 的工作区写一个只供演练的文件，先留在本地。",
+            "I'll write a test marker in workspace A and leave it uncommitted."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "A 的演练标记",
+            "Example marker in A"
+          ],
+          "lines": [
+            [
+              ".isolation-demo",
+              ".isolation-demo"
+            ],
+            [
+              "未提交",
+              "Uncommitted"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼去第二台电脑检查同一路径，这一侧的文件树保持原样",
+          "DeepSeek checks the same path from the second workstation and sees its tree unchanged"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "B 的同一路径还是原样。A 改过的文件留在 A。",
+            "The same path is unchanged in B. The edit stays in A."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐将测试分支提交发布到中央仓库，B 在选择拉取后才看到来稿",
+          "Claude publishes a controlled test branch and B sees the new commit only after choosing to fetch it"
+        ],
+        "say": [
+          [
+            "claude",
+            "要分享时按已授权流程推测试分支。B 选择拉取那份提交后才会看到。",
+            "To share, publish the test branch through the approved flow. B sees that commit after it chooses to fetch it."
+          ]
+        ]
+      }
+    ]
+  },
+  "484": {
+    "title": [
+      "先约定谁批准、等多久",
+      "Agree who approves and how long a decision can wait"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在试点流程图上挂一个等待发布的红灯，负责人栏还是空",
+          "DeepSeek puts a release gate on the pilot flow while its owner slot is empty"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我加了一个发布门禁。到这一步，会等谁来点？",
+            "I added a release gate. Who is expected to make the decision here?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把要人工批准的变化和负责人、备份负责人写在同一张试点约定",
+          "Claude adds gated changes, an owner and a backup owner to the pilot agreement"
+        ],
+        "say": [
+          [
+            "claude",
+            "先约定哪些情况需要人同意，以及谁有批准权。",
+            "Agree which changes require human approval and who is authorized to approve."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "试点约定示例",
+            "Example pilot agreement"
+          ],
+          "lines": [
+            [
+              "生产发布 → 值班发布负责人",
+              "Production release → on-call release owner"
+            ],
+            [
+              "超时 → 交接给备份负责人",
+              "After the agreed wait → hand off to a backup"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼安排一次无人响应演练，把过期提醒流转给约定的备份处理位",
+          "DeepSeek rehearses an unattended gate and routes the reminder to the agreed backup reviewer"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "演练一次没人响应的情况。超过约定多久，谁来接手，这两项都写清。",
+            "Rehearse what happens if nobody responds. Define how long to wait and who takes over."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐从待办进入具体节点查验报告，提交有记录的决定",
+          "Claude opens the exact node from the inbox, checks the report and leaves a recorded decision"
+        ],
+        "say": [
+          [
+            "claude",
+            "用待办真实走一遍，确认约定里的负责人能打开并处理这一个节点。",
+            "Test from the inbox to verify the named reviewer can actually open and act on this node."
+          ]
+        ]
+      }
+    ]
+  },
+  "485": {
+    "title": [
+      "试点有没有改善，要拿相似的任务比",
+      "Compare the pilot with similarly difficult work"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼捧着跑得很快的一次试点结果，另一张基线是明显更复杂的任务",
+          "DeepSeek brings a quick pilot result beside a much larger baseline task"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这次十几分钟就交了。能和上次三天的项目直接比吗？",
+            "This pilot took minutes. Can we compare it directly to last month's three-day project?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐将任务范围接近的两组工单并排，拿出验收质量的检查表",
+          "Claude pairs similarly scoped tickets and sets out a human acceptance checklist"
+        ],
+        "say": [
+          [
+            "claude",
+            "找难度、范围相近的任务做基线，并用同一套人工验收条件。",
+            "Pick a baseline with similar scope and difficulty. Apply the same human acceptance criteria."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在对照表填一次通过、返工、时间和模型用量，指向一项质量退步的结果",
+          "DeepSeek fills first-pass, rework, time, and model usage columns and flags a drop in quality"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我记下一次通过率、返工轮次、交付耗时和用量。这次有一处漏验，得一起算。",
+            "I'll track first-pass rate, rework, delivery time, and model usage. This run missed a check, so that goes in too."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "试点指标",
+            "Pilot measurements"
+          ],
+          "lines": [
+            [
+              "一次通过率 · 返工轮次 · 交付耗时",
+              "First-pass rate · rework rounds · delivery time"
+            ],
+            [
+              "每任务模型用量 · 人工验收质量",
+              "Model usage per task · human acceptance quality"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐在待改动清单把漏验写入下一轮，与已经改进的项分开标记",
+          "Claude carries the missed check into the next pilot and records the gains separately"
+        ],
+        "say": [
+          [
+            "claude",
+            "一起看速度和验收质量。下次把这处漏验补进验收，验证质量有没有改善。",
+            "Review speed and acceptance quality together. Add the missed check next time and see whether quality improves."
+          ]
+        ]
+      }
+    ]
+  },
+  "486": {
+    "title": [
+      "共用交付标准，给不同仓库留不同流程",
+      "Share delivery standards while tailoring workflows to repositories"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼试图把网页仓库和 Go 服务仓库塞进同一套写死的构建卡",
+          "DeepSeek tries to feed a web repo and Go service into one rigid build template"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "给所有仓库用一套工作流，网页和 Go 服务的构建都写进同一个节点？",
+            "Should one hardcoded build node handle both the web app and a Go service?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐将澄清、审阅、交付三张通用卡固定在公共夹，上面还保留版本记录",
+          "Claude keeps clarification, review and delivery in a shared template with version history"
+        ],
+        "say": [
+          [
+            "claude",
+            "把共通的澄清、审阅和交付要求做成基线。",
+            "Make clarification, review, and delivery expectations the shared baseline."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在网页流程挂预览和前端报告，在 Go 流程挂相应的测试命令和结果报告",
+          "DeepSeek equips the web workflow with preview and frontend evidence, and Go with its own commands and test report"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "两类仓库的构建、证据和发布规则不同。我分别给它们接独立的实现与测试。",
+            "Builds, evidence, and release rules differ. I'll customize the implementation and testing steps for each."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "任务示例",
+            "Example workflows"
+          ],
+          "lines": [
+            [
+              "网页：构建 + 浏览器验证",
+              "Web app: build + browser verification"
+            ],
+            [
+              "Go 服务：Go 测试 + 结果报告",
+              "Go service: Go tests + test report"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐用同一张交付签收单验两类不同的最终产物",
+          "Claude checks two different result packages against a common delivery sheet"
+        ],
+        "say": [
+          [
+            "claude",
+            "验收时都按公共标准说明做了什么、怎么验证。各仓库交自己的证据。",
+            "Use the common criteria to explain the change and how it was verified. Each repository supplies its own evidence."
+          ]
+        ]
+      }
+    ]
+  },
+  "487": {
+    "title": [
+      "邀请新成员自己跑一次，记她卡住的地方",
+      "Watch a new teammate run the workflow unaided"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼作为普通成员面对测试站，打开一张可完成的小任务，Claude 在旁静静记笔记",
+          "DeepSeek enters a staging site as a member while Claude quietly observes"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我用普通账号自己试。先从测试环境发起这张订单任务。",
+            "I'll try it unaided as a regular member. I'll start this order task on staging."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐注意她在报告和预览的两个入口之间停住，在观察表记时间",
+          "Claude watches DeepSeek hesitate between the report and preview, recording where she stopped"
+        ],
+        "say": [
+          [
+            "claude",
+            "你在这里停住了。我记下当时看到的入口和你原本要找的东西。",
+            "You paused here. I'll note which controls you saw and what you were trying to find."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼最后找到交付报告，给不懂的按钮贴一张问题便签",
+          "DeepSeek finds the delivery report and marks a control she did not understand"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我找到报告并完成交付。这段说明里说的「产物」，我刚开始不知道去哪点。",
+            "I found the report and finished the handoff. At first I didn't know where to click for an “artifact.”"
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "观察顺序",
+            "Observation sequence"
+          ],
+          "lines": [
+            [
+              "发起 → 找到结果 → 完成交付",
+              "Start → find the result → hand off"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐改写短说明并移到有对应入口的位置，安排下一次独立演练",
+          "Claude revises the instruction next to its relevant control and schedules a fresh trial"
+        ],
+        "say": [
+          [
+            "claude",
+            "先改这里的入口提示和帮助，再请另一个成员独立跑一次，看看是否还能卡住。",
+            "I'll clarify the label and help here. Another independent trial will show whether people still get stuck."
+          ]
+        ]
+      }
+    ]
+  },
+  "488": {
+    "title": [
+      "版本升级前先看发行说明，可原地还是新装",
+      "Read the release notes before reusing older data"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备把旧数据库盘插到写有新版本号的安装机，Claude 递来发行说明",
+          "DeepSeek reaches to connect an older database to a new install while Claude offers the release notes"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我从 4.x 换到 5.0.0，要把旧库直接挂过去吗？",
+            "I'm moving from 4.x to 5.0.0. Should I attach the old database to the new installation?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在发行说明圈出新装条款，拿出 Grasp 和网关各自的空库与空卷",
+          "Claude underlines the fresh-install requirement and sets out separate empty storage for Grasp and its gateway"
+        ],
+        "say": [
+          [
+            "claude",
+            "5.0.0 发行说明要求新装。Grasp 和网关分别用自己的空库和空数据卷。",
+            "The 5.0.0 release notes require a fresh install with separate empty databases and data volumes for Grasp and the gateway."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "适用版本",
+            "Version-specific requirement"
+          ],
+          "lines": [
+            [
+              "4.x → 5.0.0",
+              "4.x → 5.0.0"
+            ],
+            [
+              "Grasp 和 Gateway：各自空库、空卷，全新安装",
+              "Grasp and Gateway: fresh install, each with an empty database and volume"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼先把旧数据库封存，再把迁移工具放在适用范围的说明旁",
+          "DeepSeek secures the old database backup and sets the file migration tool next to its documented scope"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我保留旧数据备份。迁移工具只对说明里明确支持的场景用。",
+            "I'll keep a backup of the old data and use a migration tool only for scenarios its documentation explicitly supports."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在新的试用部署用新安装码创建首个管理员，验登录和短工作流",
+          "Claude creates the first admin on the fresh environment and verifies login and a short workflow"
+        ],
+        "say": [
+          [
+            "claude",
+            "新环境初始化好，用测试任务验收再切换。下次升级先查目标版本自己的发布约定。",
+            "Initialize and verify the new environment before switching. For future upgrades, read the notes for the target release."
+          ]
+        ]
+      }
+    ]
+  },
+  "489": {
+    "title": [
+      "发布顺序为什么是服务端在前",
+      "Why the server rolls out before the sandbox image"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在发布台准备先推一只新环境镜像箱，旁边旧服务端的运行时货架空出一个槽",
+          "DeepSeek brings the new environment image to a rollout table while the current server lacks a required runtime"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "新的沙箱包好了。我先让工作台全换上新镜像？",
+            "The new sandbox image is ready. Should I switch all workers to it first?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐对照版本组合和回滚卡，先把兼容 Grasp 与网关装到控制台",
+          "Claude checks versions and rollback points, then updates Grasp and the compatible gateway first"
+        ],
+        "say": [
+          [
+            "claude",
+            "先确认版本组合和回滚点，按发布约定上 Grasp 服务和兼容网关。",
+            "Check versions and rollback points, then deploy Grasp and the compatible gateway according to the rollout rules."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从服务端看到新运行时和引导参数已准备好，沙箱连线的另一端出现可用信号",
+          "DeepSeek sees the new runtime and bootstrap parameters ready on the server and the sandbox link become available"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "服务端已经能给出新运行时和引导参数。新沙箱开机就有包可以取。",
+            "The server now serves the new runtime and bootstrap parameters, so a fresh sandbox has a bundle to fetch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把新镜像应用到测试沙箱，启动完整任务看到绿色报告",
+          "Claude rolls the new image onto a test worker and runs an end-to-end task to a passing report"
+        ],
+        "say": [
+          [
+            "claude",
+            "现在换沙箱环境镜像，再从启动到交付跑一遍。",
+            "Now roll out the sandbox environment image and verify from startup through delivery."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "发布顺序",
+            "Rollout order"
+          ],
+          "lines": [
+            [
+              "服务端与兼容网关 → 新运行时可取 → 沙箱镜像",
+              "Server and compatible gateway → runtime available → sandbox image"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "490": {
+    "title": [
+      "引导退出码 4 指向镜像能力等级",
+      "Bootstrap exit code 4 points to an image-level mismatch"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼启动一台使用旧镜像的工作台，运行时安装口显示一条失败信息",
+          "DeepSeek starts a worker using an older image and sees the runtime installation fail"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "引导脚本退出码 4。这是运行时包没下载到吗？",
+            "The bootstrap exited with code 4. Did the download fail?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把镜像等级卡和运行时最低要求摆成高低两个刻度",
+          "Claude compares the image's level card with a higher minimum on the runtime bundle"
+        ],
+        "say": [
+          [
+            "claude",
+            "这代表镜像能力等级低于运行时包要求。先对照两边的 IMAGE_LEVEL。",
+            "It means the image level is below the runtime bundle's requirement. Compare the image level with the bundle minimum."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例对比",
+            "Example mismatch"
+          ],
+          "lines": [
+            [
+              "环境镜像等级：2",
+              "Environment image level: 2"
+            ],
+            [
+              "运行时包要求：至少 3",
+              "Runtime requires at least: 3"
+            ],
+            [
+              "退出码：4",
+              "Exit code: 4"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼将装有新版系统工具的兼容镜像放进测试工作台，重新启动",
+          "DeepSeek equips the test worker with a compatible image containing the needed tools and restarts it"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这次包依赖新系统工具，我换上匹配的镜像，重新走引导。",
+            "This bundle needs a new system tool. I'll switch the worker to a matching image and rerun bootstrap."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐打开启动成功的任务，将下一张纯运行逻辑改动的卡送到服务端栏",
+          "Claude checks the worker started and routes a separate runtime-only change to the server release track"
+        ],
+        "say": [
+          [
+            "claude",
+            "启动通过。只改运行逻辑通常发服务端；系统工具、依赖或等级变化才换对应镜像。",
+            "Startup passed. A runtime-only change usually goes out with the server. System tools, dependencies, or level changes call for a matching image."
+          ]
+        ]
+      }
+    ]
+  }
+}

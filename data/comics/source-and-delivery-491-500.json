@@ -1,0 +1,742 @@
+{
+  "491": {
+    "title": [
+      "上线前既试新建，也试恢复旧会话",
+      "Smoke-test fresh sandboxes and saved sessions"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐将全新沙箱和保存过的旧会话分别放到两台验收机上",
+          "Claude puts a fresh sandbox and saved session on separate test stations"
+        ],
+        "say": [
+          [
+            "claude",
+            "发布前验两条路。左边开一台全新沙箱，右边等恢复一个旧会话。",
+            "Check two paths before release. Start a fresh sandbox here, and restore a saved session at the other station."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在新任务完成模型回合、打开订单预览，再下载测试产物",
+          "DeepSeek completes a model turn, opens orders preview and downloads an artifact on the fresh sandbox"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "新任务跑了一轮，预览和测试报告也都打开了。",
+            "The fresh task finished a model turn. Its preview and test report both open."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐恢复旧会话，从文件树找到此前改过的订单筛选文件",
+          "Claude resumes a saved session and opens the previously changed order filter in its tree"
+        ],
+        "say": [
+          [
+            "claude",
+            "我从旧会话恢复，还能找到之前改的筛选文件。再从这里跑一轮。",
+            "I restored the session and found the earlier filter edit. Let's run a new turn here too."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼点开恢复会话的预览和报告，两个工作台各有自己的实测记录",
+          "DeepSeek opens preview and report on the restored session and keeps separate evidence for both stations"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "两边都验模型、预览和产物。旧会话再多验一项，原来的改动还在。",
+            "Check model, preview, and artifact on both paths. For the restored session also verify the existing edit."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "验收路径",
+            "Verification paths"
+          ],
+          "lines": [
+            [
+              "新建：模型回合 · 预览 · 产物",
+              "Fresh: model turn · preview · artifact"
+            ],
+            [
+              "恢复：原改动 · 模型回合 · 预览 · 产物",
+              "Restored: existing edit · model turn · preview · artifact"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "492": {
+    "title": [
+      "模块 CI 绿了，为什么仍做整套冒烟",
+      "Why run a release smoke test after module CI passes"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐在服务器改动下看见编译和单元测试均通过",
+          "Claude sees green compile and unit-test results under a server-only change"
+        ],
+        "say": [
+          [
+            "claude",
+            "改到的模块已经通过 CI。发布还要验什么？",
+            "The module I changed passed CI. What else does release need to check?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼沿改动目录找到对应编译、单测和端到端验证记录",
+          "DeepSeek follows changed paths to compilation, unit tests and applicable end-to-end checks"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "模块 CI 只沿改动路径跑对应的编译、检查、单测和端到端验证。",
+            "Module CI follows changed paths and runs the appropriate build, checks, unit tests, and end-to-end tests."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在干净试验台拉取发布镜像，把服务端、网关、沙箱逐个接起来，有一处版本告警",
+          "Claude pulls release images on a clean bench and connects server, gateway and sandbox until a version warning appears"
+        ],
+        "say": [
+          [
+            "claude",
+            "冒烟用实际发布产物，从启动跑到交付。这里刚发现网关和沙箱版本没配上。",
+            "The smoke test uses real release artifacts from startup through delivery. It just found a gateway and sandbox version mismatch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼修正版本组合后走完一次交付，把整体验收和模块验证分别存档",
+          "DeepSeek finishes a delivery after fixing compatibility and records both sets of evidence"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "整套接通了。把两份证据留好，分别能说明模块和发布组合通过。",
+            "The complete setup now works. Keep evidence for the module checks and the integrated release."
+          ]
+        ]
+      }
+    ]
+  },
+  "493": {
+    "title": [
+      "页面、组件和共享逻辑分别去哪找",
+      "Find pages, components, and shared frontend logic"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在大仓库的文件树搜索工作流画布问题",
+          "DeepSeek searches a large tree for the workflow page described on a bug note"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要看工作流这个页面，从哪个目录开始？",
+            "Where do I start looking for the workflow page?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐展开 views 目录打开实际产品页面",
+          "Claude expands the views directory and opens the actual product page"
+        ],
+        "say": [
+          [
+            "claude",
+            "先看 web/src/views/，找到产品页面的入口。",
+            "Start with the product page under web/src/views/."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从页面沿文件引用跳到重用的画布组件，再点进另一个目录的业务函数",
+          "DeepSeek follows imports from the page to a reusable canvas component and then to a shared business function"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "画布、Solo、运行组件在 components。共享业务和组合式函数在 lib。",
+            "Canvas, Solo and run components are under components. Shared business logic and composables are under lib."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "读代码的入口",
+            "Where to look"
+          ],
+          "lines": [
+            [
+              "web/src/views/",
+              "web/src/views/"
+            ],
+            [
+              "web/src/components/",
+              "web/src/components/"
+            ],
+            [
+              "web/src/lib/",
+              "web/src/lib/"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐在正确的调用点旁对照截图标记故障",
+          "Claude marks the actual call site next to the screenshot"
+        ],
+        "say": [
+          [
+            "claude",
+            "沿着页面真的用到的组件和函数找到产生行为的位置。",
+            "Follow the actual page's components and functions to find where the behavior comes from."
+          ]
+        ]
+      }
+    ]
+  },
+  "494": {
+    "title": [
+      "重连后，对话和队列从哪里恢复",
+      "Where conversations and their queues recover from"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼点发送，浏览器先出现一个等待气泡，网络信号掉线",
+          "DeepSeek sends a message, sees a pending line immediately, and then loses the connection"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我刚点发送就断网了。重开页面以后会显示哪部分？",
+            "I lost the connection just after sending. What will I see after reconnecting?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从服务端取回实际对话和队列，同时浏览器暂存气泡淡去",
+          "Claude retrieves the actual transcript and queue from the server while the temporary client line fades"
+        ],
+        "say": [
+          [
+            "claude",
+            "前端按服务端的执行结果和队列重建。它先看那边究竟收到了什么。",
+            "The frontend rebuilds from the server's results and queue. It checks what actually reached the server."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼刷新两台浏览器，两边显示同一个回合和排队位置",
+          "DeepSeek refreshes two browsers and sees the same turn and queue position on both"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "两个页面刷新后，看到的完成回合和下一项都一样。",
+            "Both views agree about the completed turn and what's queued next."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐演示消息即时反馈在收到服务端回执后消失",
+          "Claude demonstrates transient send feedback disappearing once the server responds"
+        ],
+        "say": [
+          [
+            "claude",
+            "发送或停止时会先给短时反馈。服务端状态到达之后，界面跟着它走。",
+            "Sending and stopping can show temporary feedback. When server state arrives, the interface follows it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "状态归属",
+            "State ownership"
+          ],
+          "lines": [
+            [
+              "执行结果与队列 → 服务端",
+              "Actual results and queue → server"
+            ],
+            [
+              "短时的发送或停止反馈 → 界面",
+              "Transient send or stop feedback → UI"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "495": {
+    "title": [
+      "工作流节点从共同定义走到画布",
+      "Trace a workflow node from its shared definition to the canvas"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐在画布里查找一张还没出现的新节点卡",
+          "Claude searches the canvas for a proposed node that isn't available yet"
+        ],
+        "say": [
+          [
+            "claude",
+            "新增一种节点，我先在画布列表加个名字？",
+            "Should I start by adding a name to the canvas menu?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把 Go 节点登记和产物定义两张卡并排送进生成流程",
+          "DeepSeek feeds the Go node registry and artifact definitions into generation"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "先回到 Go 的节点登记和产物定义。前后端都从同一份定义出发。",
+            "Start at the Go node registry and artifact definitions. Both sides work from the same definition."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐拿到生成的清单，画布出现与它相同的新节点卡",
+          "Claude checks the generated manifest and sees a matching new card in the canvas"
+        ],
+        "say": [
+          [
+            "claude",
+            "更新定义，生成前端清单。画布读生成的结果。",
+            "Update the definition and generate the frontend manifest. The canvas reads the generated result."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "生成清单",
+            "Generated manifest"
+          ],
+          "lines": [
+            [
+              "web/src/data/nodeManifest.generated.json",
+              "web/src/data/nodeManifest.generated.json"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼将新卡拖进测试画布，运行后拿到它登记的产物",
+          "DeepSeek adds the new card to a test canvas and runs it to produce its artifact"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "拖入、运行、交产物都走一遍，确认两边按相同类型工作。",
+            "Add it, run it, and collect its artifact to verify both sides agree."
+          ]
+        ]
+      }
+    ]
+  },
+  "496": {
+    "title": [
+      "会话断在哪一段：WSP 还是沙箱内 CLI",
+      "Locate a session failure on one of two links"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼点发送，浏览器停在等待，沙箱里的命令行未启动",
+          "DeepSeek sends a message; the browser waits and the sandbox CLI does not start"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "消息一直等。怎么知道是进不了沙箱，还是里面的工具没动？",
+            "The message keeps waiting. How do I tell whether it reached the sandbox or the tool inside failed?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐检查外面的 Grasp 控制台到沙箱会话服务的一段线",
+          "Claude checks the outer link from the Grasp console to the sandbox session service"
+        ],
+        "say": [
+          [
+            "claude",
+            "先看 Grasp 到沙箱会话服务的 WSP。确认回合有没有到。",
+            "Check WSP between Grasp and the sandbox session service first. Did the turn arrive?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看到外侧连线为绿，沙箱内部从桥接到本地 CLI 的线有红灯",
+          "DeepSeek sees the outer link working and a red light between the sandbox bridge and its CLI"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "外侧已经通了。再查沙箱里桥接层与编码 CLI 的连接。",
+            "The outer link works. Now check the sandbox bridge's link to the coding CLI."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "连接分段",
+            "The two links"
+          ],
+          "lines": [
+            [
+              "Grasp → WSP → 沙箱会话服务",
+              "Grasp → WSP → sandbox session service"
+            ],
+            [
+              "沙箱桥接 → ACP 或对应协议 → 编码 CLI",
+              "Sandbox bridge → ACP or tool protocol → coding CLI"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐修复测试 CLI 启动错误，最后一条回复沿两段连线送回页面",
+          "Claude resolves the test CLI startup error and sees a complete turn return along both links"
+        ],
+        "say": [
+          [
+            "claude",
+            "故障在 CLI 启动。修好以后再跑一轮，实际看到完整回复。",
+            "The failure was at CLI startup. After fixing it, run a full turn and check the response."
+          ]
+        ]
+      }
+    ]
+  },
+  "497": {
+    "title": [
+      "接新运行环境还是新编码工具",
+      "Choose the extension point for a cloud environment or a coding tool"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐把新云沙箱和新命令行工具的两张需求单分开放在桌面",
+          "Claude lays out one request for a cloud sandbox and another for a coding CLI"
+        ],
+        "say": [
+          [
+            "claude",
+            "一份要接云沙箱，一份要多一种编码工具。两件事都读网关？",
+            "One request adds a cloud sandbox, and another adds a coding tool. Do both start at the gateway?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将云沙箱插到网关驱动图，并试创建一个沙箱",
+          "DeepSeek connects a cloud sandbox request to the gateway driver and tests creating one"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "接运行环境，从网关驱动或兼容契约读起。",
+            "For an execution environment, start with the gateway driver or compatibility contract."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐将 CLI 接到沙箱桥接图，旁边是运行时注册和产品能力表",
+          "Claude connects a coding CLI to the sandbox bridge, runtime backend and capability list"
+        ],
+        "say": [
+          [
+            "claude",
+            "接编码工具，读沙箱桥接、运行时后端和产品能力清单。",
+            "For a coding tool, read the sandbox bridge, runtime backend, and product capability list."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在端到端测试矩阵加上工具，实测同一工作区回合和切换",
+          "DeepSeek updates the agent matrix and verifies an actual turn and tool switch in one workspace"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "新增编码工具按仓库约定补 Agent 端到端矩阵，再验证实际回合。",
+            "Update the agent end-to-end matrix under repository rules and verify an actual tool turn."
+          ]
+        ]
+      }
+    ]
+  },
+  "498": {
+    "title": [
+      "帮助更新后，在本地同时验中英文",
+      "Preview both languages after editing help"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在 Markdown 修改中文帮助，旧网页仍打开",
+          "DeepSeek edits Chinese Markdown while the previous web page is open"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "文案改完了。我先检查实际生成的帮助页面。",
+            "The copy is updated. I'll check the generated help page."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在 docs 目录安装锁定依赖并构建，把生成页面送入本地预览项目",
+          "Claude installs the locked docs dependencies and builds the site for local preview"
+        ],
+        "say": [
+          [
+            "claude",
+            "在 docs 目录装锁定依赖、构建，再打开本地预览。",
+            "Install the locked dependencies and build from docs, then open the local preview."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "构建命令",
+            "Build commands"
+          ],
+          "lines": [
+            [
+              "cd docs",
+              "cd docs"
+            ],
+            [
+              "npm ci --no-audit --no-fund",
+              "npm ci --no-audit --no-fund"
+            ],
+            [
+              "npm run build",
+              "npm run build"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼在窄屏来回切换中英文现实网页，点开新的帮助链接",
+          "DeepSeek switches between Chinese and English on a narrow screen and follows the updated help link"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "中英文都看过。窄屏能读，链接也能打开。",
+            "I checked both languages. The narrow layout is readable and the link opens."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐运行依赖审计并把结果连同预览验收打勾",
+          "Claude runs the dependency audit and checks it off beside preview verification"
+        ],
+        "say": [
+          [
+            "claude",
+            "再完成仓库要求的 docs 依赖审计，把结果一起留好。",
+            "Run the repository's docs dependency audit and record the result as well."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "依赖审计",
+            "Dependency audit"
+          ],
+          "lines": [
+            [
+              "npm run audit:check",
+              "npm run audit:check"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "499": {
+    "title": [
+      "遇到问题，补文档、报缺陷还是提建议",
+      "Decide whether to improve docs, report a bug, or request a feature"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼堆出少了说明、按钮一直失败、新功能三个有区别的请求",
+          "DeepSeek brings three tickets: missing directions, a button that repeatedly fails, and a requested feature"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这三件都在一个 Issue 里报吗？",
+            "Should all three go in the same issue?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把三个请求分别搭到帮助页、故障标签和功能建议面板",
+          "Claude routes the requests to the help page, bug tracker, and feature panel"
+        ],
+        "say": [
+          [
+            "claude",
+            "能用但说明没写清，补文档。该能用但稳定失败，报缺陷。新增行为，提建议。",
+            "Improve docs for something that works but lacks instructions. Report a reliable failure as a bug. Request new behavior as a feature."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼用一个最小样例重现按钮失败，给响应和预期各留一张记录",
+          "DeepSeek reproduces the button failure on a minimal sample and records observed and expected outcomes"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这项缺陷我写版本、最短步骤、应该看到什么、实际看到什么。",
+            "I'll give the bug's version, shortest reproduction, expected behavior, and observed behavior."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "缺陷记录",
+            "Bug report"
+          ],
+          "lines": [
+            [
+              "版本 · 步骤 · 预期 · 实际",
+              "Version · steps · expected · actual"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐把小样例附到缺陷草稿，在另一边预览帮助补充",
+          "Claude adds the sample to the bug draft and previews the separate help update"
+        ],
+        "say": [
+          [
+            "claude",
+            "提交前试一次最短步骤，让读的人能从同一个条件开始看。",
+            "Verify the shortest steps before submitting so maintainers can start from the same conditions."
+          ]
+        ]
+      }
+    ]
+  },
+  "500": {
+    "title": [
+      "用一分钟讲清 Grasp 怎样交付一次改动",
+      "Explain a Grasp delivery in one minute"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼给两张不同颜色的独立工作台指派一张订单导出工单，其中一台真正在改文件",
+          "DeepSeek puts an order export ticket on one of two separate workstations and opens the edited file at that station"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "每次运行给 Agent 一间独立工作室，在里面改代码、跑测试。",
+            "Each Grasp run gives the agent a separate workspace to edit code and run tests."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在同一工作台收齐订单应用预览、变更差异和一份测试报告",
+          "Claude collects the order preview, code diff and test report from the same task station"
+        ],
+        "say": [
+          [
+            "claude",
+            "应用预览、文件差异和测试报告带回同一次运行，团队都有地方核对。",
+            "The preview, code diff and test report return to the same run for the team to verify."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在预览中按待发货筛选，下载含两行的实际 CSV，与报告并排",
+          "DeepSeek filters for awaiting shipment, downloads a CSV with two rows, and puts it alongside the report"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我筛出两单，下载也只有这两单，需要批准时由人按证据确认。",
+            "I filtered to two orders and got those same two in the download. A person uses that evidence to approve when needed."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "订单验收示例",
+            "Example order acceptance"
+          ],
+          "lines": [
+            [
+              "待发货：2 条",
+              "Awaiting shipment: 2 rows"
+            ],
+            [
+              "下载 CSV：同样 2 条",
+              "Downloaded CSV: the same 2 rows"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐在通过人类门禁后将同一个版本的提交和报告放进交付流程",
+          "Claude sends the exact reviewed revision and report to delivery after the human gate passes"
+        ],
+        "say": [
+          [
+            "claude",
+            "最后按工作流或代码托管平台的流程交付这个确切版本。",
+            "Finally, deliver that exact reviewed revision through the workflow or code-hosting process."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>把 Grasp 装进现有 Kubernetes 集群时，控制面服务和沙箱工作负载分别会创建成哪几类 K8s 资源？ · Grasp</title>
+  <title>控制台一直开，任务容器随用随开 · Grasp</title>
   <meta name="description" content="控制面通常是 Grasp 与网关的部署、服务和持久卷。任务沙箱由网关为每笔工作创建独立工作负载、服务和工作区卷。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/361/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/361/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>把 Grasp 装进现有 Kubernetes 集群时，控制面服务和沙箱工作负载分别会创建成哪几类 K8s 资源？</h1><p class="concept-answer">控制面通常是 Grasp 与网关的部署、服务和持久卷。任务沙箱由网关为每笔工作创建独立工作负载、服务和工作区卷。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>控制台一直开，任务容器随用随开</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/1.webp" width="900" height="600" alt="千问在墙上固定 Grasp 和网关的两块控制台，大肥鱼把首个任务送入待办盒" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>我把 Grasp 和网关部署好了。现在给订单页开第一个任务。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/2.webp" width="900" height="600" alt="大肥鱼看着网关为订单任务亮起一台独立电脑、一块磁盘和一个连接口" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我一按开始，才多了一台工作机。旁边那块存文件的盘也是单独的？</p></div><div class="concept-panel__evidence"><p>任务资源示例</p><pre><code>Deployment/sandbox-orders
+Service/sandbox-orders
+PersistentVolumeClaim/sandbox-orders</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/3.webp" width="900" height="600" alt="千问按下另一个任务的启动键，第二台电脑和磁盘在右侧亮起，第一套继续运行" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>对。再开个搜索任务，网关给它配另一套资源。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/361/4.webp" width="900" height="600" alt="大肥鱼从两台任务机转回墙上的同一个控制台，两个任务都显示进行中" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>两个任务分开干，我还是在同一个控制台看进度。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../362/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I verify a compatible cloud gateway with grasp doctor --run-demo? · Grasp</title>
+  <title>Verify test resources were released after a sandbox exercise · Grasp</title>
   <meta name="description" content="Use the official demo command to test health, normal creation, runtime injection, and artifact handling. After it finishes, inspect both the gateway and provider&#x27;s actual resource lists so you can confirm that the temporary instance and its dedicated resources were released.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/380/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/380/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>How do I verify a compatible cloud gateway with grasp doctor --run-demo?</h1><p class="concept-answer">Use the official demo command to test health, normal creation, runtime injection, and artifact handling. After it finishes, inspect both the gateway and provider&#x27;s actual resource lists so you can confirm that the temporary instance and its dedicated resources were released.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes and Tencent Cloud AGS</a></nav><h1>Verify test resources were released after a sandbox exercise</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/380/1.webp" width="900" height="600" alt="Doubao tags an exercise sandbox and checks gateway health" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Start with the guide&#x27;s exercise commands and tag this test instance. Check health first.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/380/2.webp" width="900" height="600" alt="MiniMax starts the exercise worker, injects the runtime bundle, and opens the report it produces" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Standard creation worked, the runtime is in place, and the artifact opens. Now run cleanup.</p></div><div class="concept-panel__evidence"><p>Exercise checks</p><pre><code>Health → create → inject → artifact
+Record the test instance ID or label</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/380/3.webp" width="900" height="600" alt="Doubao removes the test instance through the gateway, then opens the provider&#x27;s independent resource list" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The gateway reports cleanup complete. Check the provider by label for any leftover instance or dedicated volume.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/380/4.webp" width="900" height="600" alt="MiniMax confirms both lists are clear while unrelated production workers keep running" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>MiniMax</b><p>Mark cleanup complete once neither list shows resources belonging to this exercise.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../379/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
