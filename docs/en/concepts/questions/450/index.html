@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>The gateway started a sandbox. Why is Grasp still waiting for readiness? · Grasp</title>
+  <title>The gateway started the sandbox. Why is Grasp still waiting? · Grasp</title>
   <meta name="description" content="From a running sandbox, verify reachability of the configured `server.mcp_advertise` address. Check DNS, routing, TLS, and whether the endpoint serves the routes Grasp sandboxes require.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/450/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/450/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The gateway started a sandbox. Why is Grasp still waiting for readiness?</h1><p class="concept-answer">From a running sandbox, verify reachability of the configured <code>server.mcp_advertise</code> address. Check DNS, routing, TLS, and whether the endpoint serves the routes Grasp sandboxes require.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/450.webp"><img src="/grasp-site/assets/concepts/en/questions/450.webp" alt="The gateway started a sandbox. Why is Grasp still waiting for readiness?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../449/">Previous concept</a><a href="../451/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The gateway started the sandbox. Why is Grasp still waiting?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/1.webp" width="900" height="600" alt="The sandbox light is on at GLM&#x27;s desk while Grasp still spins at Claude&#x27;s desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The gateway says the machine started. Grasp still says Preparing. Can the sandbox reach Grasp?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/2.webp" width="900" height="600" alt="GLM sits at the sandbox terminal, separate from Claude&#x27;s laptop." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll test the address Grasp advertises from inside the actual sandbox. My laptop uses a different network path.</p></div><div class="concept-panel__evidence"><p>Test destination</p><pre><code>server.mcp_advertise</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/3.webp" width="900" height="600" alt="GLM follows the guest&#x27;s cable to its network junction and finds a dark port." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>DNS resolves in this case, but the connection times out. I&#x27;ll check the sandbox route and firewall, then verify TLS and the service path once it connects.</p></div><div class="concept-panel__evidence"><p>Observed from the sandbox · example</p><pre><code>DNS OK → connection timed out</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/4.webp" width="900" height="600" alt="Claude sees the ready indicator while GLM waves from the sandbox terminal." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The sandbox can reach the advertised address now. Back in this run, I can see it finally turned Ready.</p></div></figcaption></figure></li></ol><p class="concept-reference"><a href="/grasp-site/en/help/gateway/">See the gateway guide</a></p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../449/">Previous concept</a><a href="../451/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

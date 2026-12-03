@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>用本地 IDE 连接一个刚暂停的 E2B 沙箱时总报连接超时，怎样区分是正在自动唤醒（建议把 VS Code remote.SSH.connectTimeout 调到 60 秒）还是手动停止不会自动唤醒？ · Grasp</title>
+  <title>SSH 连不上，等自动唤醒还是去网页恢复？ · Grasp</title>
   <meta name="description" content="先看它是 E2B 自动暂停还是已手动停止。暂停会尝试 SSH 自动唤醒，可按文档放宽客户端等待时间。手动停止要先从网页恢复。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/456/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/456/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>用本地 IDE 连接一个刚暂停的 E2B 沙箱时总报连接超时，怎样区分是正在自动唤醒（建议把 VS Code remote.SSH.connectTimeout 调到 60 秒）还是手动停止不会自动唤醒？</h1><p class="concept-answer">先看它是 E2B 自动暂停还是已手动停止。暂停会尝试 SSH 自动唤醒，可按文档放宽客户端等待时间。手动停止要先从网页恢复。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/456.webp"><img src="/grasp-site/assets/concepts/questions/456.webp" alt="用本地 IDE 连接一个刚暂停的 E2B 沙箱时总报连接超时，怎样区分是正在自动唤醒（建议把 VS Code remote.SSH.connectTimeout 调到 60 秒）还是手动停止不会自动唤醒？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../455/">上一个概念</a><a href="../457/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>SSH 连不上，等自动唤醒还是去网页恢复？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/1.webp" width="900" height="600" alt="大肥鱼把线接到睡着的 E2B 沙箱，盯着没有响应的屏幕。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我连 SSH 等了十秒没进来。这次是自动暂停，还是有人主动停的？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/2.webp" width="900" height="600" alt="Claude 检查状态，自动暂停的机器亮起了正在苏醒的灯。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>自动暂停可经 SSH 唤醒，给客户端多等一点时间。</p></div><div class="concept-panel__evidence"><p>VS Code 指南示例</p><pre><code>remote.SSH.connectTimeout = 60</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/3.webp" width="900" height="600" alt="另一台主动停掉的机器挡住了接头，连接没有唤醒它。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这回记录写着手动停止。靠 SSH 等，它不会自己恢复。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/4.webp" width="900" height="600" alt="Claude 在浏览器启动恢复，大肥鱼等成功后再次连接。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我先在网页点恢复。显示可用之后，你再连 SSH。</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../455/">上一个概念</a><a href="../457/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

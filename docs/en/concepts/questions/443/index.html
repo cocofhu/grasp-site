@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should I check when a model endpoint returns 401 Unauthorized? · Grasp</title>
+  <title>The model endpoint returns 401. What should I check? · Grasp</title>
   <meta name="description" content="Check that credentials remain valid and that the run uses the intended identity. Then verify the protocol, base URL, and authorization scheme or headers required by the provider. Retest with a short request and keep the full key out of logs.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/443/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/443/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>What should I check when a model endpoint returns 401 Unauthorized?</h1><p class="concept-answer">Check that credentials remain valid and that the run uses the intended identity. Then verify the protocol, base URL, and authorization scheme or headers required by the provider. Retest with a short request and keep the full key out of logs.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/443.webp"><img src="/grasp-site/assets/concepts/en/questions/443.webp" alt="What should I check when a model endpoint returns 401 Unauthorized?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../442/">Previous concept</a><a href="../444/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The model endpoint returns 401. What should I check?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/1.webp" width="900" height="600" alt="Claude retries the request and the terminal still shows a denial." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The model never replied. Which identity did the provider reject?</p></div><div class="concept-panel__evidence"><p>Response status</p><pre><code>401 Unauthorized</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/2.webp" width="900" height="600" alt="Kimi compares the run record with a different, unused credential envelope." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check the credential the run actually selected. See if it expired or was revoked.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/3.webp" width="900" height="600" alt="Claude moves the request to the counter that accepts its protocol." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>If the credential is valid, verify the provider&#x27;s base URL, protocol, and authorization header. Log the status and credential identifier only.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/4.webp" width="900" height="600" alt="Kimi receives a reply to a short test at the corrected address." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The same run identity now gets a reply to a short request. We can resume the original task.</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../442/">Previous concept</a><a href="../444/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

@@ -47,45 +47,45 @@
       <div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
       <div><h1>Docker 部署</h1><p>用 Compose 启动并理解配置和覆盖顺序。</p></div></div>
       <ul class="concept-settings-section concept-settings-rows" aria-label="Docker 部署"><li class="concept-settings-row" data-concept-id="321">
-      <a href="../../questions/321/"><div class="concept-settings-copy"><strong>在一台 Linux 主机上用官方 ./start.sh -d 跑起来之前，机器需要满足哪些硬前提（架构、Git、Docker、Docker Compose）？</strong></div><img src="/grasp-site/assets/concepts/thumbs/321.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/321/"><div class="concept-settings-copy"><strong>在一台 Linux 主机上用官方 ./start.sh -d 跑起来之前，机器需要满足哪些硬前提（架构、Git、Docker、Docker Compose）？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="322">
-      <a href="../../questions/322/"><div class="concept-settings-copy"><strong>Docker「镜像（Image）」和正在跑的「容器（Container）」是什么关系？为什么删掉容器再建，持久化目录里的数据还在？</strong></div><img src="/grasp-site/assets/concepts/thumbs/322.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/322/"><div class="concept-settings-copy"><strong>Docker「镜像（Image）」和正在跑的「容器（Container）」是什么关系？为什么删掉容器再建，持久化目录里的数据还在？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="323">
-      <a href="../../questions/323/"><div class="concept-settings-copy"><strong>发布启动脚本（./start.sh -d）、源码开发栈（./start.sh dev -d）和生产 Docker Compose 覆盖文件分别适合什么阶段？</strong></div><img src="/grasp-site/assets/concepts/thumbs/323.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/323/"><div class="concept-settings-copy"><strong>发布启动脚本（./start.sh -d）、源码开发栈（./start.sh dev -d）和生产 Docker Compose 覆盖文件分别适合什么阶段？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="324">
-      <a href="../../questions/324/"><div class="concept-settings-copy"><strong>./start.sh -d 启动后网页已经能打开了，为什么第一次发起任务时还要等一会儿（按需拉取沙箱镜像）？怎么提前预热（./start.sh pull）？</strong></div><img src="/grasp-site/assets/concepts/thumbs/324.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/324/"><div class="concept-settings-copy"><strong>./start.sh -d 启动后网页已经能打开了，为什么第一次发起任务时还要等一会儿（按需拉取沙箱镜像）？怎么提前预热（./start.sh pull）？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="325">
-      <a href="../../questions/325/"><div class="concept-settings-copy"><strong>准备正式给团队使用时，为什么 Grasp、Gateway 和沙箱镜像最好锁定在同一套可验证的版本上？</strong></div><img src="/grasp-site/assets/concepts/thumbs/325.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/325/"><div class="concept-settings-copy"><strong>准备正式给团队使用时，为什么 Grasp、Gateway 和沙箱镜像最好锁定在同一套可验证的版本上？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="326">
-      <a href="../../questions/326/"><div class="concept-settings-copy"><strong>镜像地址后面跟标签（:v4.x.x）和跟固定摘要（@sha256:...）有什么区别，生产环境为什么推荐用摘要锁死？</strong></div><img src="/grasp-site/assets/concepts/thumbs/326.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/326/"><div class="concept-settings-copy"><strong>镜像地址后面跟标签（:v4.x.x）和跟固定摘要（@sha256:...）有什么区别，生产环境为什么推荐用摘要锁死？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="327">
-      <a href="../../questions/327/"><div class="concept-settings-copy"><strong>启动完为什么要同时检查 Grasp 的 8080/api/health 和 Gateway 的 8899/healthz 两个健康检查地址？</strong></div><img src="/grasp-site/assets/concepts/thumbs/327.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/327/"><div class="concept-settings-copy"><strong>启动完为什么要同时检查 Grasp 的 8080/api/health 和 Gateway 的 8899/healthz 两个健康检查地址？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="328">
-      <a href="../../questions/328/"><div class="concept-settings-copy"><strong>start.sh 默认使用 host 网络模式监听 8080 和 8899，怎么在启动前确认这两个端口没被宿主机已有程序占用？</strong></div><img src="/grasp-site/assets/concepts/thumbs/328.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/328/"><div class="concept-settings-copy"><strong>start.sh 默认使用 host 网络模式监听 8080 和 8899，怎么在启动前确认这两个端口没被宿主机已有程序占用？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="329">
-      <a href="../../questions/329/"><div class="concept-settings-copy"><strong>Docker 驱动的网关挂载了 /var/run/docker.sock，且沙箱默认支持 DinD（特权容器），这对宿主机安全边界意味着什么？</strong></div><img src="/grasp-site/assets/concepts/thumbs/329.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/329/"><div class="concept-settings-copy"><strong>Docker 驱动的网关挂载了 /var/run/docker.sock，且沙箱默认支持 DinD（特权容器），这对宿主机安全边界意味着什么？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="330">
-      <a href="../../questions/330/"><div class="concept-settings-copy"><strong>什么样的团队和信任范围适合用单机 Docker 部署，什么时候应该换成隔离更强的 E2B 微虚拟机？</strong></div><img src="/grasp-site/assets/concepts/thumbs/330.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/330/"><div class="concept-settings-copy"><strong>什么样的团队和信任范围适合用单机 Docker 部署，什么时候应该换成隔离更强的 E2B 微虚拟机？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="331">
-      <a href="../../questions/331/"><div class="concept-settings-copy"><strong>容器里填地址时写 127.0.0.1 经常踩坑，在 host 网络模式和 bridge 网络模式下它分别指向谁？</strong></div><img src="/grasp-site/assets/concepts/thumbs/331.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/331/"><div class="concept-settings-copy"><strong>容器里填地址时写 127.0.0.1 经常踩坑，在 host 网络模式和 bridge 网络模式下它分别指向谁？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="332">
-      <a href="../../questions/332/"><div class="concept-settings-copy"><strong>修改了 Compose 的 .env 或增加了新的环境变量后，为什么执行 docker compose restart 往往不生效、必须重新创建容器？</strong></div><img src="/grasp-site/assets/concepts/thumbs/332.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/332/"><div class="concept-settings-copy"><strong>修改了 Compose 的 .env 或增加了新的环境变量后，为什么执行 docker compose restart 往往不生效、必须重新创建容器？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="333">
-      <a href="../../questions/333/"><div class="concept-settings-copy"><strong>Grasp 服务端和 sandbox-gateway 各自到哪里读 YAML 配置文件？为什么两个服务不要混用同一份配置？</strong></div><img src="/grasp-site/assets/concepts/thumbs/333.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/333/"><div class="concept-settings-copy"><strong>Grasp 服务端和 sandbox-gateway 各自到哪里读 YAML 配置文件？为什么两个服务不要混用同一份配置？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="334">
-      <a href="../../questions/334/"><div class="concept-settings-copy"><strong>一项配置同时出现在「环境变量」「界面常规设置」「YAML 配置文件」「代码默认值」里时，真实覆盖优先级是什么？</strong></div><img src="/grasp-site/assets/concepts/thumbs/334.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/334/"><div class="concept-settings-copy"><strong>一项配置同时出现在「环境变量」「界面常规设置」「YAML 配置文件」「代码默认值」里时，真实覆盖优先级是什么？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="335">
-      <a href="../../questions/335/"><div class="concept-settings-copy"><strong>在网页「设置 → 常规」里看到某个输入框灰掉了、不能改，怎么确认是不是被服务端环境变量锁死了？</strong></div><img src="/grasp-site/assets/concepts/thumbs/335.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/335/"><div class="concept-settings-copy"><strong>在网页「设置 → 常规」里看到某个输入框灰掉了、不能改，怎么确认是不是被服务端环境变量锁死了？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="336">
-      <a href="../../questions/336/"><div class="concept-settings-copy"><strong>为什么在服务端配置的 sandbox.image 或 GRASP_SANDBOX_IMAGE 不生效？（已废弃并忽略，镜像/模板只在 Gateway 配置）</strong></div><img src="/grasp-site/assets/concepts/thumbs/336.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/336/"><div class="concept-settings-copy"><strong>为什么在服务端配置的 sandbox.image 或 GRASP_SANDBOX_IMAGE 不生效？（已废弃并忽略，镜像/模板只在 Gateway 配置）</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="337">
-      <a href="../../questions/337/"><div class="concept-settings-copy"><strong>Docker 沙箱默认不限 CPU 和内存，想防单个失控编译把宿主机吃满，应该改网关的哪两项配置（docker.resources.default 与 max）？</strong></div><img src="/grasp-site/assets/concepts/thumbs/337.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/337/"><div class="concept-settings-copy"><strong>Docker 沙箱默认不限 CPU 和内存，想防单个失控编译把宿主机吃满，应该改网关的哪两项配置（docker.resources.default 与 max）？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="338">
-      <a href="../../questions/338/"><div class="concept-settings-copy"><strong>调整完内存上限或清除覆盖后，为什么正在跑的老沙箱不会变、需要新建一个测试沙箱来验证？</strong></div><img src="/grasp-site/assets/concepts/thumbs/338.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/338/"><div class="concept-settings-copy"><strong>调整完内存上限或清除覆盖后，为什么正在跑的老沙箱不会变、需要新建一个测试沙箱来验证？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="339">
-      <a href="../../questions/339/"><div class="concept-settings-copy"><strong>发布栈里 ./.localdata/ 下的数据库、附件、网关状态目录，和正在运行的沙箱容器文件有什么区别？</strong></div><img src="/grasp-site/assets/concepts/thumbs/339.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/339/"><div class="concept-settings-copy"><strong>发布栈里 ./.localdata/ 下的数据库、附件、网关状态目录，和正在运行的沙箱容器文件有什么区别？</strong></div></a>
     </li><li class="concept-settings-row" data-concept-id="340">
-      <a href="../../questions/340/"><div class="concept-settings-copy"><strong>两个健康检查都绿了以后，怎样用一条 3 分钟的最小试跑一次验完「登录 → 模型对话 → 终端 → 产物 → 预览」五条链路？</strong></div><img src="/grasp-site/assets/concepts/thumbs/340.webp" alt="" width="280" height="170" loading="lazy" decoding="async"></a>
+      <a href="../../questions/340/"><div class="concept-settings-copy"><strong>两个健康检查都绿了以后，怎样用一条 3 分钟的最小试跑一次验完「登录 → 模型对话 → 终端 → 产物 → 预览」五条链路？</strong></div></a>
     </li></ul>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -44,9 +44,15 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="Page location"><a href="../">Concept Comics</a><span aria-hidden="true"> / </span>Sandbox comics</nav>
-      <h1>Why use a sandbox?</h1><p class="concept-answer">Each run has its own copy of the code. If you delete a file in one run, the other copy stays intact.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/q-why-sandbox.png" aria-label="Open full-size comic"><img src="/grasp-site/assets/concepts/en/q-why-sandbox.png" alt="Three-panel comic" aria-describedby="comic-dialogue" width="1500" height="1232" decoding="async"></a>
-      <p class="sr-only" id="comic-dialogue">“I&#x27;m adding an export button, and my teammate is changing the filters on the same orders page. If I edit the wrong file, will it change their copy?” “With separate runs for the export and filter changes, Grasp gives each its own workspace. If I accidentally delete a file here, the other copy is still there.” “The updated files are right here on this desk, and the tests use that same code. I&#x27;ll filter for orders awaiting shipment and open the CSV to see if it includes anything else.”</p>
+      <h1>Why use a sandbox?</h1>
+      <ol class="concept-panels" data-panels="3" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/1.webp" width="900" height="900" alt="Two people are preparing to work on the same orders page." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;m adding an export button, and my teammate is changing the filters on the same orders page. If I edit the wrong file, will it change their copy?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/2.webp" width="900" height="900" alt="A file lands in the export workspace’s bin while the filter workspace keeps its own copy." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>With separate runs for the export and filter changes, Grasp gives each its own workspace. If I accidentally delete a file here, the other copy is still there.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/q-why-sandbox/3.webp" width="900" height="900" alt="Claude checks the exported spreadsheet at the same workbench." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The updated files are right here on this desk, and the tests use that same code. I&#x27;ll filter for orders awaiting shipment and open the CSV to see if it includes anything else.</p></div></figcaption></figure></li></ol>
+      <p class="concept-afterword">A sandbox isolates the execution environment. Pushing to Git and writing to a database still depend on the permissions granted by those services. When separate changes land on the same branch, check for merge conflicts.</p>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

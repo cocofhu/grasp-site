@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>配完模型凭据发现拉取「模型目录」是空的，怎么区分是模型目录地址（如 OpenCode 的 models.dev）连不上，还是模型本身根本调不通？ · Grasp</title>
+  <title>模型列表空了，模型还能回答吗？ · Grasp</title>
   <meta name="description" content="先确认模型目录接口是否可达，再用供应商文档里的精确模型 ID 手填并跑一条很短的请求。目录失败与调用链失败就能分开判断。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/442/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/442/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>配完模型凭据发现拉取「模型目录」是空的，怎么区分是模型目录地址（如 OpenCode 的 models.dev）连不上，还是模型本身根本调不通？</h1><p class="concept-answer">先确认模型目录接口是否可达，再用供应商文档里的精确模型 ID 手填并跑一条很短的请求。目录失败与调用链失败就能分开判断。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/442.webp"><img src="/grasp-site/assets/concepts/questions/442.webp" alt="配完模型凭据发现拉取「模型目录」是空的，怎么区分是模型目录地址（如 OpenCode 的 models.dev）连不上，还是模型本身根本调不通？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../441/">上一个概念</a><a href="../443/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>模型列表空了，模型还能回答吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/1.webp" width="900" height="600" alt="千问拉开空着的模型目录抽屉。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>列表里一项都没有。是列表坏了，还是模型也不能用了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/2.webp" width="900" height="600" alt="Gemini 从服务商手册拿出一个明确的模型卡片。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>分别试。先记下列表请求的状态，再从服务商文档复制一个确切的模型 ID。</p></div><div class="concept-panel__evidence"><p>列表请求 · 示例</p><pre><code>GET /models → 403</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/3.webp" width="900" height="600" alt="Gemini 在另一台终端发送短请求，收到一张回执。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我用同一个凭据，让这个 ID 只回答「OK」。它回了。</p></div><div class="concept-panel__evidence"><p>推理测试 · 示例</p><pre><code>模型回答：OK</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/4.webp" width="900" height="600" alt="千问一手拿回执，另一侧的目录抽屉仍然空着。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>我们已经证实能推理。现在只排查模型列表接口的地址和权限。</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../441/">上一个概念</a><a href="../443/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

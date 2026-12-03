@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I tell whether a quiet agent is still compiling or completely stuck? · Grasp</title>
+  <title>The agent is quiet. Is it still compiling? · Grasp</title>
   <meta name="description" content="Check the run and its terminal for new output, CPU activity, or disk activity. Read the timeout reason if one appears. The default twenty-minute `chat_idle_timeout_seconds` accounts for activity, so a quiet page alone is inconclusive.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/451/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/451/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I tell whether a quiet agent is still compiling or completely stuck?</h1><p class="concept-answer">Check the run and its terminal for new output, CPU activity, or disk activity. Read the timeout reason if one appears. The default twenty-minute <code>chat_idle_timeout_seconds</code> accounts for activity, so a quiet page alone is inconclusive.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/451.webp"><img src="/grasp-site/assets/concepts/en/questions/451.webp" alt="How do I tell whether a quiet agent is still compiling or completely stuck?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../450/">Previous concept</a><a href="../452/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The agent is quiet. Is it still compiling?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/1.webp" width="900" height="600" alt="Doubao reaches to close a quiet chat window." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>It hasn&#x27;t said anything for a while. Should I stop it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/2.webp" width="900" height="600" alt="GLM crouches to inspect the same machine&#x27;s fan and activity lights." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>First check this run&#x27;s terminal. Is the build producing output or using CPU or disk?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/3.webp" width="900" height="600" alt="The activity light is still blinking even though chat is quiet." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The build is still writing files. Idle detection also counts that activity.</p></div><div class="concept-panel__evidence"><p>Setting and default</p><pre><code>chat_idle_timeout_seconds = 1200</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/4.webp" width="900" height="600" alt="New build output appears and Doubao takes her hand off Stop." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>It continued. If it does end, I&#x27;ll read the recorded timeout reason first.</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../450/">Previous concept</a><a href="../452/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

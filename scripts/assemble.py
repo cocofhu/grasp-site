@@ -20,6 +20,12 @@ TOPICS = {
 }
 NUMBERS = [f'{i:03}' for i in range(1, 501)]
 COMICS = ['q-why-sandbox', 'q-e2b-sandbox']
+SPEAKERS = {
+    'chatgpt': ('白龙娘', 'ChatGPT'), 'claude': ('Claude 大小姐', 'Lady Claude'),
+    'deepseek': ('大肥鱼', 'DeepSeek Whale'), 'doubao': ('豆包娘', 'Doubao'),
+    'gemini': ('Gemini 娘', 'Gemini'), 'glm': ('GLM 娘', 'GLM'), 'grok': ('Grok 娘', 'Grok'),
+    'kimi': ('Kimi 娘', 'Kimi'), 'minimax': ('海螺娘', 'MiniMax'), 'qwen': ('千问娘', 'Qwen'),
+}
 LABELS = {
     'zh-CN': {
         'title': '概念图解',
@@ -27,7 +33,7 @@ LABELS = {
         'summaries': ['两次运行各用一份代码。误删文件时，另一份副本仍可打开。', 'AI 在一台隔离的 Linux 微虚拟机里运行。你用自己的浏览器打开预览。'],
         'jump': '跳到正文', 'home': 'Grasp 主页', 'quick': '快速上手', 'grasp': 'Grasp 源码',
         'source': '本站源码', 'credits': '角色与图源', 'related': '相关链接', 'breadcrumb': '页面位置',
-        'location': '沙箱漫画', 'original': '打开漫画原图', 'comic': '三格漫画',
+        'location': '沙箱漫画', 'comic': '漫画分镜',
         'sequence': '相邻概念', 'prev': '上一个概念', 'next': '下一个概念', 'copy': '复制', 'copied': '已复制',
         'copy_error': '无法访问剪贴板，请手动选择并复制。',
     },
@@ -37,7 +43,7 @@ LABELS = {
         'summaries': ['Each run has its own copy of the code. If you delete a file in one run, the other copy stays intact.', 'The agent runs in an isolated Linux microVM. You open the preview in your own browser.'],
         'jump': 'Skip to content', 'home': 'Grasp home', 'quick': 'Quickstart', 'grasp': 'Grasp source',
         'source': 'Site source', 'credits': 'Characters and sources', 'related': 'Related links', 'breadcrumb': 'Page location',
-        'location': 'Sandbox comics', 'original': 'Open full-size comic', 'comic': 'Three-panel comic',
+        'location': 'Sandbox comics', 'comic': 'Comic panels',
         'sequence': 'Adjacent concepts', 'prev': 'Previous concept', 'next': 'Next concept', 'copy': 'Copy', 'copied': 'Copied',
         'copy_error': 'Clipboard unavailable. Select and copy the text manually.',
     },
@@ -56,6 +62,30 @@ def translations():
 
 
 ENGLISH = translations()
+
+
+def numbered_stories():
+    stories = {}
+    for file in sorted((DATA / 'comics').glob('*.json')):
+        group = json.loads(file.read_text())
+        assert not stories.keys() & group.keys(), file
+        stories.update(group)
+    assert stories.keys() <= set(NUMBERS)
+    for number, edition in stories.items():
+        assert len(edition['title']) == 2 and all(edition['title']), number
+        assert 3 <= len(edition['panels']) <= 4, number
+        for frame in edition['panels']:
+            assert len(frame['alt']) == 2 and all(frame['alt']), number
+            for speaker, zh, en in frame['say']:
+                assert speaker in SPEAKERS and zh and en, number
+            assert frame['say'] or frame.get('evidence'), number
+            if evidence := frame.get('evidence'):
+                assert len(evidence['label']) == 2 and all(evidence['label']), number
+                assert evidence['lines'] and all(len(pair) == 2 and all(pair) for pair in evidence['lines']), number
+    return stories
+
+
+NUMBERED_STORIES = numbered_stories()
 
 
 def prefixed(lang, route):
@@ -77,7 +107,7 @@ def inline(text):
     return re.sub(r'`([^`]+)`', r'<code>\1</code>', escape(text))
 
 
-def comic_text(lang):
+def opening_comics(lang):
     name = 'opening-comics-en.md' if lang == 'en' else 'opening-comics.md'
     copy = (DATA / name).read_text()
     sections = re.split(r'^## (.+)\n', copy, flags=re.M)[3:]
@@ -86,8 +116,16 @@ def comic_text(lang):
         title, body = sections[i * 2:i * 2 + 2]
         parts = re.findall(r'^\*\*(.+)\*\*\n\n([^\n]+)', body, flags=re.M)
         assert len(parts) == 5, title
-        dialogue = ' '.join(text for _, text in parts[1:4])
-        yield slug, title, LABELS[lang]['summaries'][i], dialogue
+        dialogue = [tuple((label.split(' · ')[1], words)) for label, words in parts[1:4]]
+        effects = (
+            ['两人准备改同一个订单页。', '导出工作区的文件进了废纸篓，筛选工作区的副本留在原处。', 'Claude 就地打开了测试导出的表格。'],
+            ['大肥鱼在浏览器提交导出需求。', 'Claude 在隔开的 E2B 沙箱里运行应用。', '大肥鱼在自己的浏览器打开预览，核对导出结果。'],
+        ) if lang != 'en' else (
+            ['Two people are preparing to work on the same orders page.', 'A file lands in the export workspace’s bin while the filter workspace keeps its own copy.', 'Claude checks the exported spreadsheet at the same workbench.'],
+            ['DeepSeek Whale hands off the export request in her browser.', 'Lady Claude runs the app inside the separate E2B sandbox.', 'DeepSeek Whale opens the preview in her own browser and verifies the export.'],
+        )
+        panels = [{'alt': alt, 'say': [(speaker, text.strip('「」“”'))]} for alt, (speaker, text) in zip(effects[i], dialogue, strict=True)]
+        yield slug, title, LABELS[lang]['summaries'][i], panels, parts[4][1]
 
 
 @lru_cache(maxsize=2)
@@ -149,10 +187,6 @@ def html_page(base, site_url, lang, route, title, description, content, translat
 '''
 
 
-def thumbnail(base, number):
-    return f'<img src="{base}/assets/concepts/thumbs/{number}.webp" alt="" width="280" height="170" loading="lazy" decoding="async">'
-
-
 def settings_heading(title, description):
     return f'''<div class="concept-settings-heading"><span class="concept-emblem" aria-hidden="true"><i></i></span>
       <div><h1>{escape(title)}</h1><p>{escape(description)}</p></div></div>'''
@@ -176,7 +210,7 @@ def catalog(base, site_url, lang):
     labels = LABELS[lang]
     title, description = labels['title'], labels['description']
     comics = [settings_row(f'{slug}/', name, summary, f'<img src="{base}/assets/concepts/{slug}-panels.webp" alt="" width="1110" height="370" decoding="async">')
-              for slug, name, summary, _ in comic_text(lang)]
+              for slug, name, summary, _, _ in opening_comics(lang)]
     sections = []
     for slug, group, summary, members in TOPICS[lang]['groups']:
         rows = list(comics) if slug == 'environment' else []
@@ -194,7 +228,7 @@ def catalog(base, site_url, lang):
     return html_page(base, site_url, lang, '/concepts/', title, description, content)
 
 
-def topic_page(base, site_url, lang, chapter, items, ready):
+def topic_page(base, site_url, lang, chapter, items, boarded):
     slug, title, description = chapter
     rows = []
     for item in items:
@@ -202,8 +236,9 @@ def topic_page(base, site_url, lang, chapter, items, ready):
         if lang == 'en' and number not in ENGLISH:
             continue
         item_title = ENGLISH[number][0] if lang == 'en' else item['question']
-        art = thumbnail(base, number) if number in ready else ''
-        rows.append(settings_row(f'../../questions/{number}/', item_title, art=art, number=number))
+        if number in boarded:
+            item_title = NUMBERED_STORIES[number]['title'][lang == 'en']
+        rows.append(settings_row(f'../../questions/{number}/', item_title, number=number))
     content_list = f'<ul class="concept-settings-section concept-settings-rows" aria-label="{escape(title)}">{"".join(rows)}</ul>' if rows else ''
     fallback = f'<p><a href="{base}/concepts/topics/{slug}/" hreflang="zh-CN">Read the full topic in Chinese</a></p>' if len(rows) < len(items) else ''
     content = f'''<main id="main" class="concept-shell concept-settings">
@@ -214,7 +249,38 @@ def topic_page(base, site_url, lang, chapter, items, ready):
     return html_page(base, site_url, lang, f'/concepts/topics/{slug}/', title, description, content)
 
 
-def details(base, site_url, lang, question, prev, following, ready):
+def local_panels(edition, lang):
+    loc = lang == 'en'
+    for frame in edition['panels']:
+        panel = {
+            'alt': frame['alt'][loc],
+            'say': [(SPEAKERS[speaker][loc], en if loc else zh) for speaker, zh, en in frame['say']],
+        }
+        if evidence := frame.get('evidence'):
+            panel['evidence'] = evidence['label'][loc], [pair[loc] for pair in evidence['lines']]
+        yield panel
+
+
+def panel_grid(base, lang, slug, panels):
+    frames = []
+    panel_width, panel_height = (900, 900) if slug in COMICS else (900, 600)
+    for index, frame in enumerate(panels, start=1):
+        src = f'{base}/assets/concepts/panels/{slug}/{index}.webp'
+        words = ''.join(f'<div class="concept-panel__balloon"><b>{escape(name)}</b><p>{inline(line)}</p></div>'
+                        for name, line in frame['say'])
+        if evidence := frame.get('evidence'):
+            label, lines = evidence
+            code = '\n'.join(escape(line) for line in lines)
+            words += f'<div class="concept-panel__evidence"><p>{escape(label)}</p><pre><code>{code}</code></pre></div>'
+        loading = ' loading="lazy"' if index > 2 else ''
+        frames.append(f'''<li><figure class="concept-panel">
+        <img src="{src}" width="{panel_width}" height="{panel_height}" alt="{escape(frame['alt'])}" decoding="async"{loading}>
+        <figcaption>{words}</figcaption></figure></li>''')
+    label = LABELS[lang]['comic']
+    return f'<ol class="concept-panels" data-panels="{len(frames)}" aria-label="{label}" role="list">{"".join(frames)}</ol>'
+
+
+def details(base, site_url, lang, question, prev, following, boarded):
     number = question['id']
     route = f'/concepts/questions/{number}/'
     topic, topic_name, _ = TOPICS[lang]['chapters'][question['chapter'] - 1]
@@ -225,12 +291,17 @@ def details(base, site_url, lang, question, prev, following, ready):
           <p class="concept-answer">{note} <a href="{base}{route}" hreflang="zh-CN">Read in Chinese</a></p></main>'''
         return html_page(base, site_url, lang, route, topic_name, note, body, translated=False)
     title, answer = ENGLISH[number] if lang == 'en' else (question['question'], question['answer'])
-    artwork = base + '/assets/concepts' + ('/en' if lang == 'en' else '') + f'/questions/{number}.webp'
-    art = (
-        f'<a class="concept-art" href="{artwork}">'
-        f'<img src="{artwork}" alt="{escape(title)}" width="1200" decoding="async"></a>'
-        if number in ready else ''
-    )
+    explanation = f'<p class="concept-answer">{inline(answer)}</p>'
+    if number in boarded:
+        edition = NUMBERED_STORIES[number]
+        loc = lang == 'en'
+        title = edition['title'][loc]
+        explanation = panel_grid(base, lang, number, local_panels(edition, lang))
+        if afterword := edition.get('afterword'):
+            explanation += f'<p class="concept-afterword">{inline(afterword[loc])}</p>'
+        if reference := edition.get('reference'):
+            route_path, *label = reference
+            explanation += f'<p class="concept-reference"><a href="{base}{prefixed(lang, route_path)}">{escape(label[loc])}</a></p>'
     if lang == 'en':
         prev = prev if prev in ENGLISH else None
         following = following if following in ENGLISH else None
@@ -238,26 +309,20 @@ def details(base, site_url, lang, question, prev, following, ready):
     previous = f'<a href="../{prev}/">{labels["prev"]}</a>' if prev else '<span></span>'
     next_item = f'<a href="../{following}/">{labels["next"]}</a>' if following else '<span></span>'
     body = f'''<main id="main" class="concept-shell concept-reading">
-      {bread}<h1>{inline(title)}</h1><p class="concept-answer">{inline(answer)}</p>
-      {art}<nav class="concept-reading__pager" aria-label="{labels['sequence']}">{previous}{next_item}</nav>
+      {bread}<h1>{inline(title)}</h1>{explanation}
+      <nav class="concept-reading__pager" aria-label="{labels['sequence']}">{previous}{next_item}</nav>
     </main>'''
     translated = number in ENGLISH
     return html_page(base, site_url, lang, route, title, answer, body, translated=translated)
 
 
-def story(base, site_url, lang, slug, title, description, dialogue):
-    path = ('/en' if lang == 'en' else '') + f'/{slug}.png'
-    image = base + '/assets/concepts' + path
-    with (PUBLISH / ('assets/concepts' + path)).open('rb') as file:
-        payload = file.read(24)
-    assert payload[:8] == b'\x89PNG\r\n\x1a\n', path
-    width, height = (int.from_bytes(payload[offset:offset + 4], 'big') for offset in (16, 20))
+def story(base, site_url, lang, slug, title, description, panels, afterword):
     labels = LABELS[lang]
     body = f'''<main id="main" class="concept-shell concept-reading">
       {breadcrumb(lang, '../', labels['location'])}
-      <h1>{escape(title)}</h1><p class="concept-answer">{escape(description)}</p>
-      <a class="concept-art" href="{image}" aria-label="{labels['original']}"><img src="{image}" alt="{labels['comic']}" aria-describedby="comic-dialogue" width="{width}" height="{height}" decoding="async"></a>
-      <p class="sr-only" id="comic-dialogue">{escape(dialogue)}</p>
+      <h1>{escape(title)}</h1>
+      {panel_grid(base, lang, slug, panels)}
+      <p class="concept-afterword">{inline(afterword)}</p>
     </main>'''
     return html_page(base, site_url, lang, f'/concepts/{slug}/', title, description, body)
 
@@ -321,7 +386,23 @@ def install_art(workbook, lang):
     return {number for number in NUMBERS if (art / f'{number}.webp').is_file()}
 
 
-def build_locale(base, site_url, lang, ready):
+def install_panels(source):
+    board = PUBLISH / 'assets/concepts/panels'
+    ready = set()
+    episode_lengths = {number: len(edition['panels']) for number, edition in NUMBERED_STORIES.items()}
+    episode_lengths.update(dict.fromkeys(COMICS, 3))
+    for slug, count in episode_lengths.items():
+        names = [f'{index}.webp' for index in range(1, count + 1)]
+        if source and all((source / slug / name).is_file() for name in names):
+            for name in names:
+                copy_asset(source / slug / name, board / slug / name)
+        if all((board / slug / name).is_file() for name in names):
+            ready.add(slug)
+    assert set(COMICS) <= ready, 'Missing the introductory comic panels'
+    return ready - set(COMICS)
+
+
+def build_locale(base, site_url, lang, ready, boarded):
     folder = PUBLISH / prefixed(lang, '/concepts').lstrip('/')
     index = {'total': len(QUESTIONS), 'illustrated': len(ready), 'images': [number for number in NUMBERS if number in ready]}
     write(folder / 'images.json', json.dumps(index, separators=(',', ':')) + '\n')
@@ -330,19 +411,20 @@ def build_locale(base, site_url, lang, ready):
     for chapter_number, chapter in enumerate(TOPICS[lang]['chapters'], start=1):
         items = [item for item in QUESTIONS if item['chapter'] == chapter_number]
         assert len(items) == 20
-        write(folder / f'topics/{chapter[0]}/index.html', topic_page(base, site_url, lang, chapter, items, ready))
+        write(folder / f'topics/{chapter[0]}/index.html', topic_page(base, site_url, lang, chapter, items, boarded))
         for i, item in enumerate(items):
             prev = items[i - 1]['id'] if i else None
             following = items[i + 1]['id'] if i + 1 < len(items) else None
-            write(folder / f'questions/{item["id"]}/index.html', details(base, site_url, lang, item, prev, following, ready))
-    for item in comic_text(lang):
+            write(folder / f'questions/{item["id"]}/index.html', details(base, site_url, lang, item, prev, following, boarded))
+    for item in opening_comics(lang):
         write(folder / f'{item[0]}/index.html', story(base, site_url, lang, *item))
     write(folder / 'credits/index.html', credits(base, site_url, lang))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--assets', type=Path, required=True, help='Workspace holding the finished images')
+    parser.add_argument('--assets', type=Path, help='Workspace holding the previously published single-image files')
+    parser.add_argument('--panels', type=Path, help='Prepared WebP panels by episode')
     parser.add_argument('--upstream', type=Path, help='Compiled pristine Grasp public/ directory')
     parser.add_argument('--revision', help='Grasp source commit used to build --upstream')
     parser.add_argument('--base', default='/grasp-site')
@@ -357,19 +439,20 @@ def main():
         install_upstream(args.upstream, args.revision, base)
     assert json.loads((PUBLISH / 'upstream-revision.json').read_text())['base'] == base
     gallery = PUBLISH / 'assets/concepts'
-    generated = args.assets / '.build/site-assets'
-    for name in ('q-why-sandbox-panels.webp', 'q-e2b-sandbox-panels.webp', 'concept-chinese.woff2'):
-        copy_asset(generated / name, gallery / name)
-    zh_ready = install_art(args.assets, 'zh-CN')
-    for number in zh_ready:
-        thumb = generated / 'thumbs' / f'{number}.webp'
-        copy_asset(thumb, gallery / 'thumbs' / thumb.name)
-    en_ready = install_art(args.assets, 'en')
+    locales = ('zh-CN', 'en')
+    if args.assets:
+        generated = args.assets / '.build/site-assets'
+        for name in ('q-why-sandbox-panels.webp', 'q-e2b-sandbox-panels.webp', 'concept-chinese.woff2'):
+            copy_asset(generated / name, gallery / name)
+        for lang in locales:
+            install_art(args.assets, lang)
+    zh_ready, en_ready = [{number for number in NUMBERS if (gallery / prefixed(lang, '/questions').lstrip('/') / f'{number}.webp').is_file()} for lang in locales]
     assert en_ready <= zh_ready and en_ready <= ENGLISH.keys()
+    boarded = install_panels(args.panels)
     for lang, ready in (('zh-CN', zh_ready), ('en', en_ready)):
-        build_locale(base, site_url, lang, ready)
+        build_locale(base, site_url, lang, ready, boarded)
     copy_asset(ROOT / 'site/concept-library.css', PUBLISH / 'css/concept-library.css')
-    print(f'{len(QUESTIONS)} concepts, {len(zh_ready)} original illustrations, {len(ENGLISH)} translated concepts, {len(en_ready)} English illustrations')
+    print(f'{len(QUESTIONS)} concepts, {len(ENGLISH)} translated, {len(boarded)} numbered comic episodes in both languages')
 
 
 if __name__ == '__main__':

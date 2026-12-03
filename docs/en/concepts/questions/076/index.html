@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should I report if clicking Export does nothing? · Grasp</title>
+  <title>Export does nothing. What should I put in the bug report? · Grasp</title>
   <meta name="description" content="Give steps someone else can reproduce, the expected result, and what actually happened or a screenshot. For example, filter for Awaiting Shipment, click Export, and expect a file containing two rows. Report that no file downloaded.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/076/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/076/">
@@ -43,8 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>What should I report if clicking Export does nothing?</h1><p class="concept-answer">Give steps someone else can reproduce, the expected result, and what actually happened or a screenshot. For example, filter for Awaiting Shipment, click Export, and expect a file containing two rows. Report that no file downloaded.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/076.webp"><img src="/grasp-site/assets/concepts/en/questions/076.webp" alt="What should I report if clicking Export does nothing?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../075/">Previous concept</a><a href="../077/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>Export does nothing. What should I put in the bug report?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/076/1.webp" width="900" height="600" alt="DeepSeek Whale clicks Export on the orders page and sees no response." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Export did nothing. Can I just say ‘Export is broken’?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/076/2.webp" width="900" height="600" alt="DeepSeek Whale selects the filter again while Claude writes down the order of clicks." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Give me a route I can follow. Which filter did you pick before clicking Export?</p></div><div class="concept-panel__evidence"><p>Steps</p><pre><code>Orders → Awaiting shipment → Export</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/076/3.webp" width="900" height="600" alt="DeepSeek Whale compares the two rows she expected with the browser’s empty download tray." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I expected a file with two rows. Nothing downloaded, so I&#x27;ll capture the download tray too.</p></div><div class="concept-panel__evidence"><p>Expected and observed</p><pre><code>Expected: CSV with 2 orders awaiting shipment
+Observed: no new download</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/076/4.webp" width="900" height="600" alt="DeepSeek Whale hands over her report, and Claude repeats the steps on the same page." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>I reproduced it. After the fix, we&#x27;ll verify it with the same two orders.</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../075/">Previous concept</a><a href="../077/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

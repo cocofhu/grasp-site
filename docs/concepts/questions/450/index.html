@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>网关日志显示沙箱已经跑起来了，Grasp 控制面却一直等不到就绪，应该重点核对哪条连接（沙箱内能否直达 server.mcp_advertise）？ · Grasp</title>
+  <title>网关说沙箱已启动，Grasp 为什么还在等？ · Grasp</title>
   <meta name="description" content="从实际沙箱内验证能否到达配置的 `server.mcp_advertise`。核对 DNS、路由与 TLS，以及地址上是否提供 Grasp 沙箱所需路径。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/450/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/450/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>网关日志显示沙箱已经跑起来了，Grasp 控制面却一直等不到就绪，应该重点核对哪条连接（沙箱内能否直达 server.mcp_advertise）？</h1><p class="concept-answer">从实际沙箱内验证能否到达配置的 <code>server.mcp_advertise</code>。核对 DNS、路由与 TLS，以及地址上是否提供 Grasp 沙箱所需路径。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/450.webp"><img src="/grasp-site/assets/concepts/questions/450.webp" alt="网关日志显示沙箱已经跑起来了，Grasp 控制面却一直等不到就绪，应该重点核对哪条连接（沙箱内能否直达 server.mcp_advertise）？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../449/">上一个概念</a><a href="../451/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>网关说沙箱已启动，Grasp 为什么还在等？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/1.webp" width="900" height="600" alt="GLM 桌上的沙箱指示灯已亮，远处 Claude 的 Grasp 页面还在转圈。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>网关那边机器已启动，我这边仍显示准备中。它能回连 Grasp 吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/2.webp" width="900" height="600" alt="GLM 坐到沙箱终端前，Claude 的电脑留在另一张桌上。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我进实际的沙箱，从里面测 Grasp 公布的地址。我的笔记本走的是另一条网络。</p></div><div class="concept-panel__evidence"><p>要测试的目标</p><pre><code>server.mcp_advertise</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/3.webp" width="900" height="600" alt="GLM 顺着来宾机的线查到自己的网络接点，发现接口没亮。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这次 DNS 能解析，连接却超时。我查沙箱到这个地址的路由和防火墙。连通之后还得核对 TLS 和服务路径。</p></div><div class="concept-panel__evidence"><p>从沙箱观察到的结果 · 示例</p><pre><code>DNS OK → 连接超时</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/450/4.webp" width="900" height="600" alt="Claude 的加载圈变成就绪指示，GLM 在沙箱终端前抬手回应。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>沙箱现在能访问公布的地址。我回到这次运行，确认状态终于变成就绪。</p></div></figcaption></figure></li></ol><p class="concept-reference"><a href="/grasp-site/help/gateway/">查看网关与预览</a></p>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../449/">上一个概念</a><a href="../451/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

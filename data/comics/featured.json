@@ -1,0 +1,151 @@
+{
+  "001": {
+    "title": ["Grasp 能帮我把什么做出来？", "What can Grasp help me build?"],
+    "panels": [
+      {
+        "alt": ["白龙娘指着订单页上空着的位置，请 Claude 加导出按钮。", "ChatGPT points to a blank space on the orders page and asks Claude for an export button."],
+        "say": [["chatgpt", "我想把待发货的订单导出来。这两个订单就够了。", "I want an export for orders awaiting shipment. These two are enough."]],
+        "evidence": {"label": ["这次要改的地方", "Request"], "lines": [["订单页 → 待发货 → 导出 CSV", "Orders → Awaiting shipment → Export CSV"]]}
+      },
+      {
+        "alt": ["Claude 在另一张桌子打开项目副本，开始改订单页。", "At a separate desk, Claude opens a copy of the project and edits the orders page."],
+        "say": [["claude", "Grasp 给这次任务开了工作区。我在这里改代码、装依赖。", "Grasp opened a workspace for this run. I'll change the code and install the dependencies here."]],
+        "evidence": {"label": ["Claude 的工作区", "Claude’s workspace"], "lines": [["项目副本 · 新增导出按钮", "Project copy · Add Export button"]]}
+      },
+      {
+        "alt": ["Claude 停下输入，查看导出测试生成的表格。", "Claude stops typing and checks the spreadsheet made by the export test."],
+        "say": [["claude", "测试里放了三张订单。导出的文件里只有待发货的两张，已发货的那张没有混进去。", "The test has three orders. The file contains the two awaiting shipment and excludes the one already shipped."]],
+        "evidence": {"label": ["测试用例", "Test case"], "lines": [["输入 3 条 → CSV 2 条", "3 source orders → 2 CSV rows"]]}
+      },
+      {
+        "alt": ["白龙娘回到自己的浏览器点导出，打开结果后笑了。", "Back in her own browser, ChatGPT exports the file, opens it, and smiles."],
+        "say": [["chatgpt", "我自己也试到了。再看一下改了哪些文件，就知道要不要收下这次改动。", "It worked when I tried it too. Now I can see which files changed before accepting the work."]],
+        "evidence": {"label": ["交给人验收", "Review handoff"], "lines": [["应用预览 · 文件差异 · 测试报告", "Live preview · Changed files · Test report"]]}
+      }
+    ]
+  },
+  "076": {
+    "title": ["点了导出没反应，怎么把问题说清楚？", "Export does nothing. What should I put in the bug report?"],
+    "panels": [
+      {
+        "alt": ["大肥鱼点了订单页的导出按钮，发现屏幕没有反应。", "DeepSeek Whale clicks Export on the orders page and sees no response."],
+        "say": [["deepseek", "点了导出没反应。我就写「导出坏了」行吗？", "Export did nothing. Can I just say ‘Export is broken’?"]]
+      },
+      {
+        "alt": ["大肥鱼重新勾选筛选项，Claude 在旁边记下点击顺序。", "DeepSeek Whale selects the filter again while Claude writes down the order of clicks."],
+        "say": [["claude", "先留一条别人能照着走的路线。你点导出之前，改了哪个筛选项？", "Give me a route I can follow. Which filter did you pick before clicking Export?"]],
+        "evidence": {"label": ["操作步骤", "Steps"], "lines": [["订单页 → 选择「待发货」 → 点击「导出」", "Orders → Awaiting shipment → Export"]]}
+      },
+      {
+        "alt": ["大肥鱼对照手里的两条记录与空着的浏览器下载栏。", "DeepSeek Whale compares the two rows she expected with the browser’s empty download tray."],
+        "say": [["deepseek", "应该下载两条记录。刚才一份文件都没下，我把下载栏也截进去。", "I expected a file with two rows. Nothing downloaded, so I'll capture the download tray too."]],
+        "evidence": {"label": ["预期和实际", "Expected and observed"], "lines": [["预期：CSV 有 2 条待发货订单", "Expected: CSV with 2 orders awaiting shipment"], ["实际：下载栏无新文件", "Observed: no new download"]]}
+      },
+      {
+        "alt": ["大肥鱼递出记录，Claude 在同一页重做刚才的步骤。", "DeepSeek Whale hands over her report, and Claude repeats the steps on the same page."],
+        "say": [["claude", "我也复现了。修完还用同样的两张订单来验收。", "I reproduced it. After the fix, we'll verify it with the same two orders."]]
+      }
+    ]
+  },
+  "447": {
+    "title": ["多个仓库一起克隆，怎么找到先失败的那个？", "Several repositories clone at startup. Which one failed first?"],
+    "panels": [
+      {
+        "alt": ["桌上三个仓库文件夹里有一个卡在传送槽，Claude 和 Kimi 同时回头看。", "One of three repository folders jams in the slot, drawing Claude and Kimi's attention."],
+        "say": [["claude", "三个仓库一起启动。先找第一条克隆报错，看它指向哪个仓库。", "Three repositories start together. Find which repository the first clone error names."]],
+        "evidence": {"label": ["本次运行 · 示例", "This run · example"], "lines": [["shop-ui ✓  ·  orders-api ✕  ·  tests 未开始", "shop-ui ✓  ·  orders-api ✕  ·  tests not started"]]}
+      },
+      {
+        "alt": ["Kimi 打开能正常访问的仓库抽屉，检查里面的分支页签。", "Kimi opens a repository she can access and checks the branch tabs inside."],
+        "say": [["kimi", "先用这次运行的身份确认 orders-api 能打开，再在远端找所选分支。", "First check that the run's identity can access orders-api, then look for the selected branch on the remote."]],
+        "evidence": {"label": ["本次运行参数", "Run settings"], "lines": [["orders-api → release", "orders-api → release"]]}
+      },
+      {
+        "alt": ["Claude 发现一个分支槽空了，旁边另一个仓库抽屉则完全上锁。", "Claude finds an empty branch slot beside a different repository drawer that is locked shut."],
+        "say": [["claude", "能打开仓库但找不到 release，就核对拼写和分支有没有被删。连仓库本身都打不开时，先查地址和授权。", "If the repository opens but release is missing, check its spelling and whether it was deleted. If the repository itself won't open, check its URL and access first."]],
+        "evidence": {"label": ["两种线索 · 示例", "Two clues · examples"], "lines": [["Remote branch release not found", "Remote branch release not found"], ["Repository not found", "Repository not found"]]}
+      },
+      {
+        "alt": ["Claude 在记录上圈出失败的那个文件夹，交给 Kimi 核对后再继续。", "Claude circles the failed folder on her notes and hands it to Kimi before continuing."],
+        "say": [["kimi", "这次证实只是分支名写错。我修 orders-api，重跑后等 tests 真正开始。", "We confirmed it was a branch typo. I'll fix orders-api and rerun until tests actually starts."]]
+      }
+    ],
+    "reference": ["/help/repositories/", "仓库与 Git 授权", "Repository access"]
+  },
+  "448": {
+    "title": ["沙箱一直「准备中」，怎么找出卡在哪一步？", "The sandbox is stuck on Preparing. What is it waiting for?"],
+    "panels": [
+      {
+        "alt": ["Grok 在进度圈前准备重启，Kimi 按住她的手，让她先看网关。", "Grok is about to restart at the spinning progress screen. Kimi stops her and points to the gateway."],
+        "say": [["grok", "进度一直没动，我要重开吗？", "The spinner hasn't moved. Should I restart it?"], ["kimi", "记下这次运行的 ID。先问网关等到哪一步，再从那一步的日志找最早的报错。", "Save the run ID. Find the stage the gateway reached, then look for the earliest error in that stage's logs."]],
+        "evidence": {"label": ["Grasp · 运行详情", "Grasp · Run details"], "lines": [["状态：准备中", "Status: Preparing"], ["等待就绪默认上限：20 分钟", "Default readiness timeout: 20 minutes"]]}
+      },
+      {
+        "alt": ["透过工作台的窗户，Kimi 看见镜像还在入口外，沙箱的屏幕没有亮。", "Through the workbench window, Kimi sees the image still outside the loading bay and the sandbox screen dark."],
+        "say": [["kimi", "第一种：沙箱还没启动。K8s 看到这个事件就查镜像名、仓库权限和仓库连通性。E2B 创建阶段先核对所选模板和创建结果。", "Case one: the sandbox hasn't started. On Kubernetes, this event points to the image name, registry access or registry connectivity. On E2B, check the selected template and creation result."]],
+        "evidence": {"label": ["Kubernetes · 拉取镜像的事件示例", "Kubernetes · Example image pull events"], "lines": [["ErrImagePull", "ErrImagePull"], ["ImagePullBackOff", "ImagePullBackOff"]]}
+      },
+      {
+        "alt": ["沙箱屏幕这次亮了，Kimi 拆开运行时包，发现应有的清单页缺失。", "The sandbox screen is on this time. Kimi opens the runtime bundle and finds the manifest missing."],
+        "say": [["grok", "第二种：包已经下到沙箱，脚本打不开有效清单。该核对 Grasp 发的运行时包和镜像版本。", "Case two: the bundle reached the sandbox, but the script can't find a valid manifest. Check the Grasp runtime bundle and sandbox image version."]],
+        "evidence": {"label": ["E2B · /run/grasp-e2b/bootstrap.log", "E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)"], "lines": [["grasp-bootstrap: 下载运行时包 …", "grasp-bootstrap: Downloading runtime bundle …"], ["grasp-bootstrap: 运行时包无效（不是 tgz 或缺少 MANIFEST）", "grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)"]]}
+      },
+      {
+        "alt": ["Grok 和 Kimi 顺着沙箱的网线找到断开的另一端。", "Grok and Kimi trace the sandbox’s cable and find its disconnected end."],
+        "say": [["kimi", "第三种：下载时就报域名解析失败。从沙箱里查这个域名的 DNS。若第一条是连接超时，再查路由和防火墙。", "Case three: the download fails during name resolution. Check DNS for that hostname from inside the sandbox. If the first error is a connection timeout, check the route and firewall."]],
+        "evidence": {"label": ["E2B · 下载运行时包时的错误示例", "E2B · Example runtime download error"], "lines": [["curl: (6) Could not resolve host: runtime.example.invalid", "curl: (6) Could not resolve host: runtime.example.invalid"]]}
+      }
+    ],
+    "afterword": ["Compose 部署可以先看 `docker compose logs gateway`。E2B 引导进程报错退出时，网关会尝试附带引导日志的最后 20 行。若日志已出现「运行时已安装」，继续找凭据注入或仓库克隆阶段的第一条错误。", "For a Compose deployment, start with `docker compose logs gateway`. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout."],
+    "reference": ["/help/troubleshooting/#diagnose", "查看故障阶段对照", "See troubleshooting by stage"]
+  },
+  "449": {
+    "title": ["PVC 一直 Pending，先看什么？", "The PVC is stuck Pending. What should I check first?"],
+    "panels": [
+      {
+        "alt": ["千问看到加载卷的推车停在原地，等待一个空的插槽。", "Qwen sees the volume cart still waiting for a slot."],
+        "say": [["qwen", "沙箱没起来，它用的 PVC 还在等绑定。先看看是卷卡住了，还是 Pod 在等调度。", "The sandbox hasn't started and its PVC is waiting to bind. Let's see whether the volume is blocked or the Pod is still waiting to be scheduled."]],
+        "evidence": {"label": ["先看这次的卷声明", "Inspect this claim"], "lines": [["kubectl describe pvc shop-workspace", "kubectl describe pvc shop-workspace"], ["Status: Pending", "Status: Pending"]]}
+      },
+      {
+        "alt": ["千问打开卷的任务夹，豆包靠近一起看最新事件。", "Qwen opens the volume’s job folder and Doubao leans in to read its events."],
+        "say": [["doubao", "我看 Events。说找不到 StorageClass 就核对类名。若它在等首个使用者，得看 Pod 的调度事件。", "I'm reading Events. If the StorageClass isn't found, check its name. If it is waiting for a first consumer, inspect the Pod's scheduling events."]],
+        "evidence": {"label": ["可能出现的提示", "Possible event"], "lines": [["WaitForFirstConsumer", "WaitForFirstConsumer"]]}
+      },
+      {
+        "alt": ["豆包推着正确尺寸的卷到储物架前，发现所有位置都用满了。", "Doubao brings the right cartridge to the storage shelf and finds every slot occupied."],
+        "say": [["qwen", "这次是配额用光了。若还有配额，但卷只能出现在 A 区，Pod 却只能去 B 区，就查拓扑。", "This time the quota is exhausted. If quota remains but the volume can only be in zone A and the Pod can only run in zone B, check topology."]],
+        "evidence": {"label": ["这次的卷供应错误 · 示例", "This run’s provisioning error · example"], "lines": [["ProvisioningFailed · exceeded quota", "ProvisioningFailed · exceeded quota"]]}
+      },
+      {
+        "alt": ["卷终于被放进合适的空位，千问确认能继续推动推车。", "The volume is placed in a suitable free slot and Qwen checks that the cart can move again."],
+        "say": [["doubao", "卷绑定成功了。现在再去查 Pod 的启动步骤。", "The volume is bound. Now I can move on to the Pod's startup steps."]],
+        "evidence": {"label": ["重新检查状态", "Check the status again"], "lines": [["Status: Bound", "Status: Bound"]]}
+      }
+    ]
+  },
+  "450": {
+    "title": ["网关说沙箱已启动，Grasp 为什么还在等？", "The gateway started the sandbox. Why is Grasp still waiting?"],
+    "panels": [
+      {
+        "alt": ["GLM 桌上的沙箱指示灯已亮，远处 Claude 的 Grasp 页面还在转圈。", "The sandbox light is on at GLM's desk while Grasp still spins at Claude's desk."],
+        "say": [["claude", "网关那边机器已启动，我这边仍显示准备中。它能回连 Grasp 吗？", "The gateway says the machine started. Grasp still says Preparing. Can the sandbox reach Grasp?"]]
+      },
+      {
+        "alt": ["GLM 坐到沙箱终端前，Claude 的电脑留在另一张桌上。", "GLM sits at the sandbox terminal, separate from Claude's laptop."],
+        "say": [["glm", "我进实际的沙箱，从里面测 Grasp 公布的地址。我的笔记本走的是另一条网络。", "I'll test the address Grasp advertises from inside the actual sandbox. My laptop uses a different network path."]],
+        "evidence": {"label": ["要测试的目标", "Test destination"], "lines": [["server.mcp_advertise", "server.mcp_advertise"]]}
+      },
+      {
+        "alt": ["GLM 顺着来宾机的线查到自己的网络接点，发现接口没亮。", "GLM follows the guest's cable to its network junction and finds a dark port."],
+        "say": [["glm", "这次 DNS 能解析，连接却超时。我查沙箱到这个地址的路由和防火墙。连通之后还得核对 TLS 和服务路径。", "DNS resolves in this case, but the connection times out. I'll check the sandbox route and firewall, then verify TLS and the service path once it connects."]],
+        "evidence": {"label": ["从沙箱观察到的结果 · 示例", "Observed from the sandbox · example"], "lines": [["DNS OK → 连接超时", "DNS OK → connection timed out"]]}
+      },
+      {
+        "alt": ["Claude 的加载圈变成就绪指示，GLM 在沙箱终端前抬手回应。", "Claude sees the ready indicator while GLM waves from the sandbox terminal."],
+        "say": [["claude", "沙箱现在能访问公布的地址。我回到这次运行，确认状态终于变成就绪。", "The sandbox can reach the advertised address now. Back in this run, I can see it finally turned Ready."]]
+      }
+    ],
+    "reference": ["/help/gateway/", "查看网关与预览", "See the gateway guide"]
+  }
+}

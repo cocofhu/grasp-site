@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>用一句大白话说，Grasp 到底是做什么用的？ · Grasp</title>
+  <title>Grasp 能帮我把什么做出来？ · Grasp</title>
   <meta name="description" content="Grasp 把一项软件改动从「说清要什么」带到「能检查的结果」。它安排编码工具在独立工作区读代码、做改动、跑测试，把预览、文件差异和产物交给人验收。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/001/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/001/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>用一句大白话说，Grasp 到底是做什么用的？</h1><p class="concept-answer">Grasp 把一项软件改动从「说清要什么」带到「能检查的结果」。它安排编码工具在独立工作区读代码、做改动、跑测试，把预览、文件差异和产物交给人验收。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/001.webp"><img src="/grasp-site/assets/concepts/questions/001.webp" alt="用一句大白话说，Grasp 到底是做什么用的？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../002/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>Grasp 能帮我把什么做出来？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/001/1.webp" width="900" height="600" alt="白龙娘指着订单页上空着的位置，请 Claude 加导出按钮。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我想把待发货的订单导出来。这两个订单就够了。</p></div><div class="concept-panel__evidence"><p>这次要改的地方</p><pre><code>订单页 → 待发货 → 导出 CSV</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/001/2.webp" width="900" height="600" alt="Claude 在另一张桌子打开项目副本，开始改订单页。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>Grasp 给这次任务开了工作区。我在这里改代码、装依赖。</p></div><div class="concept-panel__evidence"><p>Claude 的工作区</p><pre><code>项目副本 · 新增导出按钮</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/001/3.webp" width="900" height="600" alt="Claude 停下输入，查看导出测试生成的表格。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>测试里放了三张订单。导出的文件里只有待发货的两张，已发货的那张没有混进去。</p></div><div class="concept-panel__evidence"><p>测试用例</p><pre><code>输入 3 条 → CSV 2 条</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/001/4.webp" width="900" height="600" alt="白龙娘回到自己的浏览器点导出，打开结果后笑了。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我自己也试到了。再看一下改了哪些文件，就知道要不要收下这次改动。</p></div><div class="concept-panel__evidence"><p>交给人验收</p><pre><code>应用预览 · 文件差异 · 测试报告</code></pre></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../002/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

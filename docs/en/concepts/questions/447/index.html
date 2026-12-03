@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I distinguish a missing Git branch from a credential failure in a multi-repository run? · Grasp</title>
+  <title>Several repositories clone at startup. Which one failed first? · Grasp</title>
   <meta name="description" content="Go through the selected repositories one by one. Verify that the configured branch exists at each accessible remote. For the first clone error, check the repository&#x27;s access and branch before changing anything else.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/447/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/447/">
@@ -43,8 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I distinguish a missing Git branch from a credential failure in a multi-repository run?</h1><p class="concept-answer">Go through the selected repositories one by one. Verify that the configured branch exists at each accessible remote. For the first clone error, check the repository&#x27;s access and branch before changing anything else.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/447.webp"><img src="/grasp-site/assets/concepts/en/questions/447.webp" alt="How do I distinguish a missing Git branch from a credential failure in a multi-repository run?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../446/">Previous concept</a><a href="../448/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Several repositories clone at startup. Which one failed first?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/1.webp" width="900" height="600" alt="One of three repository folders jams in the slot, drawing Claude and Kimi&#x27;s attention." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Three repositories start together. Find which repository the first clone error names.</p></div><div class="concept-panel__evidence"><p>This run · example</p><pre><code>shop-ui ✓  ·  orders-api ✕  ·  tests not started</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/2.webp" width="900" height="600" alt="Kimi opens a repository she can access and checks the branch tabs inside." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>First check that the run&#x27;s identity can access orders-api, then look for the selected branch on the remote.</p></div><div class="concept-panel__evidence"><p>Run settings</p><pre><code>orders-api → release</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/3.webp" width="900" height="600" alt="Claude finds an empty branch slot beside a different repository drawer that is locked shut." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>If the repository opens but release is missing, check its spelling and whether it was deleted. If the repository itself won&#x27;t open, check its URL and access first.</p></div><div class="concept-panel__evidence"><p>Two clues · examples</p><pre><code>Remote branch release not found
+Repository not found</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/4.webp" width="900" height="600" alt="Claude circles the failed folder on her notes and hands it to Kimi before continuing." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>We confirmed it was a branch typo. I&#x27;ll fix orders-api and rerun until tests actually starts.</p></div></figcaption></figure></li></ol><p class="concept-reference"><a href="/grasp-site/en/help/repositories/">Repository access</a></p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../446/">Previous concept</a><a href="../448/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

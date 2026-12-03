@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I find the first real failure in a run timeline? · Grasp</title>
+  <title>The run shows a string of errors. Which one came first? · Grasp</title>
   <meta name="description" content="Open that run&#x27;s timeline and start with the earliest abnormal event. Record the raw error, previous step, run ID, and sandbox backend. Use downstream errors to trace the effects of the first failure.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/441/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/441/">
@@ -43,8 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I find the first real failure in a run timeline?</h1><p class="concept-answer">Open that run&#x27;s timeline and start with the earliest abnormal event. Record the raw error, previous step, run ID, and sandbox backend. Use downstream errors to trace the effects of the first failure.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/441.webp"><img src="/grasp-site/assets/concepts/en/questions/441.webp" alt="How do I find the first real failure in a run timeline?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../442/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The run shows a string of errors. Which one came first?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/1.webp" width="900" height="600" alt="Grok grabs the pile of final error reports." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The build, preview, and report all failed. Should I start with the last one?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/2.webp" width="900" height="600" alt="Kimi unfolds the timeline and traces it backward." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Open this run&#x27;s timeline and find the first abnormal event after the last normal step.</p></div><div class="concept-panel__evidence"><p>Timeline · example</p><pre><code>09:14 sandbox created ✓
+09:15 clone failed ✕
+09:16 build skipped</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/3.webp" width="900" height="600" alt="Kimi points to the disconnected feed that left the downstream stations empty." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The clone failed first. The build never started, so the preview had no files to serve.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/4.webp" width="900" height="600" alt="Grok puts the first error and the run card into one envelope." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll save the run ID, the backend, the last normal event, and the original clone error.</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><span></span><a href="../442/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

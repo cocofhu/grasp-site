@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/clusters/">Kubernetes 与腾讯云 AGS</a></nav><h1>集群开了默认拒绝的 NetworkPolicy 后，需要放通哪几个方向的流量（Ingress→Grasp、Grasp↔Gateway、Gateway→沙箱、沙箱→mcp_advertise 与模型/Git）？</h1><p class="concept-answer">从浏览器入口到 Grasp，再到网关、集群 API 和沙箱分别验证。沙箱要按任务所需能访问 Grasp 回连、DNS、模型和 Git，其他网络按最小权限配置。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/369.webp"><img src="/grasp-site/assets/concepts/questions/369.webp" alt="集群开了默认拒绝的 NetworkPolicy 后，需要放通哪几个方向的流量（Ingress→Grasp、Grasp↔Gateway、Gateway→沙箱、沙箱→mcp_advertise 与模型/Git）？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../368/">上一个概念</a><a href="../370/">下一个概念</a></nav>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../368/">上一个概念</a><a href="../370/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

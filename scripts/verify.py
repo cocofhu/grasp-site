@@ -8,6 +8,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from assemble import COMICS, NUMBERED_STORIES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,25 +86,43 @@ def verify_art(gallery, prefix, expected):
         assert image[:4] == b'RIFF' and image[8:12] == b'WEBP' and len(image) > 10_000, file
         digests.add(hashlib.sha256(image).hexdigest())
     assert len(digests) == len(images)
+    boarded = set()
     for number in NUMBERS:
         page = gallery / f'questions/{number}/index.html'
         content = page.read_text()
-        assert ('class="concept-art"' in content) == (number in actual), page
+        assert 'class="concept-art"' not in content and f'questions/{number}.webp' not in content, page
+        if 'class="concept-panels"' in content:
+            assert number in NUMBERED_STORIES and number in expected
+            verify_episode(number, content, len(NUMBERED_STORIES[number]['panels']))
+            boarded.add(number)
+        else:
+            assert 'class="concept-answer"' in content, page
         if prefix:
             assert ('content="noindex"' not in content) == (number in expected), page
-    for episode in ('q-why-sandbox', 'q-e2b-sandbox'):
+    for episode in COMICS:
         page = gallery / episode / 'index.html'
         comic = page.read_text()
-        assert 'class="concept-art"' in comic and 'aria-describedby="comic-dialogue"' in comic, page
+        verify_episode(episode, comic, 3)
         assert '阅读完整文字' not in comic and '<details' not in comic, page
         other = '' if prefix else '/en'
         assert f'class="language-link" href="{BASE}{other}/concepts/{episode}/"' in comic, page
     for page in gallery.rglob('*.html'):
         check_links(page)
-    return actual
+    return actual, boarded
 
 
-def verify(require_all):
+def verify_episode(slug, content, panel_count):
+    assert f'data-panels="{panel_count}"' in content and content.count('class="concept-panel"') == panel_count, slug
+    assert 'class="concept-panel__balloon"' in content and '<details' not in content, slug
+    assert 'class="concept-answer"' not in content, slug
+    for index in range(1, panel_count + 1):
+        path = f'assets/concepts/panels/{slug}/{index}.webp'
+        assert content.count(f'{BASE}/{path}') == 1, path
+        panel = (PUBLISH / path).read_bytes()
+        assert panel[:4] == b'RIFF' and panel[8:12] == b'WEBP' and len(panel) > 5000, path
+
+
+def verify(require_all, all_comics):
     assert not (PUBLISH / 'CNAME').exists()
     assert (PUBLISH / 'index.html').is_file() and (PUBLISH / '.nojekyll').is_file()
     translations = sorted(number for file in (ROOT / 'data/english').glob('*.json') for number in json.loads(file.read_text()))
@@ -112,16 +131,23 @@ def verify(require_all):
     en = verify_menu('/en', translations)
     for gallery in (zh, en):
         assert len(list((gallery / 'questions').glob('*/index.html'))) == 500
-    original = verify_art(zh, '', NUMBERS)
-    localized = verify_art(en, '/en', translations)
+    (original, zh_comics), (localized, en_comics) = verify_art(zh, '', NUMBERS), verify_art(en, '/en', translations)
     assert set(localized) <= set(original)
+    assert zh_comics == en_comics
+    art = PUBLISH / 'assets/concepts/panels'
+    assert {folder.name for folder in art.iterdir() if folder.name not in COMICS} == zh_comics
     if require_all:
         assert translations == NUMBERS, f'{len(translations)} of 500 concepts translated'
         assert original == localized == NUMBERS, f'{len(original)} originals, {len(localized)} English versions of 500 images'
-    print(f'Verified 500 Chinese concepts, {len(translations)} English texts, {len(original)} original and {len(localized)} English images')
+    if all_comics:
+        assert set(NUMBERED_STORIES) == set(NUMBERS), f'{len(NUMBERED_STORIES)} of 500 comic scripts are ready'
+        assert zh_comics == set(NUMBERS), f'{len(zh_comics)} of 500 concepts have completed comics'
+    print(f'Verified 500 Chinese concepts, {len(translations)} English texts, {len(zh_comics)} numbered bilingual comics and 2 opening comics')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--complete', action='store_true', help='Require all 500 localized texts and illustrations')
-    verify(parser.parse_args().complete)
+    parser.add_argument('--all-comics', action='store_true', help='Require a completed panel story for every numbered concept')
+    args = parser.parse_args()
+    verify(args.complete, args.all_comics)

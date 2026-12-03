@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent 一轮命令跑了十几分钟没回话，怎么靠沙箱终端和 chat_idle_timeout_seconds（20 分钟含 CPU/磁盘活动判定）区分「正在老实编译」还是「彻底卡死了」？ · Grasp</title>
+  <title>Agent 没发消息，它还在编译吗？ · Grasp</title>
   <meta name="description" content="打开运行详情与沙箱终端，检查输出是否增加、进程是否仍在做 CPU 或磁盘工作，并看超时原因。页面安静不等同于进程已失去响应。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/451/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/451/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>Agent 一轮命令跑了十几分钟没回话，怎么靠沙箱终端和 chat_idle_timeout_seconds（20 分钟含 CPU/磁盘活动判定）区分「正在老实编译」还是「彻底卡死了」？</h1><p class="concept-answer">打开运行详情与沙箱终端，检查输出是否增加、进程是否仍在做 CPU 或磁盘工作，并看超时原因。页面安静不等同于进程已失去响应。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/451.webp"><img src="/grasp-site/assets/concepts/questions/451.webp" alt="Agent 一轮命令跑了十几分钟没回话，怎么靠沙箱终端和 chat_idle_timeout_seconds（20 分钟含 CPU/磁盘活动判定）区分「正在老实编译」还是「彻底卡死了」？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../450/">上一个概念</a><a href="../452/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>Agent 没发消息，它还在编译吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/1.webp" width="900" height="600" alt="豆包伸手要关掉安静的聊天窗口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>好一会没消息了。我是不是应该停止它？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/2.webp" width="900" height="600" alt="GLM 蹲下去看同一台机器的风扇和活动灯。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>先看这次运行的终端。构建进程有没有新输出、CPU 或磁盘活动？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/3.webp" width="900" height="600" alt="活动灯还在闪，屏幕上没有新聊天。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这里编译进程还在写文件。「无动作」超时会把这些活动也算进去。</p></div><div class="concept-panel__evidence"><p>配置及默认值</p><pre><code>chat_idle_timeout_seconds = 1200</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/451/4.webp" width="900" height="600" alt="新的构建输出出现后，豆包松开了停止按钮。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>果然接着往下跑了。要是真终止，我先读它记录的超时原因。</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../450/">上一个概念</a><a href="../452/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

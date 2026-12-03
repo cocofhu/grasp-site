@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>沙箱刚启动时，grasp-bootstrap.sh 会去 GRASP_RUNTIME_URL 拉什么？如果拉不到会怎样（为什么新版镜像不能脱离 Grasp 单独起）？</h1><p class="concept-answer">引导程序按 <code>GRASP_RUNTIME_URL</code> 获取并校验运行时包，然后注入配置、克隆项目并启动服务。获取或校验失败会使沙箱启动失败，留日志给运维定位。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/311.webp"><img src="/grasp-site/assets/concepts/questions/311.webp" alt="沙箱刚启动时，grasp-bootstrap.sh 会去 GRASP_RUNTIME_URL 拉什么？如果拉不到会怎样（为什么新版镜像不能脱离 Grasp 单独起）？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../310/">上一个概念</a><a href="../312/">下一个概念</a></nav>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../310/">上一个概念</a><a href="../312/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

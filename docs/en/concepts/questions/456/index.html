@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I tell whether SSH is waking E2B or needs me to resume it manually? · Grasp</title>
+  <title>Should I wait for SSH wake-up or resume from the web? · Grasp</title>
   <meta name="description" content="Check whether E2B paused automatically or was manually stopped. Automatic pause can wake through SSH, and a longer client timeout may help. For example, the guide suggests sixty seconds for VS Code&#x27;s `remote.SSH.connectTimeout`. Resume a manually stopped session from the web first.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/456/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/456/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I tell whether SSH is waking E2B or needs me to resume it manually?</h1><p class="concept-answer">Check whether E2B paused automatically or was manually stopped. Automatic pause can wake through SSH, and a longer client timeout may help. For example, the guide suggests sixty seconds for VS Code&#x27;s <code>remote.SSH.connectTimeout</code>. Resume a manually stopped session from the web first.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/456.webp"><img src="/grasp-site/assets/concepts/en/questions/456.webp" alt="How do I tell whether SSH is waking E2B or needs me to resume it manually?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../455/">Previous concept</a><a href="../457/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Should I wait for SSH wake-up or resume from the web?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/1.webp" width="900" height="600" alt="DeepSeek Whale connects to a sleeping E2B sandbox and watches the silent screen." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>SSH hasn&#x27;t connected after ten seconds. Was this sandbox auto-paused or manually stopped?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/2.webp" width="900" height="600" alt="Claude checks the state as the auto-paused machine starts waking up." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>SSH can wake an auto-paused sandbox. Give the client a little more time.</p></div><div class="concept-panel__evidence"><p>VS Code guide example</p><pre><code>remote.SSH.connectTimeout = 60</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/3.webp" width="900" height="600" alt="The manually stopped machine covers its port and doesn&#x27;t wake on connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>This run says it was stopped manually. Waiting on SSH won&#x27;t resume it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/456/4.webp" width="900" height="600" alt="Claude resumes in the browser and DeepSeek Whale reconnects after it is ready." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>I&#x27;ll resume it from the web. Reconnect over SSH once it&#x27;s available.</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../455/">Previous concept</a><a href="../457/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>上游模型接口返回 401 Unauthorized 时，按什么顺序排查（API Key 错/过期、接口协议选错、API Base URL 少写或多了路径后缀、自定义头）？ · Grasp</title>
+  <title>模型请求返回 401，先查什么？ · Grasp</title>
   <meta name="description" content="先核对授权仍有效以及实际绑定身份，再查协议、Base URL 和服务商要求的鉴权方式或请求头。用短测试确认恢复，避免把完整 Key 打在日志。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/443/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/443/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>上游模型接口返回 401 Unauthorized 时，按什么顺序排查（API Key 错/过期、接口协议选错、API Base URL 少写或多了路径后缀、自定义头）？</h1><p class="concept-answer">先核对授权仍有效以及实际绑定身份，再查协议、Base URL 和服务商要求的鉴权方式或请求头。用短测试确认恢复，避免把完整 Key 打在日志。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/443.webp"><img src="/grasp-site/assets/concepts/questions/443.webp" alt="上游模型接口返回 401 Unauthorized 时，按什么顺序排查（API Key 错/过期、接口协议选错、API Base URL 少写或多了路径后缀、自定义头）？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../442/">上一个概念</a><a href="../444/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>模型请求返回 401，先查什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/1.webp" width="900" height="600" alt="Claude 刷新请求，终端依然显示拒绝。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这次根本没得到模型回复。它拒绝了哪一个身份？</p></div><div class="concept-panel__evidence"><p>响应状态</p><pre><code>401 Unauthorized</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/2.webp" width="900" height="600" alt="Kimi 对照运行记录和另一只未被选中的凭据封套。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>确认这次运行实际选的凭据。看看它有没有过期或被撤销。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/3.webp" width="900" height="600" alt="Claude 把请求移到协议匹配的接收窗口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>凭据没问题就核对服务商要求的 API 地址、协议和授权头。日志只能留状态和凭据编号。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/443/4.webp" width="900" height="600" alt="Kimi 收到修正地址后的短请求回执。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>现在用同一运行身份发一条短请求。收到了回复，再恢复原任务。</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../442/">上一个概念</a><a href="../444/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

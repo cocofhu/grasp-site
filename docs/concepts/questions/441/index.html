@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>排错第一条原则是「按首个失败阶段往下查」：遇到运行变红时，怎么从时间线抓出最先报错的环节和原始错误信息？ · Grasp</title>
+  <title>一串红灯，第一处失败在哪？ · Grasp</title>
   <meta name="description" content="先打开对应运行的时间线，从最早异常处开始，记录原文、上一步、运行 ID 与后端。后来因为它产生的报错可作线索。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/441/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/441/">
@@ -43,8 +43,18 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>排错第一条原则是「按首个失败阶段往下查」：遇到运行变红时，怎么从时间线抓出最先报错的环节和原始错误信息？</h1><p class="concept-answer">先打开对应运行的时间线，从最早异常处开始，记录原文、上一步、运行 ID 与后端。后来因为它产生的报错可作线索。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/441.webp"><img src="/grasp-site/assets/concepts/questions/441.webp" alt="排错第一条原则是「按首个失败阶段往下查」：遇到运行变红时，怎么从时间线抓出最先报错的环节和原始错误信息？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../442/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>一串红灯，第一处失败在哪？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/1.webp" width="900" height="600" alt="Grok 抱着最后一叠出错报告。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>构建、预览、报告都失败了。我先修最后那个？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/2.webp" width="900" height="600" alt="Kimi 把折叠的时间记录翻回前面。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>从这次运行的时间线往前找。先找正常记录之后的第一条异常。</p></div><div class="concept-panel__evidence"><p>时间线 · 示例</p><pre><code>09:14 创建沙箱 ✓
+09:15 克隆失败 ✕
+09:16 构建跳过</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/3.webp" width="900" height="600" alt="Kimi 指向断开的插头，后面的工作台因此没收到东西。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>第一次坏在克隆。构建根本没开始，预览没有文件可用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/441/4.webp" width="900" height="600" alt="Grok 把第一条异常和这次运行卡装进同一个信封。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我把运行 ID、后端、上一条正常记录和克隆报错原文一起留下。</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../442/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

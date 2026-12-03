@@ -1,0 +1,618 @@
+{
+  "011": {
+    "title": [
+      "Grasp 开源，实际运行要付哪些钱？",
+      "If Grasp is open source, what does it cost to run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘放下不收费的软件包。",
+          "MiniMax sets down the no-cost software package."
+        ],
+        "say": [
+          [
+            "minimax",
+            "软件本身免费。跑一项订单任务还会花哪几笔钱？",
+            "The software is free. What will it cost to run an orders task?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把运行中的主机和第一张账单摆在一起。",
+          "Doubao sets the first invoice beside the running host."
+        ],
+        "say": [
+          [
+            "doubao",
+            "第一笔是安装 Grasp 的主机或集群。它在这里运行控制面。",
+            "First is the host or cluster that runs the Grasp control plane."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包拿到调用模型后的用量账单。",
+          "Doubao receives a separate usage receipt after a model request."
+        ],
+        "say": [
+          [
+            "doubao",
+            "第二笔看编码工具账号或调用模型的用量。",
+            "The second is your coding-tool account or model usage."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘对照外部沙箱账单和已在运行的机器。",
+          "MiniMax compares a hosted sandbox bill against the machine already running in their office."
+        ],
+        "say": [
+          [
+            "minimax",
+            "第三笔是外部云沙箱的算力与存储。如果直接在已有主机上跑 Docker，就算在这台机器的资源里。",
+            "A hosted sandbox adds compute and storage. With Docker on an existing host, count the resources on that machine."
+          ]
+        ]
+      }
+    ]
+  },
+  "012": {
+    "title": [
+      "怎么让任务改动留在测试环境？",
+      "How do I keep this task's changes in testing?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在测试分支工作，Claude 看到她差点拿生产凭据。",
+          "GLM works on a test branch and almost reaches for a production key."
+        ],
+        "say": [
+          [
+            "glm",
+            "我在沙箱做测试。如果拿到生产权限，它也能碰线上吗？",
+            "I'm testing in a sandbox. Could it still touch production if it has production access?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把生产凭据锁回独立抽屉。",
+          "Claude locks the production key back in its separate drawer."
+        ],
+        "say": [
+          [
+            "claude",
+            "外部服务会按凭据授权。只给这次任务测试库和测试分支需要的权限。",
+            "External services enforce the credential's permissions. Give this task access only to the test database and branch it needs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在分支交付的门口查变更。",
+          "Claude inspects the changed file at the branch handoff."
+        ],
+        "say": [
+          [
+            "claude",
+            "主分支加保护。测试通过后还是要人看预览和改动，再决定要不要交付。",
+            "Protect the main branch. After tests pass, have a person check the preview and changes before delivery."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 在测试机验证，远处生产屏保持原样。",
+          "GLM verifies the test machine while the production display stays as it was."
+        ],
+        "say": [
+          [
+            "glm",
+            "我跑的是测试订单。生产环境和主分支没有接收这次改动。",
+            "I ran it against test orders. Production and main have received none of these changes."
+          ]
+        ]
+      }
+    ]
+  },
+  "013": {
+    "title": [
+      "自托管时，哪些内容会发送到外部？",
+      "What can leave a self-hosted setup?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼查看本地项目和锁住的凭据柜。",
+          "DeepSeek Whale checks the local project and locked credential cabinet."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把 Grasp 放在公司环境。模型还是外部的，这次任务会发出什么？",
+            "Grasp runs in our company network, but the model is external. What will it receive?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 查看本次任务实际交给模型的一小份资料。",
+          "Kimi checks the small packet that this task sends to the model."
+        ],
+        "say": [
+          [
+            "kimi",
+            "应用数据和加密凭据留在你配置的地方。模型看到这次调用实际送去的提示和上下文。",
+            "App data and encrypted credentials stay where you configured them. The model sees the prompt and context sent with this call."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "另外两个请求分别走 Git 和依赖取用的入口。",
+          "Separate requests reach the Git host and dependency source."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Git、依赖源、外部工具也可能收到它们各自需要的请求。跟着实际配置的端点查。",
+            "Git, package sources, and external tools may receive their own requests. Trace the endpoints configured in this deployment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼试着把模型地址换成内部接收台。",
+          "DeepSeek Whale moves the model destination to an internal counter."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我换成内网模型地址后，这条模型请求不出公司网。其他端点继续逐个查。",
+            "With the internal model endpoint, this model request stays inside. I'll check the other endpoints individually."
+          ]
+        ]
+      }
+    ]
+  },
+  "014": {
+    "title": [
+      "第一次上手，先开 Solo 还是做工作流？",
+      "Should I start with Solo or a workflow?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘走到单人的工作台，拿到一项小任务。",
+          "ChatGPT sits at one desk with a small task."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我想先知道订单页哪里慢。这件事只要一个 Agent。",
+            "I want to see what's slowing the orders page. One agent can investigate this."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 递给她一张限定目标的 Solo 任务纸。",
+          "Claude hands her a Solo ticket with one concrete objective."
+        ],
+        "say": [
+          [
+            "claude",
+            "先开 Solo，只测这个页面。顺便确认模型和沙箱都能跑起来。",
+            "Start with Solo and test just this page. It also lets you check that the model and sandbox work."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "后续需求反复出现，Claude 将它们送到测试和审批工作台。",
+          "Later requests repeat, so Claude routes them through testing and review desks."
+        ],
+        "say": [
+          [
+            "claude",
+            "团队要每次都测试、审批、交付时，就把这些步骤配置成工作流。",
+            "When the team needs testing, approval, and delivery every time, set those steps up as a workflow."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘拿着本次测量结果，旁边的工作流还等另一项签字。",
+          "ChatGPT brings back her measurement while a separate workflow waits for approval."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我这次先做一个小调查。需要团队重复交付时再用那条流程。",
+            "I'll finish this small investigation first. I'll use the workflow for changes we need to deliver repeatedly."
+          ]
+        ]
+      }
+    ]
+  },
+  "015": {
+    "title": [
+      "只改一个错字，需要先做工作流吗？",
+      "Do I need a workflow to fix one typo?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼标出订单按钮上唯一写错的字。",
+          "DeepSeek Whale marks the only typo on the order button."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这里把「待发货」写成了「待发祸」。我只想改这个。",
+            "The orders button says “Awaiting shipmnet.” I just want that one word fixed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包打开一个小工作台，只圈出这一处字样。",
+          "Doubao opens one workbench and circles only that label."
+        ],
+        "say": [
+          [
+            "doubao",
+            "一条 Solo 就够了。我只改这处按钮文字。",
+            "One Solo task is enough. I'll change only this button label."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在自己的浏览器核对了同一个按钮。",
+          "DeepSeek Whale checks that same button in her browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "预览里字正确了。我再确认按钮点下去还是原来的筛选。",
+            "The spelling is fixed in Preview. I'll confirm it still applies the same filter."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "类似小改动开始成批出现，豆包拿出测试和签字清单。",
+          "Similar changes arrive in batches, so Doubao brings out a test and approval checklist."
+        ],
+        "say": [
+          [
+            "doubao",
+            "以后这类改动经常来，还规定每次都测试和审批，就把步骤做成工作流。",
+            "If these changes become routine and always need testing and approval, make those steps a workflow."
+          ]
+        ]
+      }
+    ]
+  },
+  "016": {
+    "title": [
+      "团队的改代码、测试和审批怎样接成一条流程？",
+      "How do coding, testing, and approval fit into one workflow?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在任务进入编码桌前问清预计要导出的订单。",
+          "Kimi clarifies which orders to export before the task reaches the coding desk."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我把待发货筛选写清楚，交给实现节点。",
+            "I'll specify the awaiting-shipment filter and hand it to implementation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 接回红色测试单，回到同一张工作台修正。",
+          "Claude gets a failed test ticket back at the same workbench and fixes it."
+        ],
+        "say": [
+          [
+            "claude",
+            "测试仍导出了已发货的订单。这条分支回实现，我修完再测。",
+            "The test still included a shipped order. This branch goes back to implementation for a fix and retest."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "这次测试的两条出口",
+            "Two test outcomes"
+          ],
+          "lines": [
+            [
+              "失败 → 实现",
+              "Fail → Implementation"
+            ],
+            [
+              "通过 → 人工确认",
+              "Pass → Human review"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 在通过复测后亲自点预览并确认。",
+          "Kimi checks the passing preview and approves it herself."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我复测只看到待发货，交付入口现在才开。",
+            "I retested and saw only orders awaiting shipment. The delivery step can open now."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将获批的同一份分支送入代码评审。",
+          "Claude sends the approved branch to code review."
+        ],
+        "say": [
+          [
+            "claude",
+            "保留这几个节点和连线，下次加功能也用相同规则开 PR。",
+            "Save these nodes and connections so the next feature uses the same rules before opening a PR."
+          ]
+        ]
+      }
+    ]
+  },
+  "017": {
+    "title": [
+      "同时忙好几个任务，谁在等我？",
+      "With several tasks running, how do I see who needs me?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 抱着好几份任务单，找不到要回复的那份。",
+          "Grok carries several task slips and can't find the one that needs a reply."
+        ],
+        "say": [
+          [
+            "grok",
+            "我开了五个任务，到底哪个卡在等我？",
+            "I have five tasks open. Which one is waiting for me?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把不同状态的单据摆到看板上。",
+          "Doubao sorts the slips by state on the board."
+        ],
+        "say": [
+          [
+            "doubao",
+            "先看看板的进行中、待人工和已完成。侧栏能找回具体会话和任务。",
+            "Start with the board: running, awaiting a person, and completed. The sidebar brings you to an individual run or session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开待办通知对应的订单任务。",
+          "Grok opens the orders task linked from her inbox."
+        ],
+        "say": [
+          [
+            "grok",
+            "待办里的这条是我负责的。我点开，发现 Agent 在问导出要不要包含价格。",
+            "This inbox item is mine. I opened it and found the agent asking whether to include prices."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她在当前任务回答，其他任务留在各自的位置。",
+          "She answers this run and leaves the others in their own state."
+        ],
+        "say": [
+          [
+            "grok",
+            "我回复「包含金额」，这条就继续了。其余任务还在各自阶段。",
+            "I replied “include the amount,” and this task continued. The others stayed in their own stages."
+          ]
+        ]
+      }
+    ]
+  },
+  "018": {
+    "title": [
+      "AI 说做完了，我能亲自核对什么？",
+      "The agent says it's done. What can I verify myself?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼放下完成通知，打开了实际预览。",
+          "DeepSeek Whale sets down the completion note and opens the actual preview."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先用本次运行的预览试一次导出。",
+            "I'll try Export in the preview for this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她点按钮，看到一个新的文件。",
+          "She clicks the button and sees a new file."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "文件能下，里面只有预期的两条待发货订单。",
+            "The file downloaded and contains the two expected orders awaiting shipment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把本次变更和测试报告同屏打开。",
+          "Claude opens this run's changes and test report side by side."
+        ],
+        "say": [
+          [
+            "claude",
+            "到「更改」看代码差异，再到产物里找这次的测试报告和评审结果。",
+            "Open Changes for the diff, then Artifacts for this run's test report and review results."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼按同一个任务记录核对后签收。",
+          "DeepSeek Whale checks the evidence against the same run before accepting it."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "预览、变更、报告都对上这次任务。我现在可以验收。",
+            "The preview, changes, and report all belong to this run. I can accept it now."
+          ]
+        ]
+      }
+    ]
+  },
+  "019": {
+    "title": [
+      "在 Windows 或 Mac 上，要装本地 Agent 吗？",
+      "Do I need to install a local agent on Windows or Mac?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘和千问分别打开自己的笔记本浏览器。",
+          "ChatGPT and Qwen open browsers on their own laptops."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我用公司给的网址登录。团队的 Grasp 已经在远端运行。",
+            "I'm signing in at the team's address. Grasp is already running remotely."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "两人在浏览器直接试了订单预览。",
+          "They try the orders preview right in the browser."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "开任务和验收都能在网页里做。普通使用不用装本地 Agent。",
+            "I can start a task and review it on the website. I don't need a local agent for that."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问另开自己的本地编辑器，准备连接沙箱。",
+          "Qwen opens her local editor to connect to the sandbox."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我想在自己的 IDE 里直接打开沙箱。那就把对应的 SSH 客户端或扩展准备好。",
+            "I want to open the sandbox in my own IDE. For that, I'll set up the SSH client or extension."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘仍在预览中，千问使用已接通的编辑器。",
+          "ChatGPT stays in Preview while Qwen uses the connected editor."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "你用 IDE，我继续在网页验收。我们看的都是这次任务。",
+            "You can use the IDE while I review in the browser. We're looking at the same task."
+          ]
+        ]
+      }
+    ]
+  },
+  "020": {
+    "title": [
+      "手上没有 Linux 电脑，能试玩 Grasp 吗？",
+      "Can I try Grasp without a Linux computer?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在手边的笔记本打开快速开始。",
+          "Kimi opens the quickstart on the laptop she already has."
+        ],
+        "say": [
+          [
+            "kimi",
+            "手上只有这台笔记本，快速开始却要求 Linux。怎么办？",
+            "I only have this laptop, but the quickstart calls for Linux. What can I do?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在另一台可以启动容器的 Linux 机器上准备环境。",
+          "Qwen prepares a Linux machine that can run the containers."
+        ],
+        "say": [
+          [
+            "qwen",
+            "准备符合架构要求的 Linux 虚拟机或远程主机，装好 Git、Docker Engine 和 Compose。",
+            "Use a Linux VM or remote host with the required architecture. Set up Git, Docker Engine, and Compose there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grasp 的服务在另一台主机上开始运行。",
+          "The Grasp services start on the other machine."
+        ],
+        "say": [
+          [
+            "qwen",
+            "容器在 Linux 主机上运行。我把能访问的 Grasp 地址给你。",
+            "The containers run on the Linux host. I'll give you the Grasp address you can reach."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从自己的普通浏览器打开 Grasp。",
+          "Kimi opens Grasp in her ordinary browser."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我用自己这台电脑打开网址就能开始，容器继续在 Linux 那边跑。",
+            "I can open that address from my laptop while the containers run on the Linux host."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -44,7 +44,7 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/e2b/">E2B 模板与恢复</a></nav><h1>为 E2B 沙箱单独暴露控制面回连入口时，反向代理应该把路径严格收窄到哪三条（/mcp/、/sandbox-inject/、GET /embed-api/origin/&lt;runID&gt;），避免把整个管理后台暴露出去？</h1><p class="concept-answer">回连入口只转发 <code>/mcp/</code>、<code>/sandbox-inject/</code> 和 <code>GET /embed-api/origin/&lt;runID&gt;</code> 这三类已授权请求。前两项供工具调用与运行时资料下发，最后一项供查嵌入来源。用户登录和管理功能留在独立入口。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/352.webp"><img src="/grasp-site/assets/concepts/questions/352.webp" alt="为 E2B 沙箱单独暴露控制面回连入口时，反向代理应该把路径严格收窄到哪三条（/mcp/、/sandbox-inject/、GET /embed-api/origin/&lt;runID&gt;），避免把整个管理后台暴露出去？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../351/">上一个概念</a><a href="../353/">下一个概念</a></nav>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../351/">上一个概念</a><a href="../353/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

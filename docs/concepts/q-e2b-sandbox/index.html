@@ -44,9 +44,15 @@
   </header>
   <main id="main" class="concept-shell concept-reading">
       <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../">概念图解</a><span aria-hidden="true"> / </span>沙箱漫画</nav>
-      <h1>E2B 沙箱是什么？</h1><p class="concept-answer">AI 在一台隔离的 Linux 微虚拟机里运行。你用自己的浏览器打开预览。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/q-e2b-sandbox.png" aria-label="打开漫画原图"><img src="/grasp-site/assets/concepts/q-e2b-sandbox.png" alt="三格漫画" aria-describedby="comic-dialogue" width="1500" height="1140" decoding="async"></a>
-      <p class="sr-only" id="comic-dialogue">「Grasp 已经把导出任务派出去了。真正跑代码的是哪台电脑？」 「选用 E2B 时，Grasp 按模板给我开一台隔离的小电脑。我从那里拉项目、装依赖，再用它跑导出测试。」 「应用跑在那台小电脑上。我用自己的浏览器打开 Grasp 预览，点一次导出，核对 CSV 里的订单。」</p>
+      <h1>E2B 沙箱是什么？</h1>
+      <ol class="concept-panels" data-panels="3" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/1.webp" width="900" height="900" alt="大肥鱼在浏览器提交导出需求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>Grasp 已经把导出任务派出去了。真正跑代码的是哪台电脑？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/2.webp" width="900" height="900" alt="Claude 在隔开的 E2B 沙箱里运行应用。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>选用 E2B 时，Grasp 按模板给我开一台隔离的小电脑。我从那里拉项目、装依赖，再用它跑导出测试。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/q-e2b-sandbox/3.webp" width="900" height="900" alt="大肥鱼在自己的浏览器打开预览，核对导出结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>应用跑在那台小电脑上。我用自己的浏览器打开 Grasp 预览，点一次导出，核对 CSV 里的订单。</p></div></figcaption></figure></li></ol>
+      <p class="concept-afterword">Grasp 可以按配置让空闲的 E2B 沙箱先保存状态再暂停，把正在占用的运行资源让出来。回来可以接续已保存的文件和进程状态，外部网络连接需要重新建立。</p>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">

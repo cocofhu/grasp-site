@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I diagnose a sandbox that stays in Preparing? · Grasp</title>
+  <title>The sandbox is stuck on Preparing. What is it waiting for? · Grasp</title>
   <meta name="description" content="Start by checking the stage the gateway is waiting for, then find the first error in startup logs. Image pulls, bootstrap downloads, credential setup, and repository clones leave different messages. The default cold-start timeout is twenty minutes.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/448/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/448/">
@@ -43,8 +43,19 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I diagnose a sandbox that stays in Preparing?</h1><p class="concept-answer">Start by checking the stage the gateway is waiting for, then find the first error in startup logs. Image pulls, bootstrap downloads, credential setup, and repository clones leave different messages. The default cold-start timeout is twenty minutes.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/448.webp"><img src="/grasp-site/assets/concepts/en/questions/448.webp" alt="How do I diagnose a sandbox that stays in Preparing?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../447/">Previous concept</a><a href="../449/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The sandbox is stuck on Preparing. What is it waiting for?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/448/1.webp" width="900" height="600" alt="Grok is about to restart at the spinning progress screen. Kimi stops her and points to the gateway." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The spinner hasn&#x27;t moved. Should I restart it?</p></div><div class="concept-panel__balloon"><b>Kimi</b><p>Save the run ID. Find the stage the gateway reached, then look for the earliest error in that stage&#x27;s logs.</p></div><div class="concept-panel__evidence"><p>Grasp · Run details</p><pre><code>Status: Preparing
+Default readiness timeout: 20 minutes</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/448/2.webp" width="900" height="600" alt="Through the workbench window, Kimi sees the image still outside the loading bay and the sandbox screen dark." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Case one: the sandbox hasn&#x27;t started. On Kubernetes, this event points to the image name, registry access or registry connectivity. On E2B, check the selected template and creation result.</p></div><div class="concept-panel__evidence"><p>Kubernetes · Example image pull events</p><pre><code>ErrImagePull
+ImagePullBackOff</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/448/3.webp" width="900" height="600" alt="The sandbox screen is on this time. Kimi opens the runtime bundle and finds the manifest missing." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Case two: the bundle reached the sandbox, but the script can&#x27;t find a valid manifest. Check the Grasp runtime bundle and sandbox image version.</p></div><div class="concept-panel__evidence"><p>E2B · /run/grasp-e2b/bootstrap.log (translated excerpt)</p><pre><code>grasp-bootstrap: Downloading runtime bundle …
+grasp-bootstrap: Invalid bundle (not a tgz or missing MANIFEST)</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/448/4.webp" width="900" height="600" alt="Grok and Kimi trace the sandbox’s cable and find its disconnected end." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Case three: the download fails during name resolution. Check DNS for that hostname from inside the sandbox. If the first error is a connection timeout, check the route and firewall.</p></div><div class="concept-panel__evidence"><p>E2B · Example runtime download error</p><pre><code>curl: (6) Could not resolve host: runtime.example.invalid</code></pre></div></figcaption></figure></li></ol><p class="concept-afterword">For a Compose deployment, start with <code>docker compose logs gateway</code>. If the E2B bootstrap exits with an error, the gateway tries to include the last 20 lines of its log. If the log shows that the runtime was installed, look for the first error in credential setup or repository checkout.</p><p class="concept-reference"><a href="/grasp-site/en/help/troubleshooting/#diagnose">See troubleshooting by stage</a></p>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../447/">Previous concept</a><a href="../449/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

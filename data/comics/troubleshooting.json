@@ -1,0 +1,1270 @@
+{
+  "441": {
+    "title": [
+      "一串红灯，第一处失败在哪？",
+      "The run shows a string of errors. Which one came first?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 抱着最后一叠出错报告。",
+          "Grok grabs the pile of final error reports."
+        ],
+        "say": [
+          [
+            "grok",
+            "构建、预览、报告都失败了。我先修最后那个？",
+            "The build, preview, and report all failed. Should I start with the last one?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把折叠的时间记录翻回前面。",
+          "Kimi unfolds the timeline and traces it backward."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从这次运行的时间线往前找。先找正常记录之后的第一条异常。",
+            "Open this run's timeline and find the first abnormal event after the last normal step."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "时间线 · 示例",
+            "Timeline · example"
+          ],
+          "lines": [
+            [
+              "09:14 创建沙箱 ✓",
+              "09:14 sandbox created ✓"
+            ],
+            [
+              "09:15 克隆失败 ✕",
+              "09:15 clone failed ✕"
+            ],
+            [
+              "09:16 构建跳过",
+              "09:16 build skipped"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 指向断开的插头，后面的工作台因此没收到东西。",
+          "Kimi points to the disconnected feed that left the downstream stations empty."
+        ],
+        "say": [
+          [
+            "kimi",
+            "第一次坏在克隆。构建根本没开始，预览没有文件可用。",
+            "The clone failed first. The build never started, so the preview had no files to serve."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把第一条异常和这次运行卡装进同一个信封。",
+          "Grok puts the first error and the run card into one envelope."
+        ],
+        "say": [
+          [
+            "grok",
+            "我把运行 ID、后端、上一条正常记录和克隆报错原文一起留下。",
+            "I'll save the run ID, the backend, the last normal event, and the original clone error."
+          ]
+        ]
+      }
+    ]
+  },
+  "442": {
+    "title": [
+      "模型列表空了，模型还能回答吗？",
+      "Can a model still respond when the catalog is empty?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问拉开空着的模型目录抽屉。",
+          "Qwen opens the empty model-catalog drawer."
+        ],
+        "say": [
+          [
+            "qwen",
+            "列表里一项都没有。是列表坏了，还是模型也不能用了？",
+            "The catalog is empty. Is listing broken, or can't the model answer either?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 从服务商手册拿出一个明确的模型卡片。",
+          "Gemini takes a specific model card from the provider's manual."
+        ],
+        "say": [
+          [
+            "gemini",
+            "分别试。先记下列表请求的状态，再从服务商文档复制一个确切的模型 ID。",
+            "Test them separately. Record the catalog result, then copy an exact model ID from the provider's documentation."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "列表请求 · 示例",
+            "Catalog request · example"
+          ],
+          "lines": [
+            [
+              "GET /models → 403",
+              "GET /models → 403"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 在另一台终端发送短请求，收到一张回执。",
+          "Gemini sends a short request at a separate terminal and gets a reply."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我用同一个凭据，让这个 ID 只回答「OK」。它回了。",
+            "I used the same credential and asked that model ID for just “OK.” It answered."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "推理测试 · 示例",
+            "Inference test · example"
+          ],
+          "lines": [
+            [
+              "模型回答：OK",
+              "Model response: OK"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问一手拿回执，另一侧的目录抽屉仍然空着。",
+          "Qwen holds the reply beside the still-empty catalog drawer."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我们已经证实能推理。现在只排查模型列表接口的地址和权限。",
+            "Inference works. Now we can focus on the catalog endpoint's address and permissions."
+          ]
+        ]
+      }
+    ]
+  },
+  "443": {
+    "title": [
+      "模型请求返回 401，先查什么？",
+      "The model endpoint returns 401. What should I check?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 刷新请求，终端依然显示拒绝。",
+          "Claude retries the request and the terminal still shows a denial."
+        ],
+        "say": [
+          [
+            "claude",
+            "这次根本没得到模型回复。它拒绝了哪一个身份？",
+            "The model never replied. Which identity did the provider reject?"
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "响应状态",
+            "Response status"
+          ],
+          "lines": [
+            [
+              "401 Unauthorized",
+              "401 Unauthorized"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 对照运行记录和另一只未被选中的凭据封套。",
+          "Kimi compares the run record with a different, unused credential envelope."
+        ],
+        "say": [
+          [
+            "kimi",
+            "确认这次运行实际选的凭据。看看它有没有过期或被撤销。",
+            "Check the credential the run actually selected. See if it expired or was revoked."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把请求移到协议匹配的接收窗口。",
+          "Claude moves the request to the counter that accepts its protocol."
+        ],
+        "say": [
+          [
+            "claude",
+            "凭据没问题就核对服务商要求的 API 地址、协议和授权头。日志只能留状态和凭据编号。",
+            "If the credential is valid, verify the provider's base URL, protocol, and authorization header. Log the status and credential identifier only."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 收到修正地址后的短请求回执。",
+          "Kimi receives a reply to a short test at the corrected address."
+        ],
+        "say": [
+          [
+            "kimi",
+            "现在用同一运行身份发一条短请求。收到了回复，再恢复原任务。",
+            "The same run identity now gets a reply to a short request. We can resume the original task."
+          ]
+        ]
+      }
+    ]
+  },
+  "444": {
+    "title": [
+      "手动试过能用，工作流怎么失败了？",
+      "The manual test passed. Why does the workflow fail?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 把通过的测试报告拿到失败的工作台。",
+          "Grok carries a passing manual test report to the failed workflow desk."
+        ],
+        "say": [
+          [
+            "grok",
+            "我刚才聊得好好的，为什么这个节点一运行就报错？",
+            "The model answered in my manual test. Why does this node fail as soon as it runs?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 并排摆开两本颜色不同的配置。",
+          "Kimi lays two model setup notebooks side by side."
+        ],
+        "say": [
+          [
+            "kimi",
+            "手动测试选了蓝色组。去失败节点看 Agent 和它继承的默认组。",
+            "The manual test used the blue group. Check the failing node's agent and the defaults it inherits."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "这次选中的组 · 示例",
+            "Selected groups · example"
+          ],
+          "lines": [
+            [
+              "手动：blue",
+              "Manual: blue"
+            ],
+            [
+              "工作流节点：orange（默认）",
+              "Workflow node: orange (default)"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 沿节点页签找到没在手动测试中用过的橙色组。",
+          "Kimi follows the node tab to the orange group the manual test never used."
+        ],
+        "say": [
+          [
+            "kimi",
+            "自动执行会用当前生效的默认组。这两个记录说明测试时跑的是另一组。",
+            "Automatic execution uses the active default group. These records show the test ran with a different group."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 用同一本橙色配置复跑最小请求，再次看到失败。",
+          "Grok reruns a tiny request with the same orange setup and sees the failure."
+        ],
+        "say": [
+          [
+            "grok",
+            "我手动也换成 orange，一样失败。接下来查这组自己的模型、地址和授权。",
+            "I switched the manual test to orange and reproduced it. Now I'll check that group's model, endpoint, and credentials."
+          ]
+        ]
+      }
+    ]
+  },
+  "445": {
+    "title": [
+      "看到 Model not found，怎么核对模型名？",
+      "How do I check the model ID after Model not found?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘拿着短标签，模型抽屉始终打不开。",
+          "ChatGPT tries a short label and the model drawer stays shut."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我填了模型的简称，服务商找不到它。",
+            "I entered the model's nickname, and the provider can't find it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "服务商响应",
+            "Provider response"
+          ],
+          "lines": [
+            [
+              "Model not found",
+              "Model not found"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 翻开服务商目录，找到标签对应的完整名字。",
+          "Claude finds the full identifier in the provider's catalog."
+        ],
+        "say": [
+          [
+            "claude",
+            "从这个接口的官方目录复制完整 ID。大小写、前缀和斜杠都留着。",
+            "Copy the full ID from this endpoint's official catalog. Keep the case, prefix, and slashes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "两张不同长度的标签放在同一抽屉前。",
+          "Two labels of different lengths are set in front of the same drawer."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "原来简称和接口里的 ID 是两样东西。",
+            "The display name and the API identifier are different."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例名字 · 仅演示格式",
+            "Example identifiers · format only"
+          ],
+          "lines": [
+            [
+              "简称：Shop Chat",
+              "Display name: Shop Chat"
+            ],
+            [
+              "接口 ID：acme/shop-chat-v2",
+              "API ID: acme/shop-chat-v2"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 用正确标签打开抽屉，白龙娘接过回执。",
+          "Claude opens the drawer with the correct label and ChatGPT takes the reply."
+        ],
+        "say": [
+          [
+            "claude",
+            "再用同一账号和地址发个短请求。能回才能确认这个账号也有权限。",
+            "Send a short request with the same account and endpoint. A reply confirms the account can use that model."
+          ]
+        ]
+      }
+    ]
+  },
+  "446": {
+    "title": [
+      "浏览器能看仓库，为什么沙箱克隆失败？",
+      "Why does the repo open in my browser but fail to clone?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在自己的电脑轻松打开仓库。",
+          "DeepSeek Whale opens the repository on her own laptop."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "浏览器里看得到呀，怎么一进沙箱就说不能克隆？",
+            "It opens in my browser. Why can't the sandbox clone it?"
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "本次克隆 · 示例",
+            "This clone · example"
+          ],
+          "lines": [
+            [
+              "fatal: HTTP 403",
+              "fatal: HTTP 403"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 把另一张颜色不同的凭据封套放到沙箱电脑旁。",
+          "Kimi sets a differently sealed credential envelope beside the sandbox computer."
+        ],
+        "say": [
+          [
+            "kimi",
+            "浏览器用你当前登录的账号。沙箱会拿 Grasp 按仓库 URL 匹配的 Git 凭据。",
+            "Your browser uses the account you're signed into. The sandbox uses the Git credential Grasp matches to the repository URL."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看到个人封套与本次运行的封套分别在两台电脑前。",
+          "DeepSeek Whale sees that the laptop and sandbox have different credential envelopes."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "原来这次配到的是构建账号。我去确认它能读这个组织下的私有仓库。",
+            "The run matched our build account. I'll check whether it can read this private repository in the organization."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两种身份 · 示例",
+            "Two identities · example"
+          ],
+          "lines": [
+            [
+              "浏览器：我的登录账号",
+              "Browser: my signed-in account"
+            ],
+            [
+              "沙箱：Grasp 匹配的构建账号",
+              "Sandbox: Grasp's matched build account"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 用正确的授权，沙箱的文件托盘打开。",
+          "Kimi uses the appropriate access and the sandbox's file tray opens."
+        ],
+        "say": [
+          [
+            "kimi",
+            "确认组织授权已生效。回到沙箱验证只读访问，再重跑克隆。",
+            "Once the organization grants access, verify read access from the sandbox and retry the clone."
+          ]
+        ]
+      }
+    ]
+  },
+  "451": {
+    "title": [
+      "Agent 没发消息，它还在编译吗？",
+      "The agent is quiet. Is it still compiling?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包伸手要关掉安静的聊天窗口。",
+          "Doubao reaches to close a quiet chat window."
+        ],
+        "say": [
+          [
+            "doubao",
+            "好一会没消息了。我是不是应该停止它？",
+            "It hasn't said anything for a while. Should I stop it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 蹲下去看同一台机器的风扇和活动灯。",
+          "GLM crouches to inspect the same machine's fan and activity lights."
+        ],
+        "say": [
+          [
+            "glm",
+            "先看这次运行的终端。构建进程有没有新输出、CPU 或磁盘活动？",
+            "First check this run's terminal. Is the build producing output or using CPU or disk?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "活动灯还在闪，屏幕上没有新聊天。",
+          "The activity light is still blinking even though chat is quiet."
+        ],
+        "say": [
+          [
+            "glm",
+            "这里编译进程还在写文件。「无动作」超时会把这些活动也算进去。",
+            "The build is still writing files. Idle detection also counts that activity."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "配置及默认值",
+            "Setting and default"
+          ],
+          "lines": [
+            [
+              "chat_idle_timeout_seconds = 1200",
+              "chat_idle_timeout_seconds = 1200"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "新的构建输出出现后，豆包松开了停止按钮。",
+          "New build output appears and Doubao takes her hand off Stop."
+        ],
+        "say": [
+          [
+            "doubao",
+            "果然接着往下跑了。要是真终止，我先读它记录的超时原因。",
+            "It continued. If it does end, I'll read the recorded timeout reason first."
+          ]
+        ]
+      }
+    ]
+  },
+  "452": {
+    "title": [
+      "预览是空白，沿哪条路线检查？",
+      "The preview is blank. What path should I check?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 举着打开空白预览的平板。",
+          "Gemini holds a tablet showing a blank preview."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我只看到空白。服务根本没开，还是我连不到？",
+            "All I see is a blank screen. Is the service down, or can't I reach it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在沙箱里测试实际运行服务的那台终端。",
+          "Claude checks the terminal running the service from inside the sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "我先在沙箱里确认应用正在监听，能从预览代理出发的路径访问。",
+            "First I'll verify the app is listening and reachable along the path the preview proxy uses."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "应用的真实监听端口 · 示例",
+            "Actual app listener · example"
+          ],
+          "lines": [
+            [
+              "3000",
+              "3000"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 在代理旁发现线插在另一个端口上。",
+          "Claude finds the cable plugged into a different proxy port."
+        ],
+        "say": [
+          [
+            "claude",
+            "应用在 3000，注册错成 5173 了。把 set_preview 改到 3000，再核对暴露策略是否允许访问。",
+            "The app is on 3000, but the preview registered 5173. Register 3000 with set_preview and verify that the exposure mode allows access."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "发现的端口差异 · 示例",
+            "Port mismatch · example"
+          ],
+          "lines": [
+            [
+              "应用：3000",
+              "App: 3000"
+            ],
+            [
+              "预览注册：5173",
+              "Preview registration: 5173"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "代理的指示灯点亮，平板终于显示应用。",
+          "The proxy lights up and the tablet finally shows the app."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我重新打开了。这次代理能连到目标服务，页面也渲染出来了。",
+            "I reopened it. The proxy can reach the service now, and the app renders."
+          ]
+        ]
+      }
+    ]
+  },
+  "453": {
+    "title": [
+      "Agent 回合结束，为什么预览突然 503？",
+      "Why does the preview return 503 when the agent turn ends?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼的预览还开着，GLM 坐在运行服务的终端前。",
+          "DeepSeek Whale has the preview open while GLM sits at the terminal running the service."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "刚才能打开订单页，回合一结束就变成 503。",
+            "The orders page worked just now. As soon as the turn ended, I got 503."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "浏览器 · 示例",
+            "Browser · example"
+          ],
+          "lines": [
+            [
+              "503 Service Unavailable",
+              "503 Service Unavailable"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 合上终端，它连着的应用指示灯熄灭。",
+          "GLM closes the terminal and the attached app indicator goes dark."
+        ],
+        "say": [
+          [
+            "glm",
+            "去看沙箱的进程和服务日志。开发服务可能跟着回合的终端一起退出了。",
+            "Check the sandbox's process status and service logs. The development server may have stopped with the turn's terminal."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看到终端退出的线同时断掉。",
+          "DeepSeek Whale sees that closing the terminal cut the same connection."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这次端口不再监听，停的时间和终端退出吻合。",
+            "The port stopped listening at the same time the terminal exited."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "沙箱状态 · 示例",
+            "Sandbox state · example"
+          ],
+          "lines": [
+            [
+              "原终端已退出",
+              "Original terminal exited"
+            ],
+            [
+              "应用端口无监听进程",
+              "No process listening on the app port"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 从单独的服务工作台启动应用，回到已恢复的预览。",
+          "GLM starts the app from the separate service bench and the preview returns."
+        ],
+        "say": [
+          [
+            "glm",
+            "我用部署支持的后台服务方式重启，再注册预览端口。你现在能打开了。",
+            "I restarted it using this deployment's supported background service and registered the preview port. Try it now."
+          ]
+        ]
+      }
+    ]
+  },
+  "454": {
+    "title": [
+      "网页能开，为什么终端和桌面总断？",
+      "The page loads. Why do terminals and desktop connections drop?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问顺利进办公楼，后面的终端连线却被大门卡住。",
+          "Qwen enters the office while the terminal cable gets caught in the gate."
+        ],
+        "say": [
+          [
+            "qwen",
+            "首页秒开，终端一连接就掉。这个门走得通吗？",
+            "The homepage opens instantly, but the terminal drops as soon as it connects. Is that path working?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在两台设备前分别重现页面打开和长连接断开。",
+          "Kimi reproduces the page loading and the long connection dropping on two devices."
+        ],
+        "say": [
+          [
+            "kimi",
+            "首页只是普通 HTTP。检查交互通道有没有完成 WebSocket 升级。",
+            "The homepage is ordinary HTTP. Check whether the interactive channel completes the WebSocket upgrade."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "浏览器网络检查",
+            "Browser network check"
+          ],
+          "lines": [
+            [
+              "普通页面：200",
+              "Page: 200"
+            ],
+            [
+              "WebSocket：未完成升级",
+              "WebSocket: upgrade incomplete"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 检查接头，千问注意到长连接的计时器。",
+          "Kimi checks the connector while Qwen checks the long-connection timer."
+        ],
+        "say": [
+          [
+            "kimi",
+            "检查反向代理转发 Upgrade 和 Connection，保留 Host，还要允许长连接持续运行。",
+            "Check that the reverse proxy forwards Upgrade and Connection, preserves Host, and allows long-lived connections."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问留在已接通的终端前继续操作。",
+          "Qwen stays at the terminal and continues using it after it connects."
+        ],
+        "say": [
+          [
+            "qwen",
+            "看到升级成功了。我再保持终端连一段时间，确认它不会按原来的时限断开。",
+            "The upgrade succeeded. I'll leave the terminal connected long enough to check it survives the previous cutoff."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "重试时的握手提示",
+            "Handshake after retry"
+          ],
+          "lines": [
+            [
+              "101 Switching Protocols",
+              "101 Switching Protocols"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "455": {
+    "title": [
+      "预览 HTML 能开，脚本和样式为什么 404？",
+      "The preview HTML loads. Why do scripts and styles return 404?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包打开预览，页面只剩下没有样式的内容。",
+          "Doubao opens the preview and sees a page without styles."
+        ],
+        "say": [
+          [
+            "doubao",
+            "HTML 到了。为什么按钮没有样式，点它也没用？",
+            "The HTML arrived. Why is the button unstyled and unresponsive?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 顺着脚本请求，发现货物被送到了正门。",
+          "Gemini follows the script request to see the delivery go to the main entrance."
+        ],
+        "say": [
+          [
+            "gemini",
+            "看 Network 里第一个脚本 404。请求去了网站根目录，预览却在一个子路径。",
+            "Look at the first script 404 in Network. The request went to the site root, while the preview lives under a subpath."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "这次预览的网络请求 · 示例",
+            "Preview network requests · example"
+          ],
+          "lines": [
+            [
+              "/preview/demo/ → 200",
+              "/preview/demo/ → 200"
+            ],
+            [
+              "/assets/app.js → 404",
+              "/assets/app.js → 404"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 把同一件脚本包裹放到预览对应的侧门。",
+          "Gemini takes the same script parcel to the correct preview entrance."
+        ],
+        "say": [
+          [
+            "gemini",
+            "给构建设置匹配的 base path，或者用适合子路径部署的资源地址。",
+            "Set the build's base path to match, or use asset URLs that work under a subpath."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "重新加载后，豆包看见同一个按钮恢复样式。",
+          "Doubao reloads and sees the same button styled again."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这次脚本和样式从预览下面加载了。我再点一遍按钮。",
+            "The script and styles now load under the preview path. I'll test the button again."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "修复后 · 示例",
+            "After the fix · example"
+          ],
+          "lines": [
+            [
+              "/preview/demo/assets/app.js → 200",
+              "/preview/demo/assets/app.js → 200"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "456": {
+    "title": [
+      "SSH 连不上，等自动唤醒还是去网页恢复？",
+      "Should I wait for SSH wake-up or resume from the web?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把线接到睡着的 E2B 沙箱，盯着没有响应的屏幕。",
+          "DeepSeek Whale connects to a sleeping E2B sandbox and watches the silent screen."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我连 SSH 等了十秒没进来。这次是自动暂停，还是有人主动停的？",
+            "SSH hasn't connected after ten seconds. Was this sandbox auto-paused or manually stopped?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查状态，自动暂停的机器亮起了正在苏醒的灯。",
+          "Claude checks the state as the auto-paused machine starts waking up."
+        ],
+        "say": [
+          [
+            "claude",
+            "自动暂停可经 SSH 唤醒，给客户端多等一点时间。",
+            "SSH can wake an auto-paused sandbox. Give the client a little more time."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "VS Code 指南示例",
+            "VS Code guide example"
+          ],
+          "lines": [
+            [
+              "remote.SSH.connectTimeout = 60",
+              "remote.SSH.connectTimeout = 60"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "另一台主动停掉的机器挡住了接头，连接没有唤醒它。",
+          "The manually stopped machine covers its port and doesn't wake on connection."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这回记录写着手动停止。靠 SSH 等，它不会自己恢复。",
+            "This run says it was stopped manually. Waiting on SSH won't resume it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在浏览器启动恢复，大肥鱼等成功后再次连接。",
+          "Claude resumes in the browser and DeepSeek Whale reconnects after it is ready."
+        ],
+        "say": [
+          [
+            "claude",
+            "我先在网页点恢复。显示可用之后，你再连 SSH。",
+            "I'll resume it from the web. Reconnect over SSH once it's available."
+          ]
+        ]
+      }
+    ]
+  },
+  "457": {
+    "title": [
+      "E2B 一直在「保存中」，该等还是重试？",
+      "E2B says Saving. Should I wait or retry?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 伸手要去关正在写入快照的机器。",
+          "Kimi reaches toward the machine writing a snapshot."
+        ],
+        "say": [
+          [
+            "kimi",
+            "它显示保存中好一会了。我关掉再开？",
+            "It's been saving for a while. Should I stop it and start again?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 看见下一张纸仍在写入快照盒。",
+          "GLM sees another sheet still going into the snapshot box."
+        ],
+        "say": [
+          [
+            "glm",
+            "先核对这次网关保存日志和服务商实例状态。还在写，就让它写完。",
+            "Check the gateway's save log and provider instance state. If the snapshot is still being written, let it finish."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "不同一次保存时，GLM 找到进纸处第一张卡住的纸。",
+          "On a different attempt, GLM finds the first sheet jammed in the feeder."
+        ],
+        "say": [
+          [
+            "glm",
+            "若已经明确失败，就找第一条报错。先修它，再从原会话重试保存。",
+            "If it has definitively failed, find the first error. Fix that before retrying the save from the original session."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "保存状态示例",
+            "Example save states"
+          ],
+          "lines": [
+            [
+              "写入中：等待",
+              "Writing: wait"
+            ],
+            [
+              "失败：读第一条报错",
+              "Failed: read the first error"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 让原任务重新保存，保留架上已有的快照。",
+          "Kimi retries the save on the same task and keeps the snapshots already on the shelf."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我重试当前这次。上一次已经成功的恢复点留在原处。",
+            "I'll retry the current save and keep the last successful recovery point intact."
+          ]
+        ]
+      }
+    ]
+  },
+  "458": {
+    "title": [
+      "人走开了，沙箱怎么还占容量？",
+      "Why does the sandbox still use a capacity slot after I step away?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包离开桌面，发现沙箱的容量柜仍有预约牌。",
+          "Doubao leaves her desk but sees that the sandbox still holds a reservation slot."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我都没在聊天，容量怎么还没空出来？",
+            "I'm not chatting anymore. Why hasn't the slot cleared?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问查看持续开启的机器，上面的容量牌没有取走。",
+          "Qwen checks a continuously running machine that still holds its slot."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先看后端。Docker 和 Kubernetes 会持续占位，直到显式释放。E2B 要按暂停策略看。",
+            "Check the backend first. Docker and Kubernetes keep the slot until you release them. For E2B, check the pause policy."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "两人顺着连接找到仍开着的 IDE。",
+          "They trace the active connection to an IDE still running."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这台 E2B 其实还连着 IDE。再查「保持运行」、是否有待处理任务，以及实际什么时候开始空闲。",
+            "This E2B sandbox still has an IDE connection. Check keep-alive, pending work, and when it actually went idle."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包断开闲置 IDE，经过空闲窗口后拿回一块牌。",
+          "Doubao disconnects the idle IDE and gets the slot back after the idle window."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我关掉不需要的连接，确认进入空闲。等策略触发暂停后再看容量。",
+            "I'll close the unused connection and confirm it goes idle, then check capacity after the pause policy runs."
+          ]
+        ]
+      }
+    ]
+  },
+  "459": {
+    "title": [
+      "改了配置，如何确认新值真的生效？",
+      "How do I verify the new setting actually took effect?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘拿着新配置急着找应用故障。",
+          "ChatGPT rushes to debug the app with a new setting in hand."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我改了 CPU 配置，现有沙箱怎么还是旧值？",
+            "I changed the CPU setting. Why does the existing sandbox still show the old value?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 翻开一层锁定的覆盖项，再看文件值。",
+          "Claude checks an override tab above the value in the file."
+        ],
+        "say": [
+          [
+            "claude",
+            "先看设置的来源和覆盖顺序，再看网关收到的是哪个值。",
+            "Check the setting's source and override order, then see which value the gateway actually received."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "演示配置",
+            "Example setting"
+          ],
+          "lines": [
+            [
+              "配置文件：4 核",
+              "File: 4 cores"
+            ],
+            [
+              "环境变量覆盖：2 核",
+              "Environment override: 2 cores"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 开出一台小型新沙箱，和旧机器并排观察。",
+          "Claude starts a small new sandbox and inspects it beside the old one."
+        ],
+        "say": [
+          [
+            "claude",
+            "改完覆盖项，需要重建的服务就重建。用新沙箱观察实际资源。",
+            "After updating the override, recreate services that require it. Use a newly created sandbox to observe the actual resources."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘在新沙箱上读到四核，然后重复最小测试。",
+          "ChatGPT sees four CPUs in the new sandbox and repeats the smallest test."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "新沙箱读到了 4 核。现在再用刚才那个最小失败用例复测。",
+            "The new sandbox reports 4 CPUs. Now I'll retry the same minimal failing case."
+          ]
+        ]
+      }
+    ]
+  },
+  "460": {
+    "title": [
+      "怎么写一份别人能复现的 Grasp 缺陷报告？",
+      "How do I write a Grasp bug report someone can reproduce?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 险些把一整堆日志都递出去。",
+          "Grok almost sends a huge pile of logs."
+        ],
+        "say": [
+          [
+            "grok",
+            "我把整份日志发过去，总有人能找到问题吧？",
+            "If I send the whole log, someone will find the problem, right?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 和 Grok 亲手完成一次最短复现。",
+          "Kimi and Grok perform the shortest reproduction together."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先做一次最小复现。记录具体动作和第一处失败。",
+            "Run the shortest reproduction first. Write down the exact actions and the first failure."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例步骤",
+            "Example steps"
+          ],
+          "lines": [
+            [
+              "新建测试运行 → 打开预览 → 首次 503",
+              "New test run → Open preview → First 503"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 在复制的日志上盖住敏感片段，再附上版本。",
+          "Grok covers sensitive content in the copied log and adds the version."
+        ],
+        "say": [
+          [
+            "grok",
+            "我只截与第一处错误有关的日志，遮住凭据，加上 Grasp 和网关版本、部署方式。",
+            "I'll include the relevant log lines, redact credentials, and add the Grasp and gateway versions and deployment method."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开精简报告，按同样步骤重现。",
+          "Kimi opens the short report and reproduces the issue in the same steps."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这份报告足够让我复现。再写一句本来应该发生什么，就可以提交了。",
+            "I can reproduce it from this report. Add one sentence about what should have happened, and it's ready to submit."
+          ]
+        ]
+      }
+    ]
+  }
+}

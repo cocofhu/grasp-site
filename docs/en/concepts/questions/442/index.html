@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I distinguish an empty model catalog from a broken model endpoint? · Grasp</title>
+  <title>Can a model still respond when the catalog is empty? · Grasp</title>
   <meta name="description" content="Check whether the catalog endpoint is reachable. Then enter an exact model ID from the provider&#x27;s documentation and send a very short request. This checks listing and inference as separate operations.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/442/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/442/">
@@ -43,8 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I distinguish an empty model catalog from a broken model endpoint?</h1><p class="concept-answer">Check whether the catalog endpoint is reachable. Then enter an exact model ID from the provider&#x27;s documentation and send a very short request. This checks listing and inference as separate operations.</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/en/questions/442.webp"><img src="/grasp-site/assets/concepts/en/questions/442.webp" alt="How do I distinguish an empty model catalog from a broken model endpoint?" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../441/">Previous concept</a><a href="../443/">Next concept</a></nav>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Can a model still respond when the catalog is empty?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/1.webp" width="900" height="600" alt="Qwen opens the empty model-catalog drawer." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The catalog is empty. Is listing broken, or can&#x27;t the model answer either?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/2.webp" width="900" height="600" alt="Gemini takes a specific model card from the provider&#x27;s manual." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Test them separately. Record the catalog result, then copy an exact model ID from the provider&#x27;s documentation.</p></div><div class="concept-panel__evidence"><p>Catalog request · example</p><pre><code>GET /models → 403</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/3.webp" width="900" height="600" alt="Gemini sends a short request at a separate terminal and gets a reply." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I used the same credential and asked that model ID for just “OK.” It answered.</p></div><div class="concept-panel__evidence"><p>Inference test · example</p><pre><code>Model response: OK</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/442/4.webp" width="900" height="600" alt="Qwen holds the reply beside the still-empty catalog drawer." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Inference works. Now we can focus on the catalog endpoint&#x27;s address and permissions.</p></div></figcaption></figure></li></ol>
+      <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../441/">Previous concept</a><a href="../443/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="Related links">

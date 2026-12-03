@@ -1,0 +1,590 @@
+{
+  "002": {
+    "title": [
+      "代码和数据究竟在哪里？",
+      "Where do my code and data actually go?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 在自有云的工作台打开本地资料。",
+          "Claude opens local materials inside the team's cloud workshop."
+        ],
+        "say": [
+          [
+            "claude",
+            "项目、沙箱、调用模型那条路、凭据和审计都能放在我们控制的环境。",
+            "We can keep the project, sandbox, model access path, credentials, and audit records in an environment we control."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼发现模型服务的接收台在围栏外。",
+          "DeepSeek Whale notices the model counter beyond the fence."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这次我选的模型地址在外面。那它为了回答，得收到什么？",
+            "I chose an external model endpoint for this run. What does it need to receive?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "一封小邮件跨出边界，带锁的柜子留在桌边。",
+          "One envelope crosses the boundary. The locked cabinet stays at the desk."
+        ],
+        "say": [
+          [
+            "claude",
+            "它收到这次请求所需的提示和上下文。外部 Git 和依赖源也会收到各自的请求。",
+            "It receives the prompt and context needed for this request. External Git and package sources receive their own requests."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "这次实际发往外部",
+            "What crosses the boundary here"
+          ],
+          "lines": [
+            [
+              "模型请求：任务文字 + 选中的代码片段",
+              "Model request: task text + selected code excerpt"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼把接收台换到围栏内。",
+          "DeepSeek Whale switches to a counter on the inside."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把模型改成本地地址后，这条模型请求留在里面。再逐个核对 Git、依赖源和其他工具。",
+            "Switching to the internal endpoint keeps this model request inside. I'll check Git, packages, and tools separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "003": {
+    "title": [
+      "我不懂编程，怎样把改动交给 Grasp？",
+      "How do I hand off a change without writing code?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼面对没有确认提示的测试页面。",
+          "DeepSeek Whale looks at a test page with no confirmation message."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "顾客付完钱，不知道成功没有。我想让订单页当场告诉她。",
+            "After paying, a customer can't tell whether it worked. I want the orders page to tell her right away."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘把要改的操作记在同一张草图旁。",
+          "ChatGPT notes the exact action beside the sketch."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "把谁来点、点哪里、看见什么算对写下来。我用团队备好的项目和测试权限。",
+            "Tell me who clicks, where they click, and what should appear. I'll use the project and test access your team set up."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "可验收的例子",
+            "Something you can verify"
+          ],
+          "lines": [
+            [
+              "测试付款成功 → 订单页显示「支付成功」",
+              "Test payment succeeds → Orders page shows “Payment successful”"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "她在自己的浏览器完成一次测试付款。",
+          "She completes a test payment in her own browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在预览按了一次模拟付款。出现了提示，但消失得太快。",
+            "I tried a test payment in Preview. The message appeared but disappeared too fast."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把反馈贴在同一处提示上。",
+          "DeepSeek Whale attaches feedback to the same message."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把截图和位置发回去，要求提示留到顾客关闭。下一轮再用这一步验收。",
+            "I'll send the screenshot and location and ask for the message to stay until the customer closes it. Then I'll repeat the same check."
+          ]
+        ]
+      }
+    ]
+  },
+  "004": {
+    "title": [
+      "订单页要加 CSV 导出，怎样从需求走到交付？",
+      "How does an orders CSV go from request to delivery?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼从三张订单里挑出待发货的两张。",
+          "DeepSeek Whale selects the two awaiting shipment from three orders."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要导出这两张待发货订单，只留订单号和金额。",
+            "Export these two orders awaiting shipment. Include the order ID and amount only."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "样例集合",
+            "Sample data"
+          ],
+          "lines": [
+            [
+              "3 张订单 · 待发货 2 张 · 已发货 1 张",
+              "3 orders · 2 awaiting shipment · 1 shipped"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 在同一批样例旁改导出代码。",
+          "Claude changes the export code beside the same sample orders."
+        ],
+        "say": [
+          [
+            "claude",
+            "我改按钮和导出逻辑，用这三张订单跑测试。",
+            "I'll change the button and export logic, then test it with these same three orders."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼点导出，打开只有两行的 CSV。",
+          "DeepSeek Whale clicks Export and opens a two-row CSV."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "两行、两列都对，已发货那张也没混进来。",
+            "Two rows, two columns, and the shipped order stayed out."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "验收结果",
+            "Review result"
+          ],
+          "lines": [
+            [
+              "2 条记录 · order_id,amount",
+              "2 data rows · order_id,amount"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 等待大肥鱼签字后递交分支。",
+          "Claude waits for DeepSeek Whale's sign-off before sending the branch to review."
+        ],
+        "say": [
+          [
+            "claude",
+            "团队要求签字时，等审批通过，再按流程提交 PR 或 MR。",
+            "If the team requires sign-off, wait for approval before opening the PR or MR."
+          ]
+        ]
+      }
+    ]
+  },
+  "005": {
+    "title": [
+      "问聊天助手写代码，和在 Grasp 完成改动差在哪？",
+      "What changes when I move from chat to a Grasp task?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 拿着代码片段，实际的项目文件夹还没打开。",
+          "Kimi has a snippet while the actual project is still closed."
+        ],
+        "say": [
+          [
+            "kimi",
+            "聊天给了我一段导出代码。谁把它接进我们自己的页面？",
+            "Chat gave me an export snippet. Who will put it on our actual page?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘在独立工作桌打开项目副本。",
+          "ChatGPT opens a project copy at a separate workstation."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这次任务有真的项目和终端。我在工作区把它接进现有的表格。",
+            "This task has a real project and terminal. I'll connect it to the existing table in the workspace."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她跑构建并对照改动前后的文件。",
+          "She runs the build and compares the old and new file."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "构建通过了。记录里有改过的文件和实际跑过的测试。",
+            "The build passed. The task records show changed files and the test that actually ran."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在预览亲手点导出，打开文件。",
+          "Kimi clicks Export in Preview and opens the file herself."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我能在同一项任务里操作预览、核对文件和决定是否交付。",
+            "In the same task, I can try the preview, check the files, and decide whether to deliver."
+          ]
+        ]
+      }
+    ]
+  },
+  "006": {
+    "title": [
+      "Grasp 和我原来用的编码工具分别做什么？",
+      "What do Grasp and my existing coding tool each do?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问把任务放进托盘，选熟悉的编码工作台。",
+          "Qwen places the task in a tray and selects her familiar coding bench."
+        ],
+        "say": [
+          [
+            "qwen",
+            "团队已在用 Claude Code。这次还可以让它动手吗？",
+            "Our team uses Claude Code already. Can it still make this change?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 收到同一张任务纸，开始编辑代码。",
+          "Claude receives the same task slip and starts editing."
+        ],
+        "say": [
+          [
+            "claude",
+            "可以。Grasp 把任务交给我，给我这次运行的沙箱，我做具体的改动。",
+            "Yes. Grasp hands me the task and its sandbox, and I make the changes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问查看任务里的工具记录和测试。",
+          "Qwen checks the tool history and test for the task."
+        ],
+        "say": [
+          [
+            "qwen",
+            "原来我能从这次运行回看它用了哪些工具、改了哪些文件。",
+            "I can see which tools it used and which files it changed in this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把工作台的产物交到人工验收桌。",
+          "Claude hands off work from her bench to the review desk."
+        ],
+        "say": [
+          [
+            "claude",
+            "后面的测试、审批和交付，按你配置的工作流往下走。",
+            "Testing, approval, and delivery continue through the workflow you configure."
+          ]
+        ]
+      }
+    ]
+  },
+  "007": {
+    "title": [
+      "什么时候用通用自动化，什么时候用 Grasp？",
+      "When is general automation enough, and when does Grasp help?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包接到新订单通知。",
+          "Doubao gets a new-order notification."
+        ],
+        "say": [
+          [
+            "doubao",
+            "订单来了发群消息，这条自动化已经好用了。",
+            "Our automation already sends a group message when an order arrives."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 转到实际的结账页面代码。",
+          "Kimi opens the code for the actual checkout page."
+        ],
+        "say": [
+          [
+            "kimi",
+            "新需求是改结账页本身，得进仓库改代码、开预览和验收。",
+            "The new request changes the checkout page itself. We need the repository, code edits, a preview, and review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "试用失败的那一次被送回编码工作台。",
+          "A failing checkout test sends the work back to the coding desk."
+        ],
+        "say": [
+          [
+            "kimi",
+            "第一次测试没通过，我让同一份工作区接着修，保留了测试记录。",
+            "The first test failed. I'll keep fixing it in the same workspace with the test record."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在浏览器验收后把变更交给代码评审。",
+          "Doubao reviews the app and sends the change to code review."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这次要交付的是可合并的代码。测试、审批和 PR 都接在一起。",
+            "This time we're delivering mergeable code, with tests, sign-off, and the PR tied together."
+          ]
+        ]
+      }
+    ]
+  },
+  "008": {
+    "title": [
+      "什么时候直接聊天更省事？",
+      "When is it simpler to use chat?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿到很短的语法便笺。",
+          "DeepSeek Whale gets a short note about syntax."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只想知道怎么写这一小句，问完就用，聊天够了。",
+            "I need help with one line of syntax. A quick chat is enough."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼又接到需要另一位同事验收的订单改动。",
+          "DeepSeek Whale gets an orders change another teammate needs to review."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这个新任务得进公司项目，还要给同事看效果和测试。",
+            "This new task needs the company project, plus a working preview and tests for a teammate."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在另一个工作区运行实际构建。",
+          "Claude runs the actual build in a separate workspace."
+        ],
+        "say": [
+          [
+            "claude",
+            "我用 Grasp 留下工作区、运行记录和预览，后面验收能找到同一份结果。",
+            "I'll use Grasp to keep the workspace, run history, and preview together for review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把能打开的预览交给同事。",
+          "DeepSeek Whale hands over a preview her teammate can open."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "她能用我用过的样例验收。这件事值得留在工作项里。",
+            "She can review with the same sample I used. This change is worth tracking as a task."
+          ]
+        ]
+      }
+    ]
+  },
+  "009": {
+    "title": [
+      "Coding Agent 在任务里会做哪些实际动作？",
+      "What does a coding agent actually do during a task?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问把保存失灵的表单交给白龙娘。",
+          "Qwen hands ChatGPT the form that won't save."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这个表单点保存没有结果。你能检查实际项目吗？",
+            "This form doesn't save. Can you inspect the actual project?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘打开文件并修改工作区内的一处逻辑。",
+          "ChatGPT opens a file and edits code in the workspace."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "当前配置允许我读工作区、编辑代码，先修保存调用。",
+            "My current permissions let me read and edit in this workspace. I'll start with the save handler."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "表单测试生成一次保存成功的记录。",
+          "The form test produces a successful save record."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我执行了测试命令。运行结果显示写入和再次读取都成功。",
+            "I ran the test. It confirms both saving and reading the record back."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把工具时间线和可用表单放在一起看。",
+          "Qwen compares the tool history with the working form."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我可以在工具记录里看到动作，在预览里验证效果。",
+            "I can see the actions in the tool history and verify the result in Preview."
+          ]
+        ]
+      }
+    ]
+  },
+  "010": {
+    "title": [
+      "Grasp 的 MIT 许可对团队意味着什么？",
+      "What does the MIT license mean for a team using Grasp?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在源码文件夹上找到随附的许可页。",
+          "Kimi finds the license sheet attached to the source folder."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我先看 Grasp 仓库的 LICENSE。这个项目用 MIT。",
+            "I'll start with the Grasp repository's LICENSE. The project uses MIT."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在公司内部工作台部署程序。",
+          "Qwen deploys the program at her company's internal workstation."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我们能在公司内部部署它，软件本身无需购买授权。",
+            "We can deploy it internally without buying a license for the software."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把原来的许可页装订到另一份副本上。",
+          "Kimi staples the original license notice to a second copy."
+        ],
+        "say": [
+          [
+            "kimi",
+            "复制或分发软件时，把原版权和许可声明一起保留。",
+            "When copying or distributing the software, keep the original copyright and license notice with it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把另外订购的服务账单放在程序旁。",
+          "Qwen sets separate service invoices next to the running program."
+        ],
+        "say": [
+          [
+            "qwen",
+            "模型和云资源照各自的条款和费用来算。",
+            "Models and cloud resources still follow their own terms and prices."
+          ]
+        ]
+      }
+    ]
+  }
+}

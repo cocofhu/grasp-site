@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>克隆报分支不存在，或选了多个仓库却在启动阶段直接失败，怎么分辨是启动参数选错分支、远端删了分支、还是某一个仓库缺授权？ · Grasp</title>
+  <title>多个仓库一起克隆，怎么找到先失败的那个？ · Grasp</title>
   <meta name="description" content="按启动时的仓库列表逐个检查，可访问的地址上是否存在所选分支。只有某库出错先查那库的分支与授权，定位第一处 clone 失败再改。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/447/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/447/">
@@ -43,8 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>克隆报分支不存在，或选了多个仓库却在启动阶段直接失败，怎么分辨是启动参数选错分支、远端删了分支、还是某一个仓库缺授权？</h1><p class="concept-answer">按启动时的仓库列表逐个检查，可访问的地址上是否存在所选分支。只有某库出错先查那库的分支与授权，定位第一处 clone 失败再改。</p>
-      <a class="concept-art" href="/grasp-site/assets/concepts/questions/447.webp"><img src="/grasp-site/assets/concepts/questions/447.webp" alt="克隆报分支不存在，或选了多个仓库却在启动阶段直接失败，怎么分辨是启动参数选错分支、远端删了分支、还是某一个仓库缺授权？" width="1200" decoding="async"></a><nav class="concept-reading__pager" aria-label="相邻概念"><a href="../446/">上一个概念</a><a href="../448/">下一个概念</a></nav>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>多个仓库一起克隆，怎么找到先失败的那个？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/1.webp" width="900" height="600" alt="桌上三个仓库文件夹里有一个卡在传送槽，Claude 和 Kimi 同时回头看。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>三个仓库一起启动。先找第一条克隆报错，看它指向哪个仓库。</p></div><div class="concept-panel__evidence"><p>本次运行 · 示例</p><pre><code>shop-ui ✓  ·  orders-api ✕  ·  tests 未开始</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/2.webp" width="900" height="600" alt="Kimi 打开能正常访问的仓库抽屉，检查里面的分支页签。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先用这次运行的身份确认 orders-api 能打开，再在远端找所选分支。</p></div><div class="concept-panel__evidence"><p>本次运行参数</p><pre><code>orders-api → release</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/3.webp" width="900" height="600" alt="Claude 发现一个分支槽空了，旁边另一个仓库抽屉则完全上锁。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>能打开仓库但找不到 release，就核对拼写和分支有没有被删。连仓库本身都打不开时，先查地址和授权。</p></div><div class="concept-panel__evidence"><p>两种线索 · 示例</p><pre><code>Remote branch release not found
+Repository not found</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/447/4.webp" width="900" height="600" alt="Claude 在记录上圈出失败的那个文件夹，交给 Kimi 核对后再继续。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这次证实只是分支名写错。我修 orders-api，重跑后等 tests 真正开始。</p></div></figcaption></figure></li></ol><p class="concept-reference"><a href="/grasp-site/help/repositories/">仓库与 Git 授权</a></p>
+      <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../446/">上一个概念</a><a href="../448/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
     <nav aria-label="相关链接">
