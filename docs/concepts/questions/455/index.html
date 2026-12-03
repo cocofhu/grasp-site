@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>预览里的 HTML 打开了，但页面全是白屏、JS/CSS 报 404，为什么通常是前端应用写死了绝对路径 / 而不是兼容子路径前缀？ · Grasp</title>
+  <title>预览 HTML 能开，脚本和样式为什么 404？ · Grasp</title>
   <meta name="description" content="从浏览器网络面板看脚本和样式发往哪个路径。若它们跳到根站而绕过预览前缀，给应用配置相符的基础路径或使用可移植的资源地址。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/455/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/455/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>预览里的 HTML 打开了，但页面全是白屏、JS/CSS 报 404，为什么通常是前端应用写死了绝对路径 / 而不是兼容子路径前缀？</h1><p class="concept-answer">从浏览器网络面板看脚本和样式发往哪个路径。若它们跳到根站而绕过预览前缀，给应用配置相符的基础路径或使用可移植的资源地址。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>预览 HTML 能开，脚本和样式为什么 404？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/1.webp" width="900" height="600" alt="豆包打开预览，页面只剩下没有样式的内容。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>HTML 到了。为什么按钮没有样式，点它也没用？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/2.webp" width="900" height="600" alt="Gemini 顺着脚本请求，发现货物被送到了正门。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>看 Network 里第一个脚本 404。请求去了网站根目录，预览却在一个子路径。</p></div><div class="concept-panel__evidence"><p>这次预览的网络请求 · 示例</p><pre><code>/preview/demo/ → 200
+/assets/app.js → 404</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/3.webp" width="900" height="600" alt="Gemini 把同一件脚本包裹放到预览对应的侧门。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>给构建设置匹配的 base path，或者用适合子路径部署的资源地址。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/4.webp" width="900" height="600" alt="重新加载后，豆包看见同一个按钮恢复样式。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>这次脚本和样式从预览下面加载了。我再点一遍按钮。</p></div><div class="concept-panel__evidence"><p>修复后 · 示例</p><pre><code>/preview/demo/assets/app.js → 200</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../454/">上一个概念</a><a href="../456/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

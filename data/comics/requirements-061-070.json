@@ -1,0 +1,702 @@
+{
+  "061": {
+    "title": [
+      "只说「加导出」，Agent 容易猜错什么？",
+      "What does the agent have to guess if I only say “add Export”?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼递来只写了一行的订单需求。",
+          "DeepSeek Whale hands over a one-line orders request."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "给订单页加导出。这样就能开始吗？",
+            "Add Export to the orders page. Is that enough to start?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 面前摆着整批订单、分页和不同的列。",
+          "Claude faces all orders, a single page, and several possible columns."
+        ],
+        "say": [
+          [
+            "claude",
+            "我得知道从哪一页导哪批订单、文件写哪几列、结果怎样算对。",
+            "I need to know the page, which orders, which columns, and what proves it worked."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在草稿上圈出范围、字段和输入样例。",
+          "DeepSeek Whale circles the scope, columns, and sample data on the draft."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "从订单列表导全部待发货，列只要订单号和金额。",
+            "From the orders list, export every order awaiting shipment. Include only order ID and amount."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将三张订单中的两张放到预期 CSV 旁。",
+          "Claude sets two of the three sample orders beside the expected CSV."
+        ],
+        "say": [
+          [
+            "claude",
+            "我用三张样例验收。两张待发货进 CSV，已发货那张不进去。",
+            "I'll verify with three samples. Two awaiting shipment go into the CSV. The shipped order stays out."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "验收用的数量",
+            "What the test checks"
+          ],
+          "lines": [
+            [
+              "样例 3 条 → CSV 2 条",
+              "3 source orders → 2 CSV rows"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "062": {
+    "title": [
+      "说不出代码目录，怎样让 Agent 找到正确按钮？",
+      "How do I locate a button for the agent without knowing the code?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在两张很像的订单页之间来回。",
+          "DeepSeek Whale switches between two similar orders pages."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我不知道文件叫啥。而且打开后有两处看起来一样。",
+            "I don't know the filename, and these two screens look almost identical."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从起始页面沿着实际操作路径点击。",
+          "Kimi follows the actual click path from the starting screen."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用谁登录、从哪个入口进去、按钮在哪个控件旁边？按你平时点的顺序说。",
+            "Who signs in, which menu opens the screen, and what is next to the button? Tell me in click order."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她截图，并标出搜索框右边的按钮位置。",
+          "She marks the button position to the right of the search box."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "店长从仓库后台点「订单 → 待发货」，位置在搜索框右侧。我把这张图也贴上。",
+            "The store manager opens Orders → Awaiting shipment in the warehouse console. It's right of Search. Here's a screenshot."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "复现入口",
+            "Repro path"
+          ],
+          "lines": [
+            [
+              "仓库后台 → 订单 → 待发货 → 搜索框右侧",
+              "Warehouse console → Orders → Awaiting shipment → right of Search"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 走了相同三步后点中那一处。",
+          "Kimi follows the same path and identifies the button."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我用相同的入口到了正确页面。现在才去找它对应的组件。",
+            "The same path led to the right screen. Now I'll locate its component."
+          ]
+        ]
+      }
+    ]
+  },
+  "063": {
+    "title": [
+      "「导出筛选结果」和「只导出当前页」差在哪？",
+      "How does exporting the filter differ from exporting this page?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在分页列表上点导出，手里只拿到第一页。",
+          "Doubao exports from a paginated list and receives only the first page."
+        ],
+        "say": [
+          [
+            "doubao",
+            "有 27 条待发货。第一页显示 20 条，为什么 CSV 只有 20 条？",
+            "There are 27 orders awaiting shipment. Page one shows 20, so why did the CSV contain only 20?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 并排摆出同一筛选的第二页和仅当前页的文件。",
+          "Claude places page two of the same filter beside the current-page export."
+        ],
+        "say": [
+          [
+            "claude",
+            "这款按钮只导当前页。按全部筛选结果导出时，第二页的 7 条也要进来。",
+            "This button exported just the current page. An export of all filtered results also includes the seven on page two."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "同一筛选条件",
+            "Same filter"
+          ],
+          "lines": [
+            [
+              "当前页：20 条",
+              "Current page: 20"
+            ],
+            [
+              "全部分页：27 条",
+              "Across all pages: 27"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包在变更纸上圈出第二页仍要纳入。",
+          "Doubao specifies that the second page should be included."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我把要求写成「导出该筛选命中的全部订单，包括其他分页」。",
+            "I'll write “Export all orders matching this filter, including the other pages.”"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开新 CSV，验证条数和筛选条件。",
+          "Claude opens the new CSV and checks the count and filter."
+        ],
+        "say": [
+          [
+            "claude",
+            "复测有 27 条，仍都待发货。页码变了也导出同样的筛选结果。",
+            "The retest has 27 orders, all awaiting shipment. Changing pages still exports the same filtered set."
+          ]
+        ]
+      }
+    ]
+  },
+  "064": {
+    "title": [
+      "怎么写清「改这里」和「别动原来的功能」？",
+      "How do I separate the requested change from behavior we need to preserve?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼发现新增导出后老筛选也变了。",
+          "DeepSeek Whale notices the existing filter changed with the new Export button."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "导出加上了，分页和原筛选却一起变了。",
+            "Export is there, but pagination and the existing filters changed too."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在草图上只圈出新增出口。",
+          "Claude circles only the new export behavior on the sketch."
+        ],
+        "say": [
+          [
+            "claude",
+            "需求先圈定这一处：订单页加 CSV，沿用现有筛选范围。",
+            "Scope the new behavior first: add CSV export to the orders page using the existing filter."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把原来必须保持的行为列在另一张纸上。",
+          "DeepSeek Whale writes the behaviors to retain on a separate note."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "分页、登录权限、筛选规则继续保持。把这三项列成回归检查。",
+            "Keep pagination, sign-in permissions, and filter rules. List all three as regression checks."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用原账号和筛选复测，再测新按钮。",
+          "Claude retests the old login and filter, then tries the new button."
+        ],
+        "say": [
+          [
+            "claude",
+            "同一账号和筛选仍得到原来的结果，再单独核对新 CSV。",
+            "The same account and filter still return the original results. Now I'll verify the new CSV separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "065": {
+    "title": [
+      "只有一张截图或手绘稿，怎么让 Agent 用上？",
+      "How do I give the agent a screenshot or a sketch?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘在旧截图上用红笔圈出位置。",
+          "MiniMax circles the intended spot on an old screenshot."
+        ],
+        "say": [
+          [
+            "minimax",
+            "我只有老截图。我把新导出的位置圈出来。",
+            "I only have an old screenshot. I'll circle where Export should go."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 把截图拖进输入区，等缩略图出现。",
+          "Gemini drops the screenshot into the composer and waits for the thumbnail."
+        ],
+        "say": [
+          [
+            "gemini",
+            "拖进或粘贴到输入区。看到缩略图上传成功，再发消息。",
+            "Drag or paste it into the composer. Wait for the thumbnail to finish uploading before sending."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘在同一条消息中给出要发生的动作。",
+          "MiniMax adds the expected behavior to the same message."
+        ],
+        "say": [
+          [
+            "minimax",
+            "红框处新增导出按钮，下载时沿用页面上当前的筛选。",
+            "Add Export in the marked spot. Use the filter that's currently applied on the page when downloading."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 用同一页的红框与新版本核对。",
+          "Gemini compares the marked location with the revised page."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我知道放哪儿，也知道点了要做什么。用同一张图验收位置。",
+            "Now I know both the location and behavior. We'll use the same screenshot to verify placement."
+          ]
+        ]
+      }
+    ]
+  },
+  "066": {
+    "title": [
+      "截图、PDF、音视频都能上传吗？",
+      "What reference files can I upload?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包手里有截图、报告和一段录像。",
+          "Doubao gathers a screenshot, a report, and a video clip."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我想把截图、PDF 和录屏都交给 Agent。",
+            "I'd like to give the agent a screenshot, a PDF, and a screen recording."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把几种常见附件摆到上传区。",
+          "Kimi puts common attachment types by the upload area."
+        ],
+        "say": [
+          [
+            "kimi",
+            "常见图片、PDF、音视频和普通文档可作为附件。普通会话的单个文件上限是 50 MiB。",
+            "Common images, PDFs, audio, video, and documents can be attached. Regular sessions allow up to 50 MiB per file."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "普通会话附件",
+            "Regular session uploads"
+          ],
+          "lines": [
+            [
+              "单文件上限：50 MiB",
+              "Per-file limit: 50 MiB"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包发现同一张图可预览，录屏处理方式不同。",
+          "Doubao can preview the image and sees different handling for the video."
+        ],
+        "say": [
+          [
+            "doubao",
+            "上传成功以后，这些文件都能直接预览和理解吗？",
+            "Once uploaded, can they all be previewed and understood?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先确认这一套工具和模型能读什么。",
+          "Kimi checks what the current tool and model can read."
+        ],
+        "say": [
+          [
+            "kimi",
+            "预览和模型理解取决于文件类型、工具和部署。关键内容可以另写成简短说明。",
+            "Preview and interpretation depend on the file type, tool, and deployment. Put any critical point in a short note as well."
+          ]
+        ]
+      }
+    ]
+  },
+  "067": {
+    "title": [
+      "Excel 把「00042」变成「42」，怎么事先约定？",
+      "How do we prevent Excel from turning 00042 into 42?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开样例后发现订单号最前面的零消失了。",
+          "DeepSeek Whale opens a sample and finds the leading zeros missing."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "系统里的订单号是 00042，财务打开表格只看到 42。",
+            "The system shows order 00042, but Finance sees 42 when opening the spreadsheet."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把两个导出表与原订单标签放在一起核对。",
+          "Qwen checks both spreadsheet versions against the original order label."
+        ],
+        "say": [
+          [
+            "qwen",
+            "在需求写明列名、顺序、日期样式和订单号保留前导零。",
+            "Specify the column names, order, date format, and that order IDs must keep leading zeros."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把有前导零的记录放进验收样例。",
+          "DeepSeek Whale adds the leading-zero order to the review sample."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我用财务实际打开文件的方式复测这条。",
+            "I'll retest this order the way Finance actually opens the file."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "验收样例",
+            "Acceptance sample"
+          ],
+          "lines": [
+            [
+              "订单号显示：00042",
+              "Order ID displays: 00042"
+            ],
+            [
+              "日期格式：YYYY-MM-DD",
+              "Date format: YYYY-MM-DD"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问看到财务打开的表格保留原订单号。",
+          "Qwen verifies that the spreadsheet Finance opens preserves the original ID."
+        ],
+        "say": [
+          [
+            "qwen",
+            "打开后还是 00042，再核对列的位置和日期。",
+            "It still shows 00042 after opening. Now check the column positions and date format."
+          ]
+        ]
+      }
+    ]
+  },
+  "068": {
+    "title": [
+      "没数据、太多数据、导出失败，要约定哪些结果？",
+      "What should happen for zero rows, a large export, and network failure?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在空的订单列表旁放下一张试验卡。",
+          "Gemini puts a test card next to an empty order list."
+        ],
+        "say": [
+          [
+            "gemini",
+            "空筛选没订单。按钮要禁用，还是点了以后解释为什么没内容？",
+            "An empty filter has no orders. Should Export be disabled, or should it explain why nothing is available?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 记录空结果的提示示例。",
+          "Claude records the expected empty state."
+        ],
+        "say": [
+          [
+            "claude",
+            "这版约定空列表禁用按钮，并显示「没有可导出的订单」。",
+            "For this version, disable Export when empty and show “No orders to export.”"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 看见第二张试验卡的长订单叠和第三张卡的断线。",
+          "Gemini sees a tall order stack in one test and a lost connection in the next."
+        ],
+        "say": [
+          [
+            "gemini",
+            "再写一条大结果集的上限，和一条失败后允许重试的规则。",
+            "Also specify the large-export limit and whether the user can retry after failure."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用三种条件分别复测并记下三个结果。",
+          "Claude reruns all three conditions and records separate outcomes."
+        ],
+        "say": [
+          [
+            "claude",
+            "三张测试卡各有能看见的结果。实现后逐个验收。",
+            "Each of our three test cards has an observable outcome. We'll verify them individually."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例规则",
+            "Example acceptance checks"
+          ],
+          "lines": [
+            [
+              "0 条：按钮禁用",
+              "0 rows: button disabled"
+            ],
+            [
+              "超出约定上限：提示缩小范围",
+              "Over the agreed limit: ask for a narrower filter"
+            ],
+            [
+              "下载失败：显示失败并允许重试",
+              "Download failure: show an error and allow retry"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "069": {
+    "title": [
+      "三张虚构订单怎样做成一条能验收的需求？",
+      "How can three fictional orders make an export test unambiguous?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备三张虚构订单，蓝色两张橙色一张。",
+          "DeepSeek Whale prepares three fictional orders, two blue and one orange."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我准备两张待发货和一张已发货，给谁验收都用这三张。",
+            "I'll use two orders awaiting shipment and one shipped order. Every reviewer gets the same three."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 对三张订单应用待发货筛选。",
+          "Claude applies the awaiting-shipment filter to the three orders."
+        ],
+        "say": [
+          [
+            "claude",
+            "筛选「待发货」，再按导出。只应有 A17 和 A19。",
+            "Choose Awaiting shipment and click Export. Only A17 and A19 should appear."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "虚构输入",
+            "Fictional input"
+          ],
+          "lines": [
+            [
+              "A17 待发货 · A19 待发货 · B01 已发货",
+              "A17 awaiting shipment · A19 awaiting shipment · B01 shipped"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼对照下载文件里的实际字段和顺序。",
+          "DeepSeek Whale checks the downloaded fields and row order."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "文件确实两行。我继续看列顺序和订单号有没有变。",
+            "The file contains two rows. Now I'll check that the column order and IDs were preserved."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把输入和预期文件装进同一份验收材料。",
+          "Claude puts the input and expected result into the same review package."
+        ],
+        "say": [
+          [
+            "claude",
+            "把这份样例和预期 CSV 一起留给验收人，他照着操作就能复现。",
+            "Keep the sample and expected CSV together so the next reviewer can reproduce it."
+          ]
+        ]
+      }
+    ]
+  },
+  "070": {
+    "title": [
+      "需求没想全，怎样让 Agent 一次只问一件事？",
+      "How do I have the agent clarify one consequential point at a time?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把还缺条件的订单需求交给 Claude。",
+          "DeepSeek Whale hands Claude an orders request with missing conditions."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "先别写实现。一次只问一个会改变结果的问题。",
+            "Hold off on implementation. Ask one question at a time, and only if the answer changes the result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 只递出第一张关于角色的提问卡。",
+          "Claude hands over just the first question card, about roles."
+        ],
+        "say": [
+          [
+            "claude",
+            "第一张，只确认谁能点导出。",
+            "First, let's confirm who is allowed to export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼回答后，再逐次处理范围与字段。",
+          "After answering, DeepSeek Whale handles scope and fields one at a time."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "店长能导。然后再确认只导待发货，字段只要订单号和金额。",
+            "Store managers can export. Then we'll confirm awaiting shipment only, with order ID and amount."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把已经确认的三张答案合成一份规格。",
+          "Claude gathers the three confirmed answers into one specification."
+        ],
+        "say": [
+          [
+            "claude",
+            "我把三个答案合起来，先请你确认，再开始写代码。",
+            "I'll put the three answers into one spec and ask you to confirm before I start coding."
+          ]
+        ]
+      }
+    ]
+  }
+}

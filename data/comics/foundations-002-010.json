@@ -151,8 +151,8 @@
     "panels": [
       {
         "alt": [
-          "大肥鱼从三张订单里挑出待发货的两张。",
-          "DeepSeek Whale selects the two awaiting shipment from three orders."
+          "Claude 指着三张待核对的订单样例。",
+          "Claude points to three sample orders for review."
         ],
         "say": [
           [
@@ -176,14 +176,14 @@
       },
       {
         "alt": [
-          "Claude 在同一批样例旁改导出代码。",
-          "Claude changes the export code beside the same sample orders."
+          "大肥鱼在同一批订单旁输入筛选条件。",
+          "DeepSeek Whale enters the filter beside the same three sample orders."
         ],
         "say": [
           [
-            "claude",
-            "我改按钮和导出逻辑，用这三张订单跑测试。",
-            "I'll change the button and export logic, then test it with these same three orders."
+            "deepseek",
+            "我把这三张样例和筛选条件交给 Claude，让她改导出按钮和逻辑，再用这三张测试。",
+            "I’ll give Claude the filter and these three samples to implement and test the export."
           ]
         ]
       },
@@ -475,12 +475,12 @@
     "panels": [
       {
         "alt": [
-          "千问把保存失灵的表单交给白龙娘。",
-          "Qwen hands ChatGPT the form that won't save."
+          "白龙娘把保存失灵的表单交到千问桌前。",
+          "ChatGPT brings the form that won't save to Qwen's desk."
         ],
         "say": [
           [
-            "qwen",
+            "chatgpt",
             "这个表单点保存没有结果。你能检查实际项目吗？",
             "This form doesn't save. Can you inspect the actual project?"
           ]
@@ -488,12 +488,12 @@
       },
       {
         "alt": [
-          "白龙娘打开文件并修改工作区内的一处逻辑。",
-          "ChatGPT opens a file and edits code in the workspace."
+          "千问打开文件并修改工作区内的一处保存逻辑。",
+          "Qwen opens a file and edits the save handler in its workspace."
         ],
         "say": [
           [
-            "chatgpt",
+            "qwen",
             "当前配置允许我读工作区、编辑代码，先修保存调用。",
             "My current permissions let me read and edit in this workspace. I'll start with the save handler."
           ]
@@ -501,12 +501,12 @@
       },
       {
         "alt": [
-          "表单测试生成一次保存成功的记录。",
-          "The form test produces a successful save record."
+          "千问跑过测试，表单生成了保存成功的结果。",
+          "Qwen runs the test and the form reports a successful save."
         ],
         "say": [
           [
-            "chatgpt",
+            "qwen",
             "我执行了测试命令。运行结果显示写入和再次读取都成功。",
             "I ran the test. It confirms both saving and reading the record back."
           ]
@@ -514,12 +514,12 @@
       },
       {
         "alt": [
-          "千问把工具时间线和可用表单放在一起看。",
-          "Qwen compares the tool history with the working form."
+          "白龙娘同千问核对工具时间线和表单。",
+          "ChatGPT and Qwen check the tool timeline and the form."
         ],
         "say": [
           [
-            "qwen",
+            "chatgpt",
             "我可以在工具记录里看到动作，在预览里验证效果。",
             "I can see the actions in the tool history and verify the result in Preview."
           ]

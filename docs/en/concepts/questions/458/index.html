@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I explain a sandbox holding a capacity slot after I stop actively using it? · Grasp</title>
+  <title>Why does the sandbox still use a capacity slot after I step away? · Grasp</title>
   <meta name="description" content="Check whether the backend is a continuously running Docker or Kubernetes environment or an E2B environment governed by pausing. Then check keep-alive and any active IDE connection through Grasp. Verify the real idle start time against pending tasks.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/458/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/458/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How can I explain a sandbox holding a capacity slot after I stop actively using it?</h1><p class="concept-answer">Check whether the backend is a continuously running Docker or Kubernetes environment or an E2B environment governed by pausing. Then check keep-alive and any active IDE connection through Grasp. Verify the real idle start time against pending tasks.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why does the sandbox still use a capacity slot after I step away?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/1.webp" width="900" height="600" alt="Doubao leaves her desk but sees that the sandbox still holds a reservation slot." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;m not chatting anymore. Why hasn&#x27;t the slot cleared?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/2.webp" width="900" height="600" alt="Qwen checks a continuously running machine that still holds its slot." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Check the backend first. Docker and Kubernetes keep the slot until you release them. For E2B, check the pause policy.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/3.webp" width="900" height="600" alt="They trace the active connection to an IDE still running." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>This E2B sandbox still has an IDE connection. Check keep-alive, pending work, and when it actually went idle.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/4.webp" width="900" height="600" alt="Doubao disconnects the idle IDE and gets the slot back after the idle window." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll close the unused connection and confirm it goes idle, then check capacity after the pause policy runs.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../457/">Previous concept</a><a href="../459/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

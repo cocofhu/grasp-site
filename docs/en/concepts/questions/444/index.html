@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can a model work in a test but fail in a workflow? · Grasp</title>
+  <title>The manual test passed. Why does the workflow fail? · Grasp</title>
   <meta name="description" content="Check that node&#x27;s agent, which defaults it inherits, and which active model group is set as the default. Automatic workflow execution uses that default group. The manual test may have selected a different one.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/444/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/444/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why can a model work in a test but fail in a workflow?</h1><p class="concept-answer">Check that node&#x27;s agent, which defaults it inherits, and which active model group is set as the default. Automatic workflow execution uses that default group. The manual test may have selected a different one.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The manual test passed. Why does the workflow fail?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/1.webp" width="900" height="600" alt="Kimi carries a passing manual test to the failing workflow desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The model answered in my manual test. Why does this node fail as soon as it runs?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/2.webp" width="900" height="600" alt="Kimi lays two model setup notebooks side by side." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The manual test used the blue group. Check the failing node&#x27;s agent and the defaults it inherits.</p></div><div class="concept-panel__evidence"><p>Selected groups · example</p><pre><code>Manual: blue
+Workflow node: orange (default)</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/3.webp" width="900" height="600" alt="Kimi follows the node tab to the orange group the manual test never used." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Automatic execution uses the active default group. These records show the test ran with a different group.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/4.webp" width="900" height="600" alt="Kimi reruns a tiny request with the orange setup, and Grok sees the same failure." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I switched the manual test to orange and reproduced it. Now I’ll check that group’s model, endpoint, and credentials.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../443/">Previous concept</a><a href="../445/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

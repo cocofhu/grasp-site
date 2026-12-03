@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>看到沙箱一直占着容量名额没释放，怎么按「后端是 Docker/K8s 还是 E2B」「是否开了保持运行」「有没有挂着本地 IDE SSH 连接」三步解释原因？ · Grasp</title>
+  <title>人走开了，沙箱怎么还占容量？ · Grasp</title>
   <meta name="description" content="先确认是 Docker/K8s 的持续运行还是 E2B 的暂停策略，再看保活是否打开、有无经 Grasp 的 IDE 活跃连接。最后结合任务队列核对真正的空闲起点。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/458/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/458/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>看到沙箱一直占着容量名额没释放，怎么按「后端是 Docker/K8s 还是 E2B」「是否开了保持运行」「有没有挂着本地 IDE SSH 连接」三步解释原因？</h1><p class="concept-answer">先确认是 Docker/K8s 的持续运行还是 E2B 的暂停策略，再看保活是否打开、有无经 Grasp 的 IDE 活跃连接。最后结合任务队列核对真正的空闲起点。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>人走开了，沙箱怎么还占容量？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/1.webp" width="900" height="600" alt="豆包离开桌面，发现沙箱的容量柜仍有预约牌。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我都没在聊天，容量怎么还没空出来？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/2.webp" width="900" height="600" alt="千问查看持续开启的机器，上面的容量牌没有取走。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先看后端。Docker 和 Kubernetes 会持续占位，直到显式释放。E2B 要按暂停策略看。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/3.webp" width="900" height="600" alt="两人顺着连接找到仍开着的 IDE。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>这台 E2B 其实还连着 IDE。再查「保持运行」、是否有待处理任务，以及实际什么时候开始空闲。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/458/4.webp" width="900" height="600" alt="豆包断开闲置 IDE，经过空闲窗口后拿回一块牌。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我关掉不需要的连接，确认进入空闲。等策略触发暂停后再看容量。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../457/">上一个概念</a><a href="../459/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

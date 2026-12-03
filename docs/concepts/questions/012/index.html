@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>AI 干活会不会把我公司线上网站搞挂，或者把主分支代码直接覆盖掉？ · Grasp</title>
+  <title>怎么让任务改动留在测试环境？ · Grasp</title>
   <meta name="description" content="把任务放进测试仓库、测试分支和独立环境，能减少命令误改工作区带来的影响。若给 Agent 生产凭据或主分支推送权限，外部修改仍可能发生。用最小权限、分支保护和人工验收约束交付。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/012/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/012/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>AI 干活会不会把我公司线上网站搞挂，或者把主分支代码直接覆盖掉？</h1><p class="concept-answer">把任务放进测试仓库、测试分支和独立环境，能减少命令误改工作区带来的影响。若给 Agent 生产凭据或主分支推送权限，外部修改仍可能发生。用最小权限、分支保护和人工验收约束交付。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>怎么让任务改动留在测试环境？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/1.webp" width="900" height="600" alt="GLM 在测试分支工作，Claude 看到她差点拿生产凭据。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我在沙箱做测试。如果拿到生产权限，它也能碰线上吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/2.webp" width="900" height="600" alt="Claude 把生产凭据锁回独立抽屉。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>外部服务会按凭据授权。只给这次任务测试库和测试分支需要的权限。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/3.webp" width="900" height="600" alt="Claude 在分支交付的门口查变更。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>主分支加保护。测试通过后还是要人看预览和改动，再决定要不要交付。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/4.webp" width="900" height="600" alt="GLM 在测试机验证，远处生产屏保持原样。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我跑的是测试订单。生产环境和主分支没有接收这次改动。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../011/">上一个概念</a><a href="../013/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

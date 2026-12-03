@@ -1,0 +1,590 @@
+{
+  "071": {
+    "title": [
+      "推荐选项和必须遵守的业务规则怎么分开？",
+      "How do I distinguish a recommendation from a business rule?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 把标了推荐的选项和业务边界放在两张卡上。",
+          "Claude puts a recommendation and a business boundary on separate cards."
+        ],
+        "say": [
+          [
+            "claude",
+            "我推荐选这套导出库。订单范围有什么必须遵守的规则？",
+            "I recommend this export library. What order-scope rules must the feature follow?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼圈住财务的部门权限。",
+          "DeepSeek Whale circles Finance's department restriction."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "财务只能读自己部门的订单。这一条必须遵守。",
+            "Finance can read orders in its own department only. That restriction is required."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将可换的技术选项放在另外一侧。",
+          "Claude sets the interchangeable implementation choice on the other side."
+        ],
+        "say": [
+          [
+            "claude",
+            "CSV 库是我的建议。我可以换实现，但继续遵守部门范围。",
+            "The CSV library is my recommendation. I can change the implementation and preserve the department restriction."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼提交了两条标注不同优先级的答案。",
+          "DeepSeek Whale submits the answer with the two priorities labeled."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在卡片里写「部门范围必需，导出库可调整」，验收时先核对权限。",
+            "I'll mark department scope as required and library choice as flexible, then verify permissions first."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "批准的规则",
+            "Approved decisions"
+          ],
+          "lines": [
+            [
+              "硬规则：只读本部门",
+              "Required: own department only"
+            ],
+            [
+              "实现建议：CSV 库可替换",
+              "Flexible: use an equivalent CSV library"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "072": {
+    "title": [
+      "什么时候先做一个能点的 HTML 原型？",
+      "When should we build a clickable HTML prototype first?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 拿着两份不同的导出按钮布局。",
+          "Gemini holds two possible layouts for Export."
+        ],
+        "say": [
+          [
+            "gemini",
+            "大家还在争按钮放哪，点了以后看到什么。先写正式代码会反复改。",
+            "We're still debating where Export goes and what appears after a click. Writing production code now would mean rework."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用两个假的订单做出一个小静态页。",
+          "Kimi creates a small static page with two fictional orders."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我用 page.html 先做能点的版本，只验证布局、提示和操作路径。",
+            "I'll make a clickable page.html to test the layout, feedback, and click path."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 点击原型，发现按钮与筛选放得太远。",
+          "Gemini clicks through the prototype and finds Export too far from the filter."
+        ],
+        "say": [
+          [
+            "gemini",
+            "点一遍才发现人会先改筛选。把导出按钮挪到筛选旁。",
+            "Trying it shows people will filter first. Let's move Export next to the filter."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在正式版的测试机前摆上权限与真实数据的检查。",
+          "Kimi brings permission and real-data checks to the runnable version."
+        ],
+        "say": [
+          [
+            "kimi",
+            "布局先定下来。真实权限、数据量和实际 CSV 让可运行版本再证明。",
+            "We can settle the layout now. Verify permissions, data volume, and the actual CSV in a runnable build."
+          ]
+        ]
+      }
+    ]
+  },
+  "073": {
+    "title": [
+      "原型只用假数据，能先拍板什么？",
+      "What can I approve in a prototype with fake data?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开两条假订单的可点原型。",
+          "DeepSeek Whale opens a clickable prototype with two fictional orders."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "假数据也能试一遍。导出在筛选右边，就不用来回找。",
+            "We can try it with fake data. Putting Export next to the filter keeps both actions together."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 在原型中切换到加载和空列表。",
+          "Gemini switches the prototype to loading and empty states."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我先定按钮文字和操作顺序，再切一下加载和没有订单的提示。",
+            "Let's decide button wording and action order, then inspect loading and empty messages."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她把同一个原型切窄到手机宽度。",
+          "She narrows the same prototype to a mobile width."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "手机也要能点。没有订单时要告诉人为什么没有结果。",
+            "The button has to work on a phone too. The empty state should explain why there are no results."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 留下后续的真实规则验收单。",
+          "Gemini leaves a follow-up check for real-data rules."
+        ],
+        "say": [
+          [
+            "gemini",
+            "界面和反馈确定了。真实订单的权限和导出逻辑在运行测试里验。",
+            "Layout and feedback are settled. The runtime tests will verify actual order permissions and export logic."
+          ]
+        ]
+      }
+    ]
+  },
+  "074": {
+    "title": [
+      "手机上按钮挤一起，怎样发一条能复现的反馈？",
+      "The buttons crowd together on mobile. How do I report it?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包并排打开桌面和手机预览。",
+          "Doubao compares the desktop and phone previews."
+        ],
+        "say": [
+          [
+            "doubao",
+            "电脑上两个按钮都有空间，手机上已经叠在一起。",
+            "Both buttons fit on desktop, but they overlap on my phone."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 把预览宽度切到需要检查的尺寸。",
+          "Gemini sets the preview to the width that shows the problem."
+        ],
+        "say": [
+          [
+            "gemini",
+            "选手机视口或用真实手机打开。把出现问题的宽度和组件记下来。",
+            "Use a mobile viewport or an actual phone. Record the width and the affected component."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包圈出重叠的「导出」和「筛选」。",
+          "Doubao marks the overlapping Export and Filter buttons."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我写「390 像素时，导出和筛选按钮重叠。窄屏应换行」。再附上截图。",
+            "I'll report: “At 390 pixels, Export and Filter overlap. They should wrap on narrow screens.” I'll attach a screenshot."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "复现条件",
+            "Repro condition"
+          ],
+          "lines": [
+            [
+              "宽度 390 px → 导出与筛选应换行",
+              "390 px wide → Export and Filter should wrap"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 在同样窄的屏幕分别点通两个按钮。",
+          "Gemini verifies both buttons at the same narrow width."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我在同样宽度复测，分别能点，两处文字都完整。",
+            "At the same width, both buttons are clickable and their labels are fully visible."
+          ]
+        ]
+      }
+    ]
+  },
+  "075": {
+    "title": [
+      "怎样用「取点」把预览里的按钮指给 Agent？",
+      "How do I point the agent to a specific button in Preview?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开预览，看到想改的导出按钮。",
+          "DeepSeek Whale opens Preview and spots the Export button that needs work."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "订单页上有两个导出。我想指出右上角这个。",
+            "There are two Export buttons. I want to point out the one at the upper right."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 提示她开启取点，鼠标框住目标。",
+          "Claude points to the picker as the pointer outlines the target."
+        ],
+        "say": [
+          [
+            "claude",
+            "打开「取点」，选中带问题的那个元素。",
+            "Turn on the picker and select the element with the problem."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她在正确位置加上文字和期望。",
+          "She adds an observation and expected behavior to the selected spot."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这里按钮挡住搜索框。我希望它移到筛选旁边。",
+            "This button covers the search box. It should move next to the filter."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 收到缩略图、元素位置和反馈。",
+          "Claude receives the screenshot, element location, and feedback."
+        ],
+        "say": [
+          [
+            "claude",
+            "我收到了选中位置、相关截图和你的文字。我会用这三样定位。",
+            "I have the selected position, the screenshot, and your note. I'll use all three to locate it."
+          ]
+        ]
+      }
+    ]
+  },
+  "077": {
+    "title": [
+      "验收导出功能，截图、CSV 和测试报告各证明什么？",
+      "What do a screenshot, CSV, and test report each prove?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手里拿着一张漂亮的按钮截图。",
+          "DeepSeek Whale holds a polished screenshot of Export."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "截图看起来对了。CSV 的记录也一定对吗？",
+            "The screenshot looks right. Does the file contain the right rows too?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开实际下载的两行文件与订单做对照。",
+          "Claude opens the actual two-row CSV and checks it against the orders."
+        ],
+        "say": [
+          [
+            "claude",
+            "截图证明按钮位置和状态。打开样例 CSV，才能看到实际导出的列和记录。",
+            "The screenshot shows layout and state. The downloaded CSV shows which columns and records actually came out."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 展开分别验证空结果、权限和错误的测试报告。",
+          "Claude opens the test report with separate checks for empty results, permissions, and errors."
+        ],
+        "say": [
+          [
+            "claude",
+            "测试报告回答边界验证了哪些。比如零条记录、没有权限、下载失败。",
+            "The test report shows which edge cases were checked, such as zero rows, denied access, and download failure."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把三个证据配到同一次运行。",
+          "DeepSeek Whale puts all three pieces of evidence with the same run."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "都从这次运行取。我看界面、验文件，也能知道还少测了哪条。",
+            "I'll use evidence from this run. That lets me review the interface and file and see which cases are still untested."
+          ]
+        ]
+      }
+    ]
+  },
+  "078": {
+    "title": [
+      "半路改需求，怎样让 Agent 知道哪条要换？",
+      "The requirements changed mid-task. How do I show exactly what changed?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 收到新的业务指令，手里还留着旧单。",
+          "Grok gets a new business instruction while holding the old request."
+        ],
+        "say": [
+          [
+            "grok",
+            "老板刚改了范围。旧版动作还在同一个会话里。",
+            "The lead just changed the scope. The old instruction is still in this session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把取消、保留、替换的三张纸分开。",
+          "Kimi separates canceled, retained, and replacement rules."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在当前会话分别写取消哪条、保留哪条、新规则是什么。",
+            "In this session, list what is canceled, what stays, and the replacement rule."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把筛选范围、隐私限制和新增列标在不同纸条上。",
+          "Grok writes the filter, privacy condition, and new column requirements on separate slips."
+        ],
+        "say": [
+          [
+            "grok",
+            "取消全量导出，保留隐藏手机号。改为导待发货并增加金额列。",
+            "Cancel full export. Continue excluding phone numbers. Export awaiting shipment and add the amount column."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "新的规格",
+            "Revised specification"
+          ],
+          "lines": [
+            [
+              "取消：全量",
+              "Cancel: all orders"
+            ],
+            [
+              "保留：隐藏手机号",
+              "Keep: exclude phone numbers"
+            ],
+            [
+              "替换：待发货 + 金额",
+              "Replace with: awaiting shipment + amount"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 复述新规则，并先打开受影响的两个文件记录。",
+          "Kimi repeats the revised rule and opens the records for affected files."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我先复述给你确认，列出受影响的导出逻辑和测试，再开始改。",
+            "I'll repeat it for confirmation and list the affected export logic and tests before editing."
+          ]
+        ]
+      }
+    ]
+  },
+  "079": {
+    "title": [
+      "对话太长，怎样把最初要求重新对齐？",
+      "The conversation got long. How do I restore the agreed requirements?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼翻动一长串早期聊天。",
+          "DeepSeek Whale scrolls through a long conversation."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "它开始忘记最早说过的部门权限。我需要把哪几条再说一遍？",
+            "It started forgetting our department restriction. What should I restate?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从历史里挑出仍生效的规则和未完成事项。",
+          "Kimi pulls active rules and open work out of the history."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发一段短清单：仍有效的需求、已作的决定、还没做完的事。",
+            "Send a short checklist of active requirements, decisions already made, and what's left."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼递上一张精简清单，再单独发整理命令。",
+          "DeepSeek Whale hands over the short checklist and sends the compact command by itself."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我重新写下部门限制。对话很长，再单独发 /compact，下一轮继续。",
+            "I'll restate the department restriction. This thread is long, so I'll send /compact on its own and continue next turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 回到此前签过的条件，重新点验一条。",
+          "Kimi returns to the earlier approved condition and verifies it again."
+        ],
+        "say": [
+          [
+            "kimi",
+            "重要旧决定可以明确引用。下一轮先复述这些条件，我们再继续改。",
+            "Explicitly reference important earlier decisions. In the next turn, restate them before resuming the edits."
+          ]
+        ]
+      }
+    ]
+  },
+  "080": {
+    "title": [
+      "一句话怎样写成同事也能照着验收的标准？",
+      "How do I write a one-sentence acceptance check someone else can run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备把任务交给没参与编码的同事。",
+          "DeepSeek Whale prepares to hand over the task to a teammate who did not implement it."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "要交别人验收，我该怎么写一条不用懂代码的标准？",
+            "How do I give someone an acceptance check they can run without knowing the code?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同一个页面依次指出入口和要点的按钮。",
+          "Claude points to the entry page and the button to use."
+        ],
+        "say": [
+          [
+            "claude",
+            "写出从哪打开、点什么、看到什么算通过。带上测试角色或条件。",
+            "State where to start, what to click, and what proves it passed. Include the test role or condition."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼用测试账号亲手完成筛选和导出。",
+          "DeepSeek Whale uses a test account to filter and export."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "用测试账号打开订单列表，筛待发货并点导出。",
+            "Open Orders as the test user, select Awaiting shipment, and click Export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在接手者电脑上打开文件核对最后一条。",
+          "Claude opens the file on the other person's computer and checks the result."
+        ],
+        "say": [
+          [
+            "claude",
+            "下载的 CSV 只含待发货订单，就算通过。",
+            "It passes if the downloaded CSV contains only orders awaiting shipment."
+          ]
+        ]
+      }
+    ]
+  }
+}

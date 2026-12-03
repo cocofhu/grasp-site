@@ -1,0 +1,602 @@
+{
+  "091": {
+    "title": [
+      "沙箱预览和生产网站有什么关系？",
+      "How does Preview relate to the production site?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼先打开测试应用的预览，再看自己的线上页面。",
+          "DeepSeek Whale opens a preview, then checks the live site separately."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "预览里多了导出按钮，线上顾客也能看见了吗？",
+            "The preview has Export. Can customers on the live site see it yet?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将沙箱里启动的应用与生产部署分开。",
+          "Claude points to the sandbox app and production deployment in different places."
+        ],
+        "say": [
+          [
+            "claude",
+            "预览显示这次沙箱里跑起来的版本。顾客访问的是线上已部署版本。",
+            "Preview shows the version running in this sandbox. Customers use the version deployed to production."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她发现预览里的数据取决于连上的数据库。",
+          "She notices that preview data depends on which database the app uses."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "那我先核对预览连到哪里，避免用真实顾客资料做下载试验。",
+            "I'll check what Preview connects to before running an export against customer data."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将预览接到测试订单后交她验收。",
+          "Claude connects the preview to test orders and hands it back for review."
+        ],
+        "say": [
+          [
+            "claude",
+            "用测试库或脱敏样例验收。线上发布按团队流程另做。",
+            "Review using a test database or redacted samples. Release to production through the team's deployment flow."
+          ]
+        ]
+      }
+    ]
+  },
+  "092": {
+    "title": [
+      "沙箱怎样访问私有仓库或内网服务？",
+      "How can a sandbox reach a private repo or internal service?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在同一任务中试用私有仓库与内部 API，遇到两种不同结果。",
+          "Kimi tries the private repo and internal API in one task and gets two different results."
+        ],
+        "say": [
+          [
+            "kimi",
+            "仓库能读，内网 API 却连接超时。现在先查什么？",
+            "The repo is readable, but the internal API times out. What should I check?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问先核对仓库的匹配凭据，再看内网路由。",
+          "Qwen checks the repository credential, then the internal network route."
+        ],
+        "say": [
+          [
+            "qwen",
+            "私有库用匹配凭据。内网服务要先有管理员允许的网络路径，再用服务要求的授权。",
+            "A private repo needs a matching credential. An internal service needs an allowed network route and the service's own authorization."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从沙箱实际出口检查连接，在权限范围内修复。",
+          "Kimi checks connectivity from the sandbox's actual network within her access."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我从这台沙箱验证 DNS 和连接，不改已有的仓库凭据。",
+            "I'll check DNS and connectivity from this sandbox and leave the repo credential alone."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问验证管理员开通的具体路径。",
+          "Qwen verifies the specific route approved by the administrator."
+        ],
+        "say": [
+          [
+            "qwen",
+            "允许的路径通了，再验证只读操作。访问能力来自网络策略和授权。",
+            "Now that the approved route works, verify a read-only operation. Network policy and authorization control access."
+          ]
+        ]
+      }
+    ]
+  },
+  "093": {
+    "title": [
+      "预览里改好了，为什么 GitHub 上还看不到？",
+      "Why is my preview updated but GitHub still shows the old code?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在预览点到新导出，远端分支还停在旧提交。",
+          "DeepSeek Whale sees the new Export button while the remote branch still shows the old commit."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我已经看见改版了，GitHub 怎么还没有这段代码？",
+            "I can see the change in Preview. Why isn't the code on GitHub?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把改过的文件放在这个沙箱的工作台上。",
+          "Claude lays the edited files on this sandbox's workbench."
+        ],
+        "say": [
+          [
+            "claude",
+            "现在文件只在沙箱副本。先检查差异，再提交到有权限的目标分支。",
+            "The edits are in the sandbox copy. Review the diff, then commit to a branch you are allowed to use."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她把递交后的提交号与仓库目标分支对照。",
+          "She compares the pushed commit with the target branch in the repository."
+        ],
+        "say": [
+          [
+            "claude",
+            "推送成功后，GitHub 上这条分支就能看到提交。",
+            "Once the push succeeds, the remote branch shows the commit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼拿着已推分支在团队审核入口等待。",
+          "DeepSeek Whale takes the pushed branch to the team's review gate."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "接下来需要进主分支的话，按团队流程开 PR、评审、合并。",
+            "To put it on main, we'll open a PR, get it reviewed, and merge through the team's process."
+          ]
+        ]
+      }
+    ]
+  },
+  "094": {
+    "title": [
+      "关浏览器、保存停止、关闭会话，分别会怎样？",
+      "What happens when I close the browser, save and stop, or close a session?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 合上笔记本浏览器，另一张桌上的沙箱还亮着。",
+          "Grok closes her browser while the sandbox stays lit on another desk."
+        ],
+        "say": [
+          [
+            "grok",
+            "我只是关了标签。任务记录和工作台怎么都还在？",
+            "I only closed the tab. Why can I still find the run and its workbench?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在原任务上选择保存并停止，留下恢复盒。",
+          "Kimi chooses Save and stop and leaves a recovery box for the same session."
+        ],
+        "say": [
+          [
+            "kimi",
+            "关标签一般只断开浏览器。要释放运行资源又留恢复点，选「保存并停止」。",
+            "Closing a tab normally disconnects the browser. Use Save and stop to free resources and keep a recovery point."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在关闭另一个实验会话前拿走需要保留的结果。",
+          "Grok takes the results she needs before closing a separate test session."
+        ],
+        "say": [
+          [
+            "grok",
+            "关闭会话会清理环境和恢复点。这份我要留的报告先单独存。",
+            "Closing a session cleans up the environment and recovery points. I'll save this report elsewhere first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在空闲列表确认 E2B 的自动暂停状态。",
+          "Kimi checks the E2B auto-pause state on the idle list."
+        ],
+        "say": [
+          [
+            "kimi",
+            "E2B 也能按空闲策略自动暂停。回来先确认这条的实际状态。",
+            "E2B can pause automatically under the idle policy. Check this session's actual state when you return."
+          ]
+        ]
+      }
+    ]
+  },
+  "095": {
+    "title": [
+      "保存再停止，为什么团队能空出一个名额？",
+      "How does saving and stopping free a team capacity slot?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包的两个任务和同事的新任务一起挤在容量柜前。",
+          "Doubao's two tasks and a teammate's new task reach the same capacity shelf."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我想明天继续这条，今天同事却等不到可用名额。",
+            "I want to resume this tomorrow, but my teammate is waiting for a slot today."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把当前任务文件放进可恢复的收纳盒。",
+          "Qwen stores this task's files in a recovery box."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先保存，再停止。已经保存的工作留下，运行的 CPU、内存和名额释放。",
+            "Save and then stop. Recoverable work stays, and the running CPU, memory, and capacity slot are released."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看见空出来的位置被新任务占用。",
+          "Doubao sees the teammate's task take the free slot."
+        ],
+        "say": [
+          [
+            "doubao",
+            "同事可以开任务了。我明天有名额时再恢复。",
+            "My teammate can start now. I'll resume tomorrow when there is space."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "第二天千问取回工作区，按后端恢复所需的服务。",
+          "The next day Qwen restores the workspace and restarts services as required for that backend."
+        ],
+        "say": [
+          [
+            "qwen",
+            "回来确认文件已经恢复。应用服务怎么接上，要看后端能保留什么。",
+            "On return, verify that the files were restored. What happens to running services depends on the backend."
+          ]
+        ]
+      }
+    ]
+  },
+  "096": {
+    "title": [
+      "恢复沙箱时，文件和正在跑的进程都会回来吗？",
+      "Does resuming bring back files and running processes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 拿着保存的目录和正在跑测试的记录。",
+          "Kimi holds the saved directory and the record of a running test."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我保存了一次工作。恢复后文件和这个测试进程都还在吗？",
+            "I saved the task. Do the files and the running test both come back?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 在新容器里放回原工作区，终端进程重新启动。",
+          "GLM restores the workspace to a new container and starts the terminal process again."
+        ],
+        "say": [
+          [
+            "glm",
+            "Docker 或 K8s 常规恢复会重建容器和还原工作区。之前进程的内存不会接回来。",
+            "Ordinary Docker or K8s recovery rebuilds the container and restores workspace files. Previous process memory is gone."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 观察原生暂停恢复的一台 E2B 机器。",
+          "Kimi watches a natively paused E2B sandbox resume."
+        ],
+        "say": [
+          [
+            "kimi",
+            "E2B 内存暂停或相应快照可以保留进程状态。",
+            "An E2B memory pause or compatible snapshot can preserve process state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 把已经断开的外部连接重新接上。",
+          "GLM reconnects a dropped external connection."
+        ],
+        "say": [
+          [
+            "glm",
+            "回来先核对服务与进程。原先的外部网络连接需要重新建立。",
+            "Check the services and processes after resuming. Reestablish the external network connections."
+          ]
+        ]
+      }
+    ]
+  },
+  "097": {
+    "title": [
+      "为什么 E2B 会自动休息，Docker 和 K8s 还在跑？",
+      "Why does E2B pause on idle while Docker and K8s keep running?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼隔天发现两台后端的状态不同。",
+          "DeepSeek Whale returns to see two backends in different states."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "同样一晚上没用，为什么这台暂停了，另一台还占着资源？",
+            "Both were unused overnight. Why did one pause while the other still uses resources?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 E2B 的空闲记录旁指向暂停状态。",
+          "Claude points to an E2B pause in the idle record."
+        ],
+        "say": [
+          [
+            "claude",
+            "Grasp 的自动空闲回收用在 E2B。它可以原生暂停，留可恢复状态。",
+            "Grasp uses automatic idle reclaim for E2B. Native pause keeps recoverable state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "另一台容器后端保持供电。",
+          "The container-backed workstation stays powered."
+        ],
+        "say": [
+          [
+            "claude",
+            "Docker 和 K8s 通常继续运行。要释放，按需要停止、关闭或结束对应运行。",
+            "Docker and K8s normally keep running. Release them by stopping, closing, or canceling the run as appropriate."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼查看每一台的后端与状态，而不是按时间猜。",
+          "DeepSeek Whale checks each sandbox's backend and status instead of guessing from the time."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先看后端标签，再核对各自的生命周期和容量。",
+            "I'll start with the backend label, then check lifecycle and capacity for each one."
+          ]
+        ]
+      }
+    ]
+  },
+  "098": {
+    "title": [
+      "Agent 的浏览器和云桌面分别能做什么？",
+      "What can an agent do with its browser and cloud desktop?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘在任务浏览器打开订单页。",
+          "ChatGPT opens the orders page in the task's browser."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "网页验证我可以点按钮、读页面和留截图。",
+            "For a web check, I can click buttons, inspect the page, and capture a screenshot."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 要检查需要图形界面的应用。",
+          "Gemini needs to inspect an app with a graphical interface."
+        ],
+        "say": [
+          [
+            "gemini",
+            "这次还要打开一个桌面应用，得有图形桌面与配套工具。",
+            "This time we also need a desktop app. That requires a desktop environment and compatible tools."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘在沙箱中操作键鼠并观察屏幕。",
+          "ChatGPT uses keyboard and mouse controls and checks the sandbox display."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "配置好以后，我能读屏、用键盘和鼠标操作沙箱里的桌面。",
+            "With those set up, I can read the screen and use the keyboard and mouse on the sandbox desktop."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 检查任务绑定的来宾机和账号。",
+          "Gemini checks the guest and account assigned to the task."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我确认这是任务沙箱的桌面和账号，再核对留下的截图和结果。",
+            "I'll confirm we're using the task's sandbox desktop and account, then review the screenshot and result."
+          ]
+        ]
+      }
+    ]
+  },
+  "099": {
+    "title": [
+      "沙箱信息面板哪里看保存进度和估算费用？",
+      "Where do I find save status and the estimated cost?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开工作台旁的沙箱信息面板。",
+          "DeepSeek Whale opens the sandbox information panel."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这条昨天保存过吗？顺便看看本次用了多少 Token。",
+            "Was this session saved yesterday? I'd also like to see its token usage."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在面板状态区看后端、最近保存和 E2B 自动暂停。",
+          "Kimi checks the backend, latest save, and E2B pause information in the status area."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先看后端和运行或恢复状态，再找最近保存。E2B 也有自动暂停信息。",
+            "Start with the backend and running or recovery state, then look for the latest save. E2B also shows auto-pause details."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼展开基本信息，比较路径与上报的用量。",
+          "DeepSeek Whale expands the details to see the path and reported usage."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "展开基本信息，可以看到工作区和已上报的 Token。",
+            "Expanding the details shows the workspace and reported tokens."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在同一面板查看已配置单价算出的估算。",
+          "Kimi checks the estimate calculated from configured rates."
+        ],
+        "say": [
+          [
+            "kimi",
+            "「任务价值」按已知模型单价估算。先看这次是否有足够用量数据。",
+            "Task value is estimated from known model prices. Check whether this run reported enough usage data."
+          ]
+        ]
+      }
+    ]
+  },
+  "100": {
+    "title": [
+      "用一个例子记住两次任务怎样隔开、一次任务怎样接力",
+      "Remember separate runs and shared steps with one example"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼和 Claude 从同一份订单样件各领一份。",
+          "DeepSeek Whale and Claude each take a copy of the same orders sample."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我改导出，你改筛选。两项运行各带一份副本。",
+            "I'll work on Export and you on filters. Each run gets its own copy."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 换掉本桌文件，大肥鱼的样件仍在。",
+          "Claude replaces a file at her bench while DeepSeek Whale's sample stays intact."
+        ],
+        "say": [
+          [
+            "claude",
+            "我在这张桌子改错，另一张桌子的文件还能用。",
+            "If I make a mistake at this bench, the file on your bench is still usable."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她把本项改好的样件留在原桌，测试从这里开工。",
+          "She leaves the updated sample on the same bench for testing."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "同一次运行里，实现改完留在桌上，测试用的就是这份新样件。",
+            "Within one run, implementation leaves the update at the workbench and testing uses that same copy."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "两份通过的样件一起来到合并点等待核对。",
+          "The two reviewed copies arrive together for a merge check."
+        ],
+        "say": [
+          [
+            "claude",
+            "最后要一起交付，再在合并入口核对两份变化。",
+            "When we're ready to ship both, we'll check the changes together at the merge point."
+          ]
+        ]
+      }
+    ]
+  }
+}

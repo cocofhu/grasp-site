@@ -1,0 +1,670 @@
+{
+  "031": {
+    "title": [
+      "有 API Key，为什么还要填服务地址和协议？",
+      "Why do I need an endpoint and a protocol in addition to the API key?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 给出同一个已验证的凭据封套，终端却没收到回复。",
+          "Kimi provides a verified credential envelope but gets no reply."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这个 Key 是可用的，请求为什么还失败？",
+            "The key is valid. Why does the request still fail?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 追着寄错柜台的包裹到另一个地址。",
+          "Gemini follows a parcel sent to the wrong counter."
+        ],
+        "say": [
+          [
+            "gemini",
+            "Base URL 决定请求送到哪。地址写错，包裹就去了别处。",
+            "The base URL determines where the request goes. A wrong address sends it somewhere else."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 另对照同一柜台要求用的请求格式。",
+          "Gemini checks the format required by the correct counter."
+        ],
+        "say": [
+          [
+            "gemini",
+            "协议还决定怎么封包、用哪个鉴权方式。要按供应商提供的兼容格式来。",
+            "The protocol controls the request format and authentication. Use the compatible format the provider specifies."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在正确柜台送出一张小测试单。",
+          "Kimi sends a short test to the correct counter."
+        ],
+        "say": [
+          [
+            "kimi",
+            "我用匹配的地址和协议跑一条短请求，现在有回复了。",
+            "I retried with the matching endpoint and protocol. Now it responds."
+          ]
+        ]
+      }
+    ]
+  },
+  "032": {
+    "title": [
+      "产品名字和接口里的模型 ID 有什么区别？",
+      "How is a display name different from a model ID?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘把常见产品昵称写在一张便笺上。",
+          "ChatGPT writes a familiar product name on a note."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "模型设置里应该填宣传页面上的名字吗？",
+            "Should I enter the name from the product page in model settings?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把宣传页和接口目录摆到不同位置。",
+          "Qwen sets the product page and API catalog side by side."
+        ],
+        "say": [
+          [
+            "qwen",
+            "产品名是给人辨认的。接口只认供应商发布的完整模型 ID。",
+            "A display name helps people recognize the model. The API expects the complete ID published by the provider."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘找到所选端点的模型条目。",
+          "ChatGPT finds the entry for her chosen endpoint."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我从目录拷贝这一条的完整 ID，粘贴到模型组。",
+            "I'll copy this entry's full ID from the catalog into the model group."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "只演示格式",
+            "Format example"
+          ],
+          "lines": [
+            [
+              "产品名：Shop Chat",
+              "Display name: Shop Chat"
+            ],
+            [
+              "模型 ID：acme/shop-chat-v2",
+              "Model ID: acme/shop-chat-v2"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问收到新配模型组的短回复。",
+          "Qwen receives a reply from the configured model group."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这次保存后用同一地址和账号试一句，确保这个部署能调用它。",
+            "After saving, test with the same endpoint and account to confirm this deployment can call it."
+          ]
+        ]
+      }
+    ]
+  },
+  "033": {
+    "title": [
+      "模型 ID 的供应商前缀和斜杠要留吗？",
+      "Do I keep the provider prefix and slash in a model ID?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿着只剩短名称的标签，接口没有找到模型。",
+          "Doubao holds a shortened label, and the provider cannot find its model."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我以为斜杠前面是说明文字，删掉以后就找不到模型。",
+            "I thought the part before the slash was decoration. Removing it made the model disappear."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把完整的标签对回供应商的目录。",
+          "Kimi matches the full label to the provider's catalog."
+        ],
+        "say": [
+          [
+            "kimi",
+            "前缀和斜杠都属于 ID。照官方列表逐字保留。",
+            "The prefix and slash are part of the ID. Keep the official ID character for character."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在列表暂时打不开时输入完整条目。",
+          "Doubao enters the full ID while the catalog is unavailable."
+        ],
+        "say": [
+          [
+            "doubao",
+            "列表现在打不开。我核对地址，从文档手填完整 ID 来试。",
+            "The catalog isn't opening. I'll verify the endpoint and enter the complete ID from the docs."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "演示格式",
+            "Format example"
+          ],
+          "lines": [
+            [
+              "acme/shop-chat-v2",
+              "acme/shop-chat-v2"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 看见短测试从指定模型返回。",
+          "Kimi sees the short test return from the intended model."
+        ],
+        "say": [
+          [
+            "kimi",
+            "同一个地址返回了回复，完整 ID 确认可用。",
+            "The same endpoint returned a reply, confirming the complete ID works."
+          ]
+        ]
+      }
+    ]
+  },
+  "034": {
+    "title": [
+      "为什么把编码工具、凭据和模型存成一组？",
+      "Why save the coding tool, credential, and model as a group?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 桌上有几份相同的调用配置。",
+          "Claude has several copies of the same connection setup."
+        ],
+        "say": [
+          [
+            "claude",
+            "三个 Agent 都用同一套调用方式。我需要分别填三遍吗？",
+            "Three agents use the same connection setup. Do I have to enter it three times?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把工具、凭据和模型放到同一只资料盒。",
+          "Qwen groups the tool, credential, and model in one folder."
+        ],
+        "say": [
+          [
+            "qwen",
+            "把它们保存成模型组，多个 Agent 和会话可以复用。",
+            "Save them as a model group that multiple agents and sessions can reuse."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 为一个不同编码工具另开一只配置盒。",
+          "Claude creates a new setup folder for a different coding tool."
+        ],
+        "say": [
+          [
+            "claude",
+            "这个 Agent 要换工具，我先建新组，选它能用的凭据和模型。",
+            "This agent needs a different tool. I'll make a new group with the credential and model that tool supports."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把一个 Agent 的链接接到新组。",
+          "Qwen attaches one agent to the new group."
+        ],
+        "say": [
+          [
+            "qwen",
+            "改这个 Agent 的绑定后跑一次短测试。其他 Agent 继续使用原组。",
+            "Bind this agent to the new group and run a short test. The other agents still use the original group."
+          ]
+        ]
+      }
+    ]
+  },
+  "035": {
+    "title": [
+      "Agent Studio 能选哪些工具？授权入口在哪？",
+      "Which tools can I select in Agent Studio, and where do I authorize them?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在 Studio 工具列表前比较几张工作牌。",
+          "Gemini compares tool choices in Agent Studio."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我在选负责写代码的工具。Studio 里有哪些可选项？",
+            "I'm choosing a coding tool. Which options does Studio provide?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把当前工具清单打开给 Gemini 看。",
+          "Qwen opens the current tool list."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先以这套部署的工具清单为准。",
+            "Start with the tool list in your deployment."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "原生支持的工具",
+            "Native tools"
+          ],
+          "lines": [
+            [
+              "Codex · Claude Code · Cursor · OpenCode",
+              "Codex · Claude Code · Cursor · OpenCode"
+            ],
+            [
+              "CodeBuddy · Trae · DeepSeek Harness · Kimi Code",
+              "CodeBuddy · Trae · DeepSeek Harness · Kimi Code"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 点开一张工具牌对应的凭据表单。",
+          "Gemini opens the credential form for one selected tool."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我点进选中的工具，它列出了可用的账号授权和 API 选项。",
+            "The form for the selected tool shows the account and API options it supports."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把选好的凭据送入一次简短验证。",
+          "Qwen takes the chosen credential through a short verification."
+        ],
+        "say": [
+          [
+            "qwen",
+            "按表单提供的方式接好，再绑定模型组、发短消息验证。",
+            "Use an option the form offers, then bind the model group and verify with a short request."
+          ]
+        ]
+      }
+    ]
+  },
+  "036": {
+    "title": [
+      "用自己的 ChatGPT 账号，怎样给 Codex 授权？",
+      "How do I authorize Codex with my ChatGPT account?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘打开凭据页的 Codex 设备登录。",
+          "ChatGPT opens Codex device sign-in on the Credentials page."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我选 Codex 的 ChatGPT 设备码登录，从这里开始。",
+            "I'll start with ChatGPT device sign-in for Codex."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在单独的官方认证页核对登录。",
+          "Kimi checks the sign-in on the separate official authorization page."
+        ],
+        "say": [
+          [
+            "kimi",
+            "按凭据页指引，在官方认证页确认你自己的账号。",
+            "Follow the Credentials page and confirm your own account at the official authorization site."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "另一条流程里，白龙娘从凭据页递交遮住内容的授权文件。",
+          "In the alternative flow, ChatGPT submits a covered local authorization file through Credentials."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "也可以从凭据页导入符合要求的本地登录文件。文件里有敏感信息。",
+            "You can also import a supported local login file through Credentials. Its contents are sensitive."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "本地文件位置",
+            "Local file location"
+          ],
+          "lines": [
+            [
+              "~/.codex/auth.json",
+              "~/.codex/auth.json"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 检查刷新状态并指出需要再次授权的情况。",
+          "Kimi checks the refresh state and points to the case where sign-in is needed again."
+        ],
+        "say": [
+          [
+            "kimi",
+            "有效的刷新凭据由 Grasp 提前续期。授权撤销或刷新失败，回凭据页重新登录。",
+            "Grasp refreshes a valid credential in advance. If authorization is revoked or refresh fails, return to Credentials to sign in again."
+          ]
+        ]
+      }
+    ]
+  },
+  "037": {
+    "title": [
+      "为什么沙箱能装的 CLI，有些在 Studio 里选不到？",
+      "Why are some sandbox CLIs missing from Agent Studio?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在沙箱装过 CLI 后，回到 Studio 查工具菜单。",
+          "Gemini checks Studio's tool menu after setting up a CLI in the sandbox."
+        ],
+        "say": [
+          [
+            "gemini",
+            "我看到沙箱能跑这些 CLI，为什么 Studio 菜单没同样的选项？",
+            "The sandbox can run these CLIs. Why doesn't Studio list the same options?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 指向 Studio 自己的产品工具设置。",
+          "GLM points to Studio's tool-specific settings."
+        ],
+        "say": [
+          [
+            "glm",
+            "原生工具有产品里的模型绑定、配置校验和运行入口。",
+            "Native tools have model binding, configuration validation, and a run entry point in the product."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 从另一张沙箱工作台打开桥接运行时。",
+          "Gemini opens the bridge runtime at a separate sandbox workbench."
+        ],
+        "say": [
+          [
+            "gemini",
+            "桥接适配跑在沙箱运行时，一般还要先准备 CLI 和授权。",
+            "Bridge adapters run inside the sandbox and typically need a CLI and authorization set up."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 回到产品实际给出的工具列表。",
+          "GLM returns to the tool list the product actually provides."
+        ],
+        "say": [
+          [
+            "glm",
+            "Studio 能选什么，看当前版本的能力清单。安装了一个 CLI，只证明环境里有它。",
+            "The capability list for your current release determines what Studio can select. Installing a CLI makes it available in the environment."
+          ]
+        ]
+      }
+    ]
+  },
+  "038": {
+    "title": [
+      "只有一个模型 Key、还没仓库，能先跑起来吗？",
+      "Can I start with one model key and no repository?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在安装向导停在 Git 那一步。",
+          "DeepSeek Whale pauses at the Git step of the setup wizard."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只有一个模型 Key，手边没项目仓库。",
+            "I have one model key and no repository yet."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把验证通过的模型组绑给当前 Agent。",
+          "Claude assigns the verified model group to the current agent."
+        ],
+        "say": [
+          [
+            "claude",
+            "先验一个兼容模型组，让 Agent 用它。Git 可以稍后补。",
+            "Verify one compatible model group and assign it to the agent. Set up Git later."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼发一个很短的只读任务。",
+          "DeepSeek Whale sends a short read-only task."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在 Solo 里发「只读显示当前工作目录」，这次不选仓库。",
+            "In Solo, I'll ask for the current directory without writing anything, and leave the repository blank."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她从工具结果看到实际的本地目录。",
+          "She sees the sandbox's actual directory in the tool output."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我收到路径了。等要改项目或开 PR，再登记仓库和授权。",
+            "It returned the path. I'll add the repository and access when I need to change a project or open a PR."
+          ]
+        ]
+      }
+    ]
+  },
+  "039": {
+    "title": [
+      "向导建的默认团队，各角色负责哪一步？",
+      "What does each role in the default team do?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看到向导创建的一组角色卡。",
+          "Doubao sees the role cards created by the wizard."
+        ],
+        "say": [
+          [
+            "doubao",
+            "向导给我建了一组角色。它们在同一项需求上怎么分工？",
+            "The wizard made a team for me. How do the roles divide up one change?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在桌上依次交接一项订单改动。",
+          "Claude hands one orders change through the team's desks."
+        ],
+        "say": [
+          [
+            "claude",
+            "澄清写清导出条件，实现改代码，测试评审用样例验收，交付整理改动。",
+            "Clarify defines the export conditions, Implement changes the code, Review verifies using samples, and Deliver prepares the handoff."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "同一个例子",
+            "The same example"
+          ],
+          "lines": [
+            [
+              "待发货 → 做导出 → 验 CSV → 整理交付",
+              "Awaiting shipment → build export → verify CSV → prepare handoff"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包从首页转到单 Agent 的入口。",
+          "Doubao opens the single-agent mode on the homepage."
+        ],
+        "say": [
+          [
+            "doubao",
+            "第一次我只想用一个 Agent 试试。向导建好的 Solo 在哪里？",
+            "For my first try I only need one agent. Where is the Solo agent the wizard created?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 Solo 界面选中已绑定模型组的 Agent。",
+          "Claude selects the Solo agent with its model group already bound."
+        ],
+        "say": [
+          [
+            "claude",
+            "首页切「Solo」，选已经创建并绑好模型组的 Agent，就能发消息。",
+            "Choose Solo on the homepage and select the agent already bound to a model group, then send a message."
+          ]
+        ]
+      }
+    ]
+  },
+  "040": {
+    "title": [
+      "以后加模型、改凭据、加仓库从哪打开？",
+      "Where do I add models, change credentials, or register a repository later?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问完成向导后又要接一个订单仓库。",
+          "Qwen needs to connect an orders repository after finishing the wizard."
+        ],
+        "say": [
+          [
+            "qwen",
+            "向导完成了。后来才拿到仓库授权，要从哪里补？",
+            "Setup is done, but I just got repository access. Where do I add it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从侧栏打开设置里的仓库入口。",
+          "Kimi opens Repositories from Settings in the sidebar."
+        ],
+        "say": [
+          [
+            "kimi",
+            "侧栏进「设置」，到「仓库」登记代码库。",
+            "Open Settings in the sidebar and register the codebase in Repositories."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问接着为新需求选了另一份模型配置。",
+          "Qwen then picks a different model setup for the new request."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我还想加一组模型并换掉过期凭据。",
+            "I also want to set up a new model group and replace an expired credential."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 分别打开凭据页和智能体配置。",
+          "Kimi opens Credentials and Agent settings separately."
+        ],
+        "say": [
+          [
+            "kimi",
+            "「凭据」管理账号和模型组。「智能体」负责把模型组与能力绑到角色。",
+            "Credentials manages accounts and model groups. Agents binds a model group and capabilities to a role."
+          ]
+        ]
+      }
+    ]
+  }
+}

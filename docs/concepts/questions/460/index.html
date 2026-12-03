@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>遇到确认是平台 Bug 准备去 GitHub 提 Issue 时，整理哪五样信息（版本号、部署方式、首个失败阶段、最小复现步骤、脱敏日志）能让维护者最快修好？ · Grasp</title>
+  <title>怎么写一份别人能复现的 Grasp 缺陷报告？ · Grasp</title>
   <meta name="description" content="提交版本、部署方式、第一处错误、能重现的最短步骤和经过脱敏的相关日志。报告里优先留对定位有用的证据。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/460/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/460/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>遇到确认是平台 Bug 准备去 GitHub 提 Issue 时，整理哪五样信息（版本号、部署方式、首个失败阶段、最小复现步骤、脱敏日志）能让维护者最快修好？</h1><p class="concept-answer">提交版本、部署方式、第一处错误、能重现的最短步骤和经过脱敏的相关日志。报告里优先留对定位有用的证据。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>怎么写一份别人能复现的 Grasp 缺陷报告？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/1.webp" width="900" height="600" alt="Grok 险些把一整堆日志都递出去。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我把整份日志发过去，总有人能找到问题吧？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/2.webp" width="900" height="600" alt="Kimi 和 Grok 亲手完成一次最短复现。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先做一次最小复现。记录具体动作和第一处失败。</p></div><div class="concept-panel__evidence"><p>示例步骤</p><pre><code>新建测试运行 → 打开预览 → 首次 503</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/3.webp" width="900" height="600" alt="Grok 在复制的日志上盖住敏感片段，再附上版本。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我只截与第一处错误有关的日志，遮住凭据，加上 Grasp 和网关版本、部署方式。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/4.webp" width="900" height="600" alt="Kimi 打开精简报告，按同样步骤重现。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>这份报告足够让我复现。再写一句本来应该发生什么，就可以提交了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../459/">上一个概念</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

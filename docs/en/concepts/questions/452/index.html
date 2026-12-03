@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What four checks should I make when App Preview is blank or missing? · Grasp</title>
+  <title>The preview is blank. What path should I check? · Grasp</title>
   <meta name="description" content="Check that the service is running and listening where the sandbox can reach it, that `set_preview` registered the right port, that the configured exposure mode permits access, and that the proxy can reach the service.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/452/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/452/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>What four checks should I make when App Preview is blank or missing?</h1><p class="concept-answer">Check that the service is running and listening where the sandbox can reach it, that <code>set_preview</code> registered the right port, that the configured exposure mode permits access, and that the proxy can reach the service.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The preview is blank. What path should I check?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/1.webp" width="900" height="600" alt="Gemini holds a tablet showing a blank preview." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>All I see is a blank screen. Is the service down, or can&#x27;t I reach it?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/2.webp" width="900" height="600" alt="Claude checks the terminal running the service from inside the sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>First I&#x27;ll verify the app is listening and reachable along the path the preview proxy uses.</p></div><div class="concept-panel__evidence"><p>Actual app listener · example</p><pre><code>3000</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/3.webp" width="900" height="600" alt="Claude finds the cable plugged into a different proxy port." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The app is on 3000, but the preview registered 5173. Register 3000 with set_preview and verify that the exposure mode allows access.</p></div><div class="concept-panel__evidence"><p>Port mismatch · example</p><pre><code>App: 3000
+Preview registration: 5173</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/4.webp" width="900" height="600" alt="The proxy lights up and the tablet finally shows the app." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>I reopened it. The proxy can reach the service now, and the app renders.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../451/">Previous concept</a><a href="../453/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

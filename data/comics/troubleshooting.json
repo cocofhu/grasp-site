@@ -243,12 +243,12 @@
     "panels": [
       {
         "alt": [
-          "Grok 把通过的测试报告拿到失败的工作台。",
-          "Grok carries a passing manual test report to the failed workflow desk."
+          "Kimi 手里的手动测试通过单，到了失败的工作台前。",
+          "Kimi carries a passing manual test to the failing workflow desk."
         ],
         "say": [
           [
-            "grok",
+            "kimi",
             "我刚才聊得好好的，为什么这个节点一运行就报错？",
             "The model answered in my manual test. Why does this node fail as soon as it runs?"
           ]
@@ -298,14 +298,14 @@
       },
       {
         "alt": [
-          "Grok 用同一本橙色配置复跑最小请求，再次看到失败。",
-          "Grok reruns a tiny request with the same orange setup and sees the failure."
+          "Kimi 用同一本橙色配置复跑最小请求，Grok 看到相同结果。",
+          "Kimi reruns a tiny request with the orange setup, and Grok sees the same failure."
         ],
         "say": [
           [
-            "grok",
+            "kimi",
             "我手动也换成 orange，一样失败。接下来查这组自己的模型、地址和授权。",
-            "I switched the manual test to orange and reproduced it. Now I'll check that group's model, endpoint, and credentials."
+            "I switched the manual test to orange and reproduced it. Now I’ll check that group’s model, endpoint, and credentials."
           ]
         ]
       }
@@ -655,14 +655,14 @@
     "panels": [
       {
         "alt": [
-          "大肥鱼的预览还开着，GLM 坐在运行服务的终端前。",
-          "DeepSeek Whale has the preview open while GLM sits at the terminal running the service."
+          "大肥鱼的应用预览还开着，GLM 坐在运行服务的终端前。",
+          "DeepSeek Whale has the app preview open while GLM sits at the terminal running the service."
         ],
         "say": [
           [
             "deepseek",
-            "刚才能打开订单页，回合一结束就变成 503。",
-            "The orders page worked just now. As soon as the turn ended, I got 503."
+            "刚才应用预览还正常，回合结束后变成 503。",
+            "The app preview worked just now. As soon as the turn ended, I got 503."
           ]
         ],
         "evidence": {
@@ -743,12 +743,12 @@
     "panels": [
       {
         "alt": [
-          "千问顺利进办公楼，后面的终端连线却被大门卡住。",
-          "Qwen enters the office while the terminal cable gets caught in the gate."
+          "Kimi 拿着普通页面穿过入口，终端连线却被大门卡住。",
+          "Kimi walks through with an ordinary page while the terminal cable gets caught at the gate."
         ],
         "say": [
           [
-            "qwen",
+            "kimi",
             "首页秒开，终端一连接就掉。这个门走得通吗？",
             "The homepage opens instantly, but the terminal drops as soon as it connects. Is that path working?"
           ]

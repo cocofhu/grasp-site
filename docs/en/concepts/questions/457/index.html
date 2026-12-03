@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should I check while an E2B sandbox is stuck on Saving? · Grasp</title>
+  <title>E2B says Saving. Should I wait or retry? · Grasp</title>
   <meta name="description" content="Check gateway save logs and the provider&#x27;s instance status. Wait while a snapshot is still being written. If it reports a definite failure, resolve the first error, then retry in the original session. Preserve previously successful recovery points.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/457/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/457/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>What should I check while an E2B sandbox is stuck on Saving?</h1><p class="concept-answer">Check gateway save logs and the provider&#x27;s instance status. Wait while a snapshot is still being written. If it reports a definite failure, resolve the first error, then retry in the original session. Preserve previously successful recovery points.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>E2B says Saving. Should I wait or retry?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/1.webp" width="900" height="600" alt="Kimi reaches toward the machine writing a snapshot." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>It&#x27;s been saving for a while. Should I stop it and start again?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/2.webp" width="900" height="600" alt="GLM sees another sheet still going into the snapshot box." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Check the gateway&#x27;s save log and provider instance state. If the snapshot is still being written, let it finish.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/3.webp" width="900" height="600" alt="On a different attempt, GLM finds the first sheet jammed in the feeder." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>If it has definitively failed, find the first error. Fix that before retrying the save from the original session.</p></div><div class="concept-panel__evidence"><p>Example save states</p><pre><code>Writing: wait
+Failed: read the first error</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/4.webp" width="900" height="600" alt="Kimi retries the save on the same task and keeps the snapshots already on the shelf." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I&#x27;ll retry the current save and keep the last successful recovery point intact.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../456/">Previous concept</a><a href="../458/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

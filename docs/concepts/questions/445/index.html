@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>只有某一个模型报「Model not found」，怎样对照服务商文档核对真实的原始模型 ID（以及带不带前缀斜杠）？ · Grasp</title>
+  <title>看到 Model not found，怎么核对模型名？ · Grasp</title>
   <meta name="description" content="从供应商的当前文档或接口复制完整模型 ID，保留大小写、前缀和斜杠。还要核对这项模型对本账号及所选接口是否开放。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/445/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/445/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>只有某一个模型报「Model not found」，怎样对照服务商文档核对真实的原始模型 ID（以及带不带前缀斜杠）？</h1><p class="concept-answer">从供应商的当前文档或接口复制完整模型 ID，保留大小写、前缀和斜杠。还要核对这项模型对本账号及所选接口是否开放。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>看到 Model not found，怎么核对模型名？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/445/1.webp" width="900" height="600" alt="白龙娘拿着短标签，模型抽屉始终打不开。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我填了模型的简称，服务商找不到它。</p></div><div class="concept-panel__evidence"><p>服务商响应</p><pre><code>Model not found</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/445/2.webp" width="900" height="600" alt="Claude 翻开服务商目录，找到标签对应的完整名字。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>从这个接口的官方目录复制完整 ID。大小写、前缀和斜杠都留着。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/445/3.webp" width="900" height="600" alt="两张不同长度的标签放在同一抽屉前。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>原来简称和接口里的 ID 是两样东西。</p></div><div class="concept-panel__evidence"><p>示例名字 · 仅演示格式</p><pre><code>简称：Shop Chat
+接口 ID：acme/shop-chat-v2</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/445/4.webp" width="900" height="600" alt="Claude 用正确标签打开抽屉，白龙娘接过回执。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>再用同一账号和地址发个短请求。能回才能确认这个账号也有权限。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../444/">上一个概念</a><a href="../446/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

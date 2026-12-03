@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同一个模型在模型组里配置好好的，放到工作流里一跑却报错不可用，为什么十有八九要检查 Agent 绑定和默认组设置？ · Grasp</title>
+  <title>手动试过能用，工作流怎么失败了？ · Grasp</title>
   <meta name="description" content="查看该节点使用的 Agent、是否继承默认配置，以及已选默认组和当前状态。工作流自动运行取默认组，和界面曾经手工试用的组可能不同。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/444/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/444/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>同一个模型在模型组里配置好好的，放到工作流里一跑却报错不可用，为什么十有八九要检查 Agent 绑定和默认组设置？</h1><p class="concept-answer">查看该节点使用的 Agent、是否继承默认配置，以及已选默认组和当前状态。工作流自动运行取默认组，和界面曾经手工试用的组可能不同。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>手动试过能用，工作流怎么失败了？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/1.webp" width="900" height="600" alt="Kimi 手里的手动测试通过单，到了失败的工作台前。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我刚才聊得好好的，为什么这个节点一运行就报错？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/2.webp" width="900" height="600" alt="Kimi 并排摆开两本颜色不同的配置。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>手动测试选了蓝色组。去失败节点看 Agent 和它继承的默认组。</p></div><div class="concept-panel__evidence"><p>这次选中的组 · 示例</p><pre><code>手动：blue
+工作流节点：orange（默认）</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/3.webp" width="900" height="600" alt="Kimi 沿节点页签找到没在手动测试中用过的橙色组。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>自动执行会用当前生效的默认组。这两个记录说明测试时跑的是另一组。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/444/4.webp" width="900" height="600" alt="Kimi 用同一本橙色配置复跑最小请求，Grok 看到相同结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我手动也换成 orange，一样失败。接下来查这组自己的模型、地址和授权。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../443/">上一个概念</a><a href="../445/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>官网首页写着「代码和数据，不出你的云」，具体哪四块东西留在自己这边，哪些流量会跨出边界？ · Grasp</title>
+  <title>代码和数据究竟在哪里？ · Grasp</title>
   <meta name="description" content="这四块是代码与工作区、沙箱运行环境、模型调用链路、凭据与审计。它们可以部署在自己掌控的环境。若模型地址、Git 仓库或依赖源设在外部，发送给这些服务的请求及所需内容会离开你自己的网络。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/002/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/002/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>官网首页写着「代码和数据，不出你的云」，具体哪四块东西留在自己这边，哪些流量会跨出边界？</h1><p class="concept-answer">这四块是代码与工作区、沙箱运行环境、模型调用链路、凭据与审计。它们可以部署在自己掌控的环境。若模型地址、Git 仓库或依赖源设在外部，发送给这些服务的请求及所需内容会离开你自己的网络。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>代码和数据究竟在哪里？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/1.webp" width="900" height="600" alt="Claude 在自有云的工作台打开本地资料。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>项目、沙箱、调用模型那条路、凭据和审计都能放在我们控制的环境。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/2.webp" width="900" height="600" alt="大肥鱼发现模型服务的接收台在围栏外。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>这次我选的模型地址在外面。那它为了回答，得收到什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/3.webp" width="900" height="600" alt="一封小邮件跨出边界，带锁的柜子留在桌边。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>它收到这次请求所需的提示和上下文。外部 Git 和依赖源也会收到各自的请求。</p></div><div class="concept-panel__evidence"><p>这次实际发往外部</p><pre><code>模型请求：任务文字 + 选中的代码片段</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/4.webp" width="900" height="600" alt="大肥鱼把接收台换到围栏内。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我把模型改成本地地址后，这条模型请求留在里面。再逐个核对 Git、依赖源和其他工具。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../001/">上一个概念</a><a href="../003/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

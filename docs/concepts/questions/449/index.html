@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Kubernetes 下沙箱一直卡在 Pending、PVC 始终不绑定，怎么用 kubectl describe pvc 区分是存储配额满、StorageClass 不对还是节点拓扑不匹配？ · Grasp</title>
+  <title>PVC 一直 Pending，先看什么？ · Grasp</title>
   <meta name="description" content="查看目标 PVC 的状态和事件，再核对 StorageClass、账号配额、卷的可用区域及 Pod 调度位置。卷能绑定以后再查后续启动步骤。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/449/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/449/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>Kubernetes 下沙箱一直卡在 Pending、PVC 始终不绑定，怎么用 kubectl describe pvc 区分是存储配额满、StorageClass 不对还是节点拓扑不匹配？</h1><p class="concept-answer">查看目标 PVC 的状态和事件，再核对 StorageClass、账号配额、卷的可用区域及 Pod 调度位置。卷能绑定以后再查后续启动步骤。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>PVC 一直 Pending，先看什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/449/1.webp" width="900" height="600" alt="千问看到加载卷的推车停在原地，等待一个空的插槽。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>沙箱没起来，它用的 PVC 还在等绑定。先看看是卷卡住了，还是 Pod 在等调度。</p></div><div class="concept-panel__evidence"><p>先看这次的卷声明</p><pre><code>kubectl describe pvc shop-workspace
+Status: Pending</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/449/2.webp" width="900" height="600" alt="千问打开卷的任务夹，豆包靠近一起看最新事件。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我看 Events。说找不到 StorageClass 就核对类名。若它在等首个使用者，得看 Pod 的调度事件。</p></div><div class="concept-panel__evidence"><p>可能出现的提示</p><pre><code>WaitForFirstConsumer</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/449/3.webp" width="900" height="600" alt="豆包推着正确尺寸的卷到储物架前，发现所有位置都用满了。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>这次是配额用光了。若还有配额，但卷只能出现在 A 区，Pod 却只能去 B 区，就查拓扑。</p></div><div class="concept-panel__evidence"><p>这次的卷供应错误 · 示例</p><pre><code>ProvisioningFailed · exceeded quota</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/449/4.webp" width="900" height="600" alt="卷终于被放进合适的空位，千问确认能继续推动推车。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>卷绑定成功了。现在再去查 Pod 的启动步骤。</p></div><div class="concept-panel__evidence"><p>重新检查状态</p><pre><code>Status: Bound</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../448/">上一个概念</a><a href="../450/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

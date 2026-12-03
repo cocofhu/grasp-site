@@ -13,12 +13,15 @@ function whiteGutter(pixels, info, vertical) {
   const candidates = [];
   for (let axis = scanStart; axis < scanEnd; axis++) {
     let white = 0;
-    for (let point = 0; point < cross; point++) {
+    for (let point = 0; point < cross; point += 2) {
       const index = (vertical ? point * info.width + axis : axis * info.width + point) * 3;
-      const sample = pixels.subarray(index, index + 3);
-      if (Math.min(...sample) >= 237 && Math.max(...sample) - Math.min(...sample) <= 14) white++;
+      const red = pixels[index];
+      const green = pixels[index + 1];
+      const blue = pixels[index + 2];
+      const darkest = Math.min(red, green, blue);
+      if (darkest >= 237 && Math.max(red, green, blue) - darkest <= 14) white++;
     }
-    if (white / cross < 0.86) continue;
+    if (white / Math.ceil(cross / 2) < 0.86) continue;
     const last = candidates.at(-1);
     if (last && last[1] === axis) last[1]++;
     else candidates.push([axis, axis + 1]);
@@ -26,16 +29,15 @@ function whiteGutter(pixels, info, vertical) {
   return candidates.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))[0];
 }
 
-async function regionsFor(source, size, number) {
-  const { data, info } = await sharp(source).resize({ width: 360 }).removeAlpha().toColourspace('srgb')
+async function regionsFor(source, number) {
+  const { data, info } = await sharp(source).removeAlpha().toColourspace('srgb')
     .raw().toBuffer({ resolveWithObject: true });
+  assert.equal(info.channels, 3, number);
   const xGutter = whiteGutter(data, info, true);
   const yGutter = whiteGutter(data, info, false);
   assert.ok(xGutter && yGutter, `${number} needs reviewed panel bounds`);
-  const x = xGutter.map(pixel => Math.round(pixel * size.width / info.width));
-  const y = yGutter.map(pixel => Math.round(pixel * size.height / info.height));
-  const columns = [[0, x[0]], [x[1], size.width]];
-  const rows = [[0, y[0]], [y[1], size.height]];
+  const columns = [[0, xGutter[0]], [xGutter[1], info.width]];
+  const rows = [[0, yGutter[0]], [yGutter[1], info.height]];
   return rows.flatMap(([top, bottom]) => columns.map(([left, right]) => ({
     left, top, width: right - left, height: bottom - top,
   })));
@@ -67,7 +69,7 @@ async function main() {
     }
     assert.match(slug, /^\d{3}$/);
     const source = path.join(originals, `${slug}.png`);
-    const regions = overrides[slug] || await regionsFor(source, await sharp(source).metadata(), slug);
+    const regions = overrides[slug] || await regionsFor(source, slug);
     assert.equal(regions.length, 4, slug);
     await writePanels(source, slug, regions, 900, 600);
   }

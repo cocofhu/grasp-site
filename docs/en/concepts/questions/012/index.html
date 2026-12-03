@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Can an agent break my production site or overwrite the main branch? · Grasp</title>
+  <title>How do I keep this task&#x27;s changes in testing? · Grasp</title>
   <meta name="description" content="Use a test repository, test branch, and independent environment to limit the impact of commands that change the workspace. An agent with production credentials or permission to push to the main branch can still make external changes. Use least privilege, branch protection, and human approval to control delivery.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/012/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/012/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>Can an agent break my production site or overwrite the main branch?</h1><p class="concept-answer">Use a test repository, test branch, and independent environment to limit the impact of commands that change the workspace. An agent with production credentials or permission to push to the main branch can still make external changes. Use least privilege, branch protection, and human approval to control delivery.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>How do I keep this task&#x27;s changes in testing?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/1.webp" width="900" height="600" alt="GLM works on a test branch and almost reaches for a production key." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;m testing in a sandbox. Could it still touch production if it has production access?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/2.webp" width="900" height="600" alt="Claude locks the production key back in its separate drawer." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>External services enforce the credential&#x27;s permissions. Give this task access only to the test database and branch it needs.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/3.webp" width="900" height="600" alt="Claude inspects the changed file at the branch handoff." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Protect the main branch. After tests pass, have a person check the preview and changes before delivery.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/012/4.webp" width="900" height="600" alt="GLM verifies the test machine while the production display stays as it was." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I ran it against test orders. Production and main have received none of these changes.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../011/">Previous concept</a><a href="../013/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

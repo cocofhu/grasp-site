@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When Grasp says your code and data stay in your cloud, what can stay there and what traffic can leave? · Grasp</title>
+  <title>Where do my code and data actually go? · Grasp</title>
   <meta name="description" content="You can keep four things in an environment you control: source code and workspaces, sandbox runtimes, model routing, and credentials and audit records. If you configure an external model endpoint, Git repository, or package registry, requests and the data needed for those requests leave your network.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/002/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/002/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>When Grasp says your code and data stay in your cloud, what can stay there and what traffic can leave?</h1><p class="concept-answer">You can keep four things in an environment you control: source code and workspaces, sandbox runtimes, model routing, and credentials and audit records. If you configure an external model endpoint, Git repository, or package registry, requests and the data needed for those requests leave your network.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>Where do my code and data actually go?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/1.webp" width="900" height="600" alt="Claude opens local materials inside the team&#x27;s cloud workshop." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>We can keep the project, sandbox, model access path, credentials, and audit records in an environment we control.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/2.webp" width="900" height="600" alt="DeepSeek Whale notices the model counter beyond the fence." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I chose an external model endpoint for this run. What does it need to receive?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/3.webp" width="900" height="600" alt="One envelope crosses the boundary. The locked cabinet stays at the desk." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>It receives the prompt and context needed for this request. External Git and package sources receive their own requests.</p></div><div class="concept-panel__evidence"><p>What crosses the boundary here</p><pre><code>Model request: task text + selected code excerpt</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/002/4.webp" width="900" height="600" alt="DeepSeek Whale switches to a counter on the inside." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Switching to the internal endpoint keeps this model request inside. I&#x27;ll check Git, packages, and tools separately.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../001/">Previous concept</a><a href="../003/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

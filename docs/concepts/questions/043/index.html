@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>第一次测试环境是否正常，发一句什么样的最小指令最容易验证 AI 真能读到文件、跑起命令？ · Grasp</title>
+  <title>第一次试环境，怎么确认 Agent 真能读文件？ · Grasp</title>
   <meta name="description" content="可以发「只读列出当前工作目录的路径和文件名，说一下有没有克隆项目，先别改文件」。返回的目录和工具记录能一起验证模型、沙箱与命令往返。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/043/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/043/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>第一次测试环境是否正常，发一句什么样的最小指令最容易验证 AI 真能读到文件、跑起命令？</h1><p class="concept-answer">可以发「只读列出当前工作目录的路径和文件名，说一下有没有克隆项目，先别改文件」。返回的目录和工具记录能一起验证模型、沙箱与命令往返。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>第一次试环境，怎么确认 Agent 真能读文件？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/1.webp" width="900" height="600" alt="豆包给新沙箱发送一条短的只读请求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>只读列出当前工作目录的路径和文件名，告诉我项目是否已经克隆。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/2.webp" width="900" height="600" alt="GLM 打开沙箱原有文件抽屉。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我先查当前目录，再看看文件。到这里都只读。</p></div><div class="concept-panel__evidence"><p>工具记录 · 示例</p><pre><code>pwd
+ls</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/3.webp" width="900" height="600" alt="GLM 拿出记录实际名称的小纸片。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>读到了 README.md 和 package.json。我把实际路径也写给你。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/4.webp" width="900" height="600" alt="豆包将路径与同一回合的工具记录核对。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>路径、文件和工具结果都对得上。模型、沙箱和命令返回这条链路已经跑通。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../042/">上一个概念</a><a href="../044/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

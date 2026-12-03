@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can preview HTML load while the page is blank and JS or CSS returns 404? · Grasp</title>
+  <title>The preview HTML loads. Why do scripts and styles return 404? · Grasp</title>
   <meta name="description" content="Use the browser&#x27;s network panel to inspect the script and stylesheet URLs. If requests go to the site root instead of the preview prefix, configure the matching base path or use asset URLs that work under a subpath.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/455/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/455/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why can preview HTML load while the page is blank and JS or CSS returns 404?</h1><p class="concept-answer">Use the browser&#x27;s network panel to inspect the script and stylesheet URLs. If requests go to the site root instead of the preview prefix, configure the matching base path or use asset URLs that work under a subpath.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The preview HTML loads. Why do scripts and styles return 404?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/1.webp" width="900" height="600" alt="Doubao opens the preview and sees a page without styles." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The HTML arrived. Why is the button unstyled and unresponsive?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/2.webp" width="900" height="600" alt="Gemini follows the script request to see the delivery go to the main entrance." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Look at the first script 404 in Network. The request went to the site root, while the preview lives under a subpath.</p></div><div class="concept-panel__evidence"><p>Preview network requests · example</p><pre><code>/preview/demo/ → 200
+/assets/app.js → 404</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/3.webp" width="900" height="600" alt="Gemini takes the same script parcel to the correct preview entrance." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Set the build&#x27;s base path to match, or use asset URLs that work under a subpath.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/455/4.webp" width="900" height="600" alt="Doubao reloads and sees the same button styled again." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The script and styles now load under the preview path. I&#x27;ll test the button again.</p></div><div class="concept-panel__evidence"><p>After the fix · example</p><pre><code>/preview/demo/assets/app.js → 200</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../454/">Previous concept</a><a href="../456/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

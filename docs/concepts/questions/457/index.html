@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>E2B 沙箱状态一直停在「保存中」，该看哪些网关日志判断快照/暂停进展，什么时候该等、什么时候该重试？ · Grasp</title>
+  <title>E2B 一直在「保存中」，该等还是重试？ · Grasp</title>
   <meta name="description" content="先查网关保存和提供方实例状态。还在写快照时等待，明确失败时处理最早的错误，保存完成后再在原会话重试。已有成功恢复点应妥善保留。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/457/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/457/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>E2B 沙箱状态一直停在「保存中」，该看哪些网关日志判断快照/暂停进展，什么时候该等、什么时候该重试？</h1><p class="concept-answer">先查网关保存和提供方实例状态。还在写快照时等待，明确失败时处理最早的错误，保存完成后再在原会话重试。已有成功恢复点应妥善保留。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>E2B 一直在「保存中」，该等还是重试？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/1.webp" width="900" height="600" alt="Kimi 伸手要去关正在写入快照的机器。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>它显示保存中好一会了。我关掉再开？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/2.webp" width="900" height="600" alt="GLM 看见下一张纸仍在写入快照盒。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>先核对这次网关保存日志和服务商实例状态。还在写，就让它写完。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/3.webp" width="900" height="600" alt="不同一次保存时，GLM 找到进纸处第一张卡住的纸。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>若已经明确失败，就找第一条报错。先修它，再从原会话重试保存。</p></div><div class="concept-panel__evidence"><p>保存状态示例</p><pre><code>写入中：等待
+失败：读第一条报错</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/457/4.webp" width="900" height="600" alt="Kimi 让原任务重新保存，保留架上已有的快照。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我重试当前这次。上一次已经成功的恢复点留在原处。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../456/">上一个概念</a><a href="../458/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

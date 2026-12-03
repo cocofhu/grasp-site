@@ -456,14 +456,14 @@
       },
       {
         "alt": [
-          "她点按钮，看到一个新的文件。",
-          "She clicks the button and sees a new file."
+          "Claude 指向点完导出后打开的两行表格。",
+          "Claude points to the two-row spreadsheet opened after clicking Export."
         ],
         "say": [
           [
-            "deepseek",
-            "文件能下，里面只有预期的两条待发货订单。",
-            "The file downloaded and contains the two expected orders awaiting shipment."
+            "claude",
+            "预览里点出了一份 CSV。打开它，能看到预期的两条待发货订单。",
+            "The preview exported a CSV. Open it and you can see the two expected orders awaiting shipment."
           ]
         ]
       },

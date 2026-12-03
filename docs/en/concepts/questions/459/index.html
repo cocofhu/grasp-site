@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can I verify that a configuration change took effect before debugging code? · Grasp</title>
+  <title>How do I verify the new setting actually took effect? · Grasp</title>
   <meta name="description" content="Check the setting&#x27;s source and gateway logs, then launch a new test sandbox to see the actual values. Verify overrides, container recreation, and new resource settings before retesting the smallest failure case.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/459/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/459/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How can I verify that a configuration change took effect before debugging code?</h1><p class="concept-answer">Check the setting&#x27;s source and gateway logs, then launch a new test sandbox to see the actual values. Verify overrides, container recreation, and new resource settings before retesting the smallest failure case.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I verify the new setting actually took effect?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/1.webp" width="900" height="600" alt="ChatGPT rushes to debug the app with a new setting in hand." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I changed the CPU setting. Why does the existing sandbox still show the old value?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/2.webp" width="900" height="600" alt="Claude checks an override tab above the value in the file." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Check the setting&#x27;s source and override order, then see which value the gateway actually received.</p></div><div class="concept-panel__evidence"><p>Example setting</p><pre><code>File: 4 cores
+Environment override: 2 cores</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/3.webp" width="900" height="600" alt="Claude starts a small new sandbox and inspects it beside the old one." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>After updating the override, recreate services that require it. Use a newly created sandbox to observe the actual resources.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/4.webp" width="900" height="600" alt="ChatGPT sees four CPUs in the new sandbox and repeats the smallest test." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The new sandbox reports 4 CPUs. Now I&#x27;ll retry the same minimal failing case.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../458/">Previous concept</a><a href="../460/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

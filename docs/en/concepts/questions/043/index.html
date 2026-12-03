@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What is the smallest useful prompt to check that the agent can read files and run commands? · Grasp</title>
+  <title>How do I check that my first agent can actually read files? · Grasp</title>
   <meta name="description" content="Try asking it to list the working directory path and file names, say whether a project was checked out, and leave the files alone. Compare the answer to the tool history to verify that the model, sandbox, and command execution are connected.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/043/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/043/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo sessions</a></nav><h1>What is the smallest useful prompt to check that the agent can read files and run commands?</h1><p class="concept-answer">Try asking it to list the working directory path and file names, say whether a project was checked out, and leave the files alone. Compare the answer to the tool history to verify that the model, sandbox, and command execution are connected.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo sessions</a></nav><h1>How do I check that my first agent can actually read files?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/1.webp" width="900" height="600" alt="Doubao sends a short read-only request to a new sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>List the current directory and filenames without writing anything. Tell me whether the project was cloned.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/2.webp" width="900" height="600" alt="GLM opens the original file drawer in the sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll check the working directory and list the files. These actions are read-only.</p></div><div class="concept-panel__evidence"><p>Tool history · example</p><pre><code>pwd
+ls</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/3.webp" width="900" height="600" alt="GLM brings back a slip showing the actual filenames." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I found README.md and package.json. I&#x27;ll include their actual directory.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/043/4.webp" width="900" height="600" alt="Doubao checks the path against the tool event in the same turn." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The path and files match the tool output. The model, sandbox, and command round trip all worked.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../042/">Previous concept</a><a href="../044/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

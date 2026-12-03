@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can the site load while the terminal, IDE, preview drawer, or desktop keeps disconnecting? · Grasp</title>
+  <title>The page loads. Why do terminals and desktop connections drop? · Grasp</title>
   <meta name="description" content="Check that the reverse proxy supports WebSocket upgrades, preserves Host, and allows the required long-lived connection time. Ordinary page loads exercise a separate request path.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/454/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/454/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why can the site load while the terminal, IDE, preview drawer, or desktop keeps disconnecting?</h1><p class="concept-answer">Check that the reverse proxy supports WebSocket upgrades, preserves Host, and allows the required long-lived connection time. Ordinary page loads exercise a separate request path.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>The page loads. Why do terminals and desktop connections drop?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/1.webp" width="900" height="600" alt="Kimi walks through with an ordinary page while the terminal cable gets caught at the gate." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The homepage opens instantly, but the terminal drops as soon as it connects. Is that path working?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/2.webp" width="900" height="600" alt="Kimi reproduces the page loading and the long connection dropping on two devices." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The homepage is ordinary HTTP. Check whether the interactive channel completes the WebSocket upgrade.</p></div><div class="concept-panel__evidence"><p>Browser network check</p><pre><code>Page: 200
+WebSocket: upgrade incomplete</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/3.webp" width="900" height="600" alt="Kimi checks the connector while Qwen checks the long-connection timer." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check that the reverse proxy forwards Upgrade and Connection, preserves Host, and allows long-lived connections.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/4.webp" width="900" height="600" alt="Qwen stays at the terminal and continues using it after it connects." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The upgrade succeeded. I&#x27;ll leave the terminal connected long enough to check it survives the previous cutoff.</p></div><div class="concept-panel__evidence"><p>Handshake after retry</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../453/">Previous concept</a><a href="../455/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

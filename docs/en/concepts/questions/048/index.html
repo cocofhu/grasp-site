@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where can I see which files the agent read and which commands it ran? · Grasp</title>
+  <title>How do I check which files the agent read and what it ran? · Grasp</title>
   <meta name="description" content="Expand the tool calls and run information in that response. The timeline shows file reads, commands, and their results. Use the file diff to verify which changes remained in the workspace.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/048/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/048/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo sessions</a></nav><h1>Where can I see which files the agent read and which commands it ran?</h1><p class="concept-answer">Expand the tool calls and run information in that response. The timeline shows file reads, commands, and their results. Use the file diff to verify which changes remained in the workspace.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo sessions</a></nav><h1>How do I check which files the agent read and what it ran?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/1.webp" width="900" height="600" alt="Qwen opens the completed reply." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>It says it checked Export. I want to know exactly what it looked at.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/2.webp" width="900" height="600" alt="ChatGPT expands the tool history inside this reply." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Expand the tool calls in the reply. Read the file accesses, commands, and output in order.</p></div><div class="concept-panel__evidence"><p>Tool history · example</p><pre><code>Read orders.ts
+Read export.test.ts
+Run export test</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/3.webp" width="900" height="600" alt="ChatGPT compares the files read with the workspace diff." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>It read several files but edited only one. I&#x27;ll confirm the saved change in Changes.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/4.webp" width="900" height="600" alt="ChatGPT hands Qwen the evidence from this test." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Tool history shows the process. The diff shows what&#x27;s in the workspace now.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../047/">Previous concept</a><a href="../049/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

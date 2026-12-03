@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent 说页面改完了，预览区却一片空白或找不到入口，按哪四步依次查（是否监听 0.0.0.0、是否调了 set_preview、预览暴露策略、代理是否通）？ · Grasp</title>
+  <title>预览是空白，沿哪条路线检查？ · Grasp</title>
   <meta name="description" content="顺序核对服务是否运行并监听正确地址、端口有没有通过 `set_preview` 登记、当前暴露策略是否允许访问、代理链路能不能连通。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/452/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/452/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>Agent 说页面改完了，预览区却一片空白或找不到入口，按哪四步依次查（是否监听 0.0.0.0、是否调了 set_preview、预览暴露策略、代理是否通）？</h1><p class="concept-answer">顺序核对服务是否运行并监听正确地址、端口有没有通过 <code>set_preview</code> 登记、当前暴露策略是否允许访问、代理链路能不能连通。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>预览是空白，沿哪条路线检查？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/1.webp" width="900" height="600" alt="Gemini 举着打开空白预览的平板。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我只看到空白。服务根本没开，还是我连不到？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/2.webp" width="900" height="600" alt="Claude 在沙箱里测试实际运行服务的那台终端。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我先在沙箱里确认应用正在监听，能从预览代理出发的路径访问。</p></div><div class="concept-panel__evidence"><p>应用的真实监听端口 · 示例</p><pre><code>3000</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/3.webp" width="900" height="600" alt="Claude 在代理旁发现线插在另一个端口上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>应用在 3000，注册错成 5173 了。把 set_preview 改到 3000，再核对暴露策略是否允许访问。</p></div><div class="concept-panel__evidence"><p>发现的端口差异 · 示例</p><pre><code>应用：3000
+预览注册：5173</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/452/4.webp" width="900" height="600" alt="代理的指示灯点亮，平板终于显示应用。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我重新打开了。这次代理能连到目标服务，页面也渲染出来了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../451/">上一个概念</a><a href="../453/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

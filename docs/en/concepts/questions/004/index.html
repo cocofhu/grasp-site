@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How can Grasp help me add an Export CSV button to an orders page? · Grasp</title>
+  <title>How does an orders CSV go from request to delivery? · Grasp</title>
   <meta name="description" content="First agree on which orders and fields the export should include. The agent implements the button and export logic, then runs tests with sample data. Click Export yourself and check the CSV. If your team requires sign-off, the workflow can move on to approval and delivery through a pull or merge request.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/004/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/004/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>How can Grasp help me add an Export CSV button to an orders page?</h1><p class="concept-answer">First agree on which orders and fields the export should include. The agent implements the button and export logic, then runs tests with sample data. Click Export yourself and check the CSV. If your team requires sign-off, the workflow can move on to approval and delivery through a pull or merge request.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>How does an orders CSV go from request to delivery?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/004/1.webp" width="900" height="600" alt="Claude points to three sample orders for review." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Export these two orders awaiting shipment. Include the order ID and amount only.</p></div><div class="concept-panel__evidence"><p>Sample data</p><pre><code>3 orders · 2 awaiting shipment · 1 shipped</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/004/2.webp" width="900" height="600" alt="DeepSeek Whale enters the filter beside the same three sample orders." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I’ll give Claude the filter and these three samples to implement and test the export.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/004/3.webp" width="900" height="600" alt="DeepSeek Whale clicks Export and opens a two-row CSV." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Two rows, two columns, and the shipped order stayed out.</p></div><div class="concept-panel__evidence"><p>Review result</p><pre><code>2 data rows · order_id,amount</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/004/4.webp" width="900" height="600" alt="Claude waits for DeepSeek Whale&#x27;s sign-off before sending the branch to review." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>If the team requires sign-off, wait for approval before opening the PR or MR.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../003/">Previous concept</a><a href="../005/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

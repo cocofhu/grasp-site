@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What information should I include when reporting a confirmed Grasp bug? · Grasp</title>
+  <title>How do I write a Grasp bug report someone can reproduce? · Grasp</title>
   <meta name="description" content="Include the version, deployment method, first observed failure, smallest repeatable steps, and the relevant redacted logs. Lead with the evidence that helps a maintainer locate the issue.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/460/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/460/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>What information should I include when reporting a confirmed Grasp bug?</h1><p class="concept-answer">Include the version, deployment method, first observed failure, smallest repeatable steps, and the relevant redacted logs. Lead with the evidence that helps a maintainer locate the issue.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>How do I write a Grasp bug report someone can reproduce?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/1.webp" width="900" height="600" alt="Grok almost sends a huge pile of logs." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>If I send the whole log, someone will find the problem, right?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/2.webp" width="900" height="600" alt="Kimi and Grok perform the shortest reproduction together." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Run the shortest reproduction first. Write down the exact actions and the first failure.</p></div><div class="concept-panel__evidence"><p>Example steps</p><pre><code>New test run → Open preview → First 503</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/3.webp" width="900" height="600" alt="Grok covers sensitive content in the copied log and adds the version." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll include the relevant log lines, redact credentials, and add the Grasp and gateway versions and deployment method.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/460/4.webp" width="900" height="600" alt="Kimi opens the short report and reproduces the issue in the same steps." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I can reproduce it from this report. Add one sentence about what should have happened, and it&#x27;s ready to submit.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../459/">Previous concept</a><span></span></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

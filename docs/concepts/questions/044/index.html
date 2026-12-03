@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>刚发出第一条消息时界面显示「准备中」，看到什么提示才说明沙箱和 Agent 已经就绪？ · Grasp</title>
+  <title>发出第一条消息后，怎样确认沙箱真就绪了？ · Grasp</title>
   <meta name="description" content="准备状态消失并出现 Agent 的首个回复或工具执行记录，说明这轮已开始工作。要验证命令链路，再看它是否真的返回了测试指令要求的目录信息。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/044/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/044/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>刚发出第一条消息时界面显示「准备中」，看到什么提示才说明沙箱和 Agent 已经就绪？</h1><p class="concept-answer">准备状态消失并出现 Agent 的首个回复或工具执行记录，说明这轮已开始工作。要验证命令链路，再看它是否真的返回了测试指令要求的目录信息。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>发出第一条消息后，怎样确认沙箱真就绪了？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/044/1.webp" width="900" height="600" alt="Kimi 看见刚启动时的转圈。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我把消息发出去了。现在显示准备中。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/044/2.webp" width="900" height="600" alt="来宾机的灯亮起，Kimi 走到工作台。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>准备状态消失，开始收到回复或工具步骤，说明这一轮已经开始。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/044/3.webp" width="900" height="600" alt="Kimi 看到打印机吐出实际目录结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我跑完了只读检查。返回的是这次工作区里的实际路径。</p></div><div class="concept-panel__evidence"><p>就绪后的可见线索</p><pre><code>首条工具记录 → 工作目录结果</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/044/4.webp" width="900" height="600" alt="Kimi 打开同一回合的记录对照文件。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我再核对一下工具输出。目录和文件都匹配，这次命令也确实执行了。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../043/">上一个概念</a><a href="../045/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

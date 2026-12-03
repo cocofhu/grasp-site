@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can App Preview start returning 503 just after an agent turn finishes? · Grasp</title>
+  <title>Why does the preview return 503 when the agent turn ends? · Grasp</title>
   <meta name="description" content="Use sandbox logs and process status to see whether the development service was tied to the agent&#x27;s terminal. If it stopped when the terminal closed, restart it using the deployment&#x27;s supported background-service method and register it again.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/453/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/453/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why can App Preview start returning 503 just after an agent turn finishes?</h1><p class="concept-answer">Use sandbox logs and process status to see whether the development service was tied to the agent&#x27;s terminal. If it stopped when the terminal closed, restart it using the deployment&#x27;s supported background-service method and register it again.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why does the preview return 503 when the agent turn ends?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/453/1.webp" width="900" height="600" alt="DeepSeek Whale has the app preview open while GLM sits at the terminal running the service." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The app preview worked just now. As soon as the turn ended, I got 503.</p></div><div class="concept-panel__evidence"><p>Browser · example</p><pre><code>503 Service Unavailable</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/453/2.webp" width="900" height="600" alt="GLM closes the terminal and the attached app indicator goes dark." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Check the sandbox&#x27;s process status and service logs. The development server may have stopped with the turn&#x27;s terminal.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/453/3.webp" width="900" height="600" alt="DeepSeek Whale sees that closing the terminal cut the same connection." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The port stopped listening at the same time the terminal exited.</p></div><div class="concept-panel__evidence"><p>Sandbox state · example</p><pre><code>Original terminal exited
+No process listening on the app port</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/453/4.webp" width="900" height="600" alt="GLM starts the app from the separate service bench and the preview returns." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I restarted it using this deployment&#x27;s supported background service and registered the preview port. Try it now.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../452/">Previous concept</a><a href="../454/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

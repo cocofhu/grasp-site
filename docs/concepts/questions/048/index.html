@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent 回答完之后，怎么点开查看它刚才到底读了哪些文件、执行了什么命令？ · Grasp</title>
+  <title>怎样核对 Agent 真读过哪些文件、跑过哪些命令？ · Grasp</title>
   <meta name="description" content="展开这条回复里的工具调用和运行信息，按时间看它读过的文件、执行命令和结果。最后再到文件差异核对持久留下的修改。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/048/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/048/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>Agent 回答完之后，怎么点开查看它刚才到底读了哪些文件、执行了什么命令？</h1><p class="concept-answer">展开这条回复里的工具调用和运行信息，按时间看它读过的文件、执行命令和结果。最后再到文件差异核对持久留下的修改。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/solo/">Solo 会话</a></nav><h1>怎样核对 Agent 真读过哪些文件、跑过哪些命令？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/1.webp" width="900" height="600" alt="千问打开已经完成的回复。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>它说检查过导出功能。我想知道它到底查了什么。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/2.webp" width="900" height="600" alt="白龙娘打开这条回复内的工具记录。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>展开回复里的工具调用。按时间看文件读取、命令和输出。</p></div><div class="concept-panel__evidence"><p>工具步骤 · 示例</p><pre><code>读 orders.ts
+读 export.test.ts
+运行导出测试</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/3.webp" width="900" height="600" alt="白龙娘将读过的文件与实际留下的差异放在一起。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>读过几个文件，实际只改了一个。我去「更改」核对留下来的差异。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/048/4.webp" width="900" height="600" alt="白龙娘把这次测试证明交给千问。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>工具记录说明过程，文件差异说明现在工作区是什么样。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../047/">上一个概念</a><a href="../049/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

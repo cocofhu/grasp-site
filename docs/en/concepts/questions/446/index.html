@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why might a repository open in my browser but return 401 or 403 on clone in a sandbox? · Grasp</title>
+  <title>Why does the repo open in my browser but fail to clone? · Grasp</title>
   <meta name="description" content="Compare your browser&#x27;s signed-in account with the Git credential Grasp matched to the repository URL. Verify that the matched credential remains valid and can read the intended organization and repository.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/446/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/446/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why might a repository open in my browser but return 401 or 403 on clone in a sandbox?</h1><p class="concept-answer">Compare your browser&#x27;s signed-in account with the Git credential Grasp matched to the repository URL. Verify that the matched credential remains valid and can read the intended organization and repository.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">Troubleshooting</a></nav><h1>Why does the repo open in my browser but fail to clone?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/446/1.webp" width="900" height="600" alt="DeepSeek Whale opens the repository on her own laptop." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>It opens in my browser. Why can&#x27;t the sandbox clone it?</p></div><div class="concept-panel__evidence"><p>This clone · example</p><pre><code>fatal: HTTP 403</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/446/2.webp" width="900" height="600" alt="Kimi sets a differently sealed credential envelope beside the sandbox computer." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Your browser uses the account you&#x27;re signed into. The sandbox uses the Git credential Grasp matches to the repository URL.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/446/3.webp" width="900" height="600" alt="DeepSeek Whale sees that the laptop and sandbox have different credential envelopes." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>The run matched our build account. I&#x27;ll check whether it can read this private repository in the organization.</p></div><div class="concept-panel__evidence"><p>Two identities · example</p><pre><code>Browser: my signed-in account
+Sandbox: Grasp&#x27;s matched build account</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/446/4.webp" width="900" height="600" alt="Kimi uses the appropriate access and the sandbox&#x27;s file tray opens." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Once the organization grants access, verify read access from the sandbox and retry the clone.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../445/">Previous concept</a><a href="../447/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

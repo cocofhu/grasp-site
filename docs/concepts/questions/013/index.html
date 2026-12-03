@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>我的代码和 API 密钥会不会被传到 Grasp 官方服务器？真正发往外部的只有什么请求？ · Grasp</title>
+  <title>自托管时，哪些内容会发送到外部？ · Grasp</title>
   <meta name="description" content="自托管 Grasp 的应用数据和加密凭据放在你配置的环境。模型服务会收到完成任务所需的提示和上下文，Git、依赖源和外部工具也可能接收请求。能看到什么取决于你实际选的端点和权限。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/013/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/013/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>我的代码和 API 密钥会不会被传到 Grasp 官方服务器？真正发往外部的只有什么请求？</h1><p class="concept-answer">自托管 Grasp 的应用数据和加密凭据放在你配置的环境。模型服务会收到完成任务所需的提示和上下文，Git、依赖源和外部工具也可能接收请求。能看到什么取决于你实际选的端点和权限。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp 基础概念</a></nav><h1>自托管时，哪些内容会发送到外部？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/1.webp" width="900" height="600" alt="大肥鱼查看本地项目和锁住的凭据柜。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我把 Grasp 放在公司环境。模型还是外部的，这次任务会发出什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/2.webp" width="900" height="600" alt="Kimi 查看本次任务实际交给模型的一小份资料。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>应用数据和加密凭据留在你配置的地方。模型看到这次调用实际送去的提示和上下文。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/3.webp" width="900" height="600" alt="另外两个请求分别走 Git 和依赖取用的入口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>Git、依赖源、外部工具也可能收到它们各自需要的请求。跟着实际配置的端点查。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/4.webp" width="900" height="600" alt="大肥鱼试着把模型地址换成内部接收台。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我换成内网模型地址后，这条模型请求不出公司网。其他端点继续逐个查。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../012/">上一个概念</a><a href="../014/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

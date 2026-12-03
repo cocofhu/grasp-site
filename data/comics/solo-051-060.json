@@ -1,0 +1,630 @@
+{
+  "051": {
+    "title": [
+      "发现这一轮跑偏了，怎样及时停下来？",
+      "How do I stop a turn that starts changing the wrong things?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看见订单改动触及了不相干的目录。",
+          "Grok sees an orders task reach an unrelated folder."
+        ],
+        "say": [
+          [
+            "grok",
+            "等一下，只改订单导出，怎么开始动首页？",
+            "Wait, this is just an export change. Why is it editing the homepage?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 按下当前回复的停止按钮。",
+          "Grok presses Stop for the current reply."
+        ],
+        "say": [
+          [
+            "grok",
+            "我点聊天区的停止，先结束这一轮。",
+            "I'll press Stop in the conversation to end this turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开已经留下的修改。",
+          "Kimi opens the changes left behind."
+        ],
+        "say": [
+          [
+            "kimi",
+            "停下前已经写的文件可能还在。「本轮改动」里先找刚才碰到的文件。",
+            "Files written before Stop may remain. Use This turn's changes to see which ones it touched."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 对照基线后决定怎样处理首页文件。",
+          "Grok compares the homepage file with the baseline before deciding what to do."
+        ],
+        "say": [
+          [
+            "grok",
+            "首页确实改了一行。我先确认那一行，再决定是回退还是保留。",
+            "One line of the homepage changed. I'll inspect it before deciding whether to undo or keep it."
+          ]
+        ]
+      }
+    ]
+  },
+  "052": {
+    "title": [
+      "Agent 还在做，临时补充要求怎么送进去？",
+      "How do I add a requirement while the agent is still working?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿着新补充，当前工作台仍在运行。",
+          "Doubao brings a new requirement while the workbench is active."
+        ],
+        "say": [
+          [
+            "doubao",
+            "它还在测试。我刚想起导出不能包含手机号。",
+            "It's still testing. I just realized the export must leave out phone numbers."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "补充纸条先落在待办托盘。",
+          "The new note lands in a pending tray."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "发补充消息会进入队列。当前回合仍按正在做的事情运行。",
+            "A follow-up can go into the queue while the current turn continues."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把加急那张纸递到正在使用的工作台。",
+          "Doubao brings the urgent note directly to the active workstation."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这个不能等。我这里有「立即引导」，可以把要求送给当前回合。",
+            "This can't wait. I have Guide now, so I can send the requirement to the active turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "新回合的说明纸与已停止的上一个回合分开。",
+          "A next-turn note sits separately from the stopped previous turn."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "工具没有这个入口时，必要的话先停止，把约束写清，再开下一轮。",
+            "If the tool offers no steering control and the change can't wait, stop, state the requirement clearly, and begin a new turn."
+          ]
+        ]
+      }
+    ]
+  },
+  "053": {
+    "title": [
+      "停止之后，怎么查有没有半成品？",
+      "How do I check for partial edits after stopping?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 停下回合，桌上已留下两张工作纸。",
+          "GLM stops the turn and finds two working sheets on the desk."
+        ],
+        "say": [
+          [
+            "glm",
+            "我停掉了这一轮，担心它已经留下一半的改动。",
+            "I stopped the turn, but it may have left a partial change."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开小的当前回合差异托盘。",
+          "Claude opens the smaller tray for the current turn's diff."
+        ],
+        "say": [
+          [
+            "claude",
+            "先读「本轮改动」，确认刚才改过哪些行、生成了什么文件。",
+            "Start with This turn's changes. Check which lines changed and which files were generated."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 再拿出包含此前工作的累计记录。",
+          "Claude brings out a larger record that includes earlier changes."
+        ],
+        "say": [
+          [
+            "claude",
+            "拿不准是哪一轮的，就用「更改」对照当前工作区的累计差异。",
+            "If you aren't sure which turn made a change, compare it with the full workspace diff in Changes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 把写入日志与未完成的临时 CSV 对上。",
+          "GLM matches the write event to an unfinished temporary CSV."
+        ],
+        "say": [
+          [
+            "glm",
+            "日志对上了。代码写了一半，还生成一份临时 CSV。我确认后再清理。",
+            "The log matches. There is an unfinished edit and a temporary CSV. I'll confirm both before cleaning them up."
+          ]
+        ]
+      }
+    ]
+  },
+  "054": {
+    "title": [
+      "改完页面后，怎么亲手试一下新按钮？",
+      "How do I try the new button myself after the change?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼收到已改完的回复，想亲手打开订单页。",
+          "DeepSeek Whale receives the summary and wants to try the orders page herself."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "它已经加好导出。我要看的是能点的页面，入口在哪？",
+            "Export is done. Where can I open the working page to click it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在沙箱里启动应用并登记预览。",
+          "Claude runs the app in the sandbox and registers the preview."
+        ],
+        "say": [
+          [
+            "claude",
+            "应用先跑起来，再登记它的预览端口。会话里就能打开「应用预览」。",
+            "Start the app and register its preview port. Then open App Preview from the session."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在实际浏览器预览点下导出。",
+          "DeepSeek Whale clicks Export in the live browser preview."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在这次预览选待发货，点导出。",
+            "I'll choose Awaiting shipment in this run's preview and click Export."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼打开新下载的文件，对照被选中的两条订单。",
+          "DeepSeek Whale opens the file and compares it to the two selected orders."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "下载到的 CSV 确实只有这两单。这样才算验收。",
+            "The CSV contains exactly those two orders. That is the check I wanted."
+          ]
+        ]
+      }
+    ]
+  },
+  "055": {
+    "title": [
+      "「更改」和「本轮改动」看的为什么不一样？",
+      "Why do Changes and This turn's changes show different things?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问把两个看起来相近的记录同时打开。",
+          "Qwen opens two records that seem to describe the same thing."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我只让它改筛选，为什么「更改」还列出导出组件？",
+            "I only asked it to change the filter. Why does Changes also list the export component?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 翻开含以前回合的累计册子。",
+          "Kimi opens the accumulated record, which includes earlier turns."
+        ],
+        "say": [
+          [
+            "kimi",
+            "「更改」从工作区基线算到现在，前一轮的导出还在里面。",
+            "Changes compares the whole workspace with its starting baseline. The export from the previous turn is still included."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 另拿出轻薄的当前回合记录。",
+          "Kimi takes out the smaller record for only the latest turn."
+        ],
+        "say": [
+          [
+            "kimi",
+            "「本轮改动」只看刚才的回合。这里记录的是筛选。",
+            "This turn's changes shows only the turn that just ended. It lists the filter edit."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "同一工作区 · 示例",
+            "Same workspace · example"
+          ],
+          "lines": [
+            [
+              "更改：导出、筛选",
+              "Changes: export, filter"
+            ],
+            [
+              "本轮改动：筛选",
+              "This turn's changes: filter"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问在对应的记录里圈出需要看的一行。",
+          "Qwen circles the relevant line in the narrower record."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我要排查刚才动了哪里，看「本轮改动」。验收整项任务时再看累计差异。",
+            "I'll use This turn's changes to inspect the last edit and the full diff to review the entire task."
+          ]
+        ]
+      }
+    ]
+  },
+  "056": {
+    "title": [
+      "Agent 能把 CSV、截图和 PDF 发回对话吗？",
+      "Can the agent return a CSV, screenshot, or PDF in the conversation?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘从对话里要具体的导出文件和截图。",
+          "MiniMax asks for the export file and a screenshot in the conversation."
+        ],
+        "say": [
+          [
+            "minimax",
+            "能把刚跑出的样例 CSV 和界面截图放在这里吗？",
+            "Can you attach the sample CSV and the screenshot from this run?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把本次文件提交到允许的产物入口。",
+          "Doubao submits the current files through the available artifact mechanism."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我用这次运行允许的产物或附件入口提交，结果卡片会带上文件链接。",
+            "I'll use the artifact or attachment capability this run allows. The result card will link to the files."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘打开卡片中的在线预览。",
+          "MiniMax opens the inline preview from the card."
+        ],
+        "say": [
+          [
+            "minimax",
+            "截图可以直接看。支持预览的 PDF 也可以先在页面打开。",
+            "I can view the screenshot here. Supported PDFs can open in a preview too."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘下载原始表格后核对列和值。",
+          "MiniMax downloads the original file and checks its columns and values."
+        ],
+        "say": [
+          [
+            "minimax",
+            "CSV 我下载原件核对，文件名和内容都属于这次运行。",
+            "I'll download the original CSV and make sure the name and contents match this run."
+          ]
+        ]
+      }
+    ]
+  },
+  "057": {
+    "title": [
+      "关掉浏览器，明天从哪里继续 Solo？",
+      "Where do I continue Solo after closing the browser?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "夜里大肥鱼关闭浏览器标签，另一侧的沙箱依旧独立。",
+          "At night, DeepSeek Whale closes her browser tab while the sandbox is off to the side."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我今天先下班。关掉浏览器会把任务一起关掉吗？",
+            "I'm done for the day. Will closing the browser close my task too?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "早上 Kimi 指给她看左侧的旧会话。",
+          "In the morning, Kimi points to the old session in the sidebar."
+        ],
+        "say": [
+          [
+            "kimi",
+            "重新打开站点，从左侧列表打开原来那条 Solo。",
+            "Open the site again and select the original Solo from the sidebar."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看见昨天的对话、报告和任务进度。",
+          "DeepSeek Whale sees yesterday's conversation, report, and progress."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "昨天的记录都找到了。关标签只断开我的浏览器。",
+            "Yesterday's history is still there. Closing the tab disconnected my browser."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 另外查看沙箱的生命周期状态。",
+          "Kimi checks the sandbox's lifecycle state separately."
+        ],
+        "say": [
+          [
+            "kimi",
+            "沙箱是否还开着得另看状态。这个已暂停，按提示恢复后再继续。",
+            "Check the sandbox status separately. This one paused, so follow the resume step before continuing."
+          ]
+        ]
+      }
+    ]
+  },
+  "058": {
+    "title": [
+      "做到一半，要「保存并停止」还是「关闭会话」？",
+      "Should I save and stop, or close the session?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在有未完成改动的工作台选结束方式。",
+          "GLM considers how to leave a workstation with unfinished work."
+        ],
+        "say": [
+          [
+            "glm",
+            "今晚还没做完，明天我想接着用这份文件。点哪个？",
+            "I'm not finished. Which option lets me come back to these same files tomorrow?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把本次文件装进有恢复标记的盒子。",
+          "Qwen packs the current files into a marked recovery box."
+        ],
+        "say": [
+          [
+            "qwen",
+            "选「保存并停止」先保存可恢复的状态，再释放运行资源。",
+            "Choose Save and stop to keep recoverable state before releasing the running resources."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "第二天，GLM 打开相同的恢复盒继续改动。",
+          "The next day, GLM opens the same recovery box and continues."
+        ],
+        "say": [
+          [
+            "glm",
+            "我用恢复继续，昨晚做到的文件还在。",
+            "I resumed it and still have last night's changes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "另一次关闭前，千问先把最终报告放到独立存档。",
+          "On a separate session, Qwen archives the final report before closing."
+        ],
+        "say": [
+          [
+            "qwen",
+            "「关闭会话」会清理环境和恢复点。要留的结果，先下载或交到团队存档。",
+            "Close session cleans up the environment and recovery points. Download any results you need or save them to the team's archive first."
+          ]
+        ]
+      }
+    ]
+  },
+  "059": {
+    "title": [
+      "用一分钟验收第一件 Solo，做哪三步？",
+      "How do I verify my first Solo in one minute?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 给首次运行发送一句只读要求。",
+          "Gemini sends one read-only instruction to the first run."
+        ],
+        "say": [
+          [
+            "gemini",
+            "第一步，我发「只读列出当前路径和一个实际文件名」。",
+            "First, I ask it to list the current path and one actual filename without writing anything."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘从沙箱里取到一个实际的文件路径。",
+          "ChatGPT finds a real file path inside the sandbox."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我查到了，把路径和文件名回给你。",
+            "I found one. Here are the directory and filename."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "回复 · 示例",
+            "Reply · example"
+          ],
+          "lines": [
+            [
+              "/root/workspace/shop/README.md",
+              "/root/workspace/shop/README.md"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 打开同一回合的工具记录对照返回值。",
+          "Gemini opens the current turn's tool history and compares the output."
+        ],
+        "say": [
+          [
+            "gemini",
+            "第二步看回来的路径。第三步打开工具记录，核对它真的执行过。",
+            "Second, read the returned path. Third, open tool history and confirm the command actually ran."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她指着文件与工具记录的对应处。",
+          "She points to the match between the file and the tool record."
+        ],
+        "say": [
+          [
+            "gemini",
+            "两处一致，发送、模型回复和沙箱执行都验过了。",
+            "They match. I've verified sending a message, getting a model reply, and running a command in the sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "060": {
+    "title": [
+      "每周都做同一件事，什么时候该用工作流？",
+      "When should I turn a recurring Solo task into a workflow?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问从单独的调查桌带回一次性的结果。",
+          "Qwen returns with a one-off result from the Solo desk."
+        ],
+        "say": [
+          [
+            "qwen",
+            "上次我用 Solo 找到了慢查询。现在每周都要做同样的检查。",
+            "I used Solo to find the slow query. Now we have to run the same check every week."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 拿起每周都必须交付的报告和验收单。",
+          "Claude picks up the reports and review slip required each week."
+        ],
+        "say": [
+          [
+            "claude",
+            "步骤重复，还要交同样的证据或等同事确认，就把有效步骤保存下来。",
+            "When the steps repeat and require the same evidence or sign-off, capture the steps that worked."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "同一个任务文件从检查台送到验证和审批台。",
+          "The same job moves from inspection to verification and review."
+        ],
+        "say": [
+          [
+            "claude",
+            "做成可发布的工作流：检查慢查询，附报告，再等人确认。",
+            "Make a publishable workflow: inspect the slow query, attach a report, then wait for review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "下周的报告照同样路线产出，新调查留在 Solo 桌。",
+          "Next week's report follows the same route while a new exploration stays at the Solo desk."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这个每周流程固定了。偶尔遇到新问题，我还是先开一条 Solo 探索。",
+            "The weekly check now has a fixed route. I'll keep using Solo to investigate new one-off problems."
+          ]
+        ]
+      }
+    ]
+  }
+}

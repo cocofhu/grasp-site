@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Does self-hosted Grasp send my code or API keys to Grasp&#x27;s servers? What does it send elsewhere? · Grasp</title>
+  <title>What can leave a self-hosted setup? · Grasp</title>
   <meta name="description" content="Self-hosted Grasp stores application data and encrypted credentials in the environment you configure. Model providers receive the prompts and context needed for the task. Git hosts, package registries, and external tools can also receive requests. What each service can see depends on the endpoints and permissions you choose.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/013/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/013/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>Does self-hosted Grasp send my code or API keys to Grasp&#x27;s servers? What does it send elsewhere?</h1><p class="concept-answer">Self-hosted Grasp stores application data and encrypted credentials in the environment you configure. Model providers receive the prompts and context needed for the task. Git hosts, package registries, and external tools can also receive requests. What each service can see depends on the endpoints and permissions you choose.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/basics/">Grasp fundamentals</a></nav><h1>What can leave a self-hosted setup?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/1.webp" width="900" height="600" alt="DeepSeek Whale checks the local project and locked credential cabinet." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Grasp runs in our company network, but the model is external. What will it receive?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/2.webp" width="900" height="600" alt="Kimi checks the small packet that this task sends to the model." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>App data and encrypted credentials stay where you configured them. The model sees the prompt and context sent with this call.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/3.webp" width="900" height="600" alt="Separate requests reach the Git host and dependency source." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Git, package sources, and external tools may receive their own requests. Trace the endpoints configured in this deployment.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/013/4.webp" width="900" height="600" alt="DeepSeek Whale moves the model destination to an internal counter." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>With the internal model endpoint, this model request stays inside. I&#x27;ll check the other endpoints individually.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../012/">Previous concept</a><a href="../014/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

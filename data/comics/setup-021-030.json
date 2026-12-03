@@ -1,0 +1,642 @@
+{
+  "021": {
+    "title": [
+      "有网址没账号，怎样登录团队的 Grasp？",
+      "I have the site address. How do I get a Grasp account?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开同事给的网址，停在登录页。",
+          "DeepSeek Whale opens her coworker's address and reaches the sign-in page."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我拿到团队网址了。手里只有 GitHub 账号，接下来找谁？",
+            "I have the team's address and a GitHub account. Who should I ask next?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 拿着这套部署的本地账户登记册。",
+          "Claude holds the local account register for this deployment."
+        ],
+        "say": [
+          [
+            "claude",
+            "找 Grasp 管理员给你建本地账号。这个登录页使用部署里的数据库账号。",
+            "Ask the Grasp administrator for a local account. This sign-in uses accounts stored in the deployment's database."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她在设置里看到另一处 GitHub 授权。",
+          "She finds a separate GitHub authorization in Settings."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "那凭据页让我登录 GitHub，是给什么用的？",
+            "What is the GitHub sign-in on the Credentials page for?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 分别打开站点会话和仓库访问。",
+          "Claude opens a site session and repository access in separate places."
+        ],
+        "say": [
+          [
+            "claude",
+            "GitHub 授权用来访问仓库等 GitHub 资源。用管理员给的账号登录 Grasp，再按任务需要连仓库。",
+            "GitHub authorization gives access to GitHub resources such as repositories. Sign in to Grasp with the account your admin created, then connect GitHub if the task needs it."
+          ]
+        ]
+      }
+    ]
+  },
+  "022": {
+    "title": [
+      "新装 Grasp，旧教程的默认账号怎么处理？",
+      "What happened to the default account in older install guides?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问在一台新装的 Grasp 前翻旧笔记。",
+          "Qwen checks an old note beside a new Grasp instance."
+        ],
+        "say": [
+          [
+            "qwen",
+            "这是全新的实例。旧笔记里的用户名和密码进不去。",
+            "This is a new instance. The username and password from my old notes don't work."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从部署终端拿到一次性安装码。",
+          "Kimi retrieves a one-time setup code from the deployment terminal."
+        ],
+        "say": [
+          [
+            "kimi",
+            "第一次部署，从终端签发安装码，再在网页创建首位管理员。",
+            "On a fresh deployment, issue a setup code from the terminal, then create the first admin on the site."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问设置了管理员的正式用户名与密码。",
+          "Qwen sets the administrator's own username and password."
+        ],
+        "say": [
+          [
+            "qwen",
+            "管理员创建出来了。我记下自己刚设置的登录信息。",
+            "The admin account is ready. I'll keep the sign-in credentials I just created."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从已设置的实例给同事单独建账号。",
+          "Kimi creates a coworker's account on the initialized site."
+        ],
+        "say": [
+          [
+            "kimi",
+            "以后这套实例由管理员给成员建账号，成员用自己的账号进入。",
+            "Going forward, the administrator creates team accounts on this instance. Members sign in with their own accounts."
+          ]
+        ]
+      }
+    ]
+  },
+  "023": {
+    "title": [
+      "一次性安装码从哪里来，能用多久？",
+      "Where does the one-time setup code come from and how long does it last?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在空白实例的部署终端操作。",
+          "Doubao works at the terminal for a new instance."
+        ],
+        "say": [
+          [
+            "doubao",
+            "网页请我先输入安装码。我从部署终端生成一份。",
+            "The site asks for a setup code. I'll issue one from the deployment terminal."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 把屏幕朝向创建管理员的一方，安装码始终被盖住。",
+          "GLM faces the screen toward the admin setup flow and keeps the code covered."
+        ],
+        "say": [
+          [
+            "glm",
+            "把它填到首位管理员的创建页面。Grasp 文档规定有效期是 30 分钟。",
+            "Enter it on the first-admin setup page. The Grasp docs give it a 30-minute lifetime."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "安装码的两条规则",
+            "Setup code rules"
+          ],
+          "lines": [
+            [
+              "有效期：30 分钟",
+              "Lifetime: 30 minutes"
+            ],
+            [
+              "用途：创建首位管理员",
+              "Purpose: create the first admin"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包在同一页面设置首位管理员的名字和密码。",
+          "Doubao sets the first admin's username and password on the same page."
+        ],
+        "say": [
+          [
+            "doubao",
+            "提交成功了，这台实例已有管理员账号。",
+            "It worked. This instance now has an admin account."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 收走已经用过的安装码纸条。",
+          "GLM removes the used setup-code slip."
+        ],
+        "say": [
+          [
+            "glm",
+            "使用后的安装码立即失效。日常登录用刚创建的账号。",
+            "The setup code expires as soon as it is used. For everyday sign-in, use the account you created."
+          ]
+        ]
+      }
+    ]
+  },
+  "024": {
+    "title": [
+      "安装码能当每天登录的密码吗？",
+      "Can I reuse a setup code as my everyday password?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼第二天回来，摸到昨天的一次性纸条。",
+          "DeepSeek Whale returns the next day and reaches for yesterday's one-time code."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "昨天我用一串安装码建了管理员。今天登录还是填它吗？",
+            "I used a setup code to create the admin yesterday. Should I enter that again today?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指向创建成功记录，并把安装码标成已使用。",
+          "Claude points to the successful setup and marks the code as used."
+        ],
+        "say": [
+          [
+            "claude",
+            "创建成功就消耗了安装码。它只在首次建管理员那一步使用。",
+            "Successful setup consumed the code. It is only used when creating the first admin."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼切换到普通的用户名和密码表单。",
+          "DeepSeek Whale switches to the ordinary username and password form."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我用昨天自己设置的用户名和密码登录。",
+            "I'll sign in with the username and password I set yesterday."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "另一位团队成员的本地账号条放在独立处。",
+          "A separate local account slip sits ready for another team member."
+        ],
+        "say": [
+          [
+            "claude",
+            "同事来用时，管理员单独建成员账号。每人用自己的登录信息。",
+            "When coworkers join, the admin makes member accounts. Everyone signs in with their own credentials."
+          ]
+        ]
+      }
+    ]
+  },
+  "025": {
+    "title": [
+      "怎么切语言和主题？任务状态看哪里？",
+      "Where do I change language and theme, and where is task status?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "海螺娘对照英语和中文的页面外观。",
+          "MiniMax compares the English and Chinese page settings."
+        ],
+        "say": [
+          [
+            "minimax",
+            "我想把界面切成英文，再换成深色。",
+            "I'd like to switch the interface to English and use dark mode."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 指向界面里可分别选择的语言与外观。",
+          "Gemini points to the separate language and appearance controls."
+        ],
+        "say": [
+          [
+            "gemini",
+            "切换产品语言和主题，然后回到同一条任务继续。",
+            "Set the interface language and theme, then return to the same task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "海螺娘点击输入框，看到首页的互动反馈。",
+          "MiniMax focuses the input and sees the homepage respond."
+        ],
+        "say": [
+          [
+            "minimax",
+            "我打字后，Yume 动了。怎么确认任务到底跑到哪一步？",
+            "Yume reacted while I typed. Where can I see the task's actual state?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 打开会话和看板的状态栏。",
+          "Gemini opens the run and board status."
+        ],
+        "say": [
+          [
+            "gemini",
+            "Yume 会回应聚焦、打字、发送。运行阶段到会话或看板上查。",
+            "Yume responds to focusing, typing, or sending. Check the session or board for the run state."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "会话状态 · 示例",
+            "Session state · examples"
+          ],
+          "lines": [
+            [
+              "准备中 · 运行中 · 等待人工",
+              "Preparing · Running · Waiting for review"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "026": {
+    "title": [
+      "安装向导要走哪些步骤，哪步能稍后补？",
+      "Which setup wizard steps can wait?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘在新站把向导打开到偏好。",
+          "ChatGPT opens the new site's setup wizard at Preferences."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这里要先选偏好，再配凭据、工具和模型。",
+            "We start with Preferences, then Credentials, tools, and models."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问拿着能够通过验证的一组凭据。",
+          "Qwen holds a credential group that has passed verification."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先把一组模型授权验证通过。首个真任务要用它。",
+            "Verify one model credential group first. Your first live task will use it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘经过可暂缓的 Git 步骤。",
+          "ChatGPT reaches the Git step that can be deferred."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我还没准备仓库，先跳过 Git，再完成 Agent 团队和发布。",
+            "I don't have a repository yet, so I'll skip Git and finish the agent team and publishing steps."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "向导的顺序",
+            "Wizard order"
+          ],
+          "lines": [
+            [
+              "偏好 → 凭据 → 工具与模型 → Git → Agent 团队 → 发布",
+              "Preferences → Credentials → Tools and models → Git → Agent team → Publish"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问之后在仓库设置选择登记。",
+          "Qwen later opens repository settings to register a repo."
+        ],
+        "say": [
+          [
+            "qwen",
+            "等仓库准备好，回「设置 → 仓库」补登记。",
+            "Once the repository is ready, add it in Settings → Repositories."
+          ]
+        ]
+      }
+    ]
+  },
+  "027": {
+    "title": [
+      "普通成员和管理员分别能做哪些设置？",
+      "What can a member configure, and what needs an admin?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包作为成员在自己的工作台打开工作流配置。",
+          "Doubao opens workflow settings as a member."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我能建工作流、配置自己的 Agent 和凭据吗？",
+            "Can I set up a workflow, my agents, and credentials?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 指着同一工作区可用的功能。",
+          "GLM points out the actions available in the shared workspace."
+        ],
+        "say": [
+          [
+            "glm",
+            "这些常规工作区操作按部署的权限执行。先看你账号实际能用哪项。",
+            "Those everyday workspace actions follow your deployment's permissions. Check what is available to your account."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在全局管理页看到管理员控制的项目。",
+          "Doubao reaches controls reserved for administrators."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我还要停用一个账号，改全局的模型单价。",
+            "I also need to disable an account and change model prices for the whole site."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 把全局设置放进管理员专用文件夹。",
+          "GLM puts the global requests into the admin's folder."
+        ],
+        "say": [
+          [
+            "glm",
+            "账号、全局常规设置、模型单价、系统维护和接入别人的沙箱，请管理员处理。",
+            "Ask an administrator to handle accounts, global settings, model prices, maintenance, or access to someone else's sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "028": {
+    "title": [
+      "第一次让 AI 干活，要准备哪种凭据？",
+      "What credential do I need before my first agent run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在新站试发对话，发现还没模型授权。",
+          "DeepSeek Whale starts a new conversation and notices there is no model authorization."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我能登录 Grasp 了。还要给编码工具准备什么？",
+            "I can sign in to Grasp. What does the coding tool need?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 摆出工具账号授权和兼容 API 两种资料。",
+          "Claude lays out tool-account sign-in and compatible API access."
+        ],
+        "say": [
+          [
+            "claude",
+            "准备受支持的编码工具账号授权，或者该工具可用的模型 API Key。",
+            "Provide sign-in for a supported coding tool, or a model API key that the tool can use."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将凭据与模型连到同一个已保存的模型组。",
+          "Claude connects the credential and model in a saved model group."
+        ],
+        "say": [
+          [
+            "claude",
+            "存进「凭据」，再和工具、模型一起配置成模型组。",
+            "Save it in Credentials and configure it with the tool and model as a model group."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼为新 Agent 选该组，收到试跑回执。",
+          "DeepSeek Whale selects that group for her agent and gets a test reply."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "选上这一组，发一条短消息，看到实际回复就知道接入通了。",
+            "Select that group and send a short message. A real reply confirms the connection works."
+          ]
+        ]
+      }
+    ]
+  },
+  "029": {
+    "title": [
+      "「编码工具授权」和「通用模型 API」选哪一个？",
+      "Should I choose tool authorization or a general model API?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 看着凭据页的两个入口。",
+          "Kimi looks at the two credential options."
+        ],
+        "say": [
+          [
+            "kimi",
+            "工具账号和供应商给的 API Key，分别从哪儿接入？",
+            "Which option is for a coding-tool account, and which is for a provider API key?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把已有的工具账号放到账号授权入口。",
+          "Qwen takes the existing tool account to its authorization choice."
+        ],
+        "say": [
+          [
+            "qwen",
+            "有该工具的账号，就选相应工具，按它的授权方式登录。",
+            "If you have an account with the coding tool, select the tool and follow its sign-in flow."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从供应商资料中依次核对协议、地址和模型 ID。",
+          "Kimi checks the provider's protocol, endpoint, and model ID in order."
+        ],
+        "say": [
+          [
+            "kimi",
+            "API Key 选工具兼容的通用协议，用供应商给的地址和模型 ID。",
+            "For an API key, choose a compatible protocol and use the provider's endpoint and model ID."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问用刚选的一套凭据完成短测试。",
+          "Qwen uses the selected credential for a short test."
+        ],
+        "say": [
+          [
+            "qwen",
+            "把可用的一套绑进模型组，先发一次短请求确认。",
+            "Bind the working option to a model group and confirm it with one short request."
+          ]
+        ]
+      }
+    ]
+  },
+  "030": {
+    "title": [
+      "API Key 放在哪儿，才能避免出现在聊天和仓库里？",
+      "Where should an API key go so it stays out of chat and the repo?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 拿着封口的 API Key 纸袋，手刚伸向聊天框。",
+          "Grok holds a sealed API-key envelope and reaches toward chat."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个 Key 可以代表账号调用模型。我应该把它交给谁？",
+            "This key can call the model as my account. Where should I put it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把封好的凭据放进设置里的安全柜。",
+          "Kimi moves the sealed credential into the secure Settings cabinet."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用「设置 → 凭据」加密保存。Grasp 会在需要时按配置给运行注入。",
+            "Store it encrypted in Settings → Credentials. Grasp injects it into a run as configured, when needed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把项目和对话中的普通笔记分开放。",
+          "Grok keeps ordinary project and chat notes separate from the secret."
+        ],
+        "say": [
+          [
+            "grok",
+            "我只在聊天中写凭据名称。仓库、聊天和普通变量里都不放明文。",
+            "I'll refer to the credential by name in chat and keep its plain text out of repositories, chats, and ordinary variables."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用凭据名称关联模型组，终端收到短回执。",
+          "Kimi selects the credential by name in the model group and gets a short reply."
+        ],
+        "say": [
+          [
+            "kimi",
+            "模型组用这条已保存凭据。试跑时核对状态和结果就够了。",
+            "Use the saved credential in the model group. Check the status and the reply when you test it."
+          ]
+        ]
+      }
+    ]
+  }
+}

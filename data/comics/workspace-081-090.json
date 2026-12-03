@@ -1,0 +1,642 @@
+{
+  "081": {
+    "title": [
+      "沙箱里面到底能做什么？",
+      "What can the agent do inside a sandbox?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着要修改的订单项目，看看两张分开的桌子。",
+          "DeepSeek Whale brings the orders project to two separate workbenches."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "代码要改还要跑测试，Agent 的命令在哪里执行？",
+            "The agent needs to edit and test the code. Where do its commands run?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在单独的桌上打开项目副本和终端。",
+          "Claude opens a copy of the project and a terminal at the separate bench."
+        ],
+        "say": [
+          [
+            "claude",
+            "这次运行有自己的沙箱。我在这里读项目副本、改文件、装依赖。",
+            "This run has its own sandbox. I can read the copy, edit it, and install dependencies here."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "构建和测试在同一台来宾机先后完成。",
+          "The build and test happen on the same guest machine."
+        ],
+        "say": [
+          [
+            "claude",
+            "构建和测试也在这里跑。它们更改的是这套环境的文件和进程。",
+            "I build and test here too. Those actions affect this environment's files and processes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从自己的浏览器打开来宾机的应用预览。",
+          "DeepSeek Whale opens the guest's app preview in her own browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看到的是这次沙箱运行的版本。可以自己点一次导出验收。",
+            "I'm looking at the version running in this sandbox. I can try Export myself."
+          ]
+        ]
+      }
+    ]
+  },
+  "082": {
+    "title": [
+      "为什么还要真的运行和测试 AI 写的代码？",
+      "Why actually run and test the code an agent writes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 拿到纸面上看起来合理的一段改动。",
+          "Kimi holds an edit that looks reasonable on paper."
+        ],
+        "say": [
+          [
+            "kimi",
+            "它看起来能用。放进我们的真实项目，真的跑得起来吗？",
+            "It looks plausible. Will it actually run in our project?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘把改动放进沙箱现有项目。",
+          "ChatGPT adds the change to the actual project copy in the sandbox."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "把它接上实际项目与依赖，再运行构建和导出测试。",
+            "Connect it to the actual project and dependencies, then run the build and export test."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看到首次测试生成的文件少了一行。",
+          "Kimi sees that the first test export is missing a row."
+        ],
+        "say": [
+          [
+            "kimi",
+            "第一次只导了当前页，第二页的订单漏了。测试帮我看到了真正结果。",
+            "The first run exported only the current page and missed the next one. The test showed what actually happened."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘在工作区修完重跑，下载返回完整样例。",
+          "ChatGPT fixes it in the sandbox and reruns the test, producing the complete sample."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "修完后跨页样例都进文件了。改动和重跑都留在这次任务环境。",
+            "After the fix, the file contains the samples from both pages. The edits and retest happened in this run's environment."
+          ]
+        ]
+      }
+    ]
+  },
+  "083": {
+    "title": [
+      "工作区和整个沙箱，是同一回事吗？",
+      "Is the workspace the same as the whole sandbox?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问看到沙箱房间里有一张放项目的桌。",
+          "Qwen sees one project desk inside the sandbox room."
+        ],
+        "say": [
+          [
+            "qwen",
+            "别人叫我归档工作区。我会一起保存整台沙箱吗？",
+            "I've been asked to archive the workspace. Does that preserve the whole sandbox?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开桌上的项目文件柜，其他系统设备留在房间。",
+          "Claude opens the project's file cabinet while the rest of the system stays in the room."
+        ],
+        "say": [
+          [
+            "claude",
+            "工作区就是沙箱里的一个目录，保存项目文件。整个沙箱还有系统、工具、进程和其他目录。",
+            "The workspace is a directory for project files. The sandbox also holds the OS, tools, processes, and other directories."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "常见工作区位置",
+            "Typical workspace location"
+          ],
+          "lines": [
+            [
+              "/root/workspace",
+              "/root/workspace"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问把项目目录中的文件打包搬出。",
+          "Qwen packs the files from the workspace directory into an archive."
+        ],
+        "say": [
+          [
+            "qwen",
+            "我现在只带走该目录里的项目文件。正在跑的测试进程还留在房间。",
+            "I'm taking the files from that directory. The running test process stays in the sandbox."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在另一台沙箱打开归档文件，重新启动测试。",
+          "Claude opens the archive in another sandbox and starts the test again."
+        ],
+        "say": [
+          [
+            "claude",
+            "归档恢复文件后，按环境重新启动需要的服务或测试。",
+            "After restoring the archive's files, start the services or tests you need in that environment."
+          ]
+        ]
+      }
+    ]
+  },
+  "084": {
+    "title": [
+      "我电脑上没提交的文件，沙箱能自动看到吗？",
+      "Does the sandbox see uncommitted files on my laptop?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在笔记本旁放着刚改过但未共享的一张文件。",
+          "DeepSeek Whale has an edited file that hasn't been shared."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我笔记本上的文案已经改了。沙箱里怎么还是旧文案？",
+            "I changed the copy on my laptop. Why does the sandbox show the old text?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从远端选中指定分支，取出其项目副本。",
+          "Kimi selects a remote branch and checks out its project copy."
+        ],
+        "say": [
+          [
+            "kimi",
+            "沙箱通常从指定远程分支克隆。你本地的未提交更改还只在笔记本。",
+            "The sandbox normally clones the selected remote branch. Your uncommitted edit is still on your laptop."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她把允许共享的改动提交到单独分支。",
+          "She commits the approved change to a separate branch."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把要共享的内容提交并推到测试分支，新任务选那一支。",
+            "I'll commit the changes we can share, push them to a test branch, and choose that branch for the new task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 核对新沙箱取到的版本。",
+          "Kimi verifies the revision the new sandbox checked out."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这次拉到了那个提交。沙箱里新做的改动也要通过分支或文件导出再交出来。",
+            "This run checked out that commit. Changes made in the sandbox also go out through a branch or exported files."
+          ]
+        ]
+      }
+    ]
+  },
+  "085": {
+    "title": [
+      "两项任务同时改同一个项目，会互相覆盖吗？",
+      "Will two tasks overwrite each other while editing the same project?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 拿着导出改动，看到另一桌也在改订单页。",
+          "Grok has an export change while another bench edits the same orders page."
+        ],
+        "say": [
+          [
+            "grok",
+            "我改导出，她改筛选。既然是同一项目，会不会抢同一个文件？",
+            "I'm changing Export and she's changing the filter. Are we editing the same file?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 放下两张同源副本复印件，各在一个桌面。",
+          "Kimi sets copies of the same source on separate benches."
+        ],
+        "say": [
+          [
+            "kimi",
+            "两项独立运行各有项目副本。我在这一桌保存文件，另一桌不改动。",
+            "Each run has its own copy. Saving a file on this bench leaves the other copy alone."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开自己的副本，同时能看到另一桌的文件留在原处。",
+          "Grok opens her copy while the file on the second bench stays in place."
+        ],
+        "say": [
+          [
+            "grok",
+            "我把导出组件改好了，她的筛选副本还在。",
+            "My export edit is saved, and her filter copy is still there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "两份改动在共同的合并入口会合。",
+          "The two changes meet at a common merge point."
+        ],
+        "say": [
+          [
+            "kimi",
+            "最后合并到同一分支时，Git 可能发现两边改了同一行。到合并时检查冲突。",
+            "When both changes reach the same branch, Git may find they edited the same line. Check for conflicts at merge time."
+          ]
+        ]
+      }
+    ]
+  },
+  "086": {
+    "title": [
+      "实现没推到 Git，测试怎么找到改过的代码？",
+      "How can testing see changes that implementation hasn't pushed?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 改完订单页，把文件留在这一轮的工作台。",
+          "Claude leaves the edited orders file on this run's bench."
+        ],
+        "say": [
+          [
+            "claude",
+            "改动已经写在沙箱里。我还没向 Git 推送。",
+            "The edits are in the sandbox. I haven't pushed them to Git."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼接到这次运行的测试步骤，走向同一张桌。",
+          "DeepSeek Whale takes the test step to the same workbench."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "接下来的测试要再克隆一份吗？",
+            "Does the test step need to clone a second copy?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指出仍在工作区里的那份新文件。",
+          "Claude points to the updated file still in the workspace."
+        ],
+        "say": [
+          [
+            "claude",
+            "同一次运行顺序使用同一个沙箱。测试直接读刚才留下的文件。",
+            "The steps in one run reuse the same sandbox. Testing reads the files I just wrote."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "同一次运行",
+            "The same run"
+          ],
+          "lines": [
+            [
+              "实现改文件 → 同一工作区 → 测试读文件",
+              "Implementation edits → Same workspace → Test reads"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼从同一个目录点击并验收两条导出。",
+          "DeepSeek Whale runs the test from the same directory and verifies two rows."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我直接跑出了新版本的导出。把结果和这次运行的文件一起记录。",
+            "I got the export from the changed version. I'll record the result with this run's files."
+          ]
+        ]
+      }
+    ]
+  },
+  "087": {
+    "title": [
+      "另开一轮新会话，怎样接上上一轮的改动？",
+      "How do I bring earlier edits into a new session?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包走到新会话，发现项目还是初始版本。",
+          "Doubao opens a new session and finds the original version."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我另开会话继续做，为什么上次改过的按钮没在？",
+            "I started a new session. Why is the button from the previous run missing?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问对照两个单独的工作台与各自副本。",
+          "Qwen compares the two sessions and their separate copies."
+        ],
+        "say": [
+          [
+            "qwen",
+            "每个新会话有自己的工作区。先把有用的改动交给新任务。",
+            "A new session has its own workspace. Hand the changes you need to the new task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把共享的代码提交到一条指定分支。",
+          "Doubao submits the shareable edits to a chosen branch."
+        ],
+        "say": [
+          [
+            "doubao",
+            "要继承整套改动，我提交并推测试分支，让新会话从那条分支开始。",
+            "To carry everything over, I'll push a test branch and start the new session from it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问也展示只交接一个文件值时可带走的补丁。",
+          "Qwen shows a patch that can carry a narrower change."
+        ],
+        "say": [
+          [
+            "qwen",
+            "只接少量文件，也可以把文件或差异导出。新会话里先确认已收到正确版本。",
+            "For a smaller handoff, export the files or diff. Verify the correct version in the new session before proceeding."
+          ]
+        ]
+      }
+    ]
+  },
+  "088": {
+    "title": [
+      "浏览器、Grasp 服务、沙箱分别在哪儿？",
+      "Where do the browser, Grasp service, and sandbox each run?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "白龙娘坐在自己笔记本前看会议里的运行。",
+          "ChatGPT watches a run from the browser on her own laptop."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我打开了网页。终端里那条构建是在我电脑上跑的吗？",
+            "The site is open. Is that build command running on my laptop?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 使用另一间房的控制服务处理任务。",
+          "Kimi handles the task using a control service in another room."
+        ],
+        "say": [
+          [
+            "kimi",
+            "浏览器显示界面。Grasp 服务部署在团队设置的位置，负责安排任务。",
+            "The browser displays the UI. The Grasp service runs where your team deployed it and schedules the work."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "白龙娘看见构建在另一台绑定来宾机上运行。",
+          "ChatGPT sees the build running on the bound guest machine."
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "真正跑命令和代码的是这项任务绑定的沙箱。",
+            "The commands and code run inside the sandbox assigned to this task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在笔记本打开 IDE，依旧连到远端来宾机的文件。",
+          "Kimi opens an IDE on her laptop and reaches the remote sandbox files."
+        ],
+        "say": [
+          [
+            "kimi",
+            "本地 IDE 打开在笔记本，连到的也可以是远程沙箱的工作区。",
+            "The IDE can run on your laptop while opening the workspace in the remote sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "089": {
+    "title": [
+      "沙箱里装依赖，会改到我的电脑或其他项目吗？",
+      "What can a package install inside the sandbox affect?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看见 Claude 给来宾机安装一个包。",
+          "DeepSeek Whale watches Claude install a package in the guest."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "你装这个包，我自己的电脑也会被一起改吗？",
+            "Will this package install change my own computer too?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把依赖放到这个独立工作间的设备里。",
+          "Claude adds the dependency to this isolated environment."
+        ],
+        "say": [
+          [
+            "claude",
+            "一般改的是沙箱自己的软件环境。本地笔记本和别的沙箱有各自的环境。",
+            "Normally it changes the software environment in this sandbox. Other sandboxes and your laptop have their own environments."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 指向两个工作间共同连接的共享目录。",
+          "Claude points out a shared directory mounted by two workspaces."
+        ],
+        "say": [
+          [
+            "claude",
+            "如果管理员挂了共享目录或允许写共享服务，影响范围随实际配置。",
+            "If an administrator mounted a shared directory or allowed writes to shared services, those settings affect the scope."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼选择单独的试验环境及测试凭据。",
+          "DeepSeek Whale selects an independent test environment with test credentials."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先选独立环境，用测试凭据试安装。再确认只影响这次任务。",
+            "I'll install it in a separate test environment with test credentials, then verify the scope."
+          ]
+        ]
+      }
+    ]
+  },
+  "090": {
+    "title": [
+      "我电脑能跑，为什么进沙箱却报错？",
+      "Why does the project run on my laptop but fail in the sandbox?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包将本地通过和沙箱失败的记录放在一起。",
+          "Doubao puts a passing local run beside a failed sandbox run."
+        ],
+        "say": [
+          [
+            "doubao",
+            "同一份代码，本地构建通过，沙箱的第一条报错是运行时版本不符。",
+            "The same code builds locally. The sandbox's first error says its runtime version doesn't match."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在实际沙箱终端核对项目的版本要求。",
+          "Qwen checks the project's runtime requirement in the actual sandbox terminal."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先查项目要求的版本、系统包和第一条报错。需要时再核对变量、凭据和网络。",
+            "Check the required runtime and system packages against the first error. Then check variables, credentials, or networking as needed."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "版本差异 · 示例",
+            "Version mismatch · example"
+          ],
+          "lines": [
+            [
+              "项目要求 Node 24",
+              "Project requires Node 24"
+            ],
+            [
+              "沙箱实际 Node 22",
+              "Sandbox has Node 22"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包把环境要求写到以后还能复用的位置。",
+          "Doubao records the environment requirement where future tasks can reuse it."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我把正确的运行时要求写进项目配置或沙箱模板，让新任务也可重复。",
+            "I'll record the required runtime in project configuration or the sandbox template for future tasks."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在新环境重新运行同一用例。",
+          "Qwen reruns the identical case in the updated environment."
+        ],
+        "say": [
+          [
+            "qwen",
+            "先验证新沙箱版本正确，再用同样指令复测构建。",
+            "Verify the new sandbox version, then repeat the same build."
+          ]
+        ]
+      }
+    ]
+  }
+}

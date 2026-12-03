@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>改完配置重新试跑却复现了同一个错误，怎么先确认「修改确实已经生效（容器重建/未遭环境变量锁定）」再继续查代码？ · Grasp</title>
+  <title>改了配置，如何确认新值真的生效？ · Grasp</title>
   <meta name="description" content="查看设置来源和网关日志，并用新测试沙箱验证实际配置。确认覆盖、重建和新规格已生效，再用最小失败案例继续排查代码。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/459/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/459/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>改完配置重新试跑却复现了同一个错误，怎么先确认「修改确实已经生效（容器重建/未遭环境变量锁定）」再继续查代码？</h1><p class="concept-answer">查看设置来源和网关日志，并用新测试沙箱验证实际配置。确认覆盖、重建和新规格已生效，再用最小失败案例继续排查代码。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>改了配置，如何确认新值真的生效？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/1.webp" width="900" height="600" alt="白龙娘拿着新配置急着找应用故障。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我改了 CPU 配置，现有沙箱怎么还是旧值？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/2.webp" width="900" height="600" alt="Claude 翻开一层锁定的覆盖项，再看文件值。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先看设置的来源和覆盖顺序，再看网关收到的是哪个值。</p></div><div class="concept-panel__evidence"><p>演示配置</p><pre><code>配置文件：4 核
+环境变量覆盖：2 核</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/3.webp" width="900" height="600" alt="Claude 开出一台小型新沙箱，和旧机器并排观察。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>改完覆盖项，需要重建的服务就重建。用新沙箱观察实际资源。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/459/4.webp" width="900" height="600" alt="白龙娘在新沙箱上读到四核，然后重复最小测试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>新沙箱读到了 4 核。现在再用刚才那个最小失败用例复测。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../458/">上一个概念</a><a href="../460/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

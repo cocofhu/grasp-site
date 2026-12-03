@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>网页主体都能打开，唯独终端、浏览器 IDE、预览抽屉或远程桌面频繁断连，最值得先查反向代理里的哪几项配置（WebSocket 升级与长连接超时）？ · Grasp</title>
+  <title>网页能开，为什么终端和桌面总断？ · Grasp</title>
   <meta name="description" content="重点核对反向代理是否透传 WebSocket、保留 Host 并允许足够的长连接时间。网页的普通请求成功，只说明静态入口已通。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/454/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/454/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>网页主体都能打开，唯独终端、浏览器 IDE、预览抽屉或远程桌面频繁断连，最值得先查反向代理里的哪几项配置（WebSocket 升级与长连接超时）？</h1><p class="concept-answer">重点核对反向代理是否透传 WebSocket、保留 Host 并允许足够的长连接时间。网页的普通请求成功，只说明静态入口已通。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/troubleshooting/">故障排查</a></nav><h1>网页能开，为什么终端和桌面总断？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/1.webp" width="900" height="600" alt="Kimi 拿着普通页面穿过入口，终端连线却被大门卡住。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>首页秒开，终端一连接就掉。这个门走得通吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/2.webp" width="900" height="600" alt="Kimi 在两台设备前分别重现页面打开和长连接断开。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>首页只是普通 HTTP。检查交互通道有没有完成 WebSocket 升级。</p></div><div class="concept-panel__evidence"><p>浏览器网络检查</p><pre><code>普通页面：200
+WebSocket：未完成升级</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/3.webp" width="900" height="600" alt="Kimi 检查接头，千问注意到长连接的计时器。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>检查反向代理转发 Upgrade 和 Connection，保留 Host，还要允许长连接持续运行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/454/4.webp" width="900" height="600" alt="千问留在已接通的终端前继续操作。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>看到升级成功了。我再保持终端连一段时间，确认它不会按原来的时限断开。</p></div><div class="concept-panel__evidence"><p>重试时的握手提示</p><pre><code>101 Switching Protocols</code></pre></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../453/">上一个概念</a><a href="../455/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">
