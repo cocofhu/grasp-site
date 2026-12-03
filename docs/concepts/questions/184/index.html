@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>聊到一半网络闪断或手滑刷新了网页，怎么确认服务器那边的 Agent 回合其实还在跑、没有丢？ · Grasp</title>
+  <title>浏览器掉线后，怎样查看正在做的那一轮？ · Grasp</title>
   <meta name="description" content="重开原会话，看服务端回传的回合状态、进度和工具事件。浏览器短时掉线通常只断开显示连接，重新连接后会从保留状态继续显示。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/184/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/184/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>聊到一半网络闪断或手滑刷新了网页，怎么确认服务器那边的 Agent 回合其实还在跑、没有丢？</h1><p class="concept-answer">重开原会话，看服务端回传的回合状态、进度和工具事件。浏览器短时掉线通常只断开显示连接，重新连接后会从保留状态继续显示。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>浏览器掉线后，怎样查看正在做的那一轮？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/184/1.webp" width="900" height="600" alt="Grok 的本地网络断开，远处沙箱继续运行。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>刚才浏览器掉线了。我需要重新发一遍任务吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/184/2.webp" width="900" height="600" alt="Kimi 让她重新打开原会话。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先重开原会话。浏览器短时掉线通常只断开显示连接。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/184/3.webp" width="900" height="600" alt="Grok 看到服务端返回当前回合和已经保存的事件。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这里有回合状态、进度和工具步骤，刚才的工作接上了。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/184/4.webp" width="900" height="600" alt="Kimi 从末尾事件处判断它当前要继续还是已经完成。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>按恢复后的实际状态判断。先看最后一个工具步骤，再决定要不要补充。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../183/">上一个概念</a><a href="../185/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

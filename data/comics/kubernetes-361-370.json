@@ -1,0 +1,822 @@
+{
+  "361": {
+    "title": [
+      "控制台一直开，任务容器随用随开",
+      "Keep the control plane running and start sandboxes as needed"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问在墙上固定 Grasp 和网关的两块控制台，大肥鱼把首个任务送入待办盒",
+          "Qwen fixes two always-on consoles to the wall while DeepSeek puts the first task in a tray"
+        ],
+        "say": [
+          [
+            "qwen",
+            "我把 Grasp 和网关部署好了。现在给订单页开第一个任务。",
+            "Grasp and the gateway are deployed. Let's start the first order-page task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看着网关为订单任务亮起一台独立电脑、一块磁盘和一个连接口",
+          "DeepSeek watches the gateway light up a separate machine, disk and port just for the order task"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我一按开始，才多了一台工作机。旁边那块存文件的盘也是单独的？",
+            "A worker appeared when I clicked Start. Does it get its own disk too?"
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "任务资源示例",
+            "Example task resources"
+          ],
+          "lines": [
+            [
+              "Deployment/sandbox-orders",
+              "Deployment/sandbox-orders"
+            ],
+            [
+              "Service/sandbox-orders",
+              "Service/sandbox-orders"
+            ],
+            [
+              "PersistentVolumeClaim/sandbox-orders",
+              "PersistentVolumeClaim/sandbox-orders"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问按下另一个任务的启动键，第二台电脑和磁盘在右侧亮起，第一套继续运行",
+          "Qwen starts another task; its own computer and disk light up while the first set stays on"
+        ],
+        "say": [
+          [
+            "qwen",
+            "对。再开个搜索任务，网关给它配另一套资源。",
+            "Yes. Start a search task and the gateway provisions a different set."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从两台任务机转回墙上的同一个控制台，两个任务都显示进行中",
+          "DeepSeek turns from the two workers back to the single dashboard showing both jobs in progress"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "两个任务分开干，我还是在同一个控制台看进度。",
+            "The jobs work separately, and I can track both on the same dashboard."
+          ]
+        ]
+      }
+    ]
+  },
+  "362": {
+    "title": [
+      "两间房分开管权限和配额",
+      "Use separate namespaces to control access and quotas"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼把任务电脑和控制台搬进同一个房间，杂乱的资源标牌混在架子上",
+          "DeepSeek puts task computers in the console room where resource signs get mixed up"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我把控制台和任务都放在一个命名空间。现在想单独给任务限额，该改哪里？",
+            "I put the console and tasks in one namespace. Where do I set a limit just for tasks?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把房间划为两个门，一个保留控制台另一个摆多台任务电脑",
+          "Qwen separates the room into two doors, leaving the consoles behind one and task computers behind the other"
+        ],
+        "say": [
+          [
+            "qwen",
+            "给控制台和执行任务各建一个命名空间，权限、网络和配额可以分别设。",
+            "Put the control plane and task workloads in separate namespaces. Each can have its own access, networking, and quotas."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例命名空间",
+            "Example namespaces"
+          ],
+          "lines": [
+            [
+              "grasp-control · 控制面",
+              "grasp-control · control plane"
+            ],
+            [
+              "grasp-sandboxes · 任务沙箱",
+              "grasp-sandboxes · task sandboxes"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼把额外的任务机推向沙箱房，资源计量表到顶，控制室持续亮灯",
+          "DeepSeek rolls an additional worker toward the sandbox room where its quota gauge reaches the limit while the console stays lit"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只给任务那间房设了配额。新任务超额，控制台还开着。",
+            "I set a quota for the task room only. The new job hits that quota, and the console is still up."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在任务房门口调整三张分别代表钥匙、网络、算力的配置卡",
+          "Qwen adjusts separate access-key, network and compute cards at the task-room door"
+        ],
+        "say": [
+          [
+            "qwen",
+            "再按同样的边界收紧角色授权和网络规则，按任务真正用到的资源放行。",
+            "Use the same boundary for role bindings and network policy. Allow the resources the tasks actually need."
+          ]
+        ]
+      }
+    ]
+  },
+  "363": {
+    "title": [
+      "只给网关能管任务的钥匙",
+      "Give the gateway keys for its own work"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在钥匙墙举起一串全楼钥匙，网关只面对一间小工作室",
+          "DeepSeek lifts a bulky master key ring even though the gateway serves just one workroom"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网关要建沙箱，我把全群集管理员给它，省事吗？",
+            "The gateway creates sandboxes. Should I just give it cluster admin?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问取下总钥匙，给沙箱房的门装上专属钥匙扣和角色卡",
+          "Qwen returns the master keys and attaches a dedicated role card and key to the sandbox-room door"
+        ],
+        "say": [
+          [
+            "qwen",
+            "给网关的服务账号绑定沙箱命名空间里的角色。先列清它要管的资源。",
+            "Bind the gateway service account to a role in the sandbox namespace. Start with the resources it has to manage."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "网关要管理",
+            "Gateway manages"
+          ],
+          "lines": [
+            [
+              "Deployment · Service · Secret · PVC",
+              "Deployment · Service · Secret · PVC"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼用小钥匙启动任务机，还能从旁边的日志窗口取下一张纸",
+          "DeepSeek starts a worker with the small key and retrieves a paper from the log window"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "能创建任务，也能看沙箱 Pod 和日志了。",
+            "It can create a task, and it can read its Pod and logs."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "网关要读取",
+            "Gateway reads"
+          ],
+          "lines": [
+            [
+              "pods · pods/log",
+              "pods · pods/log"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问用同一把钥匙试办公隔壁的门，门保持上锁，指向测试清单打勾",
+          "Qwen tries the same key on a neighboring office, which remains locked, and checks that result off"
+        ],
+        "say": [
+          [
+            "qwen",
+            "现在再试着读相邻命名空间的 Secret。被拒绝，才证实这把钥匙没多开一扇门。",
+            "Now try reading a Secret in a neighboring namespace. A denial confirms the key opens only the doors it needs."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "核验示例",
+            "Example verification"
+          ],
+          "lines": [
+            [
+              "沙箱命名空间 · 允许任务操作",
+              "Sandbox namespace · task operations allowed"
+            ],
+            [
+              "相邻命名空间 · 读取 Secret 被拒绝",
+              "Neighboring namespace · Secret read denied"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "364": {
+    "title": [
+      "镜像拉取凭据跟着 Pod 住",
+      "Keep image pull credentials with the Pod"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在控制房放好凭据，隔壁任务电脑的镜像箱却挂着红灯",
+          "DeepSeek installs a credential in the control room while the image crate in the next room still has a red light"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "控制台能从私有仓库拉镜像，怎么沙箱刚启动就停在拉取这一步？",
+            "The control plane can pull private images. Why does the sandbox stop at the pull step?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把两个命名空间的架子拉到一起，一边有凭据卡而另一边槽位空着",
+          "Qwen compares the two namespace shelves: one has a credential card and the other has an empty slot"
+        ],
+        "say": [
+          [
+            "qwen",
+            "沙箱 Pod 只能找自己命名空间的镜像拉取凭据。这里没找到网关指定的 Secret。",
+            "A sandbox Pod looks for image pull credentials in its own namespace. The Secret the gateway refers to is missing here."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "Pod 事件示例",
+            "Example Pod event"
+          ],
+          "lines": [
+            [
+              "FailedToRetrieveImagePullSecret",
+              "FailedToRetrieveImagePullSecret"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼在任务架上放入新的凭据卡，对齐任务机接收的卡槽",
+          "DeepSeek adds a credential card to the task-room shelf and matches it to the worker's slot"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在任务的命名空间配一份对应的 Secret，再核对 Pod 引用的名字。",
+            "I'll configure a matching Secret in the task namespace and check the name the Pod references."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "引用示例",
+            "Example reference"
+          ],
+          "lines": [
+            [
+              "imagePullSecrets:",
+              "imagePullSecrets:"
+            ],
+            [
+              "  - name: task-registry",
+              "  - name: task-registry"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问和大肥鱼看到同一台任务机的红灯变绿，镜像箱平稳进入",
+          "Qwen and DeepSeek watch the same worker's light turn green as the image arrives"
+        ],
+        "say": [
+          [
+            "qwen",
+            "重试以后，先看 Pod 的事件里有没有成功拉取。现在它已经跑起来了。",
+            "After retrying, look for a successful pull in the Pod events. This one is running now."
+          ]
+        ]
+      }
+    ]
+  },
+  "365": {
+    "title": [
+      "一套 K8s 沙箱有哪些部件",
+      "Meet the parts of a Kubernetes sandbox"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开一张资源清单看到四种部件，转头指向实际跑任务的电脑",
+          "DeepSeek opens a list with four types of components and points at the computer running the task"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我只开了一个沙箱，怎么集群里多了四种东西？",
+            "I opened one sandbox. Why did four kinds of things show up in the cluster?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把实际任务放进 Pod 桌机，旁边有个补充同款机器的调度板",
+          "Qwen puts the task in the Pod workstation beside a board showing replacement machines"
+        ],
+        "say": [
+          [
+            "qwen",
+            "Pod 跑任务。Deployment 管的是要维持几台，旧的没了，可以补一台。",
+            "The Pod runs the job. The Deployment maintains the requested number of copies and can replace a Pod."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把网络插头接到固定的内部接口，拨开一台机器后线路仍接同一前端",
+          "DeepSeek connects to the same internal socket even after one worker is moved"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "那我连这个固定入口。换掉 Pod，入口的名字还在。",
+            "So I connect through this stable entry point. Its name survives a Pod replacement."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "内部地址",
+            "Internal address"
+          ],
+          "lines": [
+            [
+              "ClusterIP Service",
+              "ClusterIP Service"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问在架子下拉出标有文件夹的磁盘托盘，将删除按钮和磁盘分开指给她看",
+          "Qwen pulls a disk tray with the workspace folder out from under the shelf and points at a separate deletion control"
+        ],
+        "say": [
+          [
+            "qwen",
+            "工作文件放在 PVC 对应的卷。清理前得单独确认它是保留还是删除。",
+            "The workspace lives on the volume requested by the PVC. Check whether it is kept or deleted before cleanup."
+          ]
+        ]
+      }
+    ]
+  },
+  "366": {
+    "title": [
+      "删掉卷申请以后，磁盘去哪",
+      "What happens to the disk after volume release"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼指向两个一模一样的磁盘，想把其中一个专用于留档",
+          "DeepSeek points at two identical disks and wants one reserved for longer retention"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "沙箱删了以后，我还能从这块磁盘找回工作文件吗？",
+            "After deleting the sandbox, can I still recover files from its disk?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把申请单送进对应的存储设备，显示不同落地区域和容量表",
+          "Qwen feeds a request into a storage selector showing different placement areas and a size gauge"
+        ],
+        "say": [
+          [
+            "qwen",
+            "先看 StorageClass。它负责卷的供应方式和落点，能不能分到还受配额、调度影响。",
+            "Start with the StorageClass. It controls provisioning and placement. Quotas and scheduling still affect whether the volume can be provisioned."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼释放左侧卷申请，把左侧实物盘贴上保留标志放回架子",
+          "DeepSeek releases the claim on the left and places its retained physical disk on a shelf"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这块卷的回收策略是保留。释放申请后，底层磁盘还在。",
+            "This volume uses Retain. The underlying disk remains after the claim is released."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "保留策略",
+            "Retained volume"
+          ],
+          "lines": [
+            [
+              "persistentVolumeReclaimPolicy: Retain",
+              "persistentVolumeReclaimPolicy: Retain"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问释放右侧申请后指向空槽，再把要用的文件存进独立档案箱",
+          "Qwen points at the empty slot after releasing the right claim, then copies important files into a separate archive"
+        ],
+        "say": [
+          [
+            "qwen",
+            "另一块用 Delete。要长期留的文件，我会先存成产物或备份。",
+            "The other volume uses Delete. I'd save long-term files as artifacts or back them up first."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "删除策略",
+            "Deleted volume"
+          ],
+          "lines": [
+            [
+              "persistentVolumeReclaimPolicy: Delete",
+              "persistentVolumeReclaimPolicy: Delete"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "367": {
+    "title": [
+      "预览怎样到达集群里的沙箱",
+      "How preview reaches a sandbox inside the cluster"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼从浏览器打开沙箱订单页预览，对着集群外看不到地址的连接线",
+          "DeepSeek opens an order-page preview in a browser and wonders about an internal address"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我人在集群外，沙箱只开了内部地址，也能看预览？",
+            "I'm outside the cluster. Can I preview a sandbox with only an internal address?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把浏览器的连接线引到带登录标志的 Grasp 门禁",
+          "Qwen connects the browser to the Grasp entry gate marked with sign-in"
+        ],
+        "say": [
+          [
+            "qwen",
+            "浏览器先连 Grasp 的预览入口，在这一步核验访问身份。",
+            "The browser connects to the Grasp preview entry point, where access is checked."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼顺线看网关把请求接到内部沙箱的端口，另一沙箱连接不同端口",
+          "DeepSeek follows the line as the gateway forwards to the internal sandbox port while a different sandbox remains on its own line"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看到网关接的是这个订单沙箱的端口。浏览器继续用 Grasp 这个地址。",
+            "The gateway forwards to the order sandbox's own port. My browser keeps using the Grasp URL."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "访问链路",
+            "Request path"
+          ],
+          "lines": [
+            [
+              "浏览器 → Grasp → 网关 → ClusterIP → 沙箱端口",
+              "Browser → Grasp → gateway → ClusterIP → sandbox port"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问在浏览器打开真实订单页面并用另一扇门拒绝未经授权的预览请求",
+          "Qwen loads the order page while a second doorway rejects an unauthorized preview attempt"
+        ],
+        "say": [
+          [
+            "qwen",
+            "页面打开了。再用一个无权访问的账号试试，确认入口权限也按预期生效。",
+            "The preview opened. Try it with an account without access as well, to confirm the entry point enforces permissions."
+          ]
+        ]
+      }
+    ]
+  },
+  "368": {
+    "title": [
+      "页面打开了，终端为什么还连不上",
+      "Why the page loads while the terminal disconnects"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼用笔记本打开订单预览，但旁边的终端连接出现断掉的线",
+          "DeepSeek opens the order preview but sees a broken connection on the adjacent terminal"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我能打开页面，终端却一连接就掉。反向代理是不是漏了点什么？",
+            "I can open the page, but the terminal disconnects immediately. Did I miss something in the reverse proxy?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在入口代理台梳理主机标签和一条双向长连接，屏幕显示握手的两端",
+          "Qwen checks the original host tag and a bidirectional long-lived connection at the proxy"
+        ],
+        "say": [
+          [
+            "qwen",
+            "先确认转发保留正确的 Host，并允许 WebSocket 升级。握手成功后，再看连接是不是被提前关掉。",
+            "First check that the proxy preserves the right Host and supports WebSocket upgrades. If the handshake works, check for a premature close."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "浏览器开发工具示例",
+            "Example browser devtools"
+          ],
+          "lines": [
+            [
+              "101 Switching Protocols",
+              "101 Switching Protocols"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼坐稳等待终端保持连接，随后把一个文件拖到上传槽，显现另一个错误",
+          "DeepSeek waits as the terminal remains connected, then drops a file into the upload area and hits a different error"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "终端一直开着了。现在上传大附件时，代理回了 413。",
+            "The terminal now stays connected. Uploading a large attachment gets a 413 from the proxy."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "上传失败示例",
+            "Example upload failure"
+          ],
+          "lines": [
+            [
+              "413 Payload Too Large",
+              "413 Payload Too Large"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问从终端旁切到独立的上传限额表，调整后看见文件进度走到完成",
+          "Qwen moves from the terminal setting to a separate upload limit control and sees the upload finish"
+        ],
+        "say": [
+          [
+            "qwen",
+            "这个错误查入口的请求体积上限。调整到业务需要的大小，再重试同一个文件。",
+            "For that error, check the proxy's request size limit. Set it to the size the workflow needs and retry the same file."
+          ]
+        ]
+      }
+    ]
+  },
+  "369": {
+    "title": [
+      "沿着一条连接逐站确认",
+      "Trace connectivity one hop at a time"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼面前是能打开的控制台和一直转圈的沙箱任务卡",
+          "DeepSeek has a working console beside a sandbox task card that keeps spinning"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "首页能打开，任务还在等。我该从浏览器还是服务器开始查？",
+            "The homepage loads, but the task keeps waiting. Where do I start?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把浏览器、Grasp 控制台、网关和集群 API 的插口一个一个接上测试",
+          "Qwen tests links between browser, Grasp, gateway and cluster API one by one"
+        ],
+        "say": [
+          [
+            "qwen",
+            "从最近能确认成功的一跳往后走。先确认 Grasp 能叫到网关，网关能创建 Pod。",
+            "Start after the last hop you know is working. Check that Grasp can reach the gateway and that the gateway can create a Pod."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "第一段",
+            "First segment"
+          ],
+          "lines": [
+            [
+              "浏览器 → Grasp → 网关 → 集群 API",
+              "Browser → Grasp → gateway → cluster API"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼在已启动的沙箱电脑前检查四条出站连线，有一条未亮",
+          "DeepSeek checks four outbound links on a running sandbox; one is still dark"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "Pod 已经运行，但沙箱里解析不了 Git 的地址。我先看沙箱的 DNS 规则。",
+            "The Pod is running, but I can't resolve the Git host from inside it. I'll check sandbox DNS first."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "沙箱侧按需检查",
+            "Check from inside the sandbox as needed"
+          ],
+          "lines": [
+            [
+              "Grasp 回连 · DNS · 模型 · Git",
+              "Grasp callback · DNS · model · Git"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问只打开 DNS 所需连线，Git 文件夹随后抵达，其他门仍关闭",
+          "Qwen opens the needed DNS path, the Git folder arrives, and other doors stay closed"
+        ],
+        "say": [
+          [
+            "qwen",
+            "修完重新从沙箱验证解析和 Git 访问。通过后，没用到的网络权限可以继续关着。",
+            "After the fix, verify name resolution and Git access from the sandbox again. Connections the task doesn't use can stay closed."
+          ]
+        ]
+      }
+    ]
+  },
+  "370": {
+    "title": [
+      "增加控制面副本前，先找共享状态",
+      "Find shared state before adding control-plane replicas"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼开两台 Grasp 控制台，在第一台上传文件，第二台的附件格空白",
+          "DeepSeek opens two Grasp replicas, uploads on the first, and finds an empty attachment slot on the second"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "加了第二个实例，切过去就看不到刚上传的附件。两个实例现在各存一份？",
+            "I added a second instance and it can't see the attachment I just uploaded. Are they storing state separately?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把两台机器接向同一个数据库和允许一致写入的附件存储",
+          "Qwen connects both machines to one database and a shared attachment store that supports consistent writes"
+        ],
+        "say": [
+          [
+            "qwen",
+            "先盘点持久状态。数据库和附件得有一致的读写方案，两台都要能看到同一份记录。",
+            "Inventory persistent state first. Both replicas must be able to read the same database and attachment records consistently."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼用同一台笔记本从两个控制台连接 SSH，第一张钥匙与第二张外形对不上",
+          "DeepSeek connects to SSH through both replicas and sees their host-key fingerprints differ"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "附件两边能看到了。换副本连 SSH，怎么提示主机密钥变了？",
+            "The attachment shows up on both now. Why does SSH warn that the host key changed when I switch replicas?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把稳定的主机密钥配给两个入口，然后同时派同一个任务检查只执行一次",
+          "Qwen installs the same stable host key on both gateways and checks that two simultaneous task requests yield one execution"
+        ],
+        "say": [
+          [
+            "qwen",
+            "启用 SSH 网关的副本要共享主机密钥。上线前再验证两个实例同时处理任务时的行为。",
+            "Replicas running the SSH gateway need the same host key. Before rollout, verify what happens when two replicas process task work concurrently."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "演练三项",
+            "Three checks"
+          ],
+          "lines": [
+            [
+              "附件跨副本可读",
+              "Attachment readable through either replica"
+            ],
+            [
+              "SSH 指纹一致",
+              "SSH fingerprint consistent"
+            ],
+            [
+              "同一次任务的并发执行符合预期",
+              "Concurrent task execution matches expectations"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

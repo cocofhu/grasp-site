@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do the author name and email in a Git commit differ from the authenticating Git account? · Grasp</title>
+  <title>Is Git commit authorship the same as remote authentication? · Grasp</title>
   <meta name="description" content="Git records the name and email as the commit&#x27;s authorship. The remote server uses a token or SSH identity to authorize access. You can check these separately in the repository settings.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/110/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/110/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How do the author name and email in a Git commit differ from the authenticating Git account?</h1><p class="concept-answer">Git records the name and email as the commit&#x27;s authorship. The remote server uses a token or SSH identity to authorize access. You can check these separately in the repository settings.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Is Git commit authorship the same as remote authentication?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/1.webp" width="900" height="600" alt="Qwen sees a team name on a commit." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>The commit lists the team as author. Does the remote use that name to decide whether I can push?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/2.webp" width="900" height="600" alt="Claude points to the name and email attached to the change." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The name and email are written into the commit as authorship. Configure them with the repository settings.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/3.webp" width="900" height="600" alt="Claude takes out a separate credential at the remote entrance." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The remote verifies the matched token or SSH identity when you connect.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/4.webp" width="900" height="600" alt="Qwen checks the remote identity and the commit name before handing off." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>I&#x27;ll check the commit authorship and remote authorization separately before delivering through the team&#x27;s process.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../109/">Previous concept</a><a href="../111/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

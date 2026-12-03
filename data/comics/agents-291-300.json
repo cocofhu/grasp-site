@@ -1,0 +1,614 @@
+{
+  "291": {
+    "title": [
+      "自动、澄清和自动后复审，怎么选？",
+      "How do I choose automatic, clarification, or automatic then review?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开一个角色的交互方式选择。",
+          "DeepSeek Whale opens the interaction mode for a role."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这个节点需要先问我范围，还要等我看结果。怎么配置？",
+            "This step needs to clarify scope and later get my feedback. How should I configure it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在自动执行台连续运行无须问人的步骤。",
+          "Claude uses automatic execution for a step that needs no discussion."
+        ],
+        "say": [
+          [
+            "claude",
+            "自动模式连续执行。自动加复审，是做完再等人工意见。",
+            "Automatic mode continues on its own. Automatic with review waits for feedback after execution."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把澄清安排到另一个先问人的步骤。",
+          "DeepSeek Whale puts clarification into its own earlier interactive step."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "澄清先问人，确认才结束。需要在前面弄清楚的事情用它。",
+            "Clarification asks a person and ends after confirmation. Use it for decisions needed before work."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将澄清和结果复审拆成两个不同节点。",
+          "Claude separates clarification and results review into two nodes."
+        ],
+        "say": [
+          [
+            "claude",
+            "澄清本身就互动，不能在同一能力同时配复审。拆成两个节点。",
+            "Clarification is already interactive and cannot be combined with review in one capability. Use separate nodes."
+          ]
+        ]
+      }
+    ]
+  },
+  "292": {
+    "title": [
+      "怎样只给 Agent 当前节点需要的读写权限？",
+      "How do I give an agent only the inputs and outputs it needs?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在评审节点看到一堆并不需要的产物。",
+          "Grok finds many artifacts that the review step does not need."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个步骤只看需求和测试结果。其他材料也要允许它读吗？",
+            "This step needs the spec and test result. Should it also be able to read the rest?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 只把需要的上游产物交给当前角色。",
+          "Kimi gives the role only the upstream artifacts this step requires."
+        ],
+        "say": [
+          [
+            "kimi",
+            "只给当前步骤所需的读取范围。再明确它需要写哪份结果。",
+            "Grant only the input scope this step needs and specify which result it must write."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把影响后续路由的判定报告设为必填。",
+          "Grok marks the decision report required because routing depends on it."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个报告决定过还是返工。我把它设为必填。",
+            "The report decides whether to proceed or rework, so I'll make it required."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用最小任务核对可用与越权两种结果。",
+          "Kimi uses a small task to verify authorized and out-of-scope behavior."
+        ],
+        "say": [
+          [
+            "kimi",
+            "试一条任务，确认它能拿够材料，也不多拿权限。",
+            "Test a small run to ensure it has enough access without unnecessary permissions."
+          ]
+        ]
+      }
+    ]
+  },
+  "293": {
+    "title": [
+      "Agent 环境变量里适合放什么？",
+      "What belongs in an agent's environment variables?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包准备工作路径和两个不同环境的标签。",
+          "Doubao prepares a working path and tags for two environments."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我需要把项目路径和测试环境标签交给 Agent。",
+            "The agent needs the project path and a test-environment label."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 配置普通变量并添加运行值引用。",
+          "Kimi configures ordinary variables and references a run value."
+        ],
+        "say": [
+          [
+            "kimi",
+            "可以放路径、环境标签和其他非密钥参数，也能引用运行变量。",
+            "Use environment variables for paths, environment labels, and other non-secret parameters. They can reference run values."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "运行变量例子",
+            "Run variable example"
+          ],
+          "lines": [
+            [
+              "TEST_ENV=${vars.environment}",
+              "TEST_ENV=${vars.environment}"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包把敏感密钥封套单独存到凭据。",
+          "Doubao stores the secret separately in Credentials."
+        ],
+        "say": [
+          [
+            "doubao",
+            "认证密钥我放专门的凭据。普通变量不传这些值。",
+            "I'll store authentication secrets in Credentials, separate from ordinary variables."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 复核受保护变量提示和试运行。",
+          "Kimi verifies protected-variable behavior in the test run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "受保护变量按平台规则拒绝普通注入。先用测试标签验证读取。",
+            "Protected variables follow platform rules that reject ordinary injection. Verify with a harmless test label."
+          ]
+        ]
+      }
+    ]
+  },
+  "294": {
+    "title": [
+      "主模型和辅助模型，分别用来干什么？",
+      "What do primary and auxiliary models do?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在模型组看到两张分工不同的卡。",
+          "DeepSeek Whale sees two roles in the model group."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这两个位置都能填模型，实际哪一个处理我的任务？",
+            "Both slots can select a model. Which one handles my task?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把常规编码任务放到主模型。",
+          "Claude assigns the ordinary coding work to the primary model."
+        ],
+        "say": [
+          [
+            "claude",
+            "主模型承担默认任务，例如实现订单页。",
+            "The primary model handles the default task, such as implementing the orders change."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼看一个小的分类或快速步骤用辅助模型。",
+          "DeepSeek Whale sees an auxiliary model used for a narrow classification step."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "小的子任务或快节奏环节可以分给辅助模型。",
+            "An auxiliary model can cover a focused subtask or a faster step."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 查看所选编码工具实际支持的模型角色。",
+          "Claude checks the actual model roles supported by the chosen tool."
+        ],
+        "say": [
+          [
+            "claude",
+            "角色名称和支持范围按编码工具而异。在模型组查看可填哪些。",
+            "Names and support differ by coding tool. Check the available roles in the model group."
+          ]
+        ]
+      }
+    ]
+  },
+  "295": {
+    "title": [
+      "自动工作流和 Solo，分别从哪里取模型？",
+      "How do workflow automation and Solo choose a model?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看见同一 Agent 在两个地方显示了模型。",
+          "Grok sees the same agent show models in two different places."
+        ],
+        "say": [
+          [
+            "grok",
+            "这条自动节点用的模型，和我 Solo 手选的一样吗？",
+            "Does this automatic step use the model I picked in Solo?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 追到角色默认组和主模型。",
+          "Kimi traces the automatic step to the role's default group and primary model."
+        ],
+        "say": [
+          [
+            "kimi",
+            "工作流自动步骤用 Agent 的默认模型组及其中主模型。",
+            "Automatic workflow steps use the agent's default model group and its primary model."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在 Solo 只查看当前角色能用的选项。",
+          "Grok looks at the choices available to the role in Solo."
+        ],
+        "say": [
+          [
+            "grok",
+            "我在 Solo 的绑定范围内切组、模型和推理。下一轮验证实际选择。",
+            "I'll change group, model, or reasoning among the allowed Solo options and check the next turn's actual choice."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 分别打开两个运行记录核对。",
+          "Kimi opens the two run records to compare what was used."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在各自回复的运行信息看实际工具与模型。",
+            "Check the actual coding tool and model in each run's information."
+          ]
+        ]
+      }
+    ]
+  },
+  "296": {
+    "title": [
+      "修改 Agent 后，哪些正在跑的工作流会受到影响？",
+      "How do agent changes affect workflows already in progress?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备改评审角色，另一项任务正在复审。",
+          "DeepSeek Whale prepares to edit a reviewer while another task is already in review."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要调整评审能力。先看现在哪些流程正在用它？",
+            "I'm updating review capabilities. Which workflows use this role right now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 先从已发布流程的角色引用检查范围。",
+          "Claude checks references to the agent from published workflows."
+        ],
+        "say": [
+          [
+            "claude",
+            "先查已发布工作流的引用，用对话测试确认新配置。",
+            "Check which published workflows reference the agent, then verify the change with a conversation test."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼发起新运行，见到更新后的能力。",
+          "DeepSeek Whale starts a new run using the updated capabilities."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "新启动或后续续跑会读更新后的能力。",
+            "New launches and continuations read the updated capabilities."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在早已处于复审的任务查看当前状态。",
+          "Claude checks a task already waiting in review."
+        ],
+        "say": [
+          [
+            "claude",
+            "已经在复审的节点沿当前状态继续。分开核对两条运行。",
+            "A node already in review keeps its current state. Verify both runs separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "297": {
+    "title": [
+      "发布角色前，怎样用一条小任务验它？",
+      "How do I test an agent with one small task before release?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包准备一条只含小附件的测试消息。",
+          "Doubao prepares a test request with a small attachment."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我想确认新角色读到了规则，也能调用必要工具。",
+            "I want to confirm the new agent sees its rules and can use the required tool."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 要求角色复述指定规则并调用允许的 MCP。",
+          "Kimi asks the agent to restate one rule and invoke an allowed MCP tool."
+        ],
+        "say": [
+          [
+            "kimi",
+            "发小附件，要求复述一条角色规则、调用一个允许的 MCP。",
+            "Send a small attachment and ask it to restate one role rule and invoke an allowed MCP tool."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包查看这一轮实际登记的小产物。",
+          "Doubao opens the small artifact registered by this turn."
+        ],
+        "say": [
+          [
+            "doubao",
+            "再让它交一个小产物。我确认它出现在本次记录里。",
+            "Ask it to submit a small artifact, then verify it belongs to this run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从运行信息检查真实模型和工具结果。",
+          "Kimi verifies actual model and tool results in the run information."
+        ],
+        "say": [
+          [
+            "kimi",
+            "对照实际模型与工具结果，再发布角色。",
+            "Confirm the actual model and tool results before publishing the role."
+          ]
+        ]
+      }
+    ]
+  },
+  "298": {
+    "title": [
+      "恢复旧版本，后来加的 Agent 文件会怎样？",
+      "What happens to later files when I restore an older agent version?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开角色历史，旧版只含两份规则。",
+          "DeepSeek Whale opens role history and sees an earlier version with two files."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要恢复这个版本。后来新加的一份技能还在吗？",
+            "I want to restore this version. Will it keep the skill I added later?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 展示目标目录里没有后来新增的文件。",
+          "Claude shows the target directory without the later addition."
+        ],
+        "say": [
+          [
+            "claude",
+            "恢复的是整目录。目标版本没有的新增文件，会从当前目录移除。",
+            "Restore replaces the whole directory. A later file absent from the target version is removed from the current directory."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼先从历史保留自己还要的一份技能。",
+          "DeepSeek Whale preserves the later skill she still needs before restoring."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先留下还要的文件，再恢复并核对目录。",
+            "I'll save the file I still need, then restore and verify the directory."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在版本历史确认新增的恢复记录。",
+          "Claude checks the new restore entry in version history."
+        ],
+        "say": [
+          [
+            "claude",
+            "原历史还可查。这次恢复会新增一条记录。",
+            "The prior history remains available, and the restore adds a new entry."
+          ]
+        ]
+      }
+    ]
+  },
+  "299": {
+    "title": [
+      "导出 Agent 配置包之前，应该检查什么？",
+      "What should I check before exporting an agent configuration pack?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 想把正在编辑的角色配置交给同事。",
+          "Grok is about to share a role she's still editing."
+        ],
+        "say": [
+          [
+            "grok",
+            "我边改边导出。对方能收到刚写的那些吗？",
+            "I'm still editing. Will the export contain what I just wrote?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向已经保存的配置和未保存提示。",
+          "Kimi points out the saved config and the unsaved-work indicator."
+        ],
+        "say": [
+          [
+            "kimi",
+            "导出基于已保存的 Agent 配置。未保存内容先按界面提示处理。",
+            "The export uses the saved agent configuration. Handle unsaved changes as prompted before exporting."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 打开包的参数清单并检查里面的环境变量。",
+          "Grok checks the environment values included in the package."
+        ],
+        "say": [
+          [
+            "grok",
+            "普通环境变量可能随包带出。我先检查内容。",
+            "Environment variables may be included, so I'll inspect the package before sharing."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 带着核对好的包去对应团队的交接处。",
+          "Kimi prepares the checked package for the intended team."
+        ],
+        "say": [
+          [
+            "kimi",
+            "确认包里的版本和接收范围，再交给同事。",
+            "Verify the package version and its intended recipients before handing it off."
+          ]
+        ]
+      }
+    ]
+  },
+  "300": {
+    "title": [
+      "导入时遇到同名 Agent，要覆盖还是改名？",
+      "Should I overwrite or rename a matching agent during import?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼导入时看到一个与现有角色同名。",
+          "DeepSeek Whale imports a pack containing the same name as an existing agent."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "导入提示同名，我想先试用这份新角色。",
+            "The import found the same name. I want to try the new role first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将试用版本改名，与团队现有角色并排摆放。",
+          "Claude renames the trial role so it can sit beside the current one."
+        ],
+        "say": [
+          [
+            "claude",
+            "要并存试用就重命名，明确更新现有角色才选覆盖。",
+            "Rename to try them side by side. Choose overwrite when you intend to update the existing role."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼对未知的角色包停在确认页。",
+          "DeepSeek Whale pauses on the import page for a pack she hasn't reviewed."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "如果来源和影响不清，我先取消核对。",
+            "If I can't verify the source or impact, I'll cancel and check first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 核对一次失败导入后的列表没有残留。",
+          "Claude inspects the list after a failed import and finds it intact."
+        ],
+        "say": [
+          [
+            "claude",
+            "导入失败会整个事务回滚。核对角色列表再重试。",
+            "A failed import rolls back the whole transaction. Verify the role list before retrying."
+          ]
+        ]
+      }
+    ]
+  }
+}

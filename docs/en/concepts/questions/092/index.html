@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>When can a sandbox reach an internal database or a private repository? · Grasp</title>
+  <title>How can a sandbox reach a private repo or internal service? · Grasp</title>
   <meta name="description" content="Access depends on the backend network policy and the permissions granted to the task. A private repository needs matching credentials. Use internal services only through paths and permissions approved by the administrator. Creating a sandbox alone grants no access.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/092/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/092/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>When can a sandbox reach an internal database or a private repository?</h1><p class="concept-answer">Access depends on the backend network policy and the permissions granted to the task. A private repository needs matching credentials. Use internal services only through paths and permissions approved by the administrator. Creating a sandbox alone grants no access.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>How can a sandbox reach a private repo or internal service?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/1.webp" width="900" height="600" alt="Kimi tries the private repo and internal API in one task and gets two different results." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The repo is readable, but the internal API times out. What should I check?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/2.webp" width="900" height="600" alt="Qwen checks the repository credential, then the internal network route." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>A private repo needs a matching credential. An internal service needs an allowed network route and the service&#x27;s own authorization.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/3.webp" width="900" height="600" alt="Kimi checks connectivity from the sandbox&#x27;s actual network within her access." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I&#x27;ll check DNS and connectivity from this sandbox and leave the repo credential alone.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/4.webp" width="900" height="600" alt="Qwen verifies the specific route approved by the administrator." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Now that the approved route works, verify a read-only operation. Network policy and authorization control access.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../091/">Previous concept</a><a href="../093/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

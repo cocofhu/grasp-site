@@ -1,0 +1,622 @@
+{
+  "351": {
+    "title": [
+      "自托管 E2B 需要访问内网，如何验证放行范围？",
+      "How do I verify the private-network scope for self-hosted E2B?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 的测试沙箱访问不到已批准的内部 Git。",
+          "Grok's test sandbox cannot reach an approved internal Git service."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个自托管环境需要访问几个内网服务。怎么按范围放行？",
+            "This self-hosted environment needs a few internal services. How do I scope access?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在支持该能力的部署核对审批过的目标网段。",
+          "Kimi reviews approved destination ranges for a deployment that supports them."
+        ],
+        "say": [
+          [
+            "kimi",
+            "支持时在 orchestrator 环境配置审批过的精确网段。按维护流程更新服务。",
+            "Where supported, configure the exact approved network ranges in the orchestrator environment and update services through your maintenance process."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 从临时测试实例检查 Git、DNS 和回连。",
+          "Grok checks Git, DNS, and callback reachability from a temporary test instance."
+        ],
+        "say": [
+          [
+            "grok",
+            "我只测允许的 Git、DNS 和 Grasp 回连，确认真实 guest 能到。",
+            "I'll verify approved Git, DNS, and Grasp callback access from the actual guest."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将验证结果与服务边界放在部署记录。",
+          "Kimi documents the result and the deployment's access boundary."
+        ],
+        "say": [
+          [
+            "kimi",
+            "托管环境按服务商策略核对。在当前部署记录测试范围和结果。",
+            "Hosted environments follow the provider's policy. Record the tested scope and results for this deployment."
+          ]
+        ]
+      }
+    ]
+  },
+  "352": {
+    "title": [
+      "沙箱回连入口通常只开放哪些调用？",
+      "Which routes belong on the sandbox callback endpoint?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备为私网沙箱开放一条回到服务的入口。",
+          "DeepSeek Whale prepares an endpoint for a private sandbox to reach the service."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "沙箱要取运行时和用工具。这条入口需要开放哪些功能？",
+            "The sandbox needs runtime files and tools. Which functions should this endpoint expose?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 配置运行时、配置注入与 MCP 的限定通道。",
+          "Claude configures limited routes for MCP and runtime or config injection."
+        ],
+        "say": [
+          [
+            "claude",
+            "给已授权调用转发 MCP 和 sandbox-inject 路径。",
+            "Forward authorized calls to the MCP and sandbox-inject paths."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼另验证嵌入来源只能用规定的查询。",
+          "DeepSeek Whale verifies the allowed query for an embed's origin."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "嵌入来源只开放规定的 GET 查询。",
+            "The embed origin has its own allowed GET query."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "回连路由",
+            "Callback routes"
+          ],
+          "lines": [
+            [
+              "/mcp/",
+              "/mcp/"
+            ],
+            [
+              "/sandbox-inject/",
+              "/sandbox-inject/"
+            ],
+            [
+              "GET /embed-api/origin/<runID>",
+              "GET /embed-api/origin/<runID>"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 将登录与后台管理入口放在另一侧。",
+          "Claude keeps sign-in and administration on their separate endpoint."
+        ],
+        "say": [
+          [
+            "claude",
+            "用户登录和管理留在独立入口。用实际沙箱验证这三类请求。",
+            "Keep user sign-in and administration on the other endpoint. Verify these three routes from a real sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "353": {
+    "title": [
+      "E2B 空闲计时，从哪一刻开始？",
+      "When does the E2B idle timer start?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看见最后一轮结束，消息队列清空。",
+          "DeepSeek Whale sees the final turn end and the queue empty."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "没有新消息了。现在开始算空闲吗？",
+            "There are no queued messages. Does the idle timer start now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在模型回合完全结束后启动计时。",
+          "Claude starts counting after the full model turn ends."
+        ],
+        "say": [
+          [
+            "claude",
+            "无待发消息、完整模型回合结束后开始，默认 360 分钟。",
+            "The timer starts after a full model turn ends with no pending messages. Its default is 360 minutes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼查看另一台新建但从未收到消息的沙箱。",
+          "DeepSeek Whale checks a new sandbox that has never received a message."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "新建又没对话的这台，从就绪开始算。",
+            "This new sandbox has never had a conversation, so it counts from readiness."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开普通预览后仍核对原来的计时。",
+          "Claude opens a standard preview and confirms the idle timer continues."
+        ],
+        "say": [
+          [
+            "claude",
+            "通常浏览网页或开普通预览不会重置计时。看沙箱信息面板判断。",
+            "Browsing or opening a regular preview doesn't usually reset it. Check the sandbox information panel."
+          ]
+        ]
+      }
+    ]
+  },
+  "354": {
+    "title": [
+      "本地 IDE 连着时，空闲回收计时还走吗？",
+      "Does the idle timer run while my local IDE stays connected?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 的本地 IDE 连着 E2B，网页对话已经停很久。",
+          "Grok's IDE is still connected long after the last web conversation."
+        ],
+        "say": [
+          [
+            "grok",
+            "我没发新消息，E2B 怎么还没有按时暂停？",
+            "I haven't sent any messages. Why hasn't E2B paused?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 找到经过 Grasp SSH 网关的活跃连接。",
+          "Kimi finds an active connection through the Grasp SSH gateway."
+        ],
+        "say": [
+          [
+            "kimi",
+            "经过 Grasp SSH 网关的 IDE 连接会暂停空闲回收计时。",
+            "A local IDE connection through the Grasp SSH gateway pauses the idle-reclaim timer."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 断开最后一条 IDE 连接。",
+          "Grok disconnects the last IDE connection."
+        ],
+        "say": [
+          [
+            "grok",
+            "我断开了最后一条连接，现在重新开始计算空闲。",
+            "I've closed the last connection. Idle timing starts again now."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 到沙箱面板确认实际连接和下次计时。",
+          "Kimi verifies the connection and timer in the sandbox panel."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从沙箱信息面板看状态，再对照你的空闲设置。",
+            "Check the sandbox panel and compare the state with your idle configuration."
+          ]
+        ]
+      }
+    ]
+  },
+  "355": {
+    "title": [
+      "E2B 还在保活，为什么会整理空闲内存？",
+      "Why does E2B still trim idle memory while keep-alive is on?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼为了保留后台服务开启保活。",
+          "DeepSeek Whale enables keep-alive for a background service."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "它没有暂停，但空闲内存整理还是触发了。",
+            "The sandbox stayed running, but idle memory trimming still happened."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在计时器后展示可以回收的页面缓存。",
+          "Claude points to reclaimable page cache after the idle timer."
+        ],
+        "say": [
+          [
+            "claude",
+            "整理默认约 10 分钟后开始，之后每 30 分钟检查，缓存超 1 GiB 才继续清理。",
+            "Trimming starts by default after about 10 minutes, then checks every 30 minutes and trims again when cache exceeds 1 GiB."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把保活开关与独立的运行期内存限制放好。",
+          "DeepSeek Whale compares keep-alive with the separate runtime memory control."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "保活拦自动暂停，整理仍按配置。运行期用量由内存限制管理。",
+            "Keep-alive prevents automatic pause. Trimming still follows its settings, while memory limits govern runtime usage."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 核对后台服务实际仍连得上。",
+          "Claude verifies the background service is still reachable."
+        ],
+        "say": [
+          [
+            "claude",
+            "在具体沙箱核对整理日志和应用响应，确认服务还正常。",
+            "Check the trimming log and app response on the actual sandbox."
+          ]
+        ]
+      }
+    ]
+  },
+  "356": {
+    "title": [
+      "等审批时沙箱暂停，批准后怎么接着跑？",
+      "What happens when I approve a run whose sandbox paused?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼走到待批准的任务，来宾机已暂停。",
+          "DeepSeek Whale opens a pending approval after its guest has paused."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "任务等我批准。沙箱不在运行，会丢掉这一步吗？",
+            "The task needs my approval, but its sandbox is paused. Did it lose the approval step?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 Grasp 留住门禁状态并查看已保存的 E2B。",
+          "Claude shows the gate state stored in Grasp and the paused E2B sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "等待状态留在 Grasp。符合条件的 E2B 可以先暂停。",
+            "The gate state stays in Grasp. An eligible E2B sandbox can pause while it waits."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼提交审批，等待系统先恢复。",
+          "DeepSeek Whale approves and waits for the sandbox to resume."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我批准后，它先恢复这台沙箱，再走下一个节点。",
+            "After I approve, it resumes the sandbox before continuing to the next step."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从恢复后的环境核对外部应用和工具连接。",
+          "Claude verifies external app and tool connectivity after recovery."
+        ],
+        "say": [
+          [
+            "claude",
+            "恢复及接外部服务要看网络。确实连上后再验证下一步输出。",
+            "Resume and external services need working network paths. Once it reconnects, verify the next result."
+          ]
+        ]
+      }
+    ]
+  },
+  "357": {
+    "title": [
+      "为什么恢复了进程，原来的网络连接还要重建？",
+      "Why can processes resume while old network connections fail?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看到暂停前的进程恢复，数据连接却没响应。",
+          "Grok sees the process resume while its data connection stays silent."
+        ],
+        "say": [
+          [
+            "grok",
+            "应用进程起来了，怎么还连不上原来的数据库连接？",
+            "The app process resumed. Why isn't its previous database connection working?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指向快照里的内存状态与外部服务器的独立状态。",
+          "Kimi shows the snapshot's memory and the external server's independent state."
+        ],
+        "say": [
+          [
+            "kimi",
+            "内存快照能保存虚拟机的进程状态。外部网络还依赖对端和中间路径。",
+            "A memory snapshot can preserve processes. The external connection also depends on its peer and the network path."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 查看另一端在暂停期间关闭了旧连接。",
+          "Grok checks that the other endpoint closed the connection during the pause."
+        ],
+        "say": [
+          [
+            "grok",
+            "暂停时对端会话已经过期。我让应用重连。",
+            "The peer session expired while paused. I'll reconnect the app."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用新的连接检查实际应用响应。",
+          "Kimi verifies the app using the new connection."
+        ],
+        "say": [
+          [
+            "kimi",
+            "恢复后分别验进程和连接，能读到新响应才说明链路通。",
+            "Verify the process and connection separately. A new response confirms the path works."
+          ]
+        ]
+      }
+    ]
+  },
+  "358": {
+    "title": [
+      "E2B 设置 keep 为 1 或更多，保存方式有什么变化？",
+      "How does E2B save differ between keep 1 and higher values?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备保留多个恢复点，看到现有配置只留一份。",
+          "DeepSeek Whale wants several restore points and sees that the current setting keeps one."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我想保留昨天和今天两份状态。keep 为 1 时怎么办？",
+            "I want both yesterday's and today's state. What does keep set to one do?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从同一个原实例展示原生暂停与恢复。",
+          "Claude demonstrates native pause and resume on the original instance."
+        ],
+        "say": [
+          [
+            "claude",
+            "keep 为 1 时通常使用原实例的原生暂停和恢复。",
+            "With keep set to one, Grasp generally uses native pause and resume on the original instance."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在支持快照的后端保存了独立的两份成功点。",
+          "DeepSeek Whale saves two independent successful restore points on a compatible backend."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "大于 1 时，这个后端支持独立快照，能保留多份成功点。",
+            "With a higher value, a compatible backend can keep multiple successful independent snapshots."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 保留新快照确认成功后清掉超额的最早一份。",
+          "Claude confirms the new snapshot before removing an older one beyond the retention count."
+        ],
+        "say": [
+          [
+            "claude",
+            "新保存成功以后，才清理超过上限的旧点。",
+            "Older points above the limit are cleaned up only after a new save succeeds."
+          ]
+        ]
+      }
+    ]
+  },
+  "359": {
+    "title": [
+      "从快照起新实例，为什么会看到两个不同的 ID？",
+      "Why do I see two different IDs after a snapshot restore?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 从以前的快照恢复后看到一个新服务商实例编号。",
+          "Grok restores a snapshot and sees a new provider instance ID."
+        ],
+        "say": [
+          [
+            "grok",
+            "报告里的服务商实例 ID 变了，Grasp 还是原任务。",
+            "The provider instance ID changed, but Grasp still shows the same task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先确认后端支持独立快照接口。",
+          "Kimi verifies that the backend supports independent snapshots."
+        ],
+        "say": [
+          [
+            "kimi",
+            "多恢复点要服务商支持独立快照。用这个快照可以启动新实例。",
+            "Multiple recovery points need provider snapshot support. Restoring one can start a new instance."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 对照恢复前后的服务商实例 ID。",
+          "Grok compares the provider instance IDs before and after restore."
+        ],
+        "say": [
+          [
+            "grok",
+            "启动新实例时，服务商给了新 ID。",
+            "The provider assigned a new ID when the instance started."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从 Grasp 沙箱记录追到两个实际实例。",
+          "Kimi traces both provider instances within the same Grasp sandbox record."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Grasp 记录的沙箱身份可继续追踪。从同一记录找前后实例。",
+            "The Grasp sandbox stays traceable. Use its record to find both provider instances."
+          ]
+        ]
+      }
+    ]
+  },
+  "360": {
+    "title": [
+      "怎样实测恢复后，文件、进程和服务都符合预期？",
+      "How do I test files, processes, and service recovery in practice?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在测试沙箱写一个未提交的文件。",
+          "DeepSeek Whale creates an uncommitted file inside a test sandbox."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我留一份未提交文件，作为恢复后的检查样例。",
+            "I'll leave one uncommitted file to check after recovery."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 再起一个后台测试服务并记录当前响应。",
+          "Claude starts a background test service and records its initial response."
+        ],
+        "say": [
+          [
+            "claude",
+            "还启动一个可检查进程与响应的服务。记下保存前的状态。",
+            "Start a service whose process and response you can check. Record its state before saving."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "她保存停止，恢复后验证文件和进程两项。",
+          "She saves, stops, resumes, and verifies files and processes separately."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "恢复以后，先看文件内容，再查对应的进程是否接上。",
+            "After resuming, verify file contents and check whether the process resumed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 重新建外部连接，验证应用实际响应。",
+          "Claude reopens the external connection and verifies the app responds."
+        ],
+        "say": [
+          [
+            "claude",
+            "最后重新连接，检查应用能实际回应。三项都记录下来。",
+            "Reconnect and verify that the app responds. Record all three observations."
+          ]
+        ]
+      }
+    ]
+  }
+}

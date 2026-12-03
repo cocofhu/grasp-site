@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>哪些关键信息（如任务类型、是否跳过某检查）适合存成工作流变量，给后续多个节点的提示词（${vars.xxx}）和条件共用？ · Grasp</title>
+  <title>多个节点都要用优先级，怎么共享一份？ · Grasp</title>
   <meta name="description" content="多个环节都需要知道的工作类型、优先级和检查标记适合用变量。后续提示词用 `${vars.xxx}` 读取，条件也按这份共同数据选择路径。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/225/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/225/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>哪些关键信息（如任务类型、是否跳过某检查）适合存成工作流变量，给后续多个节点的提示词（${vars.xxx}）和条件共用？</h1><p class="concept-answer">多个环节都需要知道的工作类型、优先级和检查标记适合用变量。后续提示词用 <code>${vars.xxx}</code> 读取，条件也按这份共同数据选择路径。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>多个节点都要用优先级，怎么共享一份？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/1.webp" width="900" height="600" alt="大肥鱼希望实现、测试和门禁都看到发起人的优先级。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我标了紧急。每个节点都需要再填写一次吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/2.webp" width="900" height="600" alt="Claude 把优先级写成这次运行全程使用的变量。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>把这类跨环节的数据放工作流变量，大家读取同一份值。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/3.webp" width="900" height="600" alt="大肥鱼在实现提示中引用优先级。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>提示词直接读取这个变量，分支条件也能用同一个数值。</p></div><div class="concept-panel__evidence"><p>使用示例</p><pre><code>${vars.priority}</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/4.webp" width="900" height="600" alt="Claude 用一个紧急样例验证两处读到同样结果。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用一条紧急样例验收，确认提示和条件取值一致。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../224/">上一个概念</a><a href="../226/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

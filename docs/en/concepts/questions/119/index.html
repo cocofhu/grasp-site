@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where do commit, push, and a pull or merge request put my changes? · Grasp</title>
+  <title>Where do Commit, Push, and PR take my changes? · Grasp</title>
   <meta name="description" content="A commit records the changes on a local branch in the sandbox. A push sends the updated branch to the remote. A pull or merge request opens a review to merge the work branch into the target branch under your team&#x27;s rules.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/119/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/119/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Where do commit, push, and a pull or merge request put my changes?</h1><p class="concept-answer">A commit records the changes on a local branch in the sandbox. A push sends the updated branch to the remote. A pull or merge request opens a review to merge the work branch into the target branch under your team&#x27;s rules.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Where do Commit, Push, and PR take my changes?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/1.webp" width="900" height="600" alt="DeepSeek Whale commits the change to the workspace branch." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I committed the change. It&#x27;s now in the local branch history inside the sandbox.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/2.webp" width="900" height="600" alt="Claude pushes the working branch to the host." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Push updates the remote branch, so the Git host can see the new commit.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/3.webp" width="900" height="600" alt="DeepSeek Whale opens review from the working branch into the target branch." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll open a PR asking to merge the working branch into the target branch.</p></div><div class="concept-panel__evidence"><p>Three destinations</p><pre><code>Commit → Local history
+Push → Remote branch
+PR/MR → Merge review</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/4.webp" width="900" height="600" alt="Claude merges the reviewed change after approval." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Complete the checks, approvals, and merge. Then the target branch receives the change.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../118/">Previous concept</a><a href="../120/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

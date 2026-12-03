@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>排队消息旁的「立即引导（Steer）」按钮用来解决什么着急情况？哪些编码工具支持原生并入当前回合（如 Codex、Claude Code、CodeBuddy、OpenCode、Cursor），不支持的工具会怎样？ · Grasp</title>
+  <title>「立即引导」会把消息送到哪里？ · Grasp</title>
   <meta name="description" content="「立即引导」把消息送进当前回合，适合纠正正在走偏的实现。Codex、Claude Code、CodeBuddy、OpenCode、部分 Cursor 桥接和独立桥接里的 Pi 有相应支持，以当前会话按钮为准。没有入口时可以等队列处理，或停下后重发。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/182/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/182/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>排队消息旁的「立即引导（Steer）」按钮用来解决什么着急情况？哪些编码工具支持原生并入当前回合（如 Codex、Claude Code、CodeBuddy、OpenCode、Cursor），不支持的工具会怎样？</h1><p class="concept-answer">「立即引导」把消息送进当前回合，适合纠正正在走偏的实现。Codex、Claude Code、CodeBuddy、OpenCode、部分 Cursor 桥接和独立桥接里的 Pi 有相应支持，以当前会话按钮为准。没有入口时可以等队列处理，或停下后重发。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>「立即引导」会把消息送到哪里？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/182/1.webp" width="900" height="600" alt="大肥鱼在任务执行中注意到 Agent 用错测试数据。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>它现在用错了订单样例。等下一条才更正来不及。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/182/2.webp" width="900" height="600" alt="Claude 面前的引导便笺进入正在工作的桌面。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>「立即引导」把这条送进当前回合。可以直接说清要怎么纠偏。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/182/3.webp" width="900" height="600" alt="大肥鱼查看不同工具的同一个位置，有些显示引导入口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>入口随工具和会话变化。我先看当前界面有没有。</p></div><div class="concept-panel__evidence"><p>支持示例</p><pre><code>Codex、Claude Code、CodeBuddy、OpenCode
+部分 Cursor 桥接、独立桥接的 Pi</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/182/4.webp" width="900" height="600" alt="另一项任务的补充留在队列，Claude 整理下一轮说明。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>没有入口时，等队列处理。需要马上纠正时，可以停止当前回合后重发。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../181/">上一个概念</a><a href="../183/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

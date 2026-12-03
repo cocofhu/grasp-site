@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does an agent need a sandbox when it can already write code in chat? · Grasp</title>
+  <title>Why actually run and test the code an agent writes? · Grasp</title>
   <meta name="description" content="A code snippet communicates an idea. Running it against the real project and its dependencies shows whether it works. The sandbox supplies the files, terminal, and tools for those checks and keeps most workspace side effects within the task environment.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/082/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/082/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Why does an agent need a sandbox when it can already write code in chat?</h1><p class="concept-answer">A code snippet communicates an idea. Running it against the real project and its dependencies shows whether it works. The sandbox supplies the files, terminal, and tools for those checks and keeps most workspace side effects within the task environment.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Why actually run and test the code an agent writes?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/082/1.webp" width="900" height="600" alt="Kimi holds an edit that looks reasonable on paper." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>It looks plausible. Will it actually run in our project?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/082/2.webp" width="900" height="600" alt="ChatGPT adds the change to the actual project copy in the sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>Connect it to the actual project and dependencies, then run the build and export test.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/082/3.webp" width="900" height="600" alt="Kimi sees that the first test export is missing a row." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The first run exported only the current page and missed the next one. The test showed what actually happened.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/082/4.webp" width="900" height="600" alt="ChatGPT fixes it in the sandbox and reruns the test, producing the complete sample." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>After the fix, the file contains the samples from both pages. The edits and retest happened in this run&#x27;s environment.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../081/">Previous concept</a><a href="../083/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

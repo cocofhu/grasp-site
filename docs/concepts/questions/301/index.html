@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Grasp 整套系统的 4 个核心角色——Web 界面、Grasp 服务（控制面）、sandbox-gateway（沙箱网关）和沙箱——分别干什么活？ · Grasp</title>
+  <title>浏览器、Grasp、网关和沙箱各负责哪一段？ · Grasp</title>
   <meta name="description" content="Web 界面负责发任务、看进度和验收。Grasp 服务端保存状态和推进工作流。沙箱网关管理环境的创建、连接和清理，沙箱是编码工具实际读写文件和执行命令的地方。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/301/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/301/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>Grasp 整套系统的 4 个核心角色——Web 界面、Grasp 服务（控制面）、sandbox-gateway（沙箱网关）和沙箱——分别干什么活？</h1><p class="concept-answer">Web 界面负责发任务、看进度和验收。Grasp 服务端保存状态和推进工作流。沙箱网关管理环境的创建、连接和清理，沙箱是编码工具实际读写文件和执行命令的地方。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>浏览器、Grasp、网关和沙箱各负责哪一段？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/301/1.webp" width="900" height="600" alt="大肥鱼在普通笔记本发出订单改动请求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我发完任务还能看进度。命令是在哪儿跑的？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/301/2.webp" width="900" height="600" alt="Claude 在控制服务一侧接收请求并保存流程状态。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>网页负责发任务、查看和验收。Grasp 服务保存状态并推进流程。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/301/3.webp" width="900" height="600" alt="大肥鱼沿另一端看到网关开好沙箱。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>网关负责创建、连接和回收这台环境。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/301/4.webp" width="900" height="600" alt="Claude 在打开的来宾终端实际检查与编辑项目。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>编码工具进沙箱读写项目、执行命令。结果再回到你的网页。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><span></span><a href="../302/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

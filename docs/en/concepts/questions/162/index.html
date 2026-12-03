@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why do I need `set_preview` if the frontend is already running in the sandbox? · Grasp</title>
+  <title>Why use set_preview after starting the web service? · Grasp</title>
   <meta name="description" content="Grasp needs to know which port to present to the user. `set_preview` registers the entry point and checks that it is reachable. It connects the supported preview and element-picker features when applicable.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/162/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/162/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">Previews and local IDEs</a></nav><h1>Why do I need <code>set_preview</code> if the frontend is already running in the sandbox?</h1><p class="concept-answer">Grasp needs to know which port to present to the user. <code>set_preview</code> registers the entry point and checks that it is reachable. It connects the supported preview and element-picker features when applicable.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">Previews and local IDEs</a></nav><h1>Why use set_preview after starting the web service?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/1.webp" width="900" height="600" alt="Doubao sees the sandbox app running while the preview slot is empty." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The service is up. How does Grasp know which page to show me?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/2.webp" width="900" height="600" alt="Claude finds port 3000 on the running service." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Find the port the frontend listens on. Here it&#x27;s 3000.</p></div><div class="concept-panel__evidence"><p>Active listener</p><pre><code>3000</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/3.webp" width="900" height="600" alt="Claude registers that same port as the preview." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Register the entry point with set_preview. Grasp checks whether it can reach it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/4.webp" width="900" height="600" alt="Doubao opens the page from the session and selects the target button." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>Preview opens now. I can also use the picker when the preview mode supports it.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../161/">Previous concept</a><a href="../163/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

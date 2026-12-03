@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱一直开着会占服务器内存和名额，暂时不用时为什么要「停止（保存状态并释放）」？ · Grasp</title>
+  <title>保存再停止，为什么团队能空出一个名额？ · Grasp</title>
   <meta name="description" content="CPU、内存和运行名额都是有限的。先保存再停止，能让其他任务用这个名额。想继续时恢复工作区，并按后端特点重新启动需要的服务。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/095/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/095/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>沙箱一直开着会占服务器内存和名额，暂时不用时为什么要「停止（保存状态并释放）」？</h1><p class="concept-answer">CPU、内存和运行名额都是有限的。先保存再停止，能让其他任务用这个名额。想继续时恢复工作区，并按后端特点重新启动需要的服务。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>保存再停止，为什么团队能空出一个名额？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/095/1.webp" width="900" height="600" alt="豆包的两个任务和同事的新任务一起挤在容量柜前。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我想明天继续这条，今天同事却等不到可用名额。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/095/2.webp" width="900" height="600" alt="千问把当前任务文件放进可恢复的收纳盒。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先保存，再停止。已经保存的工作留下，运行的 CPU、内存和名额释放。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/095/3.webp" width="900" height="600" alt="豆包看见空出来的位置被新任务占用。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>同事可以开任务了。我明天有名额时再恢复。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/095/4.webp" width="900" height="600" alt="第二天千问取回工作区，按后端恢复所需的服务。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>回来确认文件已经恢复。应用服务怎么接上，要看后端能保留什么。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../094/">上一个概念</a><a href="../096/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

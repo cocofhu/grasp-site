@@ -1,0 +1,698 @@
+{
+  "401": {
+    "title": [
+      "开发、试用、团队使用各选什么模式",
+      "Choose a mode for development, a trial, or a team"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在电脑左侧修改 Grasp 源码，旁边有一个只打开本机页面的小演示盒",
+          "Doubao edits Grasp source on one side of the desk next to a separate local trial box"
+        ],
+        "say": [
+          [
+            "doubao",
+            "我一边改源码，一边给同事在我电脑上演示。两个都用同一种启动模式吗？",
+            "I'm editing the source and also giving a demo on my computer. Should both use the same startup mode?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把源码台卡和本机演示台卡放到不同槽，分别启动成功",
+          "Claude assigns different mode cards to the source checkout and local trial, then starts both"
+        ],
+        "say": [
+          [
+            "claude",
+            "源码开发用 development。本机自己试用，用 local-demo。",
+            "Use development for source work and local-demo to try Grasp on your own machine."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "模式",
+            "Modes"
+          ],
+          "lines": [
+            [
+              "development · 源码开发",
+              "development · source work"
+            ],
+            [
+              "local-demo · 本机试用",
+              "local-demo · local evaluation"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包把第三台机器推到共享入口，发现生产设置缺一项加密密钥",
+          "Doubao connects a third machine to a shared entry point and finds the production encryption key missing"
+        ],
+        "say": [
+          [
+            "doubao",
+            "那正式开给同事远程登录就用 production。我先补上明确配置的加密密钥。",
+            "For remote team access, I'll use production and explicitly configure the encryption key."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在生产机前核验主站和预览的两个域名及 HTTPS 图标，再打开预览",
+          "Claude checks HTTPS and separate domains for the production site and opens a preview"
+        ],
+        "say": [
+          [
+            "claude",
+            "若用通配子域名做预览，核对 HTTPS 和独立根域，再用团队账号验收。",
+            "If you use wildcard preview subdomains, verify HTTPS and a separate root domain, then test as a team user."
+          ]
+        ]
+      }
+    ]
+  },
+  "402": {
+    "title": [
+      "反代接通后，从同事的浏览器验收",
+      "Test your reverse proxy from a team member's browser"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在服务器旁访问本地端口成功，另一台用户笔记本还未连通",
+          "Doubao reaches the app on a local server port while a user's laptop still cannot connect"
+        ],
+        "say": [
+          [
+            "doubao",
+            "服务器上能开 Grasp。我要给团队使用，接下来验什么？",
+            "I can open Grasp on the server. What should I verify before giving it to the team?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把外部笔记本接到统一的 HTTPS 门口，后面只留内网控制面连线",
+          "Claude routes the user's laptop through one HTTPS entry point while the control plane stays on internal links"
+        ],
+        "say": [
+          [
+            "claude",
+            "用户只走受控的 HTTPS 入口。控制面的内部端口只在需要的网络范围开放。",
+            "Give users one controlled HTTPS entry point. Keep control-plane ports within the required internal network."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包核对浏览器送来的主机名与非默认端口标签，再打开终端看长连接保持",
+          "Doubao checks the original host and a non-default port, then keeps a terminal open to test the connection"
+        ],
+        "say": [
+          [
+            "doubao",
+            "让代理传对原始 Host 和非默认端口，也测 WebSocket 和长连接。",
+            "Preserve the original Host and non-default port. Check WebSocket upgrades and long-lived connections too."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "入口验收",
+            "Entry-point checks"
+          ],
+          "lines": [
+            [
+              "HTTPS · Host 和端口 · WebSocket · 长连接",
+              "HTTPS · Host and port · WebSocket · long-lived connections"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐从同事的浏览器真实登录，打开带订单内容的应用预览",
+          "Claude signs in from a colleague's browser and opens a preview containing real sample orders"
+        ],
+        "say": [
+          [
+            "claude",
+            "从目标浏览器登录，再打开这笔任务的预览。两步都通过，才移交入口。",
+            "Sign in from the browser your users will use, then open a task preview. Hand it over after both pass."
+          ]
+        ]
+      }
+    ]
+  },
+  "403": {
+    "title": [
+      "安装码丢了，先看有没有管理员",
+      "If you lose the setup code, check whether an admin exists"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在还没初始化的演示机前翻找空白的首次安装码纸条",
+          "Doubao looks for a misplaced setup slip beside an uninitialized demo server"
+        ],
+        "say": [
+          [
+            "doubao",
+            "这台还没建管理员，我找不到第一次的安装码了。",
+            "This server has no admin yet. I lost its first setup code."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在内侧受控部署终端签发新码，旧纸条显示作废",
+          "Claude issues a fresh setup code at the controlled deployment terminal; the old slip is invalidated"
+        ],
+        "say": [
+          [
+            "claude",
+            "在受控部署终端重新签发。新安装码会替换旧码。",
+            "Reissue the code from the controlled deployment terminal. The new code replaces the old one."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包用新码完成首个管理员设置，首次初始化入口随即关上",
+          "Doubao uses the new code to create the first admin, then sees the first-time setup entrance close"
+        ],
+        "say": [
+          [
+            "doubao",
+            "管理员已创建，安装入口结束。再找回登录应该走账号管理。",
+            "The admin exists and first-time setup is finished. Recovering access now goes through account administration."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在另一个账号恢复窗口核对现有管理员，锁上部署终端",
+          "Claude checks the existing admin through a separate account recovery screen and secures the deployment console"
+        ],
+        "say": [
+          [
+            "claude",
+            "已经初始化的站点，用现有账号管理流程处理。先确认你面对的是哪一个状态。",
+            "For an initialized site, follow its account recovery process. First check which state your deployment is in."
+          ]
+        ]
+      }
+    ]
+  },
+  "404": {
+    "title": [
+      "成员能做哪些事，管理员多管什么",
+      "See what members and admins can do"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿着成员卡打开工作区，成功创建流程并看见审计记录",
+          "Doubao uses a member card to enter a workspace, create a workflow, and open audit records"
+        ],
+        "say": [
+          [
+            "doubao",
+            "我建工作流、查看审计，用普通成员账号就可以了。",
+            "I can create workflows and view audit records with a member account."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐拿着两张具体需求卡，请豆包用自己的成员账号打开全局配置",
+          "Claude gives Doubao two administrative requests and has her try opening global settings as a member"
+        ],
+        "say": [
+          [
+            "claude",
+            "现在试改全站模型单价。这个入口需要管理员。",
+            "Now try changing the site-wide model price. That requires an admin."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在成员界面看到受限标志，将全局维护请求确切交给管理员窗口",
+          "Doubao sees a restricted indicator and hands the global request to the admin desk"
+        ],
+        "say": [
+          [
+            "doubao",
+            "我把单价请求交给管理员，日常任务照常在我的工作区完成。",
+            "I'll send the price request to an admin and keep working in my own workspace."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在管理员桌面摆出五类常用设置图块，并指出成员窗口保持原样",
+          "Claude arranges five admin settings on a separate desktop while the member workspace stays accessible"
+        ],
+        "say": [
+          [
+            "claude",
+            "管理员管账号、全局常规设置、模型单价、工作区维护，以及接入其他账号的沙箱。",
+            "Admins handle accounts, global settings, model prices, workspace maintenance, and access to other users' sandboxes."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "五类管理员操作",
+            "Five administrative areas"
+          ],
+          "lines": [
+            [
+              "账号 · 全局常规设置 · 模型单价 · 工作区维护 · 接入他人沙箱",
+              "Accounts · global settings · model prices · workspace maintenance · access other users' sandboxes"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "405": {
+    "title": [
+      "开账号，权限按实际工作给",
+      "Grant accounts the access their work calls for"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在新同事账号卡上犹豫着拿起管理员章，桌边只有查看预览的工作单",
+          "Doubao lifts the admin stamp for a colleague whose ticket only asks for preview access"
+        ],
+        "say": [
+          [
+            "doubao",
+            "同事只要做日常任务和预览，我发管理员账号省一步？",
+            "My colleague only needs daily work and previews. Would an admin account save a step?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把成员卡交给新账号槽，在密码输入旁显示长度检查",
+          "Claude uses the member role for the new account and shows a password-length check"
+        ],
+        "say": [
+          [
+            "claude",
+            "先给成员权限。当前密码至少 12 个字符，创建时用合适的强密码。",
+            "Start with the member role. The current minimum is 12 characters. Choose a strong password at creation."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "创建校验",
+            "Account validation"
+          ],
+          "lines": [
+            [
+              "密码至少 12 个字符",
+              "Password: at least 12 characters"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包以成员视角打开一个任务和预览，验证全局管理门没有亮",
+          "Doubao uses the member account to open a task and preview while the global administration door stays shut"
+        ],
+        "say": [
+          [
+            "doubao",
+            "任务和预览都通了。这个账号不用碰全局设置。",
+            "Tasks and preview work. This account doesn't need global settings."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在有人接账号维护班时才给对应账号有记录地升为管理员",
+          "Claude assigns administrator access with a record when someone takes on account maintenance"
+        ],
+        "say": [
+          [
+            "claude",
+            "等职责真涉及账号、全局设置或平台维护，再给那位负责人管理员权限。",
+            "Grant admin access when someone actually needs to manage accounts, global settings, or the platform."
+          ]
+        ]
+      }
+    ]
+  },
+  "406": {
+    "title": [
+      "最后一位管理员离开前先交接",
+      "Hand off the last active admin before leaving"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包打开管理员列表，只有一张活跃卡，鼠标悬在停用键上",
+          "Doubao opens the admin list, finds one active account, and hovers over Disable"
+        ],
+        "say": [
+          [
+            "doubao",
+            "换班了，我想把原来的管理员停用。列表里只有这一位。",
+            "We're handing over. I want to disable the old account, but it's the only active admin."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐指向留有一条线的管理员入口，最后一张卡拿走时入口将失去连接",
+          "Claude points to the admin console's one remaining access line before the last role is removed"
+        ],
+        "say": [
+          [
+            "claude",
+            "最后一位活跃管理员负责账号维护和权限恢复。先安排接手的账号。",
+            "The last active admin keeps account maintenance and access recovery available. Set up the replacement first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包给接班账号管理员身份，再用不同浏览器验证能看到账号管理",
+          "Doubao grants the replacement account admin and opens account management in a second browser as that user"
+        ],
+        "say": [
+          [
+            "doubao",
+            "接班账号已经登录，而且能打开账号管理。现在列表有两位活跃管理员。",
+            "The replacement can sign in and open account management. We now have two active admins."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐按交接单回收旧账号，列表保持一张已验收的新活跃管理员卡",
+          "Claude retires the old account after handoff, leaving one tested, active admin"
+        ],
+        "say": [
+          [
+            "claude",
+            "现在可以回收旧权限。交接以后，再确认新管理员还能打开同一个入口。",
+            "Now retire the old access and check the new admin can still open the same controls afterward."
+          ]
+        ]
+      }
+    ]
+  },
+  "407": {
+    "title": [
+      "账号一变，旧浏览器会话怎么了",
+      "What happens to old sessions after an account change"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在两台设备登录同一个测试账号，桌上有一张默认有效期卡",
+          "Doubao signs in to one test account on two devices beside a default-expiry card"
+        ],
+        "say": [
+          [
+            "doubao",
+            "两个浏览器都已登录，默认会保留多久？",
+            "Both browsers are signed in. How long do those sessions last by default?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐指向默认七天设置，切到管理员窗口给测试账号重置密码",
+          "Claude shows the seven-day default, then resets the test account's password from admin"
+        ],
+        "say": [
+          [
+            "claude",
+            "默认 7 天，部署可调。我们现在试一次密码重置，再看旧会话。",
+            "Seven days by default, configurable per deployment. Let's reset the password and check both old sessions."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包刷新两个旧标签页，两台设备同时回到重新登录画面",
+          "Doubao refreshes both old tabs and gets sign-in screens on both devices"
+        ],
+        "say": [
+          [
+            "doubao",
+            "旧会话提前失效了，两边都请我重新登录。",
+            "The old sessions ended early. Both devices are asking me to sign in again."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐用一张单独的清单点出角色变动和停用，受影响账号旧会话卡被划掉",
+          "Claude marks role changes and account disablement on a separate checklist beside revoked session cards"
+        ],
+        "say": [
+          [
+            "claude",
+            "改密码、重置密码、改角色或停用账号都会撤销旧会话。客户端按服务器状态重新登录。",
+            "Password changes and resets, role changes, and disabling an account all revoke its old sessions. Clients sign in again when the server requires it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "影响会话的操作",
+            "Actions that revoke sessions"
+          ],
+          "lines": [
+            [
+              "改密 · 重置密码 · 角色变化 · 停用账号",
+              "Password change · reset · role change · disable account"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "408": {
+    "title": [
+      "同事离开后，逐个收回访问入口",
+      "Close each access path after a teammate leaves"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在一张离职交接单上看到网页登录、SSH 和外部服务的三把钥匙",
+          "Doubao sees separate web, SSH, and external keys on an offboarding list"
+        ],
+        "say": [
+          [
+            "doubao",
+            "我已经停用了账号。现有浏览器和 SSH 要分别查吗？",
+            "I disabled the account. Do I check existing browser access and SSH separately?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐用测试浏览器验证旧会话回到登录页，在另一窗口移除其 SSH 公钥",
+          "Claude verifies the old browser session returns to sign-in, then removes the SSH public key separately"
+        ],
+        "say": [
+          [
+            "claude",
+            "先证实旧会话失效，再移除她的 SSH 公钥。用已登记的入口复查。",
+            "Verify the old sessions are invalid, then remove her SSH public key. Recheck the access paths recorded for her."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在交接桌上逐项翻看现有审批、分享链接和服务 API Key 的归属",
+          "Doubao reviews active approvals, share links and external API keys by owner at a handoff desk"
+        ],
+        "say": [
+          [
+            "doubao",
+            "还有谁在用这几条审批、预览链接和外部 API Key？我按归属找接手的人。",
+            "Who's using these approvals, preview links, and external API keys? I'll find the right owner for each."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "离开后清点",
+            "Offboarding inventory"
+          ],
+          "lines": [
+            [
+              "旧会话 · SSH 公钥 · 审批 · 预览分享 · 外部 API Key",
+              "Old sessions · SSH public key · approvals · preview shares · external API keys"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐在交接清单上逐个标出撤销或交接结果，再次试开原来那条分享路径",
+          "Claude records which items were revoked or transferred and retests the original share link"
+        ],
+        "say": [
+          [
+            "claude",
+            "逐项撤销或交接，复查本来就存在的入口，确保保留的业务访问还能用。",
+            "Revoke or transfer each item, then retest the existing routes and check that necessary access still works."
+          ]
+        ]
+      }
+    ]
+  },
+  "409": {
+    "title": [
+      "代理把不同用户看成同一个人怎么办",
+      "Why different users can share one rate-limit bucket"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包在两台不同电脑登录，却看到两条计数线都流向同一个代理来源格",
+          "Doubao signs in from two computers and sees both counters routed into one proxy source bucket"
+        ],
+        "say": [
+          [
+            "doubao",
+            "两位同事从不同电脑尝试登录，都碰到同一个限流。为什么？",
+            "Two colleagues hit the same login rate limit from different computers. Why?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐查看入口日志，放大两条请求显示系统只看到了代理地址",
+          "Claude examines proxy logs and notices both requests appear to come from the proxy address"
+        ],
+        "say": [
+          [
+            "claude",
+            "限流同时考虑来源和账号。如果应用只看到代理地址，这些请求就会共享一部分额度。",
+            "Rate limiting considers source and account. If the app only sees the proxy address, requests can share one part of the limit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包将受控的实际代理来源写进信任范围，其他来源的转发标签掉在门外",
+          "Doubao trusts the actual proxy source and leaves forwarded headers from other sources outside the gate"
+        ],
+        "say": [
+          [
+            "doubao",
+            "我只信任真实代理地址，K8s 上按代理实际来源范围填。",
+            "I'll trust only the real proxy addresses and use the actual proxy source range on Kubernetes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐从两台测试电脑重试，来源计数分别记录，同一来源和账号仍保留自己的计数",
+          "Claude retests from two computers, confirms distinct source counters, and retains the per-source/account checks"
+        ],
+        "say": [
+          [
+            "claude",
+            "从两个入口实测，确认识别为独立来源，同时保留同来源和账号的限流。",
+            "Test with two clients. Confirm separate source addresses and keep the per-source and account-based limits."
+          ]
+        ]
+      }
+    ]
+  },
+  "410": {
+    "title": [
+      "凭据分开放，每把钥匙有自己的去处",
+      "Store each credential where it is used"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包将模型、Git、网关和数据库加密钥匙统统堆进同一个浅盘",
+          "Doubao puts model, Git, gateway and database encryption keys into a single shallow tray"
+        ],
+        "say": [
+          [
+            "doubao",
+            "部署和工作区一共要填几种钥匙，我放一个位置管理？",
+            "I have credentials for deployment and for the workspace. Should I store them all in the same place?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把模型钥匙和 Git 钥匙送进工作区专用凭据柜，分出按需注入的接口",
+          "Claude places model and Git credentials in the controlled workspace vault with on-demand injection slots"
+        ],
+        "say": [
+          [
+            "claude",
+            "模型与 Git 凭据交给工作区凭据层，由任务按需取用。",
+            "Store model and Git credentials at the workspace layer for tasks to use when needed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包单独将网关键接到 Grasp 和网关之间的两台控制机",
+          "Doubao connects a separate gateway key only between Grasp and its gateway"
+        ],
+        "say": [
+          [
+            "doubao",
+            "这个网关 Key 只给两台控制服务。工作区任务用不到它。",
+            "This gateway key goes only between the two control services. Workspace tasks don't need it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把数据库主密钥另放入受控柜，记录对应备份并检查角色授权",
+          "Claude secures the database encryption key in its own controlled vault and records its backup reference"
+        ],
+        "say": [
+          [
+            "claude",
+            "数据库加密主密钥由部署方保管和单独备份。最后核对每把钥匙谁能取。",
+            "Keep a controlled, separate backup of the database encryption key with the deployment team. Check who can access each credential."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "归属核对",
+            "Ownership checklist"
+          ],
+          "lines": [
+            [
+              "工作区：模型、Git",
+              "Workspace: model and Git"
+            ],
+            [
+              "Grasp ↔ 网关：网关 Key",
+              "Grasp ↔ gateway: gateway key"
+            ],
+            [
+              "部署方：加密主密钥",
+              "Deployment operator: encryption key"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

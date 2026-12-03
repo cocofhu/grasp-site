@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在同一次工作流运行里，「写代码」和「测代码」明明是两个步骤，测试怎么读到还没提交的新代码？ · Grasp</title>
+  <title>实现没推到 Git，测试怎么找到改过的代码？ · Grasp</title>
   <meta name="description" content="Grasp 同一次运行顺序复用同一沙箱。实现步骤留下的文件就在原目录，测试步骤接过同一份工作区就能跑，即使代码还未推到 Git。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/086/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/086/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>在同一次工作流运行里，「写代码」和「测代码」明明是两个步骤，测试怎么读到还没提交的新代码？</h1><p class="concept-answer">Grasp 同一次运行顺序复用同一沙箱。实现步骤留下的文件就在原目录，测试步骤接过同一份工作区就能跑，即使代码还未推到 Git。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>实现没推到 Git，测试怎么找到改过的代码？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/1.webp" width="900" height="600" alt="Claude 改完订单页，把文件留在这一轮的工作台。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>改动已经写在沙箱里。我还没向 Git 推送。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/2.webp" width="900" height="600" alt="大肥鱼接到这次运行的测试步骤，走向同一张桌。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>接下来的测试要再克隆一份吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/3.webp" width="900" height="600" alt="Claude 指出仍在工作区里的那份新文件。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>同一次运行顺序使用同一个沙箱。测试直接读刚才留下的文件。</p></div><div class="concept-panel__evidence"><p>同一次运行</p><pre><code>实现改文件 → 同一工作区 → 测试读文件</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/4.webp" width="900" height="600" alt="大肥鱼从同一个目录点击并验收两条导出。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我直接跑出了新版本的导出。把结果和这次运行的文件一起记录。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../085/">上一个概念</a><a href="../087/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

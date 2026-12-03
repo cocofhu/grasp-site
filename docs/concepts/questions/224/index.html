@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>「工作流变量（全局变量）」「单个节点的输出」和「结构化产物文件」三者分别适合存哪类信息？ · Grasp</title>
+  <title>变量、节点输出和文件产物，分别拿来存什么？ · Grasp</title>
   <meta name="description" content="工作流变量适合跨节点复用的运行状态，单个节点输出适合提供当前步骤的判定或数值。文件产物适合保存可复审、可版本化的规格、样例和报告。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/224/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/224/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>「工作流变量（全局变量）」「单个节点的输出」和「结构化产物文件」三者分别适合存哪类信息？</h1><p class="concept-answer">工作流变量适合跨节点复用的运行状态，单个节点输出适合提供当前步骤的判定或数值。文件产物适合保存可复审、可版本化的规格、样例和报告。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>变量、节点输出和文件产物，分别拿来存什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/224/1.webp" width="900" height="600" alt="Grok 拿着优先级、测试结果和一份测试报告。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我要把这三样留给后面审批，分别怎么存？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/224/2.webp" width="900" height="600" alt="Kimi 将优先级放进多个节点共用的运行卡。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>跨节点复用的状态，比如优先级，放运行变量。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/224/3.webp" width="900" height="600" alt="Grok 将此测试节点的通过判定放到出口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这一轮测试的判定或数值，读该节点的输出。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/224/4.webp" width="900" height="600" alt="Kimi 归档可供审批人打开的完整报告。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>规格、样例和完整报告作为文件产物，能复核和管理版本。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../223/">上一个概念</a><a href="../225/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

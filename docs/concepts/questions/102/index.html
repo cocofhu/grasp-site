@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>在「设置 → 仓库」登记项目时，仓库显示名称和实际克隆地址（URL）各起什么作用？ · Grasp</title>
+  <title>仓库的显示名称和克隆地址分别有什么用？ · Grasp</title>
   <meta name="description" content="显示名称给人在下拉列表里识别项目。克隆 URL 告诉沙箱从哪里获取代码，也是系统检查主机、协议和所选凭据是否匹配的依据。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/102/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/102/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>在「设置 → 仓库」登记项目时，仓库显示名称和实际克隆地址（URL）各起什么作用？</h1><p class="concept-answer">显示名称给人在下拉列表里识别项目。克隆 URL 告诉沙箱从哪里获取代码，也是系统检查主机、协议和所选凭据是否匹配的依据。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>仓库的显示名称和克隆地址分别有什么用？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/102/1.webp" width="900" height="600" alt="Kimi 在下拉列表找两条很像的项目名。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我给仓库取了好记的名字，沙箱就按这名字去找代码吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/102/2.webp" width="900" height="600" alt="千问把抽屉上的昵称和寄件用的完整地址比较。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>显示名称是给人选项目。克隆 URL 才决定沙箱从哪取代码。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/102/3.webp" width="900" height="600" alt="Kimi 改了列表名称，同一个地址仍在仓库卡片上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>列表里换了名字，取代码的位置还和原来一样。</p></div><div class="concept-panel__evidence"><p>仓库记录 · 示例</p><pre><code>名称：订单后台
+URL：git@git.example.invalid:team/orders.git</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/102/4.webp" width="900" height="600" alt="千问对着完整地址核对协议、主机和凭据。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>如果克隆失败，按完整 URL 核对协议、主机和选用凭据。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../101/">上一个概念</a><a href="../103/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

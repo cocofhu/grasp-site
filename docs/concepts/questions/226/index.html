@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>「赋值节点」有什么用？怎样在流程中途根据上游结果写入或改写变量？ · Grasp</title>
+  <title>赋值节点怎样把分类结果交给后面的节点？ · Grasp</title>
   <meta name="description" content="赋值节点在运行中创建或更新变量。比如将上游的分类结果存为任务类型，让后续分支和提示词可以读取同一个值。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/226/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/226/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>「赋值节点」有什么用？怎样在流程中途根据上游结果写入或改写变量？</h1><p class="concept-answer">赋值节点在运行中创建或更新变量。比如将上游的分类结果存为任务类型，让后续分支和提示词可以读取同一个值。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>赋值节点怎样把分类结果交给后面的节点？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/226/1.webp" width="900" height="600" alt="豆包的 Agent 刚把这次请求判成文档改动。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>上游已经判断它是文档改动。我要让后面也知道。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/226/2.webp" width="900" height="600" alt="Kimi 用赋值节点在这次运行设置任务类型。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>赋值节点能创建或更新运行变量。把分类结果存为任务类型。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/226/3.webp" width="900" height="600" alt="豆包在分支与下一条提示中读到同一个类别。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>分支用它选路径。文档 Agent 的提示也能读它。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/226/4.webp" width="900" height="600" alt="Kimi 改用一条业务用例复测两个出口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>再换一种任务验证这个值真的随本次分类改变。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../225/">上一个概念</a><a href="../227/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

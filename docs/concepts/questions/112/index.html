@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱启动后，怎么一眼确认当前检出的确实是我选的那个分支，而不是跑偏去了默认分支？ · Grasp</title>
+  <title>沙箱启动后，怎么确认真的检出了我选的分支？ · Grasp</title>
   <meta name="description" content="打开沙箱终端，在目标仓库目录检查当前分支和提交，也可从「更改」侧边查看分支。多仓库时分别确认，避免看错目录。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/112/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/112/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>沙箱启动后，怎么一眼确认当前检出的确实是我选的那个分支，而不是跑偏去了默认分支？</h1><p class="concept-answer">打开沙箱终端，在目标仓库目录检查当前分支和提交，也可从「更改」侧边查看分支。多仓库时分别确认，避免看错目录。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>沙箱启动后，怎么确认真的检出了我选的分支？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/1.webp" width="900" height="600" alt="千问手里拿着启动页写着 release 的任务卡。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>我选的是 release，想核对沙箱实际取到哪一支。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/2.webp" width="900" height="600" alt="Kimi 在工作区打开目标仓库自己的终端。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先进目标库目录，再看当前分支和提交。也可以从「更改」侧边查看分支。</p></div><div class="concept-panel__evidence"><p>当前仓库中的检查</p><pre><code>git branch --show-current
+git log -1 --oneline</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/3.webp" width="900" height="600" alt="千问走到另一个仓库，看到它可以有自己的分支。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>这里有前端和 API。我分别进两个目录核对，避免把另一个项目当成这条。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/4.webp" width="900" height="600" alt="Kimi 把终端结果和各自的分支选择并排放好。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>实际分支和提交都对上了，再开始修改。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../111/">上一个概念</a><a href="../113/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

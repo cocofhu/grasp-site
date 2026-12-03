@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I confirm that the sandbox checked out my chosen branch? · Grasp</title>
+  <title>How can I verify the sandbox checked out the branch I selected? · Grasp</title>
   <meta name="description" content="Open the sandbox terminal and check the active branch and commit from the target repository directory. You can also check the branch in the Changes sidebar. For multiple repositories, check them separately so you are looking in the right directory.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/112/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/112/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How do I confirm that the sandbox checked out my chosen branch?</h1><p class="concept-answer">Open the sandbox terminal and check the active branch and commit from the target repository directory. You can also check the branch in the Changes sidebar. For multiple repositories, check them separately so you are looking in the right directory.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How can I verify the sandbox checked out the branch I selected?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/1.webp" width="900" height="600" alt="Qwen holds a launch ticket that selected release." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>I selected release and want to check what the sandbox actually checked out.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/2.webp" width="900" height="600" alt="Kimi opens the terminal in the intended repository directory." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Open the intended repo directory and check its branch and commit. You can also see the branch in the Changes panel.</p></div><div class="concept-panel__evidence"><p>Checks inside the repo</p><pre><code>git branch --show-current
+git log -1 --oneline</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/3.webp" width="900" height="600" alt="Qwen walks to the other repository and sees its separate branch." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>There are web and API repos here. I&#x27;ll check their directories separately so I don&#x27;t confuse them.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/112/4.webp" width="900" height="600" alt="Kimi places the terminal results beside their separate launch settings." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The actual branches and commits match. Now we can start editing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../111/">Previous concept</a><a href="../113/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

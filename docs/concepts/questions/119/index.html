@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>「沙箱里本地提交（commit）」「推送到远端分支（push）」「发起 PR / MR」三步分别把代码带到了哪里？ · Grasp</title>
+  <title>Commit、Push、PR 分别把改动带到了哪儿？ · Grasp</title>
   <meta name="description" content="Commit 把修改记在沙箱本地分支。Push 把分支更新传到远程。PR 或 MR 打开从工作分支向目标分支合入的审查请求，后续还要按规则审核合并。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/119/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/119/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>「沙箱里本地提交（commit）」「推送到远端分支（push）」「发起 PR / MR」三步分别把代码带到了哪里？</h1><p class="concept-answer">Commit 把修改记在沙箱本地分支。Push 把分支更新传到远程。PR 或 MR 打开从工作分支向目标分支合入的审查请求，后续还要按规则审核合并。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>Commit、Push、PR 分别把改动带到了哪儿？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/1.webp" width="900" height="600" alt="大肥鱼按下提交，把改动记进沙箱工作分支。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我点了 commit。现在改动在沙箱本地分支的历史里。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/2.webp" width="900" height="600" alt="Claude 将工作分支推到托管平台。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>Push 会更新远端上的这条分支，远端能看到新提交。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/3.webp" width="900" height="600" alt="大肥鱼在工作分支和目标分支之间打开审查请求。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我开 PR，说明要把这条工作分支合入目标分支。</p></div><div class="concept-panel__evidence"><p>三个位置</p><pre><code>Commit → 本地历史
+Push → 远端分支
+PR/MR → 合并审查</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/119/4.webp" width="900" height="600" alt="Claude 在批准后把已检查的改动合进目标。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>审核、规则和合并还要完成。目标分支才收到最终变更。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../118/">上一个概念</a><a href="../120/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

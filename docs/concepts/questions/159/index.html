@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>核对测试结果产物时，如何一眼揪出「其实被跳过了（skipped）」却伪装成没报错的用例？ · Grasp</title>
+  <title>测试说通过，怎么查有没有关键用例跳过？ · Grasp</title>
   <meta name="description" content="看结果表是否独立列出跳过、未执行和失败，核对测试总数等于各项之和。跳过的用例要有原因，关键用例仍须补跑。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/159/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/159/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>核对测试结果产物时，如何一眼揪出「其实被跳过了（skipped）」却伪装成没报错的用例？</h1><p class="concept-answer">看结果表是否独立列出跳过、未执行和失败，核对测试总数等于各项之和。跳过的用例要有原因，关键用例仍须补跑。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>测试说通过，怎么查有没有关键用例跳过？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/1.webp" width="900" height="600" alt="Grok 看到总结果像是通过，却翻到一个灰色用例。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>首页写通过。是不是所有测试都跑了？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/2.webp" width="900" height="600" alt="Kimi 将通过、失败、跳过和未执行摊成四栏。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>查看单独的结果项。测试总数要等于各项之和。</p></div><div class="concept-panel__evidence"><p>报告例子</p><pre><code>共 10 条：通过 8 · 失败 1 · 跳过 1</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/3.webp" width="900" height="600" alt="Grok 找到跳过的是订单权限用例，读到缺少测试账号。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这里权限用例跳过了，原因是没测试账号。这条很关键。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/4.webp" width="900" height="600" alt="Kimi 申请有效测试账号后重新运行该用例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>准备测试账号，补跑这条，再更新报告和验收结论。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../158/">上一个概念</a><a href="../160/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

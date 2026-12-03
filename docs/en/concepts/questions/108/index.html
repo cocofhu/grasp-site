@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I let the agent read a private repository without letting it push? · Grasp</title>
+  <title>How do I let an agent read a private repo without write access? · Grasp</title>
   <meta name="description" content="On the hosting platform, restrict the credential to the chosen repository and grant only read access. Attach it to that repository in Grasp and verify it with a read-only clone. Reserve pushes and pull requests for someone with the right permissions or for a separate delivery credential.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/108/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/108/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How do I let the agent read a private repository without letting it push?</h1><p class="concept-answer">On the hosting platform, restrict the credential to the chosen repository and grant only read access. Attach it to that repository in Grasp and verify it with a read-only clone. Reserve pushes and pull requests for someone with the right permissions or for a separate delivery credential.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How do I let an agent read a private repo without write access?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/108/1.webp" width="900" height="600" alt="GLM receives a read-only analysis task at the review desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>This task only needs to inspect the orders code. Who will handle any push later?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/108/2.webp" width="900" height="600" alt="Qwen grants read-only access to the intended repo on the Git host." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Restrict the credential on the Git host to this one repository and read access.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/108/3.webp" width="900" height="600" alt="GLM binds the credential only to that repo and checks out the read-only copy." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll bind it to the intended repo in Grasp and verify that a read-only clone works.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/108/4.webp" width="900" height="600" alt="Qwen leaves write operations to a separate delivery bench." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Leave pushes and PRs to an authorized reviewer or a separate delivery credential.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../107/">Previous concept</a><a href="../109/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

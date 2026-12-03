@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱里的「工作区（/root/workspace）」是哪一块？它和整间沙箱里装的其他软件是什么关系？ · Grasp</title>
+  <title>工作区和整个沙箱，是同一回事吗？ · Grasp</title>
   <meta name="description" content="工作区是沙箱里摆放项目文件的一块目录，常见是 `/root/workspace`。整个沙箱还包含操作系统、预装工具、进程和其他目录。工作区归档的范围比整机状态更小。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/083/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/083/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>沙箱里的「工作区（/root/workspace）」是哪一块？它和整间沙箱里装的其他软件是什么关系？</h1><p class="concept-answer">工作区是沙箱里摆放项目文件的一块目录，常见是 <code>/root/workspace</code>。整个沙箱还包含操作系统、预装工具、进程和其他目录。工作区归档的范围比整机状态更小。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>工作区和整个沙箱，是同一回事吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/083/1.webp" width="900" height="600" alt="千问看到沙箱房间里有一张放项目的桌。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>别人叫我归档工作区。我会一起保存整台沙箱吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/083/2.webp" width="900" height="600" alt="Claude 打开桌上的项目文件柜，其他系统设备留在房间。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>工作区就是沙箱里的一个目录，保存项目文件。整个沙箱还有系统、工具、进程和其他目录。</p></div><div class="concept-panel__evidence"><p>常见工作区位置</p><pre><code>/root/workspace</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/083/3.webp" width="900" height="600" alt="千问把项目目录中的文件打包搬出。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>我现在只带走该目录里的项目文件。正在跑的测试进程还留在房间。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/083/4.webp" width="900" height="600" alt="Claude 在另一台沙箱打开归档文件，重新启动测试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>归档恢复文件后，按环境重新启动需要的服务或测试。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../082/">上一个概念</a><a href="../084/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同一个工作流跑过很多次，都生成了 test_result 或 page.html，怎样避免误看上一次运行的旧产物？ · Grasp</title>
+  <title>同名测试报告一堆，怎么避免验到上一次？ · Grasp</title>
   <meta name="description" content="从本次运行详情进入产物，或核对运行 ID、节点与时间。文件名可以相同，只有来源和版本对得上，结论才属于当前任务。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/154/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/154/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>同一个工作流跑过很多次，都生成了 test_result 或 page.html，怎样避免误看上一次运行的旧产物？</h1><p class="concept-answer">从本次运行详情进入产物，或核对运行 ID、节点与时间。文件名可以相同，只有来源和版本对得上，结论才属于当前任务。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">改动与产物</a></nav><h1>同名测试报告一堆，怎么避免验到上一次？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/154/1.webp" width="900" height="600" alt="Grok 把两个同名报告都打开，结论不同。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这两份都叫 test_result。哪个属于当前改动？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/154/2.webp" width="900" height="600" alt="Kimi 从当前运行详情跳到产物。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>从本次运行进去，按运行 ID、节点与时间找这份。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/154/3.webp" width="900" height="600" alt="Grok 把不属于本次的旧通过记录移到旁边。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>这个通过的是上周那条。当前运行有另一份。</p></div><div class="concept-panel__evidence"><p>报告来源 · 示例</p><pre><code>run-31：上周测试
+run-42：本次测试</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/154/4.webp" width="900" height="600" alt="Kimi 用本次结果作验收，并保留版本信息。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先对上来源和版本，再引用结论。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../153/">上一个概念</a><a href="../155/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

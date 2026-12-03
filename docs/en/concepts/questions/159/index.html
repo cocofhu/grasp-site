@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I spot tests that were skipped even though the report shows no errors? · Grasp</title>
+  <title>How do I see whether important tests were skipped? · Grasp</title>
   <meta name="description" content="Check for separate totals for skipped, unrun, and failed cases, and confirm that the categories add up to the total. A skipped case should have a reason. Rerun important cases that still need verification.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/159/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/159/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">Changes and artifacts</a></nav><h1>How do I spot tests that were skipped even though the report shows no errors?</h1><p class="concept-answer">Check for separate totals for skipped, unrun, and failed cases, and confirm that the categories add up to the total. A skipped case should have a reason. Rerun important cases that still need verification.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/changes/">Changes and artifacts</a></nav><h1>How do I see whether important tests were skipped?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/1.webp" width="900" height="600" alt="Grok sees a passing summary and notices a gray test lower down." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The summary says pass. Did every test actually run?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/2.webp" width="900" height="600" alt="Kimi separates passed, failed, skipped, and not run." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Inspect the individual results and make sure their counts add up to the total.</p></div><div class="concept-panel__evidence"><p>Example report</p><pre><code>10 total: 8 passed · 1 failed · 1 skipped</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/3.webp" width="900" height="600" alt="Grok finds that the permissions case was skipped because a test account was missing." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The permissions test was skipped because there was no test account. This one matters.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/159/4.webp" width="900" height="600" alt="Kimi reruns the case after obtaining a test account." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Set up the test account, run the missing case, then update the report and review outcome.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../158/">Previous concept</a><a href="../160/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Git 提交记录里显示的作者姓名和邮箱，和用来认证的 Git 账号有什么区别？在哪里配置？ · Grasp</title>
+  <title>Git 提交署名和远端登录身份是同一回事吗？ · Grasp</title>
   <meta name="description" content="姓名和邮箱是写进 Git 提交的署名。访问远端时，服务器认的是 Token 或 SSH 身份。两项都在仓库记录附近配置，可分别核对。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/110/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/110/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>Git 提交记录里显示的作者姓名和邮箱，和用来认证的 Git 账号有什么区别？在哪里配置？</h1><p class="concept-answer">姓名和邮箱是写进 Git 提交的署名。访问远端时，服务器认的是 Token 或 SSH 身份。两项都在仓库记录附近配置，可分别核对。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>Git 提交署名和远端登录身份是同一回事吗？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/1.webp" width="900" height="600" alt="千问看到提交上写着团队名称。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>提交作者写的是团队账号。远端就用这名字判断我能不能推吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/2.webp" width="900" height="600" alt="Claude 指向贴在变更上的署名和邮箱。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>姓名和邮箱写进提交，表示作者。它们在仓库记录附近可配置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/3.webp" width="900" height="600" alt="Claude 在远端入口另拿出凭据。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>访问远端时，服务器认的是匹配的 Token 或 SSH 身份。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/110/4.webp" width="900" height="600" alt="千问拿着已授权的远端身份与正确署名再次交接。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>我分别确认署名准确、远端身份有权限，这两项都对才能按团队规则交付。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../109/">上一个概念</a><a href="../111/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

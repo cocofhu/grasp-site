@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>输入 /skill 提示找不到这个 skill 时，应该去 Agent Studio 的哪个目录核对文件名（skills/&lt;名称&gt;/SKILL.md）？ · Grasp</title>
+  <title>找不到某个 skill，从哪里排查？ · Grasp</title>
   <meta name="description" content="到 Agent Studio 的当前 Agent 工作目录核对 `skills/&lt;名称&gt;/SKILL.md`。检查实际目录名和规则文件名，再查看角色是否继承所需的共享 skill。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/195/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/195/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>输入 /skill 提示找不到这个 skill 时，应该去 Agent Studio 的哪个目录核对文件名（skills/&lt;名称&gt;/SKILL.md）？</h1><p class="concept-answer">到 Agent Studio 的当前 Agent 工作目录核对 <code>skills/&lt;名称&gt;/SKILL.md</code>。检查实际目录名和规则文件名，再查看角色是否继承所需的共享 skill。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>找不到某个 skill，从哪里排查？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/1.webp" width="900" height="600" alt="Grok 在当前 Agent 发出技能名，未找到对应条目。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>隔壁 Agent 能用这个名字，我选的却找不到。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/2.webp" width="900" height="600" alt="Kimi 打开 Studio 里的当前角色工作目录。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先看 Agent Studio 里当前角色的工作目录。技能要放到它实际能读到的位置。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/3.webp" width="900" height="600" alt="Grok 把命令里的名字与文件夹和规则文件逐项比较。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我核对名称与目录，并找到里面的 SKILL.md。</p></div><div class="concept-panel__evidence"><p>目录结构</p><pre><code>skills/&lt;名称&gt;/SKILL.md</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/4.webp" width="900" height="600" alt="Kimi 检查继承规则并在当前 Agent 复试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>再确认这个角色继承了所需的共享 skill。用同一个 Agent 重新加载。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../194/">上一个概念</a><a href="../196/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

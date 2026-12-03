@@ -1,0 +1,718 @@
+{
+  "411": {
+    "title": [
+      "从沙箱只放行任务要走的路",
+      "Allow the outbound connections a task actually needs"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 给订单任务摊开一张空网络清单，Gemini 将 Git、模型、DNS 和回连的标记一一摆上",
+          "Kimi opens a blank network checklist while Gemini lays out Git, model, DNS and callback tokens"
+        ],
+        "say": [
+          [
+            "kimi",
+            "先把订单任务真正需要的地址、端口和凭据列清楚。它还得解析域名，也要回连 Grasp。",
+            "List the addresses, ports and credentials the order task actually needs. Include DNS and the Grasp callback."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 用细连线连接沙箱和四个已标记端点，其余门保持关闭",
+          "Gemini connects the sandbox to four marked destinations and leaves the remaining doors closed"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我按这个部署后端写最小放行范围，先从测试沙箱试。",
+            "I'll configure the narrowest rules for this backend and try them from a test sandbox."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在测试机逐项检查 DNS、拉代码、模型调用和回连，四张卡由灰转绿",
+          "Kimi checks DNS, Git, the model call and the callback from the test worker, turning four cards green"
+        ],
+        "say": [
+          [
+            "kimi",
+            "DNS 能解析，仓库能拉，模型和回连也有真实响应。",
+            "DNS resolves, Git pulls, and both the model and callback returned a response."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "按任务核验",
+            "Verify for this task"
+          ],
+          "lines": [
+            [
+              "DNS · Git · 模型 · Grasp 回连",
+              "DNS · Git · model · Grasp callback"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 看见工作台上不相关的线路仍未接通，用图标表示预期边界",
+          "Gemini sees an unrelated network route stays disconnected and marks that result as expected"
+        ],
+        "say": [
+          [
+            "gemini",
+            "再确认不相关地址维持原有访问边界。下一种任务需要加路时，再按清单补。",
+            "Confirm unrelated destinations still have their original access restrictions. Extend the list only when another task needs it."
+          ]
+        ]
+      }
+    ]
+  },
+  "412": {
+    "title": [
+      "预览域名为什么和主站分开",
+      "Why app previews use a separate root domain"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 把 Grasp 登录页和一张沙箱订单页放在并排的两个浏览器窗口",
+          "Gemini opens the Grasp sign-in and a sandbox order page in neighboring browser windows"
+        ],
+        "say": [
+          [
+            "gemini",
+            "给沙箱应用取两个名字，直接都挂在主站根域下，可以吗？",
+            "Can I put the sandbox apps under the same root domain as the Grasp site?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把主站会话 Cookie 所在的浏览器区域和沙箱预览区域画在两块物理分开的板上",
+          "Kimi draws the main site's session-cookie scope and sandbox preview on two separate boards"
+        ],
+        "say": [
+          [
+            "kimi",
+            "生产通配预览要独立根域。主站账号 Cookie 和工作区里的应用因此处于不同浏览器边界。",
+            "Production wildcard previews need a separate root domain. That keeps the main site's account cookies and sandbox apps in different browser boundaries."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "域名示例",
+            "Example hosts"
+          ],
+          "lines": [
+            [
+              "grasp.team.example",
+              "grasp.team.example"
+            ],
+            [
+              "orders.preview-team.example",
+              "orders.preview-team.example"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 给两块板都挂上锁图标，提交生产预览配置后绿灯亮起",
+          "Gemini adds HTTPS locks to both boards and sees the production preview configuration pass"
+        ],
+        "say": [
+          [
+            "gemini",
+            "再配好 HTTPS。Grasp 在生产环境也会检查这两个条件。",
+            "I'll configure HTTPS as well. Grasp checks both conditions in production."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从预览打开网络查看器，与主站窗口对照带锁连接和请求 Cookie 的不同范围",
+          "Kimi opens the preview's network panel and compares encrypted connections and request cookie scopes"
+        ],
+        "say": [
+          [
+            "kimi",
+            "在目标浏览器打开预览，确认是 HTTPS，也确认请求没有带上主站会话 Cookie。",
+            "Open the preview in a user's browser. Check that it's HTTPS and that the request does not carry the main-site session cookie."
+          ]
+        ]
+      }
+    ]
+  },
+  "413": {
+    "title": [
+      "撤回分享时，记得查真正的预览地址",
+      "Check the original preview address when withdrawing a share"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在分享抽屉里撤销旧访客令牌，Gemini 另一台机器仍打开带订单的应用",
+          "Kimi revokes a guest token while Gemini still has the app open through another address"
+        ],
+        "say": [
+          [
+            "kimi",
+            "访客分享已经取消，怎么旧的应用子域名还能打开？",
+            "I revoked the guest share. Why does the old app subdomain still load?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 在桌面把两张不同的链接卡放在并排的门槽，一条红一条绿",
+          "Gemini sets two links beside separate doors, one red and the other green"
+        ],
+        "say": [
+          [
+            "gemini",
+            "访客分享令牌有自己的状态。应用子域名走另一条预览路径。",
+            "A guest token has its own lifetime and state. The app subdomain uses a separate preview route."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两条地址",
+            "Two routes"
+          ],
+          "lines": [
+            [
+              "访客分享 URL → 已撤销",
+              "Guest share URL → revoked"
+            ],
+            [
+              "应用子域名 → 仍有活动预览",
+              "App subdomain → preview still active"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 找到当前运行的预览服务，在对应部署控制台撤下它的发布路由",
+          "Kimi finds the active preview's service and removes its route through the corresponding deployment control"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这次要让页面停止对外，我从控制台撤下对应的活动预览。必要时停服务或移除路由。",
+            "To withdraw the app itself, disable the active preview. Stop its service or remove the route where appropriate."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 在新浏览器窗口分别复查两张旧网址卡，都已无法打开",
+          "Gemini checks both old addresses in a fresh browser and neither opens"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我用未登录的新窗口复查。访客 URL 和原来的应用地址都已收回。",
+            "I rechecked in a fresh, signed-out window. Both the old guest URL and the app address are closed."
+          ]
+        ]
+      }
+    ]
+  },
+  "414": {
+    "title": [
+      "只允许指定门户嵌入 Grasp",
+      "Allow framing only in your approved portal"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 在团队门户里加入一个窗口，Grasp 内嵌区域显示拦截",
+          "Gemini adds a frame to the team portal and sees Grasp blocked inside it"
+        ],
+        "say": [
+          [
+            "gemini",
+            "直接打开 Grasp 没问题，嵌进我们自己的门户就被浏览器拒绝了。",
+            "Grasp opens directly, but the browser blocks it in our own portal."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在部署端打开配置文件，将自己门户的完整来源填写到一张允许卡上",
+          "Kimi adds the portal's exact origin to a deployment allowlist"
+        ],
+        "say": [
+          [
+            "kimi",
+            "默认禁止外部 iframe 嵌入。确实需要时，让管理员配置自己拥有的门户来源。",
+            "External iframe embedding is blocked by default. An admin can allow a portal the team owns if embedding is required."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "部署配置示例",
+            "Example deployment setting"
+          ],
+          "lines": [
+            [
+              "GRASP_FRAME_ANCESTORS=https://portal.example.invalid",
+              "GRASP_FRAME_ANCESTORS=https://portal.example.invalid"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 让配置生效后刷新受控门户，原来空白的框中加载正常的 Grasp 页面",
+          "Gemini reloads the approved portal after the setting is applied, and Grasp loads inside the frame"
+        ],
+        "say": [
+          [
+            "gemini",
+            "配置按指南重启后生效。我们门户里的框现在加载了。",
+            "After applying the setting with the required restart, the frame loads in our portal."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 取另一受控测试来源做复查，内嵌区域仍被拦截",
+          "Kimi tests from another controlled origin and sees the embedded frame still blocked"
+        ],
+        "say": [
+          [
+            "kimi",
+            "再用一条没配置的来源试，确认仍被浏览器拦下。",
+            "Try an origin that's absent from the list and confirm the browser still blocks framing."
+          ]
+        ]
+      }
+    ]
+  },
+  "415": {
+    "title": [
+      "分享同一场对话，还是从空白聊起",
+      "Share the main conversation or start a fresh one"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 在有许多历史工具记录的聊天旁打开分享选项，Gemini 正在改同一个订单应用",
+          "Kimi opens sharing next to a long chat history while Gemini edits the same order app"
+        ],
+        "say": [
+          [
+            "kimi",
+            "我想给同事看订单页，顺便让她试聊。分享主会话会让她看到什么？",
+            "I want a colleague to see the order page and try chatting. What would sharing the main conversation show her?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 打开主会话分享的镜像窗口，原有消息、工具记录和操作按钮同时出现",
+          "Gemini opens the shared main chat and sees previous messages, tool records, and controls"
+        ],
+        "say": [
+          [
+            "gemini",
+            "主会话会带上已有对话和工具记录。有相应权限的人还能发消息、停止回复或换模型，其他参与者会受到影响。",
+            "The main session includes old messages and tool records. Depending on permissions, a guest can send messages, stop a reply, or switch models, affecting everyone in that chat."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 切到独立访客会话，聊天区域开始为空，旁边仍是同一个订单预览",
+          "Kimi opens an independent guest chat with an empty conversation beside the same order preview"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这次给同事一个独立会话。她从空白聊天开始，两边还能看到同一个在跑的订单应用。",
+            "I'll give her an independent chat. It starts empty, while both sides still use the same running order application."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 把两种独立聊天的窗口连到同一个工作区文件夹，核对后发出预期的入口",
+          "Gemini traces both chats to the same workspace before selecting the intended entry link"
+        ],
+        "say": [
+          [
+            "gemini",
+            "工作区仍同一份。发链接前用访客视角打开一次，确认共享的是你选的那种会话。",
+            "The workspace is still shared. Open the link as a guest once to confirm it uses the session type you intended."
+          ]
+        ]
+      }
+    ]
+  },
+  "416": {
+    "title": [
+      "访客链接和附件都有时效与上限",
+      "Guest links expire and attachments have limits"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 把演示链接和一大叠附件摆上访客分享抽屉，计量条接近满格",
+          "Gemini prepares a demo link and a large stack of attachments while a share meter fills up"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我把调研材料一口气发给访客，这条链接能放多久？",
+            "If I send the research material to a guest, how long will the link last and what can I attach?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在分享面板指给她看时钟、附件件数和总大小的三个值",
+          "Kimi points out the expiry clock, attachment count, and total size fields in the share panel"
+        ],
+        "say": [
+          [
+            "kimi",
+            "常规访客预览分享有效 24 小时。单次最多 16 个附件，合计 50 MiB。",
+            "A standard guest preview share lasts 24 hours. One submission can include up to 16 attachments totaling 50 MiB."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "访客预览分享",
+            "Guest preview sharing"
+          ],
+          "lines": [
+            [
+              "有效期：24 小时",
+              "Expires after 24 hours"
+            ],
+            [
+              "单次：最多 16 个附件，合计 50 MiB",
+              "Per submission: up to 16 attachments, 50 MiB total"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 将预览用的材料压成更小的一包，按下重新创建同类链接",
+          "Gemini reduces the demo attachments to a smaller bundle and recreates a link of the same type"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我留下本次需要的材料，重新创建一条同类型链接。",
+            "I'll keep the attachments needed for this demo and recreate a link of the same type."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对比旧卡变灰、新卡亮起，在分享面板复核当前有效状态",
+          "Kimi compares the grey old link with the active replacement and checks panel status"
+        ],
+        "say": [
+          [
+            "kimi",
+            "旧链接被替换了。用分享面板核对哪条有效，再发给访客。",
+            "The old link was replaced. Check which one is active in the sharing panel before sending it."
+          ]
+        ]
+      }
+    ]
+  },
+  "417": {
+    "title": [
+      "远程桌面从受控入口打开",
+      "Access browser and desktop controls through a gated proxy"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Kimi 看到一台远程桌面显示器和一个调试浏览器端口有直接朝外的线",
+          "Kimi sees a desktop control and browser debugging port connected straight to the outside"
+        ],
+        "say": [
+          [
+            "kimi",
+            "我准备给同事操作沙箱桌面。这几个原始端口可以直接发给她？",
+            "A colleague needs to operate the sandbox desktop. Can I send her the raw control ports?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 把两个原始接口的线路接回内网，分别指向可控的浏览器和桌面",
+          "Gemini moves both raw interfaces behind the private boundary and points at the browser and desktop they control"
+        ],
+        "say": [
+          [
+            "gemini",
+            "CDP 能操作浏览器，noVNC 能操作桌面；原始接口本身不承担 Grasp 用户鉴权。",
+            "CDP controls the browser and noVNC controls the desktop. The raw interfaces do not enforce Grasp user authentication."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "内部控制接口",
+            "Internal control interfaces"
+          ],
+          "lines": [
+            [
+              "CDP · 浏览器控制",
+              "CDP · browser control"
+            ],
+            [
+              "noVNC · 远程桌面",
+              "noVNC · remote desktop"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 让同事用有权限的测试账号从 Grasp 代理进入桌面，鼠标指针已经能动",
+          "Kimi tests an authorized user through Grasp's proxy and verifies the desktop cursor responds"
+        ],
+        "say": [
+          [
+            "kimi",
+            "我让她通过 Grasp 的受控代理登录，再验证能操作自己的那一台。",
+            "I'll use Grasp's controlled proxy and verify she can operate the desktop she is allowed to use."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 从无权浏览器再次尝试，出现权限拦截，接口仍留在内网",
+          "Gemini retries from an unauthorized browser, gets an access block, and leaves the raw interfaces internal"
+        ],
+        "say": [
+          [
+            "gemini",
+            "再测无权账号会被拒绝。原始端口继续只在内网。",
+            "Check that an account without access is denied. Keep the raw ports on the private network."
+          ]
+        ]
+      }
+    ]
+  },
+  "418": {
+    "title": [
+      "哪位成员能连哪台 SSH 沙箱",
+      "Which users can access which sandboxes over SSH"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 拿自己的成员钥匙连接工作台，旁边另一位账号的机器没有响应",
+          "Gemini connects to her own worker with a member key while a different account's worker remains locked"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我的 Solo 沙箱能 SSH，另一个账号的同一条命令没进去。",
+            "I can SSH into my Solo sandbox. The same command doesn't let me into another user's."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照账号和工作台的卡片，将普通成员路径与管理员路径分开",
+          "Kimi matches account and worker cards and separates member and admin rules"
+        ],
+        "say": [
+          [
+            "kimi",
+            "普通成员能连自己所属 Solo 会话的沙箱。管理员可接入更广范围。",
+            "Members can connect to sandboxes in their own Solo sessions. Administrators have broader access."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 用测试部署打开仅管理员开关后再次尝试，自己的成员 SSH 变为拒绝",
+          "Gemini enables admin-only mode in a test deployment and sees her own member SSH connection denied"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我开了仅管理员模式。成员连自己的那台也被拒绝了。",
+            "I enabled admin-only mode. The member account can no longer SSH even to its own worker."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "网关模式",
+            "Gateway mode"
+          ],
+          "lines": [
+            [
+              "admins_only → 只接受管理员",
+              "admins_only → administrators only"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 用已授权管理员账号连通测试机，写下两种配置的实际行为",
+          "Kimi connects as an authorized admin and records the observed behavior for both settings"
+        ],
+        "say": [
+          [
+            "kimi",
+            "管理员连接通过。把两类账号的结果都记下来，团队就知道该用哪个入口。",
+            "The admin connection passes. Record what each account type can do so the team knows which entry point to use."
+          ]
+        ]
+      }
+    ]
+  },
+  "419": {
+    "title": [
+      "SSH 能做 IDE 和文件传输，还限制了什么",
+      "What SSH allows for IDEs and file transfer"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 用本地编辑器打开沙箱代码，再从旁边的传输窗口取下一份项目文件",
+          "Gemini opens sandbox code from a local IDE and downloads a project file through a transfer window"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我能用本地 IDE 连过去，也能传文件。所有 SSH 转发都同样开放吗？",
+            "I can connect a local IDE and transfer files. Does the gateway allow all SSH forwarding features?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指出本地连线与文件传送插口，另外三条线在网关处断开",
+          "Kimi shows allowed local forwarding and file transfer while three other connections stop at the gateway"
+        ],
+        "say": [
+          [
+            "kimi",
+            "允许本地端口转发和 SFTP，供 IDE 与文件操作。远程端口、Agent 和 X11 转发关闭。",
+            "Local port forwarding and SFTP are allowed for IDE access and files. Remote port, agent, and X11 forwarding are disabled."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "网关能力",
+            "Gateway capabilities"
+          ],
+          "lines": [
+            [
+              "允许：本地端口转发、SFTP",
+              "Allowed: local port forwarding, SFTP"
+            ],
+            [
+              "关闭：远程端口、Agent、X11 转发",
+              "Disabled: remote port, agent, and X11 forwarding"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Gemini 打开一个测试连接并在账户设置删除刚才用的测试公钥，终端出现断开",
+          "Gemini opens a test connection, removes its public key from account settings, and sees the terminal disconnect"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我删除了刚用的测试公钥，当前这条连接也断了。",
+            "Removing the test key disconnected the current session as well."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 尝试使用已撤销测试钥匙重新连线被拒绝，再用另一个允许的文件传输走查",
+          "Kimi verifies the revoked key cannot reconnect and checks that a different allowed file transfer still works"
+        ],
+        "say": [
+          [
+            "kimi",
+            "删除公钥会立即断开用它认证的连接。再验证旧钥匙已经不能重新连。",
+            "Deleting a public key immediately closes connections authenticated with it. Verify that the old key also cannot reconnect."
+          ]
+        ]
+      }
+    ]
+  },
+  "420": {
+    "title": [
+      "遇到疑似安全问题，先私下报告",
+      "Report a suspected vulnerability privately"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Gemini 准备把一张有敏感信息的截图拖进公开问题，Kimi 举手提醒先暂停",
+          "Gemini is about to drag a sensitive screenshot into a public issue while Kimi signals a pause"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我遇到疑似权限问题，准备在公开 Issue 贴截图让维护者看看。",
+            "I found a possible permissions issue. I'm about to post a screenshot in a public issue so maintainers can see it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开仓库安全说明并把公开问题窗口收起，指向只发维护者的私密入口",
+          "Kimi opens the repository security policy and points to the private reporting channel for maintainers"
+        ],
+        "say": [
+          [
+            "kimi",
+            "按项目的 SECURITY.md 走 GitHub 私密漏洞报告。先把日志和截图脱敏。",
+            "Use the GitHub private vulnerability reporting route in the project's SECURITY.md. Redact the logs and screenshots first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Gemini 把截图中的标识遮住，在私密窗口附上影响和环境的简短条目",
+          "Gemini redacts identifying details and adds short impact and environment notes to a private draft"
+        ],
+        "say": [
+          [
+            "gemini",
+            "我只保留对定位有用的环境和影响。凭据和用户信息都去掉了。",
+            "I'll include the needed environment and impact details, with credentials and user information removed."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 确认窗口标记为私密后将报告留给维护者，另将普通界面问题归入公开草稿",
+          "Kimi checks the report is private and keeps an ordinary UI issue in a separate public draft"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这份报告只给维护者。能公开讨论的普通问题，才走公开 Issue。",
+            "Keep this report with the maintainers. Public issues are for ordinary problems that can be discussed openly."
+          ]
+        ]
+      }
+    ]
+  }
+}

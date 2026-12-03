@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>节点的「具名出口」在结束时会写入 outputs.action，它和普通默认出口有什么区别？ · Grasp</title>
+  <title>具名出口和默认出口，条件有什么不同？ · Grasp</title>
   <meta name="description" content="具名出口标记具体结果，并用相应的 `outputs.action` 供条件读取。默认出口作为普通完成或按默认规则流转的通道，不需要这个具体标签。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/230/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/230/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>节点的「具名出口」在结束时会写入 outputs.action，它和普通默认出口有什么区别？</h1><p class="concept-answer">具名出口标记具体结果，并用相应的 <code>outputs.action</code> 供条件读取。默认出口作为普通完成或按默认规则流转的通道，不需要这个具体标签。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">节点、变量与连线</a></nav><h1>具名出口和默认出口，条件有什么不同？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/230/1.webp" width="900" height="600" alt="Kimi 看见一个节点有具体动作出口和一个普通出口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>画布上两个口，怎么知道条件应该读谁？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/230/2.webp" width="900" height="600" alt="千问指向带实际动作 ID 的出口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>具名出口对应具体结果。条件能读取 outputs.action 识别这个动作。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/230/3.webp" width="900" height="600" alt="Kimi 把普通完成记录放在默认通道。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>默认口用于普通完成或按默认规则走。这里没有额外的动作标签。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/230/4.webp" width="900" height="600" alt="千问用一个具名动作和一个普通结果各试一次。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>各发一个样例，用实际时间线验证走到正确路径。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../229/">上一个概念</a><a href="../231/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

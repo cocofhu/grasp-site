@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where in Agent Studio should I look if /skill cannot find a skill? · Grasp</title>
+  <title>Where do I look when a skill can&#x27;t be found? · Grasp</title>
   <meta name="description" content="Open the current agent&#x27;s workspace in Agent Studio and check `skills/&lt;name&gt;/SKILL.md`. Verify the directory and filename, then check whether the role inherits the shared skill you need.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/195/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/195/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">Sessions and model switching</a></nav><h1>Where in Agent Studio should I look if /skill cannot find a skill?</h1><p class="concept-answer">Open the current agent&#x27;s workspace in Agent Studio and check <code>skills/&lt;name&gt;/SKILL.md</code>. Verify the directory and filename, then check whether the role inherits the shared skill you need.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">Sessions and model switching</a></nav><h1>Where do I look when a skill can&#x27;t be found?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/1.webp" width="900" height="600" alt="Grok enters a skill name that the current agent cannot find." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The other agent has this skill, but the one I selected can&#x27;t find it.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/2.webp" width="900" height="600" alt="Kimi opens the selected role&#x27;s workspace in Studio." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Start with this role&#x27;s workspace in Agent Studio. It needs access to the skill directory.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/3.webp" width="900" height="600" alt="Grok compares the command name with the folder and rule filename." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>I&#x27;ll check that the name matches the folder and that it contains SKILL.md.</p></div><div class="concept-panel__evidence"><p>Directory layout</p><pre><code>skills/&lt;name&gt;/SKILL.md</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/195/4.webp" width="900" height="600" alt="Kimi checks shared-skill inheritance and retries with the selected agent." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Check whether this role inherits the shared skill, then load it again with the same agent.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../194/">Previous concept</a><a href="../196/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

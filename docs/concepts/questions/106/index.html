@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>通过 SSH 连接代码仓库时，为什么 Grasp 要求填写可信主机记录（known_hosts）而不自动放行？ · Grasp</title>
+  <title>SSH 的 known_hosts 在确认谁？ · Grasp</title>
   <meta name="description" content="`known_hosts` 用来确认对面服务器确实是已认可的 Git 主机。密钥负责证明你是谁，两者一起才完成 SSH 的双向身份确认。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/106/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/106/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>通过 SSH 连接代码仓库时，为什么 Grasp 要求填写可信主机记录（known_hosts）而不自动放行？</h1><p class="concept-answer"><code>known_hosts</code> 用来确认对面服务器确实是已认可的 Git 主机。密钥负责证明你是谁，两者一起才完成 SSH 的双向身份确认。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>SSH 的 known_hosts 在确认谁？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/1.webp" width="900" height="600" alt="白龙娘带着密钥站在两个外观很像的远端入口前。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>我已经有自己的密钥。为什么还要核对对面这台服务器？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/2.webp" width="900" height="600" alt="Kimi 对照可信渠道给出的主机指纹。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>known_hosts 用来确认对面是你认可的 Git 主机。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/3.webp" width="900" height="600" alt="白龙娘把自己用于登录的身份与主机记录分开拿。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>白龙娘</b><p>密钥证明我是谁，可信主机记录证明我正在连谁。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/4.webp" width="900" height="600" alt="Kimi 核对一致后才允许克隆。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>先按可信来源确认主机指纹，再用配置好的身份试一次克隆。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../105/">上一个概念</a><a href="../107/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

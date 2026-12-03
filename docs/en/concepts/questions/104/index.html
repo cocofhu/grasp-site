@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Which Git credential should I configure for an HTTPS or SSH repository URL? · Grasp</title>
+  <title>How do I match the credential to an HTTPS or SSH clone URL? · Grasp</title>
   <meta name="description" content="For HTTPS, use a token supported by the hosting platform. For SSH, use an SSH key and a trusted host entry. Match the credential to the URL, then verify access in a test sandbox.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/104/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/104/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Which Git credential should I configure for an HTTPS or SSH repository URL?</h1><p class="concept-answer">For HTTPS, use a token supported by the hosting platform. For SSH, use an SSH key and a trusted host entry. Match the credential to the URL, then verify access in a test sandbox.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How do I match the credential to an HTTPS or SSH clone URL?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/104/1.webp" width="900" height="600" alt="DeepSeek Whale holds two delivery addresses with different prefixes." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I see HTTPS and git@ clone addresses. Do I use the same authorization?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/104/2.webp" width="900" height="600" alt="Claude takes the HTTPS route to a token-authorized counter." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>HTTPS uses an access token supported by the Git host.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/104/3.webp" width="900" height="600" alt="Claude checks the SSH key and trusted host record for the other route." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>SSH uses a matching SSH key and a trusted host record.</p></div><div class="concept-panel__evidence"><p>Address and auth · examples</p><pre><code>https://git.example.invalid/team/shop.git → HTTPS token
+git@git.example.invalid:team/shop.git → SSH key</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/104/4.webp" width="900" height="600" alt="DeepSeek Whale tries read access from a test sandbox using this URL." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I&#x27;ll pick the credential matching the actual clone URL and verify read access first.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../103/">Previous concept</a><a href="../105/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

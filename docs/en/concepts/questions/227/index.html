@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does a Branch node route work using variables or artifact results? · Grasp</title>
+  <title>How does a branch turn a coverage result into a route? · Grasp</title>
   <meta name="description" content="It evaluates the configured conditions and selects one exit. For example, low coverage can send a task to more testing, while coverage that meets the target can send it to human review.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/227/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/227/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>How does a Branch node route work using variables or artifact results?</h1><p class="concept-answer">It evaluates the configured conditions and selects one exit. For example, low coverage can send a task to more testing, while coverage that meets the target can send it to human review.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>How does a branch turn a coverage result into a route?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/227/1.webp" width="900" height="600" alt="Grok gives the branch a test result below the required coverage." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Coverage is below the agreed level. Which step should run next?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/227/2.webp" width="900" height="600" alt="Kimi checks the conditions configured on the Branch node." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>A branch checks the conditions and chooses one exit.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/227/3.webp" width="900" height="600" alt="Grok sees the low-coverage report return to the test desk." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>It went back for more tests. Meeting the threshold sends it to review.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/227/4.webp" width="900" height="600" alt="Kimi checks both paths using two reports." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Test one report below the threshold and one that meets it, then verify the selected exits.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../226/">Previous concept</a><a href="../228/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

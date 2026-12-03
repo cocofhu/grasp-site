@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why might a project that works on my laptop fail in a Grasp sandbox? · Grasp</title>
+  <title>Why does the project run on my laptop but fail in the sandbox? · Grasp</title>
   <meta name="description" content="Common differences include runtime versions, system packages, environment variables, credentials, and networking. Check the dependencies and the first error in the terminal, then put reusable environment requirements in project configuration or a sandbox template.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/090/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/090/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Why might a project that works on my laptop fail in a Grasp sandbox?</h1><p class="concept-answer">Common differences include runtime versions, system packages, environment variables, credentials, and networking. Check the dependencies and the first error in the terminal, then put reusable environment requirements in project configuration or a sandbox template.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>Why does the project run on my laptop but fail in the sandbox?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/1.webp" width="900" height="600" alt="Doubao puts a passing local run beside a failed sandbox run." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>The same code builds locally. The sandbox&#x27;s first error says its runtime version doesn&#x27;t match.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/2.webp" width="900" height="600" alt="Qwen checks the project&#x27;s runtime requirement in the actual sandbox terminal." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Check the required runtime and system packages against the first error. Then check variables, credentials, or networking as needed.</p></div><div class="concept-panel__evidence"><p>Version mismatch · example</p><pre><code>Project requires Node 24
+Sandbox has Node 22</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/3.webp" width="900" height="600" alt="Doubao records the environment requirement where future tasks can reuse it." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll record the required runtime in project configuration or the sandbox template for future tasks.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/4.webp" width="900" height="600" alt="Qwen reruns the identical case in the updated environment." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Verify the new sandbox version, then repeat the same build.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../089/">Previous concept</a><a href="../091/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

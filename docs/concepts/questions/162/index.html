@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent 已经在沙箱里跑起了前端开发服务，为什么还需要调用 set_preview 登记后，Grasp 界面才会出现预览入口？ · Grasp</title>
+  <title>服务已经跑了，为什么还要调用 set_preview？ · Grasp</title>
   <meta name="description" content="服务在沙箱里运行时，Grasp 需要知道哪个前端端口该交给用户。`set_preview` 登记入口并校验可达性，在适用的方式下接上预览和取点。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/162/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/162/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">预览与本地 IDE</a></nav><h1>Agent 已经在沙箱里跑起了前端开发服务，为什么还需要调用 set_preview 登记后，Grasp 界面才会出现预览入口？</h1><p class="concept-answer">服务在沙箱里运行时，Grasp 需要知道哪个前端端口该交给用户。<code>set_preview</code> 登记入口并校验可达性，在适用的方式下接上预览和取点。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">预览与本地 IDE</a></nav><h1>服务已经跑了，为什么还要调用 set_preview？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/1.webp" width="900" height="600" alt="豆包看见沙箱的网页服务已运行，预览入口仍空着。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>服务起来了。Grasp 怎么知道该把哪个网页给我？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/2.webp" width="900" height="600" alt="Claude 从服务的实际监听端口查到 3000。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>先确认你的前端监听哪个端口。这个例子是 3000。</p></div><div class="concept-panel__evidence"><p>运行中的监听</p><pre><code>3000</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/3.webp" width="900" height="600" alt="Claude 把同一个端口登记进预览。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>用 set_preview 登记入口，Grasp 会检查能不能到达。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/162/4.webp" width="900" height="600" alt="豆包从会话入口打开网页并圈中目标按钮。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我现在能开预览。适用的方式下还能用取点发反馈。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../161/">上一个概念</a><a href="../163/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

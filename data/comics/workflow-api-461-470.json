@@ -1,0 +1,758 @@
+{
+  "461": {
+    "title": [
+      "让已有流水线交给 Grasp 执行",
+      "Hand work from your existing pipeline to Grasp"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 在发布桌接到内部工单，手在两个系统间反复抄编号",
+          "MiniMax recopies a ticket identifier by hand between two systems"
+        ],
+        "say": [
+          [
+            "minimax",
+            "每次构建好，我都来 Grasp 手动跑同一套流程。能让流水线把请求送过来吗？",
+            "I launch the same Grasp workflow by hand after every build. Can the pipeline send the request?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把发布后的流程卡放到接收槽，外部系统交来一张带输入的小工单",
+          "Qwen places a published workflow in the receiving slot as the external system submits a ticket with inputs"
+        ],
+        "say": [
+          [
+            "qwen",
+            "如果它要稳定触发已发布的流程，就用工作流 API 提交实际输入。",
+            "Use the workflow API when the pipeline needs to trigger a published workflow reliably and pass in its inputs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 在外部流水线沿同一个运行编号查询，Grasp 画布正推进到人的确认门",
+          "MiniMax looks up the same run ID externally while the Grasp workflow advances to a human decision gate"
+        ],
+        "say": [
+          [
+            "minimax",
+            "流水线拿到运行编号。我用它查结果，Grasp 这边照常等负责人决定。",
+            "The pipeline has a run ID to track. Grasp still waits for the responsible person at the gate."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问审批后从 Grasp 取出报告，外部系统用同一个编号取到结果",
+          "Qwen collects the report after approval as the external system retrieves the result by run ID"
+        ],
+        "say": [
+          [
+            "qwen",
+            "外部系统负责传入和查回。执行和人工门禁由 Grasp 承接。",
+            "The external system submits inputs and retrieves the result. Grasp handles execution and human gates."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "职责顺序",
+            "Who's doing what"
+          ],
+          "lines": [
+            [
+              "CI 或工单 → 提交输入",
+              "CI or tickets → submit inputs"
+            ],
+            [
+              "Grasp → 执行与人工门禁",
+              "Grasp → execute and handle gates"
+            ],
+            [
+              "外部系统 → 按运行 ID 查回",
+              "External system → look up by run ID"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "462": {
+    "title": [
+      "浏览器登录和工作流 API Key 各管什么",
+      "Browser sessions and API keys serve different callers"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 左手拿浏览器登录卡，右手拿单独贴着流程标识的一把小钥匙",
+          "MiniMax holds a browser session card and a small key labeled for one workflow"
+        ],
+        "say": [
+          [
+            "minimax",
+            "流水线要调用 /v1，我把网页登录拿到的 Cookie 给它？",
+            "The pipeline needs to call /v1. Should I give it my browser cookie?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问将网页登录卡留在个人浏览器，把专用钥匙接给流水线的单流程入口",
+          "Qwen keeps the user session in the browser and gives the pipeline a key for one workflow entry point"
+        ],
+        "say": [
+          [
+            "qwen",
+            "网页 Cookie 代表你登录的账号。给外部系统一把绑定该工作流的 API Key。",
+            "The browser cookie represents your signed-in account. Give the external system an API key bound to its own workflow."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两类授权",
+            "Two types of authorization"
+          ],
+          "lines": [
+            [
+              "网页 Cookie → 当前账号",
+              "Browser cookie → signed-in account"
+            ],
+            [
+              "/v1 API Key → 所属流程及其运行",
+              "/v1 API key → its workflow and runs"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 用专用钥匙打开所属流程的结果门，旁边另一流程保持上锁",
+          "MiniMax uses the key to open results for its own workflow while another workflow stays locked"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这把能查自己的流程运行，隔壁项目的运行打不开。",
+            "It can read runs for its own workflow. The other project's runs are inaccessible."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问从流水线授权列表撤下一把演练钥匙，用户浏览器中个人会话仍打开",
+          "Qwen removes one test pipeline key while the user's browser session continues to work"
+        ],
+        "say": [
+          [
+            "qwen",
+            "不同外部系统各发一把。哪条停用就撤哪条，账号登录有自己的生命周期。",
+            "Issue separate keys for separate callers. Revoke the relevant key when a caller retires; browser sessions have their own lifecycle."
+          ]
+        ]
+      }
+    ]
+  },
+  "463": {
+    "title": [
+      "发布后去哪里查接口字段",
+      "Find workflow API fields after publishing"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 从未发布草稿伸手去拿外部接口卡，接口台的按钮仍是灰色",
+          "MiniMax reaches for an API card from an unpublished draft while the interface control is still dim"
+        ],
+        "say": [
+          [
+            "minimax",
+            "画布已经画好，我想把输入交给调用方。哪儿能看到字段？",
+            "The workflow is drawn. Where can I find the input fields for the caller?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问先发布工作流，随后在流程编辑器打开专门的 API 面板",
+          "Qwen publishes the workflow and opens its API panel from the editor"
+        ],
+        "say": [
+          [
+            "qwen",
+            "先发布，然后在工作流编辑器打开「访问 API」。",
+            "Publish the workflow, then choose API Access in the workflow editor."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 拿画布上的两个输入小卡，与面板生成的字段逐个对齐",
+          "MiniMax matches two input-node cards with the corresponding fields in the API panel"
+        ],
+        "say": [
+          [
+            "minimax",
+            "面板列出两个输入，正对应画布输入节点。调用时按这里的类型传。",
+            "The panel lists the two fields from the input node. I'll use the types it shows."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "输入字段示例",
+            "Example input fields"
+          ],
+          "lines": [
+            [
+              "ticket_id · 字符串",
+              "ticket_id · string"
+            ],
+            [
+              "check_mobile · 布尔值",
+              "check_mobile · boolean"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问在同一个面板为测试流水线创建独立钥匙，把字段清单交给调用方",
+          "Qwen creates a dedicated test pipeline key in the same panel and gives the caller the field list"
+        ],
+        "say": [
+          [
+            "qwen",
+            "在这里给这条流水线创建专用 Key，再拿一个测试输入跑通。",
+            "Create a dedicated key here, then run a test request with a sample input."
+          ]
+        ]
+      }
+    ]
+  },
+  "464": {
+    "title": [
+      "完整 Key 只在创建时可见",
+      "Copy a new API key while it is visible"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 拿着一张无名旧钥匙卡，在列表重开详情时只看到部分标记",
+          "MiniMax opens details on an old, unnamed key and sees only its identifying fragment"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我找不到完整 Key 了，点开已有记录只看到一小段。",
+            "I lost the full key. The existing entry shows only a fragment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问给新钥匙写上调用方名字，生成时出现一张可一次性保存的完整卡",
+          "Qwen names a replacement for its caller and sees the full value once at creation"
+        ],
+        "say": [
+          [
+            "qwen",
+            "完整值只在创建时显示。按调用方命名替代 Key，创建时收进受控密钥库。",
+            "The full value is shown only at creation. Name its replacement for the caller and save it directly to controlled secret storage."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "命名示例",
+            "Example key names"
+          ],
+          "lines": [
+            [
+              "CI 订单检查 · 生产",
+              "Order checks CI · production"
+            ],
+            [
+              "CI 订单检查 · 测试",
+              "Order checks CI · staging"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 让流水线从密钥库取新钥匙，演练运行成功",
+          "MiniMax updates the pipeline to read the replacement from secret storage and sees a test run succeed"
+        ],
+        "say": [
+          [
+            "minimax",
+            "流水线已切新 Key，测试调用也成功。",
+            "The pipeline uses the replacement and its test call succeeds."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把遗失的旧钥匙标为吊销，验证仅新钥匙仍能通过",
+          "Qwen revokes the lost key and verifies that the replacement is the one still accepted"
+        ],
+        "say": [
+          [
+            "qwen",
+            "吊销旧 Key，再核对调用方都已用自己的那把。",
+            "Revoke the old key and verify that each caller uses its own."
+          ]
+        ]
+      }
+    ]
+  },
+  "465": {
+    "title": [
+      "停用一条流水线的 Key",
+      "Revoke a retired pipeline's key without affecting the others"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问在交接桌整理即将下线的旧流水线卡，其他流水线仍运行",
+          "Qwen puts a retiring pipeline's card on the handoff desk while others keep running"
+        ],
+        "say": [
+          [
+            "qwen",
+            "旧构建流程停了。只收回它的访问，去哪里找？",
+            "The old build pipeline is retiring. Where do I remove just its access?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 在目标工作流的 API 设置按名字找到旧钥匙，与旁边仍使用的钥匙对照",
+          "MiniMax looks up the named key in the workflow API settings and compares it to active keys"
+        ],
+        "say": [
+          [
+            "minimax",
+            "在目标工作流的「访问 API」按调用方名字找到旧 Key，核对后吊销。",
+            "Find the retired caller's key by name in that workflow's API Access settings, verify it, and revoke it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问用演练环境里同一旧钥匙试一次授权检查，显示被拒绝",
+          "Qwen runs an authorization check using the old test key and sees a denial"
+        ],
+        "say": [
+          [
+            "qwen",
+            "用旧 Key 做一笔授权检查，调用已经被拒绝。",
+            "I checked authorization with the old key and the request was denied."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "撤销核对",
+            "Revocation test"
+          ],
+          "lines": [
+            [
+              "旧流水线 Key → 拒绝",
+              "Retired pipeline key → denied"
+            ],
+            [
+              "其他调用方的独立 Key → 通过",
+              "Other caller's separate key → accepted"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 在另一台流水线测试专用钥匙仍可启动正确流程，给交接单盖章",
+          "MiniMax verifies an active pipeline can still start its own workflow and checks off the handoff"
+        ],
+        "say": [
+          [
+            "minimax",
+            "另外的调用方用自己的 Key，仍能运行。把这两次测试结果一并留好。",
+            "The other caller can still run with its own key. Keep both test results with the handoff."
+          ]
+        ]
+      }
+    ]
+  },
+  "466": {
+    "title": [
+      "把启动参数填进 inputs",
+      "Pass launch variables in inputs"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 从工单拿到一个编号和有勾的移动检查选项，准备填入调用请求",
+          "MiniMax copies a ticket ID and checked mobile test option into the request sheet"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我想让这一次跑工单 842，并检查移动端。请求用哪两个值？",
+            "I want this run to use ticket 842 and check mobile. Which fields go in the request?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问从访问 API 面板拿出输入节点生成的字段，放到相符的文字和开关槽",
+          "Qwen takes the generated field list and matches each name to text or a switch"
+        ],
+        "say": [
+          [
+            "qwen",
+            "去「访问 API」对照字段。把工单号当字符串，移动端开关当布尔值。",
+            "Check the API Access field list. Here the ticket ID is a string and the mobile toggle is a boolean."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "启动请求节选",
+            "Example launch request excerpt"
+          ],
+          "lines": [
+            [
+              "{\"inputs\":{\"ticket_id\":\"ORD-842\",\"check_mobile\":true}}",
+              "{\"inputs\":{\"ticket_id\":\"ORD-842\",\"check_mobile\":true}}"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 发出请求，运行的输入节点纸卡中出现相同工单和开关状态",
+          "MiniMax submits it and sees the same ticket and toggle values at the workflow input node"
+        ],
+        "say": [
+          [
+            "minimax",
+            "发起成功，运行里这两个值和我提交的一致。",
+            "The run started and shows the two values I submitted."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在分支检查板看移动端核验出口被激活，实际工单可见",
+          "Qwen sees the mobile check activate on the workflow branch for the intended ticket"
+        ],
+        "say": [
+          [
+            "qwen",
+            "再看后续节点有没有按这个开关走移动端测试。",
+            "Check that the downstream node actually runs the mobile tests for that toggle."
+          ]
+        ]
+      }
+    ]
+  },
+  "467": {
+    "title": [
+      "给构建和运行贴上相同追踪号",
+      "Link an external build number to a Grasp run"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问拿着构建号走到一排同名运行，发现只看任务名称无法分辨",
+          "Qwen brings one build number to a row of identically named runs and cannot distinguish them by title"
+        ],
+        "say": [
+          [
+            "qwen",
+            "两条流水线开了同样的任务，怎么找到刚才那次构建？",
+            "Two builds ran the same workflow. How do I find the run for this build?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 将来源类型卡和外部编号标签分别贴到请求上",
+          "MiniMax attaches a source-type marker and an external build tag to different request fields"
+        ],
+        "say": [
+          [
+            "minimax",
+            "用 trigger 记录来源类型，用 tags 填工单号或构建编号。",
+            "Use trigger for the source type and tags for the ticket or build number."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在返回回执上找到独立运行 ID，将它与构建号一块登记进外部记录",
+          "Qwen records the returned run ID next to the build number in the external record"
+        ],
+        "say": [
+          [
+            "qwen",
+            "拿到运行 ID 后，把它和外部构建号存在流水线自己的日志。",
+            "When the run ID comes back, store it with the build number in the pipeline's own log."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "追踪示例",
+            "Example correlation"
+          ],
+          "lines": [
+            [
+              "构建 build-842 ↔ 运行 run-73",
+              "Build build-842 ↔ run run-73"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 从构建 842 的卡回到准确的 Grasp 运行，再将结果传回同一构建",
+          "MiniMax traces build 842 to the exact Grasp run and attaches its result to the right build"
+        ],
+        "say": [
+          [
+            "minimax",
+            "以后直接按这条对应关系查。标签便于搜索，运行 ID 用来精确定位。",
+            "Use the stored mapping later. Tags help you search; the run ID identifies the exact execution."
+          ]
+        ]
+      }
+    ]
+  },
+  "468": {
+    "title": [
+      "临时环境值能遮盖，凭据走专用入口",
+      "Mask temporary secrets and use dedicated credential features"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 在启动请求桌把一个临时测试值和两把模型 Git 钥匙堆在同一个输入槽",
+          "MiniMax puts a temporary test value and model and Git keys in one request tray"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这次运行有个临时测试秘密，还有 Git 和模型授权。我都当运行变量提交？",
+            "This run needs a temporary test secret plus Git and model access. Should I send them all as runtime variables?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问给暂时需要的环境变量单独套上密钥标记，放入运行注入入口",
+          "Qwen marks the temporary environment value as secret and places it in the runtime injection slot"
+        ],
+        "say": [
+          [
+            "qwen",
+            "临时要注入的敏感环境值标记为 `secret: true`。查询与审计会遮盖这个值。",
+            "Mark a sensitive temporary environment value with `secret: true`. Run queries and audit mask that value."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "临时环境值属性",
+            "Temporary environment value property"
+          ],
+          "lines": [
+            [
+              "secret: true",
+              "secret: true"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 在测试审计看到临时环境值被遮住，同时将模型和 Git 钥匙移到对应凭据柜",
+          "MiniMax sees the temporary value masked in audit and moves Git and model keys to their own credential vault"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这项在审计里被遮盖。Git 和模型我改用各自的凭据设置。",
+            "The temporary value is masked in audit. I'll set up Git and model access in their credential features."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在测试运行验证两套凭据确实生效，保留名旁显示平台校验",
+          "Qwen tests the two credentials in the run while the platform validates reserved names separately"
+        ],
+        "say": [
+          [
+            "qwen",
+            "模型认证、Git 授权和平台保留名按各自规则检查。验收时也要看日志没把值打印出来。",
+            "Model auth, Git authorization, and reserved names follow their own validation. Also verify that logs didn't print a secret value."
+          ]
+        ]
+      }
+    ]
+  },
+  "469": {
+    "title": [
+      "发起之后，保存回执里的运行 ID",
+      "Keep the run ID returned by a launch"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 刚从 CI 点击开始，收到一张带两个数据格的回执",
+          "MiniMax starts a workflow from CI and receives a two-field receipt"
+        ],
+        "say": [
+          [
+            "minimax",
+            "启动请求返回两项。我下一次要查哪一项？",
+            "The launch returned two fields. Which one do I use next?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把回执的运行编号和初始状态分别写到外部请求登记表",
+          "Qwen records the run ID and initial status in separate columns of the external request register"
+        ],
+        "say": [
+          [
+            "qwen",
+            "保留 run_id 和初始状态，和这笔请求的工单号一起存。",
+            "Store the run_id and initial status with this request's external identifier."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "回执示例",
+            "Example launch receipt"
+          ],
+          "lines": [
+            [
+              "run_id: run-73",
+              "run_id: run-73"
+            ],
+            [
+              "status: queued",
+              "status: queued"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 将工作流号和启动时间加在同一条记录旁，刷新页面后回执仍留在登记册",
+          "MiniMax adds workflow ID and launch time in the same record so it remains after reload"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我加上工作流 ID 和启动时间。流水线重启之后还能找到这次运行。",
+            "I'll add the workflow ID and launch time. The pipeline can find the run even after a restart."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问依同一运行 ID 打开查询卡，显示只操作这条任务",
+          "Qwen uses the stored ID to open the exact run for a status check"
+        ],
+        "say": [
+          [
+            "qwen",
+            "下次查状态或取消都用这个运行 ID，别靠同名任务猜。",
+            "Use this run ID for status checks or cancellation so the pipeline acts on the exact run."
+          ]
+        ]
+      }
+    ]
+  },
+  "470": {
+    "title": [
+      "不同运行状态，外部系统下一步做什么",
+      "What the caller should do for each run status"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问在外部监控桌看到一条刚提交的运行由排队变运行，工作灯亮起",
+          "Qwen sees a new run go from queued to running on the caller's monitor"
+        ],
+        "say": [
+          [
+            "qwen",
+            "任务还是排队或正在跑。外部系统保持等待，定时查状态。",
+            "For queued or running, the caller keeps waiting and checks again later."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 看见同一任务进黄色人工等待，拿起当前节点和负责人卡片",
+          "MiniMax sees a human wait and lifts the current node and responsible reviewer cards"
+        ],
+        "say": [
+          [
+            "minimax",
+            "现在等人了。我通知负责人，用 Grasp 处理这次决定。",
+            "Now it's waiting for a person. I'll notify the owner to make the decision in Grasp."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问桌上出现三种最终出口，分别交出报告、故障记录和结束标记",
+          "Qwen separates three terminal outcomes into a report, error record, and cancellation marker"
+        ],
+        "say": [
+          [
+            "qwen",
+            "完成就取输出，失败就收集错误，取消就结束外部等待。",
+            "On completion retrieve outputs, on failure collect the error, and on cancellation end the external wait."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "终态与动作",
+            "Terminal outcomes"
+          ],
+          "lines": [
+            [
+              "完成 → 取输出",
+              "Completed → fetch outputs"
+            ],
+            [
+              "失败 → 收集错误",
+              "Failed → collect error"
+            ],
+            [
+              "取消 → 结束等待",
+              "Canceled → stop waiting"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 看到同一运行经人工处理后继续并产生报告，监控终于停止轮询",
+          "MiniMax sees the approved run resume and produce a report, then stops polling"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这次人工处理后继续跑，最后才结束。以后按终态决定什么时候停止查询。",
+            "This run continued after the human decision. Use a terminal status to decide when to stop polling."
+          ]
+        ]
+      }
+    ]
+  }
+}

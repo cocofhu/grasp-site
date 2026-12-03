@@ -1,0 +1,614 @@
+{
+  "281": {
+    "title": [
+      "给团队做 Agent 角色，名称和说明怎么写？",
+      "How should I name and describe an agent role for the team?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在 Studio 找到两张都叫助手的角色卡。",
+          "DeepSeek Whale finds two roles both called Assistant."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这两个都叫助手。我看不出谁验收，谁写代码。",
+            "Both are called Assistant. I can't tell which one reviews and which one implements."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将环节写进名称，并展示要接手的资料。",
+          "Claude puts the stage in the name and lays out its expected inputs."
+        ],
+        "say": [
+          [
+            "claude",
+            "名称先写负责的环节，说明先交代输入和可操作范围。",
+            "Put the stage in the name. Start the description with inputs and scope."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼为订单评审角色加上必交证据和接手人。",
+          "DeepSeek Whale records required evidence and the handoff owner for order review."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我写「订单测试评审」，要交用例报告，交给审批人。",
+            "I'll call it Orders Test Review. It submits a test report to the approver."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用同一订单用例看团队能否复核所得结果。",
+          "Claude uses one orders example to see whether the team gets consistent results."
+        ],
+        "say": [
+          [
+            "claude",
+            "拿一条真实演练，确认换人也能看懂角色说明和交付。",
+            "Try a real example and verify that another teammate understands the role and can check its output."
+          ]
+        ]
+      }
+    ]
+  },
+  "282": {
+    "title": [
+      "为什么工作流角色需要声明能力？",
+      "Why do workflow agents need capability declarations?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 将一个通常只对话的角色放进自动节点。",
+          "Grok tries placing a conversation role into an automatic workflow step."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个角色平时能回复。引擎怎么知道它做完了没有？",
+            "This role can chat. How does the engine know when it's done?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 查看角色声称的材料读写和交互方式。",
+          "Kimi inspects how the role declares reads, writes, and interaction."
+        ],
+        "say": [
+          [
+            "kimi",
+            "引擎靠能力知道如何交互、能读写哪些材料、什么时候结束。",
+            "The engine uses capabilities to know how the node interacts, what it reads or writes, and when it finishes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 给测试角色声明交出对应报告。",
+          "Grok adds the test report to the role's declared output."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个测试节点要报告才能判断完成，我把它列进能力。",
+            "This test step needs a report to complete, so I'll declare that capability."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在 Solo 的单独桌面检查这个角色可用工具。",
+          "Kimi checks the role's available tools in Solo."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Solo 主要用于对话。平台工具还要看角色和当前权限。",
+            "Solo is mainly conversational. Platform tools still depend on the selected role and permissions."
+          ]
+        ]
+      }
+    ]
+  },
+  "283": {
+    "title": [
+      "什么时候新建一个 Agent，什么时候用预置团队？",
+      "When should I create one agent or use a preset team?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包准备一次特殊的只读性能排查。",
+          "Doubao prepares a one-off read-only performance investigation."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我只需要一个角色查慢查询。",
+            "I only need one role to investigate slow queries."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 为小任务准备单个 Agent。",
+          "Kimi creates a single agent for the narrow task."
+        ],
+        "say": [
+          [
+            "kimi",
+            "单一特殊任务，新建一个 Agent 就够。",
+            "Create a single agent for a specialized task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包又收到需要交付整项功能的订单工作。",
+          "Doubao receives a second job requiring a complete feature handoff."
+        ],
+        "say": [
+          [
+            "doubao",
+            "另一个需求要澄清、实现、评审和交付。",
+            "This other request needs clarification, implementation, review, and delivery."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 装载已审查的角色包并选择本组模型。",
+          "Kimi loads a reviewed role pack and selects the team's model."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这时用预置团队起步，或导入审过的角色包，再调整规则和能力。",
+            "Start with a preset team or import a reviewed role pack, then adjust its rules and capabilities."
+          ]
+        ]
+      }
+    ]
+  },
+  "284": {
+    "title": [
+      "导入预置角色包，为什么先看它选了哪个工具？",
+      "Why check the coding tool after importing a role pack?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼导入一份预置包后拿到多张角色卡。",
+          "DeepSeek Whale imports a preset pack and receives several roles."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "角色已经出现。可以直接发布吗？",
+            "The roles are here. Can I publish them right away?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 检查编码工具字段是否有实际选择。",
+          "Claude checks which coding tool the imported role selected."
+        ],
+        "say": [
+          [
+            "claude",
+            "先看编码工具。缺省时可能用 Cursor，核对这份实际导入结果。",
+            "Check the coding tool first. A preset without a selection may default to Cursor, so inspect the actual import."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼换成本组已授权的后端与模型组。",
+          "DeepSeek Whale selects the tool and model group her team authorized."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我按团队的授权选工具和模型组。",
+            "I'll select the tool and model group our team has authorized."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用角色发短对话核对运行信息。",
+          "Claude runs a short conversation and opens the run information."
+        ],
+        "say": [
+          [
+            "claude",
+            "做一次对话测试，确认实际工具和模型与计划一致。",
+            "Run a short conversation test and verify the actual tool and model match your plan."
+          ]
+        ]
+      }
+    ]
+  },
+  "285": {
+    "title": [
+      "Agent 工作目录和项目工作区有什么区别？",
+      "How is the agent's directory different from the project workspace?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼桌边有规则文件和要改的订单项目。",
+          "DeepSeek Whale has role rules beside the orders project she's changing."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "技能文件和项目源代码都要摆同一个目录吗？",
+            "Should skills and project source code be in the same directory?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开存放角色规则、技能和 MCP 的资料柜。",
+          "Claude opens a cabinet of role rules, skills, and MCP settings."
+        ],
+        "say": [
+          [
+            "claude",
+            "Agent 工作目录存角色规则、skill 和 MCP 配置。运行时映射到相应的编码工具。",
+            "The agent directory holds role rules, skills, and MCP config. Runtime maps them into the coding tool."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在另一桌打开待改的项目源文件。",
+          "DeepSeek Whale opens the source code at a separate project desk."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "项目工作区放的是这次任务要改的源码。",
+            "The project workspace holds the source files this task will edit."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 独立更新规则而没有移动项目文件。",
+          "Claude updates a role rule without moving the project's files."
+        ],
+        "say": [
+          [
+            "claude",
+            "两者能分别维护。先确认你现在打开的是哪一份。",
+            "Maintain them separately and check which one you're editing."
+          ]
+        ]
+      }
+    ]
+  },
+  "286": {
+    "title": [
+      "Agent 规则文件里该写哪些内容？",
+      "What should I put in an agent role's rules?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 将几份职责、套路和机密封套堆到一处。",
+          "Grok gathers role responsibilities, common procedures, and a sealed secret envelope."
+        ],
+        "say": [
+          [
+            "grok",
+            "哪些内容需要每轮都有，哪些放别处？",
+            "Which things should be loaded each turn, and what belongs elsewhere?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将职责、业务边界和交付步骤折成短清单。",
+          "Kimi drafts a short list of responsibilities, scope, and delivery steps."
+        ],
+        "say": [
+          [
+            "kimi",
+            "角色规则写职责、业务边界、执行步骤、禁止操作和交付格式。",
+            "Put responsibilities, business scope, steps, prohibited actions, and deliverable formats in role rules."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把密钥收进凭据柜，把较长程序放在技能目录。",
+          "Grok puts secrets in Credentials and longer routines in a skill folder."
+        ],
+        "say": [
+          [
+            "grok",
+            "密钥留在凭据页。大段知识和可复用程序放 skill 或合适的文件。",
+            "Keep keys in Credentials. Put longer reference material or reusable routines in a skill or appropriate file."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用一条订单任务核对角色实际执行边界。",
+          "Kimi uses an orders task to test those boundaries."
+        ],
+        "say": [
+          [
+            "kimi",
+            "试跑一次，检查它能说清范围，也交出指定格式的结果。",
+            "Try one run and verify it follows the scope and produces the expected format."
+          ]
+        ]
+      }
+    ]
+  },
+  "287": {
+    "title": [
+      "团队的测试套路，怎样写成可复用 skill？",
+      "How do I capture a team's test routine as a reusable skill?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包每次测试都按同样正反用例反复操作。",
+          "Doubao repeats the same passing and failing cases each time."
+        ],
+        "say": [
+          [
+            "doubao",
+            "导出测试每周都照这个套路跑。能固定下来吗？",
+            "We use this export test routine every week. Can we save it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 确定一个明确的技能名称和触发情况。",
+          "Kimi chooses a clear skill name and when it applies."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用一个明确的任务命名，写触发场景、步骤、输入、通过和失败处理。",
+            "Name it for one specific task. State when to use it, the steps, inputs, pass criteria, and failure handling."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把规则放进对应技能目录。",
+          "Doubao saves the rules under the named skill directory."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我放在这个角色能读取的技能位置。",
+            "I'll save it where the role can load it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "文件路径 · 示例",
+            "File path · example"
+          ],
+          "lines": [
+            [
+              "skills/check-export/SKILL.md",
+              "skills/check-export/SKILL.md"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 用两组订单样例验证技能不是只写在纸上。",
+          "Kimi verifies the skill using two small orders fixtures."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用一条最小演练检查角色确实加载了，并按通过与失败规则操作。",
+            "Run a minimal test to confirm it loads and follows both the pass and failure rules."
+          ]
+        ]
+      }
+    ]
+  },
+  "288": {
+    "title": [
+      "团队共享默认值，会自动赋予浏览器权限吗？",
+      "Do shared defaults automatically grant browser access?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到团队预置了浏览器工具。",
+          "DeepSeek Whale sees a browser tool in the team defaults."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我继承了团队默认，角色都可以操作网页吗？",
+            "I inherited the team defaults. Can every role interact with the browser now?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 打开可继承的模型组、MCP 和技能。",
+          "Claude opens the inherited model group, MCP settings, and skills."
+        ],
+        "say": [
+          [
+            "claude",
+            "共享默认可以提供模型组、MCP 和技能配置。",
+            "Shared defaults can supply model groups, MCP settings, and skills."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在测试角色选中沙箱网页验证。",
+          "DeepSeek Whale selects sandbox browser verification for the testing role."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "有合适配置的角色可以在沙箱用浏览器做自测。",
+            "A suitably configured role can use the sandbox browser for checks."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 分别检查测试节点和角色授予的权限。",
+          "Claude checks permissions on both the step and role."
+        ],
+        "say": [
+          [
+            "claude",
+            "实际操作权限看节点和角色能力。用一次最小测试确认。",
+            "Actual access depends on the node and role capabilities. Verify it with a minimal run."
+          ]
+        ]
+      }
+    ]
+  },
+  "289": {
+    "title": [
+      "怎样只改一个 Agent 的 MCP 或默认模型组？",
+      "How do I override MCP or the default model group for one agent?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 希望一名评审角色与团队使用不同配置。",
+          "Grok wants one reviewer to use settings different from the team."
+        ],
+        "say": [
+          [
+            "grok",
+            "所有人目前继承同一个默认。只改评审角色从哪儿做？",
+            "Everyone inherits the team default. How do I change just the reviewer?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在单 Agent 的 MCP 设置加同名条目。",
+          "Kimi adds an MCP entry with the same name to the single agent."
+        ],
+        "say": [
+          [
+            "kimi",
+            "在该 Agent 的 MCP 用同名条目覆盖继承项。",
+            "Create an MCP entry with the same name on that agent to override the inherited one."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在模型设置选角色自己的绑定和默认组。",
+          "Grok selects the role's binding and default group in model settings."
+        ],
+        "say": [
+          [
+            "grok",
+            "模型组在这个 Agent 的模型设置绑定，再选它的默认项。",
+            "Bind the group in this agent's model settings and select its default there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 发一条短测试并检查实际运行记录。",
+          "Kimi sends a short test and inspects the effective settings."
+        ],
+        "say": [
+          [
+            "kimi",
+            "保存后对话测试，用运行信息核对实际 MCP 与模型。",
+            "Save and test in a conversation, then inspect the effective MCP and model settings."
+          ]
+        ]
+      }
+    ]
+  },
+  "290": {
+    "title": [
+      "平台、浏览器和桌面工具，分别该用哪个？",
+      "Which tools should I use for platform actions, web pages, or the desktop?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼手里拿着提交报告与验网页的两条工作。",
+          "DeepSeek Whale has a report to submit and a page to verify."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我既要交报告，又要点预览。是不是同一个工具？",
+            "I need to submit a report and try the preview. Is that one tool?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将报告交到平台工具、网页交给浏览器工具。",
+          "Claude hands the report to a platform tool and the page to a browser tool."
+        ],
+        "say": [
+          [
+            "claude",
+            "grasp-tool 处理平台交互和产物。浏览器工具操作网页。",
+            "grasp-tool handles platform actions and artifacts. Browser tools operate web pages."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼到沙箱桌面检查实际应用。",
+          "DeepSeek Whale goes to the sandbox desktop to inspect a local app."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "要操作桌面程序，就用桌面工具控制沙箱屏幕、键盘和鼠标。",
+            "Use desktop tools for a desktop app, with control of the sandbox screen, keyboard, and mouse."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 为一个三维项目核对 Blender 模板和配置。",
+          "Claude checks the template and settings for a Blender project."
+        ],
+        "say": [
+          [
+            "claude",
+            "Blender 工具处理配置好的场景。它和桌面工具都需要对应模板和权限。",
+            "Blender tools edit configured scenes. Both desktop and Blender need the right template and access."
+          ]
+        ]
+      }
+    ]
+  }
+}

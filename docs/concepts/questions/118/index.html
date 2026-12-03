@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么文档强调 Git 凭据每次启动/恢复都会先清空再写入受保护文件，且禁止通过环境变量传 GITHUB_TOKEN？ · Grasp</title>
+  <title>沙箱为什么启动和恢复时都重新装 Git 凭据？ · Grasp</title>
   <meta name="description" content="初始化时清空旧登录态并只写入本次需要的授权，能防止任务误用前一轮的账号。仓库凭据由受保护文件和助手按地址分派，全局 Git Token 会扩大可见范围。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/118/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/118/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>为什么文档强调 Git 凭据每次启动/恢复都会先清空再写入受保护文件，且禁止通过环境变量传 GITHUB_TOKEN？</h1><p class="concept-answer">初始化时清空旧登录态并只写入本次需要的授权，能防止任务误用前一轮的账号。仓库凭据由受保护文件和助手按地址分派，全局 Git Token 会扩大可见范围。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>沙箱为什么启动和恢复时都重新装 Git 凭据？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/1.webp" width="900" height="600" alt="GLM 准备恢复另一项任务，桌上还有上一轮的授权信封。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>这个沙箱以前用过另一个账号。恢复会带回那个身份吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/2.webp" width="900" height="600" alt="Kimi 先清走上一轮的登录资料，再放上本次授权。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>初始化或恢复先清空旧登录态，再装入本次必要授权。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/3.webp" width="900" height="600" alt="Kimi 将按仓库匹配的封套放进受保护抽屉。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>仓库凭据由受保护文件和助手按地址分派。全局 Git Token 会扩大可见范围。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/4.webp" width="900" height="600" alt="GLM 只在本次授权的仓库上执行只读确认。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>我从这次任务核对选中的仓库能读，确认没有沿用上一次账号。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../117/">上一个概念</a><a href="../119/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

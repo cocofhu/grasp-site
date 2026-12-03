@@ -1,0 +1,602 @@
+{
+  "341": {
+    "title": [
+      "E2B 的模板、实例和快照，各是什么？",
+      "What are E2B templates, instances, and snapshots?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼面对三种都看起来像沙箱的物件。",
+          "DeepSeek Whale sees three things that all look like a sandbox."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我想从零开一台，也想改天接着昨天做。分别选什么？",
+            "I want either a clean start or yesterday's work. What should I choose?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用原始模板启动一台新的独立机器。",
+          "Claude starts a clean, isolated machine from a template."
+        ],
+        "say": [
+          [
+            "claude",
+            "模板是预先准备好的系统和工具。用它启动现在运行的实例。",
+            "A template provides the prepared system and tools. An instance is the machine actually running."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼将正在运行的机器保存到有时间戳的快照。",
+          "DeepSeek Whale saves the running instance to a point-in-time snapshot."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "启动后这一台改过文件、跑着进程。我用快照保存当时状态。",
+            "This instance now has edits and running processes. A snapshot captures its state at that moment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 分别演示从模板新建和从适用快照恢复。",
+          "Claude demonstrates a new instance from a template and a restore from a snapshot."
+        ],
+        "say": [
+          [
+            "claude",
+            "开新空环境用模板，接着以前进度就用适用的快照。",
+            "Use a template for a clean start and a compatible snapshot to recover previous work."
+          ]
+        ]
+      }
+    ]
+  },
+  "342": {
+    "title": [
+      "构建 E2B 模板时，为什么用镜像摘要固定来源？",
+      "Why pin the image digest when building an E2B template?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 重建同名模板，发现里面工具版本变了。",
+          "Grok rebuilds a same-named template and gets different tool versions."
+        ],
+        "say": [
+          [
+            "grok",
+            "我重建用了同一个标签，怎么工具不同？",
+            "The same tag rebuilt with different tools. Why?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把可变标签和固定内容标识分开。",
+          "Kimi separates a movable label from an identifier for exact contents."
+        ],
+        "say": [
+          [
+            "kimi",
+            "标签可被更新。用确定的镜像摘要，模板构建才会用回同一原料。",
+            "A tag can move. Pinning a digest makes the build use the same base image."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 把本次测试过的摘要与模板构建记录保存在一起。",
+          "Grok records the tested digest with the template build."
+        ],
+        "say": [
+          [
+            "grok",
+            "我把镜像摘要和模板版本一并记录。",
+            "I'll record the image digest with the template build version."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用相同摘要重建，核对一个实际工具版本。",
+          "Kimi rebuilds with the same digest and checks an installed tool version."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用这份记录复现或回滚，再检查实际工具版本。",
+            "Use that record to reproduce or roll back, then check actual tool versions."
+          ]
+        ]
+      }
+    ]
+  },
+  "343": {
+    "title": [
+      "E2B 模板预装什么，哪些要等 Grasp 下发？",
+      "What ships in the E2B template, and what is sent at startup?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼展开刚构建好的模板。",
+          "DeepSeek Whale opens a freshly built template."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我看到了工具和终端。项目和 Grasp 自己的运行逻辑在哪？",
+            "I see tools and a terminal. Where are the project and Grasp's runtime logic?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用模板安装系统、CLI、浏览器、SSH 与引导程序。",
+          "Claude lays out the system, CLIs, browser, SSH, and launcher from the template."
+        ],
+        "say": [
+          [
+            "claude",
+            "模板预装系统、工具链、编码 CLI、SSH、浏览器或桌面组件，以及引导程序。",
+            "The template includes the OS, toolchain, coding CLIs, SSH, browser or desktop components, and launcher."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grasp 下发单独的运行时包到已启动实例。",
+          "Grasp sends a separate runtime bundle to the running instance."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "Grasp 启动后下发运行时包，再初始化任务配置。",
+            "Grasp sends the runtime bundle after startup, then initializes the task configuration."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 直到启动对应任务才从该次仓库检出项目。",
+          "Claude checks out the selected project after the task starts."
+        ],
+        "say": [
+          [
+            "claude",
+            "项目随这次任务检出。用真实运行确认工具、配置和代码都到位。",
+            "The project is checked out for this task. Verify the tools, config, and code in a real run."
+          ]
+        ]
+      }
+    ]
+  },
+  "344": {
+    "title": [
+      "E2B 构建别名、网关模板名和模板 ID 如何对应？",
+      "How do the E2B build alias, gateway template name, and template ID relate?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包拿着服务商模板构建记录与 Grasp 配置。",
+          "Doubao compares the provider's build record with Grasp settings."
+        ],
+        "say": [
+          [
+            "doubao",
+            "这几个名字不一样。真正拿来开机器的是哪一个？",
+            "These names differ. Which one is used to start the sandbox?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从 E2B 构建入口查看管理别名。",
+          "Kimi finds the management alias in the E2B build view."
+        ],
+        "say": [
+          [
+            "kimi",
+            "构建别名方便在 E2B 侧管理构建。",
+            "The build alias helps manage builds on the E2B side."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包核对 Grasp 的 profile 与网关模板名匹配。",
+          "Doubao checks that the Grasp profile matches the gateway's template choice."
+        ],
+        "say": [
+          [
+            "doubao",
+            "Grasp 连接的 profile 对应网关选用的模板名称。",
+            "The Grasp connection profile maps to the gateway template choice."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 确认网关在实际请求用服务商返回的模板 ID。",
+          "Kimi verifies the gateway uses the provider's template ID in its actual request."
+        ],
+        "say": [
+          [
+            "kimi",
+            "调用时网关解析到服务商给的模板 ID。用创建记录核对它。",
+            "At runtime, the gateway resolves it to the provider's template ID. Verify that in the create record."
+          ]
+        ]
+      }
+    ]
+  },
+  "345": {
+    "title": [
+      "普通 E2B 沙箱和桌面沙箱，怎样选不同模板？",
+      "How do I select ordinary or desktop E2B templates?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备一个普通代码任务和一个 GUI 验收。",
+          "DeepSeek Whale prepares a plain coding task and a GUI check."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "普通任务用命令行。这条还要开沙箱桌面。",
+            "A plain task only needs the terminal. This one also needs a desktop."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在命名连接按 profile 选择普通或桌面模板。",
+          "Claude selects ordinary and desktop templates through connection profiles."
+        ],
+        "say": [
+          [
+            "claude",
+            "用命名连接的 profile 匹配模板。有多份时设合适默认。",
+            "Match the templates with connection profiles and choose an appropriate default."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼核对桌面模板的 CPU、内存和可用工作区。",
+          "DeepSeek Whale checks the desktop template's CPU, memory, and working space."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "桌面模板先满足资源要求，再测实际可用规格。",
+            "Meet the desktop template's requirements, then measure its actual resources."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用实际桌面任务打开预览并检查。",
+          "Claude starts an actual desktop task and verifies the preview."
+        ],
+        "say": [
+          [
+            "claude",
+            "确认真正开到了桌面环境，再用它做团队验收。",
+            "Verify the desktop really starts before using it for team review."
+          ]
+        ]
+      }
+    ]
+  },
+  "346": {
+    "title": [
+      "E2B 模板探针到底验证了什么？",
+      "What does an E2B template probe verify?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 刚做完一份模板，想先试单台机器。",
+          "Grok has built a template and wants to check one machine first."
+        ],
+        "say": [
+          [
+            "grok",
+            "我先验证模板本身。探针会跑什么？",
+            "I want to check the template itself first. What does the probe do?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 启动一台临时来宾机检查架构和资源。",
+          "Kimi starts a temporary guest to inspect its architecture and resources."
+        ],
+        "say": [
+          [
+            "kimi",
+            "它创建临时实例，核对架构、CPU、内存和实际工作区空间。",
+            "It starts a temporary instance and checks architecture, CPU, memory, and usable workspace space."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在同一实例验证编码工具、引导和能力等级。",
+          "Grok checks coding tools, bootstrap, and capability level in that instance."
+        ],
+        "say": [
+          [
+            "grok",
+            "还会检查编码与引导工具，以及能力等级。",
+            "It also checks the coding and bootstrap tools and capability level."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 保存结果后进入真实链路测试准备。",
+          "Kimi saves the probe result and prepares a full run."
+        ],
+        "say": [
+          [
+            "kimi",
+            "这一步证明模板能启动并具备所需环境。再用 Grasp 跑一次真实任务。",
+            "This checks that the template starts with the required environment. Next, run a real task through Grasp."
+          ]
+        ]
+      }
+    ]
+  },
+  "347": {
+    "title": [
+      "模板探针通过，还要验哪些 Grasp 链路？",
+      "What should I verify after the template probe passes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿到模板通过单，首次真实任务还没启动。",
+          "DeepSeek Whale has a passing probe result but hasn't run a Grasp task yet."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "探针通过了。可以直接交给团队了吗？",
+            "The probe passed. Is that enough for the team?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从站点发一次真实启动与模型回合。",
+          "Claude starts a real task on the site and completes a model turn."
+        ],
+        "say": [
+          [
+            "claude",
+            "再验 Grasp 启动、凭据和实际模型往返。",
+            "Also verify Grasp startup, credential access, and a real model round trip."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼登记应用预览，再从自己的浏览器打开它。",
+          "DeepSeek Whale registers a preview and opens it in her own browser."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我确认能登记并打开预览。它还要走浏览器和沙箱各自的网络。",
+            "I'll verify preview registration and browser access, which exercise their networks too."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 将本轮复测结果和模板报告分开保存。",
+          "Claude saves the end-to-end result separately from the template probe."
+        ],
+        "say": [
+          [
+            "claude",
+            "模板和真实链路各有结果。一起通过才算这次接入验收。",
+            "The template and the full path each have their own result. Review both before accepting the deployment."
+          ]
+        ]
+      }
+    ]
+  },
+  "348": {
+    "title": [
+      "托管 E2B 和自托管，连接配置差在哪里？",
+      "How does connection setup differ for hosted and self-hosted E2B?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼要在两套 E2B 部署里选择。",
+          "DeepSeek Whale compares two E2B deployments."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "一套用托管服务，另一套是我们自己的内网。网关填什么？",
+            "One is hosted and one is in our network. What does the gateway need?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从托管服务取到该服务签发的凭据和地址。",
+          "Claude configures the service-issued credential and API address for hosted E2B."
+        ],
+        "say": [
+          [
+            "claude",
+            "托管用服务商发的 Key 和 API 地址。",
+            "For hosted E2B, use the provider's key and API address."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼核对自托管控制面和流量代理的可达性。",
+          "DeepSeek Whale verifies the self-hosted control plane and traffic proxy."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "自托管指向我们的控制面和流量代理，按本地策略配可达性。",
+            "Point self-hosted E2B at our control plane and traffic proxy, with reachability set by local policy."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从两类沙箱内分别尝试回连 Grasp。",
+          "Claude tests callback connectivity from both kinds of sandbox."
+        ],
+        "say": [
+          [
+            "claude",
+            "两套都要从实际来宾机验证能回连 Grasp。",
+            "In either setup, test the callback from the actual guest to Grasp."
+          ]
+        ]
+      }
+    ]
+  },
+  "349": {
+    "title": [
+      "E2B 的服务商 Key 和 Grasp 网关 Key，分别用在哪？",
+      "Where are the E2B provider key and Grasp gateway key used?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在部署页看到两处需要凭据。",
+          "Grok sees two places that require credentials."
+        ],
+        "say": [
+          [
+            "grok",
+            "都写 Key，我排查认证错该看哪一把？",
+            "Both fields say Key. Which one should I check for an authentication failure?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指出从 Grasp 到自有网关的一段。",
+          "Kimi points to the segment from Grasp to the team's gateway."
+        ],
+        "say": [
+          [
+            "kimi",
+            "共享网关 Key 保护 Grasp 调用自己的沙箱网关。",
+            "The shared gateway key protects the call from Grasp to its sandbox gateway."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在网关通向 E2B 的另一边放好对应封套。",
+          "Grok uses the separate credential on the gateway-to-provider path."
+        ],
+        "say": [
+          [
+            "grok",
+            "服务商 Key 用在网关调用 E2B 的那段。",
+            "The provider key is for the gateway calling E2B."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从报错所在的那段查配置并复试。",
+          "Kimi checks the configuration at the connection that failed and retests."
+        ],
+        "say": [
+          [
+            "kimi",
+            "先看哪一段拒绝，再检查对应凭据。两把分开管理。",
+            "Find which connection was denied, then check its credential. Manage the two keys separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "350": {
+    "title": [
+      "为什么 E2B 网关把端点映射在宿主机回环地址？",
+      "Why does the E2B gateway map guest endpoints to host loopback?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包从参考部署看到来宾机返回回环端点。",
+          "Doubao sees that the example deployment returned a loopback endpoint."
+        ],
+        "say": [
+          [
+            "doubao",
+            "Grasp 要用的沙箱地址是回环。这个地址在哪台机器能访问？",
+            "The sandbox endpoint is loopback. Which machine can reach it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指出网关把实例端点映射到宿主机。",
+          "Kimi shows the gateway mapping the guest endpoint onto the host."
+        ],
+        "say": [
+          [
+            "kimi",
+            "参考部署由 E2B 网关把实例端点映射到宿主机回环。",
+            "In the reference deployment, the E2B gateway maps guest endpoints onto host loopback."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包检查 Grasp 和网关是否同机共享网络。",
+          "Doubao checks whether Grasp and the gateway share the host's network."
+        ],
+        "say": [
+          [
+            "doubao",
+            "按这套部署，Grasp 和网关同机、共享网络才能用这个地址。",
+            "In this layout, Grasp and the gateway share that host network to reach the endpoint."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从 Grasp 服务所在位置验到实际公开的服务地址。",
+          "Kimi verifies the expected endpoint from where Grasp runs."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从 Grasp 进程的网络检查实际地址，再按部署记录调配置。",
+            "Test the endpoint from the Grasp process's network and check it against the deployment."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>做到一半老板改需求了，怎样告诉 AI 哪些旧要求作废、哪些继续保留，才不至于越改越乱？ · Grasp</title>
+  <title>半路改需求，怎样让 Agent 知道哪条要换？ · Grasp</title>
   <meta name="description" content="在同一个会话里重新写三项内容。旧要求中哪条已取消、哪条继续遵守、哪条替换成新规则。请 Agent 先复述并列出受影响文件，再修改。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/078/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/078/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>做到一半老板改需求了，怎样告诉 AI 哪些旧要求作废、哪些继续保留，才不至于越改越乱？</h1><p class="concept-answer">在同一个会话里重新写三项内容。旧要求中哪条已取消、哪条继续遵守、哪条替换成新规则。请 Agent 先复述并列出受影响文件，再修改。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>半路改需求，怎样让 Agent 知道哪条要换？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/1.webp" width="900" height="600" alt="Grok 收到新的业务指令，手里还留着旧单。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>老板刚改了范围。旧版动作还在同一个会话里。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/2.webp" width="900" height="600" alt="Kimi 把取消、保留、替换的三张纸分开。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>在当前会话分别写取消哪条、保留哪条、新规则是什么。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/3.webp" width="900" height="600" alt="Grok 把筛选范围、隐私限制和新增列标在不同纸条上。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>取消全量导出，保留隐藏手机号。改为导待发货并增加金额列。</p></div><div class="concept-panel__evidence"><p>新的规格</p><pre><code>取消：全量
+保留：隐藏手机号
+替换：待发货 + 金额</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/4.webp" width="900" height="600" alt="Kimi 复述新规则，并先打开受影响的两个文件记录。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我先复述给你确认，列出受影响的导出逻辑和测试，再开始改。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../077/">上一个概念</a><a href="../079/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

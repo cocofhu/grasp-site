@@ -1,0 +1,778 @@
+{
+  "471": {
+    "title": [
+      "等到人工门禁，就把决定交给负责人",
+      "Send human gates to the person who can decide"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 从外部看板看见运行停在人工标志前，用手停下自动推进按钮",
+          "Grok sees a run stop at the human checkpoint and pauses an automatic continue button"
+        ],
+        "say": [
+          [
+            "grok",
+            "轮询读到 waiting_human。要由流水线替人点通过吗？",
+            "Polling returned waiting_human. Should the pipeline approve it automatically?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把运行链接、当前节点和待决定内容收进一张给负责人的通知",
+          "Kimi prepares an alert with the run link, current node and exact decision for the assigned reviewer"
+        ],
+        "say": [
+          [
+            "kimi",
+            "通知有权限的负责人，给她运行地址、节点和需要判断的事。",
+            "Notify the authorized reviewer with the run link, the node, and the decision it asks for."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "通知信息",
+            "Notification contents"
+          ],
+          "lines": [
+            [
+              "运行链接",
+              "Run link"
+            ],
+            [
+              "节点：发布门禁",
+              "Node: release gate"
+            ],
+            [
+              "需要确认：本次测试报告",
+              "Decision: review this run's test report"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 打开 Grasp 在批准前翻开测试报告和代码差异，外部监控仍等",
+          "Grok reviews the test report and code diff in Grasp while the external monitor waits"
+        ],
+        "say": [
+          [
+            "grok",
+            "负责人在 Grasp 界面查证据，按自己的账号权限提交决定。",
+            "The reviewer checks the evidence and submits the decision in Grasp using her own account."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在外部系统看到运行状态再次前进，记录门禁处理时点",
+          "Kimi sees the run advance in the external monitor and records when the gate was resolved"
+        ],
+        "say": [
+          [
+            "kimi",
+            "决定处理完，外部系统再从状态看到流程继续。",
+            "Once the decision is made, the caller sees the workflow continue through its status."
+          ]
+        ]
+      }
+    ]
+  },
+  "472": {
+    "title": [
+      "启动请求超时，查清再重试",
+      "Reconcile a timed-out launch before retrying it"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 发出一张已有独立外部编号的工单，看着回执等待超时",
+          "Grok sends a ticket with a unique external operation ID and sees the receipt time out"
+        ],
+        "say": [
+          [
+            "grok",
+            "启动请求超时了。我不知道服务器到底有没有收到。",
+            "The launch timed out. I can't tell whether the server received it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用请求发送前登记的外部编号翻找运行列表和审计",
+          "Kimi uses the operation ID recorded before sending to look through runs and audit"
+        ],
+        "say": [
+          [
+            "kimi",
+            "先用提前保存的外部操作号去查，结合同一时段运行列表和审计看。",
+            "Use the external operation ID you recorded before sending. Check runs and audit for the same time window."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "查找示例",
+            "Example lookup"
+          ],
+          "lines": [
+            [
+              "外部操作号：EXPORT-842",
+              "External operation: EXPORT-842"
+            ],
+            [
+              "启动时间：10:06",
+              "Launch time: 10:06"
+            ],
+            [
+              "查运行标签与审计",
+              "Check run tags and audit"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 找到一条对应运行，收下运行 ID，并将重复发送的手从按钮移开",
+          "Grok finds a matching run, stores its ID, and moves her hand away from Retry"
+        ],
+        "say": [
+          [
+            "grok",
+            "找到了对应运行。我补记它的 run_id，就不用再发第二次。",
+            "I found the matching run. I'll save its run_id, so there is no need to launch a second one."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在外部任务册给同编号加提交保护，下一次请求入队前先查旧记录",
+          "Kimi adds a caller-side submission guard and checks the record before accepting a duplicate request"
+        ],
+        "say": [
+          [
+            "kimi",
+            "外部系统负责防重复。只有排查现有任务后，再按自己的规则决定是否重发。",
+            "The caller owns duplicate prevention. Reconcile existing runs before deciding whether to resend."
+          ]
+        ]
+      }
+    ]
+  },
+  "473": {
+    "title": [
+      "同一个接口里，401 和 404 各查什么",
+      "Diagnose 401 and 404 with different checks"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 将两个失败回执放在桌面，一个在门锁前一个在找运行的目录中",
+          "Grok puts two errors on the desk, one at the authorization gate and one at the run lookup"
+        ],
+        "say": [
+          [
+            "grok",
+            "同一条调用有时回 401，有时回 404。我先查哪边？",
+            "The same call sometimes returns 401 and sometimes 404. What should I check?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在请求入口对照 Bearer 头和有效测试 Key，授权门由红变绿",
+          "Kimi verifies the Bearer header and valid test key and sees authorization turn green"
+        ],
+        "say": [
+          [
+            "kimi",
+            "401 先查有没有带有效的 Bearer Key。",
+            "For 401, check whether the request includes a valid Bearer key."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "授权",
+            "Authorization"
+          ],
+          "lines": [
+            [
+              "401 → 校验 Bearer Key",
+              "401 → check the Bearer key"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 用通过授权的请求查询，发现纸上的运行编号对不上所属工作流",
+          "Grok uses an authorized request and notices the run ID belongs to a different workflow"
+        ],
+        "say": [
+          [
+            "grok",
+            "这次 Key 有效，运行却隶属另一工作流。我还要核对 ID 和 Key 的归属。",
+            "This key is valid, but the run belongs to a different workflow. I'll verify both the ID and the key's scope."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "资源查找",
+            "Resource lookup"
+          ],
+          "lines": [
+            [
+              "404 → 校验资源 ID 与工作流归属",
+              "404 → check resource ID and workflow scope"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 用正确工作流的受控测试 Key 查询其所属运行并显示结果",
+          "Kimi uses the correct test key for its own workflow and retrieves the intended result"
+        ],
+        "say": [
+          [
+            "kimi",
+            "ID 查不到和归属不对都可能回 404。用这份 Key 对应的工作流去验证。",
+            "A missing ID and a run outside the key's workflow can both return 404. Check against the workflow this key belongs to."
+          ]
+        ]
+      }
+    ]
+  },
+  "474": {
+    "title": [
+      "用运行 ID 找到本次正确的产物",
+      "Find the exact artifact from this run before downloading it"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在两次订单运行的报告架中看到三份同名报告",
+          "Grok finds several identically named reports from two order runs"
+        ],
+        "say": [
+          [
+            "grok",
+            "这堆都叫测试报告，外部系统该拿哪一份？",
+            "These reports all have the same name. Which one should the caller download?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从应用回执拿出本次运行 ID，只从它的抽屉列出产物",
+          "Kimi reads the run ID from the receipt and lists artifacts from that run alone"
+        ],
+        "say": [
+          [
+            "kimi",
+            "先按这次的运行 ID 列出产物，再找正确的产物 ID。",
+            "List artifacts by the current run ID, then pick the correct artifact ID."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "查找示例",
+            "Example lookup"
+          ],
+          "lines": [
+            [
+              "运行 run-73 → 产物列表 → report-2",
+              "Run run-73 → artifact list → report-2"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 调下载入口并把得到的原始报告存到构建档案",
+          "Grok downloads the chosen report and saves the original file in the build records"
+        ],
+        "say": [
+          [
+            "grok",
+            "我按产物 ID 下载，原始文件先和构建回执一起保存。",
+            "I'll download by artifact ID and save the original alongside the build receipt."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将文件里的输入版本和结果行与这次运行对照，拒绝使用旧报告",
+          "Kimi matches the report's source version and result to this run and puts an older report aside"
+        ],
+        "say": [
+          [
+            "kimi",
+            "用来源、版本和内容复核。名字一样，也要确认是本次代码生成的。",
+            "Verify the source, version, and contents. The report must belong to this run's code even when filenames match."
+          ]
+        ]
+      }
+    ]
+  },
+  "475": {
+    "title": [
+      "流程完成后，还要检查发布证据",
+      "Check release evidence after a workflow completes"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在 CI 看见绿色完成标志，手伸向发布按钮，此时报告仍合着",
+          "Grok sees a green completed status and reaches for Release while the report is still closed"
+        ],
+        "say": [
+          [
+            "grok",
+            "流程完成了，是不是就能发布？",
+            "The workflow completed. Does that mean I can release the build?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开约定需要的测试和安全报告，圈出一份缺失的必填证据",
+          "Kimi opens the required test and safety records and circles a missing mandatory item"
+        ],
+        "say": [
+          [
+            "kimi",
+            "完成说明走到了终点。发布还得验测试结论、必填报告或约定的安全检查。",
+            "Completed tells you the run reached the end. Release depends on the required test results, reports, and safety checks."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 从报告里找到旧提交标签，与本次代码的标签形状不同",
+          "Grok finds an earlier revision in the report and compares it to the current code revision"
+        ],
+        "say": [
+          [
+            "grok",
+            "这份报告还是上一版代码的，我要拿到当前提交对应的那份。",
+            "This report is for an older revision. I need evidence for the current one."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "发布核验示例",
+            "Example release check"
+          ],
+          "lines": [
+            [
+              "流程：已完成",
+              "Run: completed"
+            ],
+            [
+              "测试报告版本：与本次提交一致",
+              "Report revision: matches this commit"
+            ],
+            [
+              "约定的检查：都已通过",
+              "Required checks: all passed"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 从当前产物架取出新报告，版本对齐后才亮起发布灯",
+          "Kimi retrieves the current report and the release control lights once the revisions match"
+        ],
+        "say": [
+          [
+            "kimi",
+            "把本次代码和全部交付条件对齐后，再走发布。",
+            "Proceed with release once the exact revision meets all of the delivery criteria."
+          ]
+        ]
+      }
+    ]
+  },
+  "476": {
+    "title": [
+      "取消后，继续查到取消终态",
+      "Follow a cancellation until the run is canceled"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 发现一笔测试已不再需要，外部监控仍显示运行中",
+          "Grok identifies an unnecessary test while the external monitor still shows running"
+        ],
+        "say": [
+          [
+            "grok",
+            "这笔试跑不用继续。我已经拿到准确的运行 ID。",
+            "We don't need this test run anymore. I have its exact run ID."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将该工作流的钥匙和运行回执放进取消申请槽",
+          "Kimi submits cancellation with the matching workflow key and run receipt"
+        ],
+        "say": [
+          [
+            "kimi",
+            "用该工作流的授权和正确运行 ID 发取消请求。",
+            "Send the cancel request with authorization for that workflow and the exact run ID."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 收到请求回执，保留查询直到运行卡进入灰色取消终态",
+          "Grok receives the request acknowledgment and keeps checking until the run reaches Canceled"
+        ],
+        "say": [
+          [
+            "grok",
+            "请求收到以后我再查一次。出现取消终态才结束外部等待。",
+            "I'll check again after the request is accepted. The caller stops waiting when the run reaches Canceled."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "外部确认",
+            "Caller confirmation"
+          ],
+          "lines": [
+            [
+              "提交取消 → 查询运行 → 已取消",
+              "Request cancellation → check run → canceled"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 在另一张记录上看到此前用量和仍在回收的沙箱，分别核对",
+          "Kimi checks past usage and a sandbox still releasing in separate records"
+        ],
+        "say": [
+          [
+            "kimi",
+            "已经发生的用量保留。沙箱清理还可能在继续，按资源记录核对。",
+            "Past usage remains recorded. Sandbox cleanup can still be in progress, so check its own resource record."
+          ]
+        ]
+      }
+    ]
+  },
+  "477": {
+    "title": [
+      "轮询逐步变慢，等人时发通知",
+      "Back off polling and notify people when action is needed"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在外部系统看到密集的查询圈，运行状态一段时间都未变",
+          "Grok sees an external caller polling frequently while the run status has not changed"
+        ],
+        "say": [
+          [
+            "grok",
+            "我的脚本每秒问一次，任务等一个小时也这么查。",
+            "My script checks every second, even for a run that waits an hour."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在时间轴把查询点拉开，给整段等待设一个停止线",
+          "Kimi spreads polling points along a timeline and adds a total waiting limit"
+        ],
+        "say": [
+          [
+            "kimi",
+            "逐步放慢间隔，设总等待上限。进入终态就立即停。",
+            "Increase the interval gradually and set a total wait limit. Stop immediately at a terminal state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 收到等待人工，查询点进一步拉开，同时给负责人送出当前节点通知",
+          "Grok backs off further during a human wait and sends the reviewer the current node"
+        ],
+        "say": [
+          [
+            "grok",
+            "等人的时候再降低频率，并通知负责人到 Grasp 处理。",
+            "Check less often during a human wait and notify the reviewer to act in Grasp."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在演练面板将一次瞬时断线送往重试，把失效钥匙送进修配置的单独通道",
+          "Kimi sends a transient network fault to retry and an invalid key to a separate configuration path"
+        ],
+        "say": [
+          [
+            "kimi",
+            "短时网络错按退避重试。永久授权失败先修配置。",
+            "Retry transient network errors with backoff. Fix configuration first for permanent authorization errors."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两类故障",
+            "Two error paths"
+          ],
+          "lines": [
+            [
+              "短时网络故障 → 退避",
+              "Transient network failure → back off"
+            ],
+            [
+              "永久授权错误 → 检查配置",
+              "Permanent auth failure → check configuration"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "478": {
+    "title": [
+      "一份外部回执，补齐运行的调用来路",
+      "Use the caller's receipt to identify an API-triggered run"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在 Grasp 审计找到一条 API 启动，桌上有多个名字相似的外部任务",
+          "Grok finds an API launch in Grasp audit and several similar external jobs"
+        ],
+        "say": [
+          [
+            "grok",
+            "审计知道是 API 启动。我还需要知道具体是谁发、什么时候发。",
+            "Audit says this was an API launch. I need to know which caller sent it and when."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将调用方、外部任务编号与请求时间填到外部系统记录",
+          "Kimi records the caller, external operation ID, and request time in the caller's log"
+        ],
+        "say": [
+          [
+            "kimi",
+            "让外部系统保存调用方、外部任务 ID、请求时间、工作流和返回的运行 ID。",
+            "Have the caller store its name, external job ID, request time, workflow ID, and the returned run ID."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "回执样例",
+            "Example receipt"
+          ],
+          "lines": [
+            [
+              "caller: orders-ci",
+              "caller: orders-ci"
+            ],
+            [
+              "external_job: build-842",
+              "external_job: build-842"
+            ],
+            [
+              "workflow: orders-export",
+              "workflow: orders-export"
+            ],
+            [
+              "run_id: run-73",
+              "run_id: run-73"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Grok 沿两张记录上的同一运行编号关联到一次确切构建",
+          "Grok matches the common run ID between both records to identify the exact build"
+        ],
+        "say": [
+          [
+            "grok",
+            "两边运行 ID 对上了。这条是订单 CI 在构建 842 时发出的。",
+            "The run IDs match. Order CI started it for build 842."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开关联后的来源图，一边显示 Grasp 调用类型，一边显示外部系统详细回执",
+          "Kimi follows the linked source diagram from Grasp's action type to the detailed caller receipt"
+        ],
+        "say": [
+          [
+            "kimi",
+            "留住这份关联。Grasp 提供调用类型和来源线索，具体系统可到外部回执核对。",
+            "Keep the link between both records. Grasp supplies the action type and source trail, and the caller's receipt identifies the system."
+          ]
+        ]
+      }
+    ]
+  },
+  "479": {
+    "title": [
+      "工作流 API 和 MCP 各朝哪个方向",
+      "Who calls the workflow API and who calls MCP"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 看着外部构建系统和运行中的沙箱任务，手拿两张接口卡",
+          "Grok looks at an external build runner and a running sandbox with two interface cards"
+        ],
+        "say": [
+          [
+            "grok",
+            "外部 CI 要发起流程，任务里的 Agent 要交报告。这两件都用同一接口吗？",
+            "External CI needs to start work, and the agent needs to submit a report. Do both use the same interface?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从外部构建机画一条向 Grasp 的线，通过控制台触发并查询运行",
+          "Kimi draws a caller-to-Grasp line from CI to start and query the workflow"
+        ],
+        "say": [
+          [
+            "kimi",
+            "工作流 API 从外部进来，触发、查询或取消 Grasp 运行。",
+            "The workflow API is for outside callers to start, query, or cancel a Grasp run."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 在沙箱内让 Agent 将一份报告交给受控 MCP 工具，报告进入本次运行产物架",
+          "Grok has an agent submit a report through an authorized MCP tool inside the run"
+        ],
+        "say": [
+          [
+            "grok",
+            "MCP 是运行里的 Agent 调工具。它能在授权内提交产物、提问或访问已配置的能力。",
+            "MCP is for the agent inside the run to use allowed tools, such as submitting an artifact or asking a question."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "方向",
+            "Direction of calls"
+          ],
+          "lines": [
+            [
+              "外部系统 → 工作流 API → Grasp",
+              "External caller → workflow API → Grasp"
+            ],
+            [
+              "运行里的 Agent → MCP → 已授权工具",
+              "Agent in a run → MCP → authorized tools"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 从外部收到本次报告的引用，两个方向的工作在画布中会合",
+          "Kimi retrieves the resulting report externally after the internal submission completes"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这次 CI 从 API 取回结果，Agent 交报告走 MCP。两个操作各有自己的授权。",
+            "CI retrieves the workflow result through the API. The agent submits the report through MCP. Each has its own authorization."
+          ]
+        ]
+      }
+    ]
+  },
+  "480": {
+    "title": [
+      "端到端演练两条路：批准和取消",
+      "Exercise both approval and cancellation end to end"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 给隔离的测试仓库提交一张订单核验单，外部监控进人工等待",
+          "Grok sends an order-check task to a test repository and sees it wait for a reviewer"
+        ],
+        "say": [
+          [
+            "grok",
+            "我从测试仓库启动演练。轮询已经到了等待人工。",
+            "I started the exercise against a test repository. Polling shows the human wait."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用指定负责人账号打开 Grasp 核对订单结果并通过，流程绿线继续",
+          "Kimi checks the order evidence in Grasp as the assigned reviewer and passes the gate"
+        ],
+        "say": [
+          [
+            "kimi",
+            "指定账号完成验收，这次运行继续到终点。",
+            "The assigned reviewer completed the check. This run is continuing to its terminal state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 从外部调用取回本次报告，按运行编号核对同一个版本的行数",
+          "Grok downloads this run's report and verifies its revision and row count"
+        ],
+        "say": [
+          [
+            "grok",
+            "报告拿到了，运行 ID、代码版本、订单行数都对。",
+            "I downloaded the report. The run ID, code revision, and order count all match."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "成功路径",
+            "Successful path"
+          ],
+          "lines": [
+            [
+              "测试启动 → 等人工 → 审核 → 下载本次报告",
+              "Test launch → human wait → review → download this run's report"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 发起另一笔独立测试后取消，确认它进入取消状态并停止外部查询",
+          "Kimi cancels a separate test run, confirms Canceled, and closes external polling"
+        ],
+        "say": [
+          [
+            "kimi",
+            "再开一条单独测取消。看到取消终态，外部等待也随之结束。",
+            "Try cancellation in a separate run. Confirm it reaches Canceled and the caller stops waiting."
+          ]
+        ]
+      }
+    ]
+  }
+}

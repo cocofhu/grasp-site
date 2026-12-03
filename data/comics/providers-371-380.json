@@ -1,0 +1,722 @@
+{
+  "371": {
+    "title": [
+      "同一个集群，任务信任范围可以不同",
+      "Sandbox tasks can have different trust boundaries"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着任务清单，把自己团队和外部提交的代码都叠在同一张特权机器工单上",
+          "DeepSeek stacks trusted team and outside code submissions on a single privileged worker ticket"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "先让团队任务和外部提交的程序都跑在这份特权 Pod 示例上？",
+            "Should we run both the team jobs and outside submissions on this privileged Pod example?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问翻开侧板显示特权工作机可接触更广的设备区域，指向对比的一台普通工作机",
+          "Qwen opens a cutaway showing the privileged worker's wider reach beside the smaller scope of an ordinary worker"
+        ],
+        "say": [
+          [
+            "qwen",
+            "特权 Pod 能接触的系统范围更广。先定清楚谁能提交代码、谁和谁共享环境。",
+            "A privileged Pod has broader system access. Decide who can submit code and which workloads can share an environment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼把自己团队确认可信的工单放进一边，外部提交留在另一边的评审台",
+          "DeepSeek places trusted team work on one side and leaves outside submissions on a separate review desk"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这份示例先给有明确信任边界的内部团队。外部提交留到隔离方案评估完。",
+            "We'll use the example for the internal team with a defined trust boundary. Outside submissions wait for an isolation review."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问把外部任务的评审卡和独立环境方案铺在桌上，两边工作台物理分开",
+          "Qwen lays out an isolation review and a separate environment plan for outside tasks"
+        ],
+        "say": [
+          [
+            "qwen",
+            "对互不信任的任务，验证独立环境和最小权限，再决定可以开放给谁。",
+            "For mutually untrusted tasks, validate independent isolation and least privilege before opening access."
+          ]
+        ]
+      }
+    ]
+  },
+  "372": {
+    "title": [
+      "停止、销毁和保存并停止",
+      "Stop, destroy, and save then stop"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼按下底层网关左侧停止键，任务机熄灯但磁盘仍留在托盘上",
+          "DeepSeek presses gateway Stop; the task machine powers off but its disk remains in the tray"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我直接调用网关 Stop，任务不占计算资源了，工作卷还在。",
+            "I called Stop on the gateway. The machine stopped using compute, and its workspace volume stayed."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "Kubernetes 网关操作",
+            "Kubernetes gateway operation"
+          ],
+          "lines": [
+            [
+              "Stop → 缩容，保留 PVC",
+              "Stop → scale down, keep PVC"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问按另一个演示沙箱的红色销毁键，机器和对应的卷一起离开架子",
+          "Qwen demonstrates Destroy on a different sandbox; its machine and claim both leave the rack"
+        ],
+        "say": [
+          [
+            "qwen",
+            "调用 Destroy 会清对应的工作负载和 PVC。底层磁盘怎么回收，还要看卷策略。",
+            "Destroy removes the workload and PVC. The volume policy determines what happens to the underlying disk."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "网关操作示例",
+            "Example gateway operation"
+          ],
+          "lines": [
+            [
+              "Destroy → 删除工作负载和 PVC",
+              "Destroy → remove workload and PVC"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "大肥鱼回到 Grasp 卡片点击保存并停止，一份工作区压缩档先送进档案柜",
+          "DeepSeek chooses Save and stop in Grasp; a workspace archive is put in a cupboard first"
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我在 Grasp 里选「保存并停止」。这一回先把工作区归档，再清理跑任务的资源。",
+            "I chose Save and stop in Grasp. This time it archives the workspace before cleaning up its runtime resources."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问从档案柜取出同一份工作区压缩档，恢复到新启动的机器上",
+          "Qwen takes the archive from the cupboard and restores it onto a newly started machine"
+        ],
+        "say": [
+          [
+            "qwen",
+            "恢复后检查你刚改的文件。新环境能从归档接回项目。",
+            "After resuming, check your changed file. The new environment can rebuild the workspace from the archive."
+          ]
+        ]
+      }
+    ]
+  },
+  "373": {
+    "title": [
+      "一个 AGS 工具能启动几台实例",
+      "How one AGS tool starts multiple instances"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包把一份镜像和资源设置收进同一张工具卡，然后从待办里取出订单任务",
+          "Doubao puts an image and resource settings onto a tool card, then picks up an order task"
+        ],
+        "say": [
+          [
+            "doubao",
+            "先配好一个 AGS 沙箱工具，告诉它用哪份镜像、多少资源、什么环境配置。",
+            "First configure an AGS sandbox tool with an image, resources, and environment settings."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 拿同一张工具卡在工作台点一下，订单任务获得一台电脑和一块独立磁盘",
+          "MiniMax uses the card to start a computer with its own workspace disk for the order task"
+        ],
+        "say": [
+          [
+            "minimax",
+            "用工具卡启动的这台才是沙箱实例。我在里面改一份订单文件。",
+            "The computer started from the tool is the sandbox instance. I'll edit an order file inside it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包使用同一张工具卡再启动搜索任务，两台电脑的工作文件颜色不同",
+          "Doubao uses the same card for search; the two machines display different workspace files"
+        ],
+        "say": [
+          [
+            "doubao",
+            "我拿同一套设置再开搜索任务。它有另一台实例和自己的工作文件。",
+            "With the same settings I can start the search task. It has another instance and workspace."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 关闭第一台电脑，第二台与工具模板仍保持亮起",
+          "MiniMax turns off the first computer while the second remains running and the tool card stays in place"
+        ],
+        "say": [
+          [
+            "minimax",
+            "关掉订单实例。搜索还在跑，工具也能继续用来开下一台。",
+            "Close the order instance. Search keeps running, and we can use the tool to start the next one."
+          ]
+        ]
+      }
+    ]
+  },
+  "374": {
+    "title": [
+      "AGS 怎样复用 E2B 驱动",
+      "How AGS uses the E2B driver"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 看着一张现有的 E2B 驱动卡和 AGS 接口的面板，拿出一小张配置卡",
+          "MiniMax compares an existing E2B driver card with an AGS interface and takes out a configuration slip"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我选腾讯云 AGS，网关要换另一套驱动吗？",
+            "If I pick Tencent Cloud AGS, do I need a different gateway driver?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包把 E2B 驱动插进 AGS 接口，并扣上一张方言卡，电路由灰变绿",
+          "Doubao plugs the E2B driver into the AGS interface with a dialect adapter and sees the link turn green"
+        ],
+        "say": [
+          [
+            "doubao",
+            "Grasp 复用 E2B 驱动，选 `tencent-ags` 方言适配 AGS。",
+            "Grasp reuses the E2B driver with the `tencent-ags` dialect for AGS."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "网关选项",
+            "Gateway choice"
+          ],
+          "lines": [
+            [
+              "驱动：E2B",
+              "Driver: E2B"
+            ],
+            [
+              "方言：tencent-ags",
+              "Dialect: tencent-ags"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 划去桌上自托管代理的空白栏，AGS 给启动的电脑挂上一张新地址标签",
+          "MiniMax leaves the self-hosted proxy slot blank as AGS assigns an address to the new machine"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这里跟指南留空自托管代理字段。实例启动后，地址由 AGS 发给网关。",
+            "I'll leave the self-hosted proxy fields blank as the guide directs. AGS assigns the address when the instance starts."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包从 Grasp 打开新沙箱网页，确认通过分配的地址出现测试页面",
+          "Doubao opens a test page in the new sandbox through its assigned address"
+        ],
+        "say": [
+          [
+            "doubao",
+            "新任务启动了，网页预览也通。用实际返回的实例地址就能核对是哪一台。",
+            "The new task starts and its web preview works. The assigned address identifies the instance."
+          ]
+        ]
+      }
+    ]
+  },
+  "375": {
+    "title": [
+      "镜像能启动，为什么网关还进不去",
+      "Why the image starts but the gateway cannot initialize it"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 看着 AGS 工作机通电，但网关手里的连线接头插不进去",
+          "MiniMax sees an AGS worker power on but cannot connect the gateway's initialization lead"
+        ],
+        "say": [
+          [
+            "minimax",
+            "实例已创建，网关却做不了初始化。镜像能开机还少什么？",
+            "The instance exists, but the gateway can't initialize it. What's missing if the image boots?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包打开镜像工具箱，envd 对应的槽位空着",
+          "Doubao opens the image's toolbox and finds an empty slot where envd belongs"
+        ],
+        "say": [
+          [
+            "doubao",
+            "网关靠 envd 来初始化和操作实例。得把合适版本装进镜像，并确认它能执行。",
+            "The gateway uses envd to initialize and operate the instance. Install a compatible version in the image and make sure it runs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 将 envd 部件装进新镜像箱，用测试台读取版本，版本灯亮",
+          "MiniMax installs the envd component in a new image and reads its version on a test bench"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我先用这份新镜像跑发布探针，确认实际启动的是我们需要的版本。",
+            "I'll run the release probe against the new image and check the version that actually starts."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "验证要拿到",
+            "Verify both"
+          ],
+          "lines": [
+            [
+              "envd 实际可执行",
+              "envd actually runs"
+            ],
+            [
+              "版本符合 AGS 接入指南",
+              "Version matches the AGS guide"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包重新启动一个测试实例，网关插头接成功并新建可打开的会话",
+          "Doubao starts a test instance, connects the gateway lead, and opens a session successfully"
+        ],
+        "say": [
+          [
+            "doubao",
+            "会话就绪了。现在才适合把这份镜像放进正式用的工具。",
+            "The session is ready. Now the image is ready to go into the production tool."
+          ]
+        ]
+      }
+    ]
+  },
+  "376": {
+    "title": [
+      "给 AGS 桌面模板配角色和磁盘",
+      "Configure a role and disk size for an AGS desktop template"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包看见镜像运输箱被私有仓库门挡住，桌面机还未通电",
+          "Doubao sees an image crate blocked at the private registry door while the desktop machine stays off"
+        ],
+        "say": [
+          [
+            "doubao",
+            "AGS 还拉不到我们的私有镜像，先给它哪项权限？",
+            "AGS can't pull our private image. Which permission should we configure first?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 用专用角色钥匙打开仓库的只读门，上传门保持锁闭",
+          "MiniMax opens the registry read door with a dedicated role key; the write door stays locked"
+        ],
+        "say": [
+          [
+            "minimax",
+            "按接入指南配置 CAM 拉取角色，给它需要的 TCR 读取权限。",
+            "Configure the CAM pull role from the integration guide with the TCR read permission it needs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包拿一块较小磁盘试着接到桌面机，被容量校验表拦住，再换上更大一块",
+          "Doubao tries a small disk at the desktop worker, hits the size check, and swaps in a larger one"
+        ],
+        "say": [
+          [
+            "doubao",
+            "镜像拿到了。桌面模板最低要 10 GiB。平台和网关示例的数字看上去还不一样。",
+            "The image pulls now. The desktop template needs at least 10 GiB. The platform options and the gateway example show different numbers."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "指南记录的值",
+            "Values in the guide"
+          ],
+          "lines": [
+            [
+              "平台档位：1 / 5 / 10 / 20 GiB",
+              "Platform tiers: 1 / 5 / 10 / 20 GiB"
+            ],
+            [
+              "网关示例最大值：19 GiB",
+              "Gateway example maximum: 19 GiB"
+            ],
+            [
+              "桌面模板最低：10 GiB",
+              "Desktop template minimum: 10 GiB"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 对照当前版本文档，用已启动的桌面实例和磁盘表一起验收",
+          "MiniMax checks the current guide and validates both the running desktop and its disk report"
+        ],
+        "say": [
+          [
+            "minimax",
+            "以目标版本的指南为准，试拉镜像、启动桌面，再核对实例实际拿到的空间。",
+            "Check the guide for your target version. Pull the image, start a desktop, and confirm the space the instance actually received."
+          ]
+        ]
+      }
+    ]
+  },
+  "377": {
+    "title": [
+      "把验证记录和待验能力分开看",
+      "Read AGS verification as a checklist of demonstrated behavior"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 在测试桌展开记录，桌面和浏览器的两台屏幕已有绿色对钩",
+          "MiniMax opens a test record with green marks next to the desktop and browser screens"
+        ],
+        "say": [
+          [
+            "minimax",
+            "记录里写了 AGS 验证成功。这里成功过哪些实际操作？",
+            "The AGS verification record says it passed. What did the team actually try?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包暂停再恢复测试实例，在浏览器打开桌面，并从 Blender 面板得到一个返回结果",
+          "Doubao pauses and resumes a test instance, opens its desktop in the browser, and sees a result from Blender"
+        ],
+        "say": [
+          [
+            "doubao",
+            "标准启动、暂停恢复、浏览器和桌面访问都有记录，也验过桌面和 Blender 的 MCP。",
+            "It records standard startup, pause and resume, browser and desktop access, plus desktop and Blender MCP checks."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 拿出 Docker 小箱、多个保存点卡片和一张私网拓扑，三项各有空的检查框",
+          "MiniMax sets out Docker, a stack of save points, and a private network map next to three empty boxes"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我这边还需要沙箱内 Docker、多恢复点和 VPC。把它们单独列成验收项。",
+            "We also need in-sandbox Docker, multiple restore points, and VPC. I'll list each as its own acceptance check."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在真实目标环境旁放好空白验收表，保留已通过的原始测试记录",
+          "Doubao puts a fresh acceptance sheet next to the target environment and keeps the original verified record at hand"
+        ],
+        "say": [
+          [
+            "doubao",
+            "用你要正式部署的环境逐项跑，给每个结果留证据。",
+            "Run each case in your actual target environment and save evidence for each outcome."
+          ]
+        ]
+      }
+    ]
+  },
+  "378": {
+    "title": [
+      "换专用镜像，先给新任务试跑",
+      "Test a new image with fresh tasks before switching defaults"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包把装有新镜像的测试箱抬到工作台，旧版本任务机继续工作",
+          "Doubao brings a new image crate to the test bench while a running worker keeps working on the old version"
+        ],
+        "say": [
+          [
+            "doubao",
+            "新镜像做好了，我让测试网关先认它，旧任务照常运行。",
+            "The new image is ready. I'll give it to the test gateway while existing tasks stay on their current version."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 把新镜像配到一张独立的工具卡，提交一张小测试工单",
+          "MiniMax assigns the new image to a fresh tool card and submits a small test ticket"
+        ],
+        "say": [
+          [
+            "minimax",
+            "给它新的工具 ID 和测试模板。我开一笔新任务，确认创建、恢复和预览都能走通。",
+            "Give it a new tool ID and a test template. I'll start a fresh task and check creation, resume, and preview."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在测试通过后拨动新任务的默认选择开关，并把旧工具卡放到可取用的槽中",
+          "Doubao switches the default for new tasks after tests pass and puts the old tool card in a reachable slot"
+        ],
+        "say": [
+          [
+            "doubao",
+            "验收通过，现在只切新任务的默认去向。旧工具和原配置都留着。",
+            "The checks passed. I'll change the default for new tasks and keep the original tool and settings."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "切换示例",
+            "Example rollout"
+          ],
+          "lines": [
+            [
+              "旧：desktop-v1",
+              "Old: desktop-v1"
+            ],
+            [
+              "验证完成 → 新任务默认 desktop-v2",
+              "Checks pass → new tasks default to desktop-v2"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 用独立测试拨回旧默认再拨回新默认，已运行的旧机器始终亮灯",
+          "MiniMax rehearses moving the default back and forward on test while the already-running machine stays on"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我再演练一次切回。真遇到问题，可以让后续任务用原来的配置。",
+            "I'll rehearse the rollback. If something breaks, future tasks can use the original configuration again."
+          ]
+        ]
+      }
+    ]
+  },
+  "379": {
+    "title": [
+      "一个新后端至少要应答哪些请求",
+      "The minimum operations a new sandbox provider needs"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 用一台未接入的沙箱机试亮电源灯，手上攥着一张短验收单",
+          "MiniMax lights the power on an unintegrated worker and holds a short acceptance sheet"
+        ],
+        "say": [
+          [
+            "minimax",
+            "健康检查已经通了。Grasp 能靠这个开始用后端吗？",
+            "The health check works. Is that enough for Grasp to start using the provider?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包创建新实例、查询一次，再按有色标签从两台机器中找出目标实例",
+          "Doubao creates an instance, looks it up, then uses a colored label to find it among two machines"
+        ],
+        "say": [
+          [
+            "doubao",
+            "先走完整生命周期。创建、查询、按标签列出、删除，每一步要有可核验的结果。",
+            "Run the full lifecycle first. Create, get, list by label, and delete all need verifiable results."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "最小生命周期",
+            "Minimum lifecycle"
+          ],
+          "lines": [
+            [
+              "health → create → get → list by label → delete",
+              "health → create → get → list by label → delete"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 在实例面前接通会话，同时把日志请求卡送入一个单独的结果槽",
+          "MiniMax opens a session for the instance and puts a log request into its own result slot"
+        ],
+        "say": [
+          [
+            "minimax",
+            "还要会话就绪。日志请求能返回结果的话就给日志，确实不支持也给明确状态。",
+            "A session has to become ready too. Return logs when available, or an explicit unsupported result."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包删除测试机并确认它从标签列表消失，旁边单列私网通道的后续卡",
+          "Doubao deletes the test worker and verifies it disappears from label lookup, keeping private forwarding separate"
+        ],
+        "say": [
+          [
+            "doubao",
+            "删完再查询一次。私网转发如果要做，按契约为它加独立的 v2 通道。",
+            "Query once more after deletion. If private forwarding is needed, implement its separate v2 channel according to the contract."
+          ]
+        ]
+      }
+    ]
+  },
+  "380": {
+    "title": [
+      "演练成功以后，确认测试资源已释放",
+      "Verify test resources were released after a sandbox exercise"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包把写有测试标识的纸卡挂在演练用沙箱，开始查看网关状态",
+          "Doubao tags an exercise sandbox and checks gateway health"
+        ],
+        "say": [
+          [
+            "doubao",
+            "先用指南里的演练命令，给这次测试实例打独立标签。从健康检查开始。",
+            "Start with the guide's exercise commands and tag this test instance. Check health first."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 启动演练机，装入运行时包，在机器上生成一份可打开的报告",
+          "MiniMax starts the exercise worker, injects the runtime bundle, and opens the report it produces"
+        ],
+        "say": [
+          [
+            "minimax",
+            "标准创建成功，运行时注入到位，产物也能打开。现在走清理。",
+            "Standard creation worked, the runtime is in place, and the artifact opens. Now run cleanup."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "演练通过项",
+            "Exercise checks"
+          ],
+          "lines": [
+            [
+              "健康 → 创建 → 注入 → 产物",
+              "Health → create → inject → artifact"
+            ],
+            [
+              "记录本次实例 ID 或测试标签",
+              "Record the test instance ID or label"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "豆包删掉网关列表里的演练实例，然后打开厂商的另一张列表",
+          "Doubao removes the test instance through the gateway, then opens the provider's independent resource list"
+        ],
+        "say": [
+          [
+            "doubao",
+            "网关说清理完成了。我再按标签看厂商资源列表，检查还有没有测试实例或专用卷。",
+            "The gateway reports cleanup complete. Check the provider by label for any leftover instance or dedicated volume."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 在两个列表前核对空行并签下完成，生产环境机器仍在另一处运行",
+          "MiniMax confirms both lists are clear while unrelated production workers keep running"
+        ],
+        "say": [
+          [
+            "minimax",
+            "两边都找不到这次演练的专属资源，才可以把这张检查单标为完成。",
+            "Mark cleanup complete once neither list shows resources belonging to this exercise."
+          ]
+        ]
+      }
+    ]
+  }
+}

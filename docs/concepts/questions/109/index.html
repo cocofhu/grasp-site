@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>AI 能正常聊天、但拉取私有仓库报 401 或 403，为什么排查重点不在模型 Key 而在 Git 凭据？ · Grasp</title>
+  <title>模型能回答，仓库却返回 401 或 403，查哪个身份？ · Grasp</title>
   <meta name="description" content="正常回复只能证明模型授权通了。克隆用的是设置里为仓库匹配的 Git 身份，先核对 URL、协议、主机、权限和有效期。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/109/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/109/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>AI 能正常聊天、但拉取私有仓库报 401 或 403，为什么排查重点不在模型 Key 而在 Git 凭据？</h1><p class="concept-answer">正常回复只能证明模型授权通了。克隆用的是设置里为仓库匹配的 Git 身份，先核对 URL、协议、主机、权限和有效期。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">仓库与 Git 授权</a></nav><h1>模型能回答，仓库却返回 401 或 403，查哪个身份？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/1.webp" width="900" height="600" alt="豆包在聊天里有回执，仓库柜却拒绝开启。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>它能回答我。克隆私有库时却报 403。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/2.webp" width="900" height="600" alt="Kimi 分别拿着模型和 Git 两个封套。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>聊天验证的是模型授权。克隆用的是按仓库地址匹配的 Git 凭据。</p></div><div class="concept-panel__evidence"><p>两个独立结果 · 示例</p><pre><code>模型调用：回复成功
+Git clone：403</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/3.webp" width="900" height="600" alt="豆包对照仓库 URL 与当前选中的凭据。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我对照主机、协议、仓库读权限和有效期。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/4.webp" width="900" height="600" alt="Kimi 用修正后的 Git 凭据在同一沙箱重试。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>用匹配的 Git 身份再试克隆。模型组可以继续使用原来的授权。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../108/">上一个概念</a><a href="../110/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

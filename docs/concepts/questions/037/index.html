@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>官网写着「8 种编程 Agent，另有 10 种适配（如 Gemini CLI、Copilot CLI、Pi 等）」，后 10 种为什么不能直接在 Agent Studio 里选？ · Grasp</title>
+  <title>为什么沙箱能装的 CLI，有些在 Studio 里选不到？ · Grasp</title>
   <meta name="description" content="这两类是不同接入层。原生后端有产品级的模型绑定、校验和运行入口。另十种适配由独立的沙箱桥接运行时提供，通常要在环境内准备 CLI 和授权，目前由产品能力清单决定哪些能在 Studio 选择。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/037/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/037/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>官网写着「8 种编程 Agent，另有 10 种适配（如 Gemini CLI、Copilot CLI、Pi 等）」，后 10 种为什么不能直接在 Agent Studio 里选？</h1><p class="concept-answer">这两类是不同接入层。原生后端有产品级的模型绑定、校验和运行入口。另十种适配由独立的沙箱桥接运行时提供，通常要在环境内准备 CLI 和授权，目前由产品能力清单决定哪些能在 Studio 选择。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>为什么沙箱能装的 CLI，有些在 Studio 里选不到？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/1.webp" width="900" height="600" alt="Gemini 在沙箱装过 CLI 后，回到 Studio 查工具菜单。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>我看到沙箱能跑这些 CLI，为什么 Studio 菜单没同样的选项？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/2.webp" width="900" height="600" alt="GLM 指向 Studio 自己的产品工具设置。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>原生工具有产品里的模型绑定、配置校验和运行入口。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/3.webp" width="900" height="600" alt="Gemini 从另一张沙箱工作台打开桥接运行时。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini 娘</b><p>桥接适配跑在沙箱运行时，一般还要先准备 CLI 和授权。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/4.webp" width="900" height="600" alt="GLM 回到产品实际给出的工具列表。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM 娘</b><p>Studio 能选什么，看当前版本的能力清单。安装了一个 CLI，只证明环境里有它。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../036/">上一个概念</a><a href="../038/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

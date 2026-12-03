@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么在我自己电脑上能跑起来的项目，刚拉进 Grasp 沙箱里有时会缺环境或跑不起来？ · Grasp</title>
+  <title>我电脑能跑，为什么进沙箱却报错？ · Grasp</title>
   <meta name="description" content="差别通常在运行时版本、系统包、环境变量、凭据或网络。用终端先查依赖和第一条报错，再把可复用的环境要求写进项目配置或沙箱模板。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/090/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/090/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>为什么在我自己电脑上能跑起来的项目，刚拉进 Grasp 沙箱里有时会缺环境或跑不起来？</h1><p class="concept-answer">差别通常在运行时版本、系统包、环境变量、凭据或网络。用终端先查依赖和第一条报错，再把可复用的环境要求写进项目配置或沙箱模板。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>我电脑能跑，为什么进沙箱却报错？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/1.webp" width="900" height="600" alt="豆包将本地通过和沙箱失败的记录放在一起。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>同一份代码，本地构建通过，沙箱的第一条报错是运行时版本不符。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/2.webp" width="900" height="600" alt="千问在实际沙箱终端核对项目的版本要求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先查项目要求的版本、系统包和第一条报错。需要时再核对变量、凭据和网络。</p></div><div class="concept-panel__evidence"><p>版本差异 · 示例</p><pre><code>项目要求 Node 24
+沙箱实际 Node 22</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/3.webp" width="900" height="600" alt="豆包把环境要求写到以后还能复用的位置。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>豆包娘</b><p>我把正确的运行时要求写进项目配置或沙箱模板，让新任务也可重复。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/090/4.webp" width="900" height="600" alt="千问在新环境重新运行同一用例。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>先验证新沙箱版本正确，再用同样指令复测构建。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../089/">上一个概念</a><a href="../091/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

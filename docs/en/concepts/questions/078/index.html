@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How do I tell the agent which requirements changed halfway through an implementation? · Grasp</title>
+  <title>The requirements changed mid-task. How do I show exactly what changed? · Grasp</title>
   <meta name="description" content="In the same conversation, list what is canceled, what still applies, and what the new rule replaces. Ask the agent to restate the requirements and identify the affected files before it resumes editing.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/078/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/078/">
@@ -43,7 +43,17 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>How do I tell the agent which requirements changed halfway through an implementation?</h1><p class="concept-answer">In the same conversation, list what is canceled, what still applies, and what the new rule replaces. Ask the agent to restate the requirements and identify the affected files before it resumes editing.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">Requirements and feedback</a></nav><h1>The requirements changed mid-task. How do I show exactly what changed?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/1.webp" width="900" height="600" alt="Grok gets a new business instruction while holding the old request." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>The lead just changed the scope. The old instruction is still in this session.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/2.webp" width="900" height="600" alt="Kimi separates canceled, retained, and replacement rules." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>In this session, list what is canceled, what stays, and the replacement rule.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/3.webp" width="900" height="600" alt="Grok writes the filter, privacy condition, and new column requirements on separate slips." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok</b><p>Cancel full export. Continue excluding phone numbers. Export awaiting shipment and add the amount column.</p></div><div class="concept-panel__evidence"><p>Revised specification</p><pre><code>Cancel: all orders
+Keep: exclude phone numbers
+Replace with: awaiting shipment + amount</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/078/4.webp" width="900" height="600" alt="Kimi repeats the revised rule and opens the records for affected files." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>I&#x27;ll repeat it for confirmation and list the affected export logic and tests before editing.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../077/">Previous concept</a><a href="../079/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

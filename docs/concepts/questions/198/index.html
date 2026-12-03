@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>会话已经手动停止，第二天回来想直接用本地 IDE 连进去，为什么必须先在网页里点「恢复」？ · Grasp</title>
+  <title>手动停止后，为什么直接连 SSH 没反应？ · Grasp</title>
   <meta name="description" content="手动保存并停止的沙箱要先由 Grasp 根据恢复点重新启动或恢复。SSH 自动唤醒只覆盖支持的暂停情形。回到会话恢复成功后再连接本地 IDE。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/198/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/198/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>会话已经手动停止，第二天回来想直接用本地 IDE 连进去，为什么必须先在网页里点「恢复」？</h1><p class="concept-answer">手动保存并停止的沙箱要先由 Grasp 根据恢复点重新启动或恢复。SSH 自动唤醒只覆盖支持的暂停情形。回到会话恢复成功后再连接本地 IDE。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sessions/">会话与模型切换</a></nav><h1>手动停止后，为什么直接连 SSH 没反应？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/198/1.webp" width="900" height="600" alt="Grok 从本地 IDE 重连已手动停止的会话。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我昨晚保存并停止，现在 SSH 还等不到连接。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/198/2.webp" width="900" height="600" alt="Kimi 检查状态并打开该会话的恢复入口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>手动停止的沙箱要先由 Grasp 从恢复点启动或恢复。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/198/3.webp" width="900" height="600" alt="Grok 等恢复状态变成可用。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我回会话先点恢复，等它显示可用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/198/4.webp" width="900" height="600" alt="Kimi 从已恢复的桌面确认 IDE 连入同一目录。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>现在再连接。本来支持的自动唤醒只覆盖特定暂停情形。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../197/">上一个概念</a><a href="../199/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

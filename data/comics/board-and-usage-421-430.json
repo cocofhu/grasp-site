@@ -1,0 +1,722 @@
+{
+  "421": {
+    "title": [
+      "上班先看哪里",
+      "What to check first when you start work"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 端着咖啡打开看板，桌上的三条泳道都贴着正在变化的任务卡",
+          "MiniMax opens the board over coffee and sees live task cards in three lanes"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我早上打开 Grasp，想两分钟知道团队现在有哪些事要我看。",
+            "I just opened Grasp. I want to know in two minutes which jobs need my attention."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问从进行中泳道拿起任务牌，逐张摊开显示当前工作",
+          "Qwen fans out the cards in the in-progress lane to show the current workload"
+        ],
+        "say": [
+          [
+            "qwen",
+            "先看「进行中」，知道多少事在跑。再看「等待人工」，找需要你决定的。",
+            "Start with In progress to see what is running. Then check Waiting for human to see where you need to act."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 在等待人工挑出一笔挂着自己标签的流程，再在近期完成扫过另两笔的结果",
+          "MiniMax picks a run tagged for her in the human queue and scans results in the recently completed lane"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这条等我确认，两个昨晚完成的我先看结果。",
+            "One is waiting on me. I'll also scan the results from the two that finished last night."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "看板顺序",
+            "Board scan"
+          ],
+          "lines": [
+            [
+              "进行中 → 等待人工 → 近期完成",
+              "In progress → Waiting for human → Recently completed"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问打开需要决定的运行，在当前节点前放大确认表",
+          "Qwen opens the run and zooms into the decision form at its current node"
+        ],
+        "say": [
+          [
+            "qwen",
+            "想处理这条，点开运行到对应节点。看板上的卡用来判断先做哪件。",
+            "Open the run to handle the decision at its node. The board helps you pick what to do first."
+          ]
+        ]
+      }
+    ]
+  },
+  "422": {
+    "title": [
+      "看到等待人工，先确认自己要决定什么",
+      "A human wait always has a specific decision to make"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 从看板点击一张黄色等待人工卡，跳到流程中亮起的一格",
+          "MiniMax clicks a yellow waiting card and lands on a highlighted workflow node"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这里只有「等待人工」。进去就能知道他们等我决定什么吗？",
+            "The board says Waiting for human. Can I see the actual decision if I open it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问在三张材料卡旁分别摆上问号、差异审阅和闸门图标",
+          "Qwen sets question, diff review and checkpoint symbols beside separate supporting materials"
+        ],
+        "say": [
+          [
+            "qwen",
+            "能，条目会带到当前节点。先看它是澄清、复审，还是门禁。",
+            "Yes. Open the item to reach the current node. Check whether it needs clarification, another review, or a gate decision."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 在流程门禁旁打开真实变更和测试报告，对照前次批准条件",
+          "MiniMax opens the changes and test report at the checkpoint and compares them against the acceptance criteria"
+        ],
+        "say": [
+          [
+            "minimax",
+            "这是发布门禁。我先打开测试报告和改动，确认达到交付条件。",
+            "This is a release gate. I'll open the test report and changes, then check them against the delivery criteria."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问看 MiniMax 提交决定后，节点由等待变为下一步就绪",
+          "Qwen sees the waiting node advance after MiniMax submits the appropriate decision"
+        ],
+        "say": [
+          [
+            "qwen",
+            "按这个节点的要求提交决定，再看运行是否已向下一步推进。",
+            "Submit the decision requested at this node, then check whether the run has advanced."
+          ]
+        ]
+      }
+    ]
+  },
+  "423": {
+    "title": [
+      "找两周前失败的那次运行",
+      "Find a failed run from two weeks ago"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问在看板近期完成区翻找一张很旧的失败卡，搜索区域到底仍没有",
+          "Qwen looks through recent cards for an older failure and reaches the end without finding it"
+        ],
+        "say": [
+          [
+            "qwen",
+            "看板没找到两周前那次失败。它是不是从系统里没了？",
+            "The board doesn't show the failure from two weeks ago. Is it gone?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 打开全部运行，把日期范围和失败状态放入筛选区",
+          "MiniMax opens the full runs list and applies a date window and the failed status"
+        ],
+        "say": [
+          [
+            "minimax",
+            "看板只摆当前概况和近期记录。去「全部运行」，先缩小到那几天的失败项。",
+            "The board shows current and recent activity. Open All runs and filter to failures in the relevant date window."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问加上订单导出流程的筛选，许多卡片变成一张可打开的运行",
+          "Qwen also filters to order export, reducing many run cards to the one they can open"
+        ],
+        "say": [
+          [
+            "qwen",
+            "再筛订单导出流程，只剩这一条。",
+            "After filtering to Order export, only one match remains."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "查找条件示例",
+            "Example search"
+          ],
+          "lines": [
+            [
+              "日期：两周前",
+              "Date: two weeks ago"
+            ],
+            [
+              "状态：失败",
+              "Status: failed"
+            ],
+            [
+              "工作流：订单导出",
+              "Workflow: Order export"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 沿详情时间线找到失败节点和相应报告，指明故障时间",
+          "MiniMax finds the failure node and its report at a specific point on the run timeline"
+        ],
+        "say": [
+          [
+            "minimax",
+            "打开时间线就能看到哪一步先失败、当时的报告是什么。",
+            "The timeline shows which step failed first and what report belonged to that moment."
+          ]
+        ]
+      }
+    ]
+  },
+  "424": {
+    "title": [
+      "铃铛收尾，待办等你处理",
+      "Notifications show terminal outcomes; the inbox holds human work"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 刷新铃铛期待出现一张等待审核的任务卡，列表里只有先前结束的运行",
+          "MiniMax checks the bell for a pending review, but the list shows only runs that ended"
+        ],
+        "say": [
+          [
+            "minimax",
+            "有人说任务等我审核，铃铛里怎么没有那条？",
+            "A task is waiting for my review. Why isn't it under the bell?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问将完成、失败、取消的三种图标放进铃铛对应的列表",
+          "Qwen maps completed, failed and canceled outcomes to the notification list"
+        ],
+        "say": [
+          [
+            "qwen",
+            "铃铛会收完成、失败、取消这些已经结束的状态。",
+            "The bell shows terminal outcomes such as completed, failed, or canceled."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 打开待办栏见到仍在等待的审核，点开对应节点看到证据",
+          "MiniMax finds the pending review in the inbox and opens its evidence at the node"
+        ],
+        "say": [
+          [
+            "minimax",
+            "待办里找到了，点进去就是在等我的节点。",
+            "There it is in the inbox. The item takes me to the node that needs my review."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "找入口",
+            "Where to look"
+          ],
+          "lines": [
+            [
+              "终态 → 通知列表",
+              "Terminal outcomes → notifications"
+            ],
+            [
+              "等待人工 → 待办或看板",
+              "Waiting for human → inbox or board"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "千问在审核处理完后看到流程推进，直到任务结束才在铃铛亮起新结果",
+          "Qwen watches the workflow advance after review and a bell notification appear when the run ends"
+        ],
+        "say": [
+          [
+            "qwen",
+            "你处理完，流程还能继续。等它到终点，再从铃铛看结束结果。",
+            "After your decision the workflow can keep running. Check the bell for its result once it reaches a terminal state."
+          ]
+        ]
+      }
+    ]
+  },
+  "425": {
+    "title": [
+      "我读过的通知，会替同事点掉吗",
+      "Does reading a notification mark it read for teammates?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "千问和 MiniMax 的电脑同时显示同一次运行结束的提醒",
+          "Qwen and MiniMax see the same completed run notification on their own computers"
+        ],
+        "say": [
+          [
+            "qwen",
+            "我们俩都收到了交付提示。我打开一次，就把你的提醒也读掉了？",
+            "We both got a delivery notification. Does opening mine mark yours read too?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 给自己这边点已读，她的亮点消失但千问电脑还有亮点",
+          "MiniMax marks her notification read; her dot disappears while Qwen's remains"
+        ],
+        "say": [
+          [
+            "minimax",
+            "我先标我的。我的未读点没了，你那边还亮着。",
+            "I'll mark mine read. My unread dot is gone and yours is still there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问刷新自己的列表，未读保持，随后打开自己的通知",
+          "Qwen refreshes her list, keeps the unread state, and opens the notification herself"
+        ],
+        "say": [
+          [
+            "qwen",
+            "刷新后仍是未读。原来每个账号保存自己的阅读状态。",
+            "It's still unread after a refresh. Each account stores its own read state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "MiniMax 与千问分别将自己那条结果勾掉，两台电脑没有同步代读",
+          "MiniMax and Qwen independently clear their notifications, each checking their own list"
+        ],
+        "say": [
+          [
+            "minimax",
+            "现在我们各自点开过，两个提醒才都消失。",
+            "Now both reminders are cleared because we each opened ours."
+          ]
+        ]
+      }
+    ]
+  },
+  "426": {
+    "title": [
+      "用产品名认出当前环境",
+      "Name the site so teammates recognize its environment"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "MiniMax 打开两台看起来相同的 Grasp，差点把测试工单提交到生产",
+          "MiniMax opens two look-alike Grasp sites and almost sends a test ticket to production"
+        ],
+        "say": [
+          [
+            "minimax",
+            "测试站和生产看起来一模一样，我差点把试跑发错地方。",
+            "The test and production sites look identical. I almost ran my test in production."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问用管理员打开常规设置，为测试站填写明显不同的产品名与副标题",
+          "Qwen opens general settings as admin and assigns a distinct name and subtitle to the test site"
+        ],
+        "say": [
+          [
+            "qwen",
+            "在「设置 → 常规」改测试站产品名和首页副标题。",
+            "In Settings → General, give the test site a distinct product name and homepage subtitle."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "配置示例",
+            "Example labels"
+          ],
+          "lines": [
+            [
+              "产品名：Grasp 测试站",
+              "Product name: Grasp Staging"
+            ],
+            [
+              "首页副标题：使用测试仓库",
+              "Homepage subtitle: Use the test repository"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "MiniMax 保存后打开首页对照两个页面，侧栏和首页明确出现同一个环境标签",
+          "MiniMax saves and compares homepage and sidebar, which now identify the test environment"
+        ],
+        "say": [
+          [
+            "minimax",
+            "首页和侧栏都好认了。我可以确认当前是在测试站。",
+            "The homepage and sidebar make it clear I'm on the test site."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "千问再打开运行设置核对其定义的后端，指向原本单独的配置盒",
+          "Qwen opens runtime settings separately and verifies the configured backend remains as expected"
+        ],
+        "say": [
+          [
+            "qwen",
+            "环境名称是给团队辨认的。沙箱和模型照各自的运行设置配置。",
+            "The labels help people recognize the environment. Sandbox and model behavior come from their own settings."
+          ]
+        ]
+      }
+    ]
+  },
+  "427": {
+    "title": [
+      "模型用量是怎样留下账目的",
+      "How model usage gets recorded"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 向模型提交第一次总结请求，账本新增一张纸",
+          "GLM sends a first model request and one line appears in the ledger"
+        ],
+        "say": [
+          [
+            "glm",
+            "我让模型先总结，再让它重写。同一条运行的用量从哪里来？",
+            "I asked for a summary and then a rewrite. Where does that run's usage come from?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 把两次调用的输入、输出和缓存计量卡分别贴到追加账本",
+          "ChatGPT puts input, output and cache measurements for each call on separate ledger entries"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "上游模型每个回合上报用量。账本追加贡献记录，后面的回合继续往下记。",
+            "The upstream model reports usage by turn. The ledger appends an entry for each contribution."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 展开同一运行的两条记录，审计板按回合和模型拖动筛选",
+          "GLM opens both entries within one run and filters by turn and model"
+        ],
+        "say": [
+          [
+            "glm",
+            "我可以先看两回合，再按模型和整条运行汇总。",
+            "I can inspect the two turns and then group usage by model or by run."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例账本",
+            "Example ledger"
+          ],
+          "lines": [
+            [
+              "回合 1 · 输入 600 · 输出 120",
+              "Turn 1 · 600 input · 120 output"
+            ],
+            [
+              "回合 2 · 输入 780 · 输出 160",
+              "Turn 2 · 780 input · 160 output"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "ChatGPT 将两条不同记录加总后指向另一个保留原条目的明细窗口",
+          "ChatGPT totals the two contributions and points back to the preserved original entries"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "汇总得到这次运行的用量，仍可以回到每一回合看来源。",
+            "The rollup gives total usage for the run, and you can still inspect each turn's contribution."
+          ]
+        ]
+      }
+    ]
+  },
+  "428": {
+    "title": [
+      "同一轮的四个 Token 数代表什么",
+      "Read the four token counters in a model turn"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 展开一轮模型请求，在桌上同时摆出上下文和生成文章的两张卡",
+          "ChatGPT opens one turn and lays out its context and generated answer cards"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "同一次回复出现四个 Token 数。输入和输出我懂，另外两个呢？",
+            "One reply shows four token counters. What are the other two besides input and output?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 将发送材料和生成结果接到各自计量表，另标出一份共用上下文",
+          "GLM connects sent context and generated answer to their own meters and isolates reusable context"
+        ],
+        "say": [
+          [
+            "glm",
+            "输入是随请求送去的上下文，输出是模型生成的内容。",
+            "Input reflects context sent with the request. Output reflects what the model generates."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在连续两次请求之间把重复上下文从缓存架取下，又把另一份存进去",
+          "ChatGPT retrieves shared context from a reuse shelf and stores another piece for a future call"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "缓存读是复用已经存在的内容，缓存写是这次建立了缓存。",
+            "Cache reads show reused context. Cache writes show what was stored in the cache this time."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "四项明细",
+            "Four counters"
+          ],
+          "lines": [
+            [
+              "输入 · 输出 · 缓存读 · 缓存写",
+              "Input · output · cache read · cache write"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 将四张卡逐项对上价格表与上下文调整实验的记录",
+          "GLM compares all four counters with the price table and context-strategy experiment"
+        ],
+        "say": [
+          [
+            "glm",
+            "对照计价和上下文策略时，四项分别看，别拿输出量当整轮用量。",
+            "Compare all four against pricing and context choices. Output alone tells only part of the story."
+          ]
+        ]
+      }
+    ]
+  },
+  "429": {
+    "title": [
+      "比较 Solo 和工作流，用同一段时间",
+      "Compare Solo and workflow usage over the same window"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在统计桌拿起一张本周工作流图和一张整月 Solo 图，刻度不同",
+          "GLM brings a weekly workflow chart and a monthly Solo chart with different time scales"
+        ],
+        "say": [
+          [
+            "glm",
+            "我想对比这周 Solo 和工作流用量。现在两张图时间不一样。",
+            "I want to compare Solo and workflow usage for this week, but these charts cover different dates."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 将两个图表的时间尺对齐到同一周，先点亮工作流来源",
+          "ChatGPT aligns both timelines to the same week and selects the workflow source first"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "先固定同一段日期，在用量统计里按工作流来源看。",
+            "Fix the same date range first and view workflow usage from the source filter."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 保持日期不动，将来源切换到 Solo，看两张同刻度的图",
+          "GLM keeps the dates fixed and switches the source to Solo so both charts share a scale"
+        ],
+        "say": [
+          [
+            "glm",
+            "时间没变，我切 Solo。这样才知道相同窗口里哪个来源用量更多。",
+            "I'll switch to Solo without changing the dates. Now we're comparing the same time window."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 从较高的柱子点进模型筛选，并打开一条关联运行明细",
+          "ChatGPT filters the higher bar by model and opens a related run's details"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "想知道多在哪，再加模型或运行筛选。",
+            "Add a model or run filter when you need to find where the difference came from."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "比较顺序",
+            "Comparison order"
+          ],
+          "lines": [
+            [
+              "同一日期 → 来源 → 模型或运行",
+              "Same dates → source → model or run"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "430": {
+    "title": [
+      "查高用量，从运行和回合定位",
+      "Trace high usage to the run and model turn"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 看到一条很高的模型用量柱，旁边是多次工具执行的时间线",
+          "ChatGPT spots a large usage bar beside a timeline with several tool calls"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这条用量高，能不能说都是最后那条命令花的？",
+            "This run used a lot. Can I attribute it all to the final command?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 按模型和运行打开明细，沿高用量的条目落在特定模型回合",
+          "GLM filters by model and run and traces a large entry to a specific model turn"
+        ],
+        "say": [
+          [
+            "glm",
+            "先从模型和运行明细找出高用量运行，再看对应的模型回合。",
+            "Find the high-usage run by model and run details, then inspect the model turn."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 展开该轮事件，看见两个命令在同一个模型回合里，没有各自计量卡",
+          "ChatGPT opens the turn timeline; two commands share one model turn with no separate meters"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "这个回合里有两条工具命令，但只有整轮统计，没有单条记录。",
+            "The turn includes two tool calls, but there's only one usage entry for the entire turn."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "上报粒度示例",
+            "Example reporting grain"
+          ],
+          "lines": [
+            [
+              "模型回合：有用量",
+              "Model turn: usage reported"
+            ],
+            [
+              "两个工具调用：无单条用量",
+              "Two tool calls: no per-call usage"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 将高用量卡贴在完整回合上，命令证据一并留在时间线上",
+          "GLM assigns the usage evidence to the whole turn and keeps both tool events in its timeline"
+        ],
+        "say": [
+          [
+            "glm",
+            "报告写到模型回合，附上当时的工具事件。这样别人能按账本复核。",
+            "Report the amount for the model turn and include the related events so someone else can check the ledger."
+          ]
+        ]
+      }
+    ]
+  }
+}

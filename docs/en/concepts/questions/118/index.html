@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does Grasp replace Git credentials at startup or recovery and keep them out of the environment? · Grasp</title>
+  <title>Why does the sandbox reload Git credentials on start and resume? · Grasp</title>
   <meta name="description" content="Clearing old sign-ins and writing only the authorization needed for this task prevents it from reusing a previous task&#x27;s account. Protected files and a credential helper route repository credentials by address. A global Git environment token would make authorization visible more widely.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/118/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/118/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Why does Grasp replace Git credentials at startup or recovery and keep them out of the environment?</h1><p class="concept-answer">Clearing old sign-ins and writing only the authorization needed for this task prevents it from reusing a previous task&#x27;s account. Protected files and a credential helper route repository credentials by address. A global Git environment token would make authorization visible more widely.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Why does the sandbox reload Git credentials on start and resume?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/1.webp" width="900" height="600" alt="GLM prepares to resume a task while an earlier credential sits on the desk." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>This sandbox used another account before. Will its old credentials carry over?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/2.webp" width="900" height="600" alt="Kimi clears earlier login material and puts out only the current grant." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Startup or recovery clears the old login state and installs just the required authorization for this run.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/3.webp" width="900" height="600" alt="Kimi puts repository-scoped credentials into a protected drawer." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Protected files and the helper route repository credentials by URL. A global Git token exposes them more widely.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/118/4.webp" width="900" height="600" alt="GLM verifies read access only to the repo granted for this run." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>I&#x27;ll verify read access to the selected repo and confirm this run uses the intended account.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../117/">Previous concept</a><a href="../119/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

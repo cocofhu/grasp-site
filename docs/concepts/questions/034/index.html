@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么要把「编码工具 + 凭据 + 模型」打包成一条「模型组」？建完后能换编码工具吗？ · Grasp</title>
+  <title>为什么把编码工具、凭据和模型存成一组？ · Grasp</title>
   <meta name="description" content="把三者存成一组，多个 Agent 和会话能复用同一套登录与调用参数。想换编码工具时创建新组，再把 Agent 绑定到新组。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/034/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/034/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>为什么要把「编码工具 + 凭据 + 模型」打包成一条「模型组」？建完后能换编码工具吗？</h1><p class="concept-answer">把三者存成一组，多个 Agent 和会话能复用同一套登录与调用参数。想换编码工具时创建新组，再把 Agent 绑定到新组。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">首次登录与模型设置</a></nav><h1>为什么把编码工具、凭据和模型存成一组？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/034/1.webp" width="900" height="600" alt="Claude 桌上有几份相同的调用配置。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>三个 Agent 都用同一套调用方式。我需要分别填三遍吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/034/2.webp" width="900" height="600" alt="千问把工具、凭据和模型放到同一只资料盒。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>把它们保存成模型组，多个 Agent 和会话可以复用。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/034/3.webp" width="900" height="600" alt="Claude 为一个不同编码工具另开一只配置盒。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这个 Agent 要换工具，我先建新组，选它能用的凭据和模型。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/034/4.webp" width="900" height="600" alt="千问把一个 Agent 的链接接到新组。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>改这个 Agent 的绑定后跑一次短测试。其他 Agent 继续使用原组。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../033/">上一个概念</a><a href="../035/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

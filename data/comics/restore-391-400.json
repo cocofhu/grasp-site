@@ -1,0 +1,718 @@
+{
+  "391": {
+    "title": [
+      "归档桶里有工作区，附件在哪里",
+      "The archive bucket has the workspace; where are attachments?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐打开对象存储箱取出工作区归档，ChatGPT 在旁打开历史聊天发现图片缺失",
+          "Claude retrieves a workspace archive from object storage while ChatGPT opens a chat with a missing image"
+        ],
+        "say": [
+          [
+            "claude",
+            "工作区找回来了。历史对话里那张订单截图怎么还没回来？",
+            "The workspace came back. Why is the order screenshot in the old chat still missing?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 把工作区和历史图片的线路画到两个不同的归属架",
+          "ChatGPT traces the workspace and historical image to two different storage shelves"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "S3 这项只接收工作区归档。历史附件和产物文件还在应用自己的文件目录。",
+            "This S3 setting stores workspace archives. Historical attachments and artifact files still live in the application's file store."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两条存储线",
+            "Two storage paths"
+          ],
+          "lines": [
+            [
+              "工作区归档 → S3",
+              "Workspace archives → S3"
+            ],
+            [
+              "历史附件和产物 → storage.blobs_root",
+              "Historical attachments and artifacts → storage.blobs_root"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐对照旧聊天的附件条目，从配套持久卷的快照中搬回对应文件",
+          "Claude matches the old chat attachment record to its file in the persistent volume backup"
+        ],
+        "say": [
+          [
+            "claude",
+            "我从同一个备份集找回附件卷，数据库里原本的引用就能找到文件了。",
+            "I'll recover the attachment volume from the matching backup set, so the original database reference can find the file."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 重新点开截图并在桌上把数据库备份和附件卷绑成一组",
+          "ChatGPT reopens the screenshot and groups the database backup and attachment volume together"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "截图打开了。把数据库和这块文件卷一起加进日常备份。",
+            "The screenshot opens. Include both the database and this file volume in routine backups."
+          ]
+        ]
+      }
+    ]
+  },
+  "392": {
+    "title": [
+      "试用和生产，怎么选数据库",
+      "Choose a database for evaluation or production"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 把本机一体的体验盒放在桌上，一张简单的数据库文件卡紧贴盒子",
+          "ChatGPT sets down a compact local trial with a single database file beside it"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我只在电脑上一个人试用，先跑额外的数据库服务吗？",
+            "I'm evaluating alone on my computer. Do I need a separate database service?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在本机打开一个演示任务，把数据库文件留在同一台电脑",
+          "Claude opens a trial task on a single computer with its database file"
+        ],
+        "say": [
+          [
+            "claude",
+            "单实例试用可以用 SQLite。先体验任务、预览和审查这一条链路。",
+            "SQLite is fine for a single-instance evaluation. Start by trying the task, preview, and review flow."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 指向团队已有的共享数据库服务，多个工作台将连入",
+          "ChatGPT points to the team's existing shared database as several workstations prepare to connect"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "正式给团队用时，我们已有 PostgreSQL，备份和恢复都有人维护。",
+            "For the team rollout, we already operate PostgreSQL and have a backup and restore process."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在选择表检查并发和试恢复结果后签字",
+          "Claude checks concurrency and a restore exercise before choosing the team's database"
+        ],
+        "say": [
+          [
+            "claude",
+            "那就按并发和恢复要求选。已有共享服务的生产环境也可用 MySQL。",
+            "Choose by concurrency and recovery needs. MySQL is another option for production when you already operate it."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "选型依据",
+            "Selection criteria"
+          ],
+          "lines": [
+            [
+              "运维能力 · 并发 · 恢复目标",
+              "Operations · concurrency · recovery objectives"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "393": {
+    "title": [
+      "一个数据库服务器，两套独立账本",
+      "Share a database server with separate databases and users"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐在 Grasp 日志和网关日志之间拿出两张形状不同的沙箱记录卡",
+          "Claude pulls two differently shaped sandbox records from the Grasp and gateway ledgers"
+        ],
+        "say": [
+          [
+            "claude",
+            "两边日志都有沙箱 ID，能用同一套表省点配置吗？",
+            "Both logs show sandbox IDs. Can we point them at the same tables?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在同一台数据库机器上划出两个隔间，摆进不同结构的两份记录",
+          "ChatGPT divides one database server into two compartments with different records"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "Grasp 和网关各自维护记录，结构不同。服务器可以共用，各建自己的库。",
+            "Grasp and the gateway maintain different record structures. They can share a server with a database each."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "示例数据库",
+            "Example databases"
+          ],
+          "lines": [
+            [
+              "同一 PostgreSQL 实例",
+              "Same PostgreSQL instance"
+            ],
+            [
+              "grasp_app",
+              "grasp_app"
+            ],
+            [
+              "grasp_gateway",
+              "grasp_gateway"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐把不同钥匙悬挂到两个库门上，并用应用账号尝试打开网关库",
+          "Claude hangs separate keys on both databases and tests the application user against the gateway database"
+        ],
+        "say": [
+          [
+            "claude",
+            "再给各自账号授权。我用 Grasp 账号试了，读不到网关库。",
+            "Now grant each user access to its own database. The Grasp user can't read the gateway database."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 启动演练任务，两个账本分别写入自己的记录并在最后用同一个 ID 对照",
+          "ChatGPT runs a sample task, sees each ledger receive its own record, and correlates them by ID"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "任务能创建，两边依然能按沙箱 ID 查各自的记录。",
+            "The task starts, and both services can still look up their own record by sandbox ID."
+          ]
+        ]
+      }
+    ]
+  },
+  "394": {
+    "title": [
+      "数据库和附件要从同一时点恢复",
+      "Restore the database and attachments from one consistent point"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 在送到桌面的两件备份上比对时间，数据库记录比文件盘更新",
+          "ChatGPT compares two backups and notices the database came from later than the file disk"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "网页列出昨天的报告，可文件盘用的是前天的备份。链接就这么断了？",
+            "The page lists yesterday's report, but the file disk backup is from the day before. Is that why the link breaks?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把数据库的报告引用与文件架空位对齐，指向两个时间标签",
+          "Claude matches a report reference to an empty spot on the file shelf and points to the two different times"
+        ],
+        "say": [
+          [
+            "claude",
+            "对，记录能读到，文件版本还没到那一刻。备份要给它们同一个可核对的时点。",
+            "Yes. The record exists, but the file backup predates it. Capture both at a common point you can verify."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 在停写标志亮起后，将数据库和文件卷同时放入一个备份集",
+          "ChatGPT pauses writes and puts the database and file volume into one backup set"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "小团队有停写窗口，就在这个窗口把数据库和文件一起备。",
+            "During a maintenance window, pause writes and back up the database and files together."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在演练恢复中选同一组版本，重新打开报告；另一张线上备份卡强调文件版本",
+          "Claude restores a matched pair and opens the report, keeping a separate note about online backup versioning"
+        ],
+        "say": [
+          [
+            "claude",
+            "线上备份也要取一致数据库快照，并留住它引用的文件版本。用匹配的一组恢复，再打开报告验证。",
+            "For online backup, take a consistent database snapshot and keep the file versions it references. Restore a matching set and open the report to verify."
+          ]
+        ]
+      }
+    ]
+  },
+  "395": {
+    "title": [
+      "完整恢复清单里有什么",
+      "What belongs on a complete recovery checklist"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 将数据库和附件两个箱子放上搬迁车，沙箱档案和密钥柜还留在身后",
+          "ChatGPT loads the database and attachments onto a cart while workspace archives and the key vault remain behind"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我计划把 Grasp 搬到另一台服务器。数据库和附件准备好了，还有哪几样要找？",
+            "I'm moving Grasp to another server. The database and attachments are ready. What else do I need?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐逐项取出工作区归档、网关账本和 Agent 配置，放到对应副本位",
+          "Claude gathers workspace archives, the gateway ledger and agent settings into separate recovery slots"
+        ],
+        "say": [
+          [
+            "claude",
+            "加上工作区归档或快照状态、网关数据库、Agent 配置和部署参数。",
+            "Add workspace archives or snapshot state, the gateway database, agent configuration, and deployment settings."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "恢复清单",
+            "Recovery checklist"
+          ],
+          "lines": [
+            [
+              "应用数据库与附件",
+              "Application database and attachments"
+            ],
+            [
+              "工作区归档或快照",
+              "Workspace archives or snapshots"
+            ],
+            [
+              "网关数据库",
+              "Gateway database"
+            ],
+            [
+              "Agent 与部署配置",
+              "Agent and deployment settings"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "ChatGPT 给加密密钥放进独立上锁的小盒，只在清单写编号",
+          "ChatGPT puts the encryption key in a separately locked case and records only its reference"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "配套的原主密钥单独受控保管。清单写清它对应哪个备份集。",
+            "Store the original matching encryption key separately under access control. Document which backup set it matches."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐在新环境打开历史附件和恢复的工作区，在清单两处签收",
+          "Claude opens a historical attachment and a restored workspace on the new system and marks both checks"
+        ],
+        "say": [
+          [
+            "claude",
+            "搬完按清单练一次，用已知旧产物和工作区把依赖都验证到。",
+            "After the move, run the checklist against a known historical artifact and workspace to verify the dependencies."
+          ]
+        ]
+      }
+    ]
+  },
+  "396": {
+    "title": [
+      "原来的加密密钥也要跟着备份",
+      "Restore the encryption key that matches the backup"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 在新环境打开了一份历史记录，但凭据格的锁在新钥匙下仍然关闭",
+          "ChatGPT opens history on the new system, but the saved-credential lock stays shut with a new key"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "账号能登录，模型凭据却读不出来。我给新服务器生成了一把主密钥。",
+            "I can sign in, but the model credential won't open. I generated a new encryption key for this server."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐把旧记录的锁与备份集编号对照，展示新钥匙齿位不同",
+          "Claude compares the old record's lock against its backup identifier and shows the new key does not match"
+        ],
+        "say": [
+          [
+            "claude",
+            "旧凭据用原来的主密钥加密。恢复要用数据库备份配套的那把。",
+            "Old credentials were encrypted with the original key. Restore with the key that matches this database backup."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 从受控密钥柜取回配套的旧钥匙，并将它接入新服务的私有设置位",
+          "ChatGPT retrieves the original key from controlled storage and configures it in the new service"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "找到对应的密钥备份了。我在受控环境下恢复，再用一份测试凭据核验。",
+            "I found the matching key backup. I'll restore it and check with a test credential in a controlled environment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐看到测试调用成功，将匹配关系记录在恢复表而把密钥锁回柜里",
+          "Claude sees the test request pass, records the backup association and secures the key again"
+        ],
+        "say": [
+          [
+            "claude",
+            "调用通过。把密钥备份的索引记录在恢复清单，供下次按同一备份集取用。",
+            "The request passed. Record the key backup reference in the recovery checklist so it can be retrieved with this set."
+          ]
+        ]
+      }
+    ]
+  },
+  "397": {
+    "title": [
+      "试用自动生成的密钥，迁移时也要找回来",
+      "Keep the local-demo key if you restore its database"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐在搬一份试用数据库时，ChatGPT 找到旁边一把小钥匙卡",
+          "Claude moves a local database while ChatGPT notices a small key file alongside it"
+        ],
+        "say": [
+          [
+            "claude",
+            "这套是本机试用，我从来没填过加密密钥。备份该去哪找？",
+            "This was a local trial. I never entered an encryption key. Where is mine?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 指向试用文件目录的小钥匙，旁边的数据库盒有同一标记",
+          "ChatGPT points out a key file in the trial data directory beside the matching database box"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "部分非生产 SQLite 部署会在本地生成 `secrets.key`。找出实际使用的那份，和数据库配套。",
+            "Some non-production SQLite deployments generate `secrets.key` locally. Find the file this database actually used."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐给生产机接上显式配置的独立密钥柜，同时旧试用密钥原封存档",
+          "Claude gives production its explicitly configured key and secures the old trial key separately"
+        ],
+        "say": [
+          [
+            "claude",
+            "生产部署明确提供稳定的主密钥。试用那套如果也要恢复，仍留它原来的密钥。",
+            "Configure a stable key explicitly for production. Keep the trial's original key if you want to restore the trial database."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 将两把密钥分别存入独立受控位置，再从备份编号找到对应的一把",
+          "ChatGPT secures both keys separately and uses a backup identifier to locate the correct one"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "两套分别留受控备份。演练时按数据库的备份编号取对应密钥。",
+            "Keep a controlled backup for each. During the exercise, use the database backup identifier to retrieve the matching key."
+          ]
+        ]
+      }
+    ]
+  },
+  "398": {
+    "title": [
+      "能登录，为什么历史附件打不开",
+      "Why login works while a historical attachment fails"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 登录成功，点开旧聊天的一张截图后出现断图",
+          "ChatGPT signs in successfully and sees a broken image in an old chat"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我能登录，就以为恢复好了。昨天那张截图却显示找不到。",
+            "I could sign in, so I thought the restore passed. Yesterday's screenshot is missing."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐用已知附件编号找到历史记录，再沿箭头到文件存储路径",
+          "Claude finds the historical attachment record and traces it to its file location"
+        ],
+        "say": [
+          [
+            "claude",
+            "登录说明账号数据库能读。找这一张已知附件的数据库引用，再核对它该落在哪个文件目录。",
+            "Sign-in confirms the account database is readable. Look up this known attachment's reference and check where its file should live."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 对照文件存储路径和挂载盘，两块磁盘贴了不同日历标签",
+          "ChatGPT compares the storage path and mounted disk, seeing two different dates"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "目录挂载上了，但这块盘比数据库快照早一天。引用的那张图不在里面。",
+            "The directory is mounted, but the volume is a day older than the database snapshot. It doesn't contain the referenced image."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "核对顺序",
+            "Verification order"
+          ],
+          "lines": [
+            [
+              "附件引用 → 文件路径 → 挂载 → 备份时间",
+              "Attachment reference → file path → mount → backup time"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐换上配套磁盘，重新开图看到分辨得出的旧订单明细",
+          "Claude remounts the matching backup and opens the historical order screenshot"
+        ],
+        "say": [
+          [
+            "claude",
+            "换上配套的文件备份后，再点原来的附件。现在这条记录找得到对应图片。",
+            "Mount the matching file backup and reopen the original attachment. The image now matches its record."
+          ]
+        ]
+      }
+    ]
+  },
+  "399": {
+    "title": [
+      "五步走一遍完整恢复",
+      "Exercise the whole recovery in five checks"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Claude 大小姐在演练台登录后拿起还未打完的检查单",
+          "Claude signs in to a recovery exercise and picks up a checklist with several unchecked items"
+        ],
+        "say": [
+          [
+            "claude",
+            "登录过了。再用真实保存过的东西测一次恢复结果。",
+            "Sign-in passed. Now test the restore with things that were actually saved."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 打开一份历史产物和一张旧附件，用测试凭据读回状态",
+          "ChatGPT opens a historical artifact and attachment, then checks a test credential"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "旧报告和图片能开。再用非敏感测试凭据确认解密和调用。",
+            "The old report and image open. I'll use a non-sensitive test credential to check decryption and a request."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "前三站",
+            "First three checks"
+          ],
+          "lines": [
+            [
+              "登录",
+              "Sign in"
+            ],
+            [
+              "打开旧产物和附件",
+              "Open an old artifact and attachment"
+            ],
+            [
+              "验证测试凭据",
+              "Verify a test credential"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 大小姐启动一个短测试会话，在终端跑完后收取结果",
+          "Claude launches a small test session and collects its result"
+        ],
+        "say": [
+          [
+            "claude",
+            "新会话也能正常启动。最后恢复一份有已知改动的工作区。",
+            "A new session starts successfully. Finally, restore a workspace with a change we know about."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "ChatGPT 从恢复后的工作区找到已知文件，打开差异视图与备份清单对照",
+          "ChatGPT finds the expected file after restore and checks its diff against the checklist"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "我找到了那条订单筛选改动，内容和预期一致。演练的五项都能核对了。",
+            "I found the order-filter change, and it matches the expected content. All five recovery checks are accounted for."
+          ]
+        ]
+      }
+    ]
+  },
+  "400": {
+    "title": [
+      "换环境前，把没推的工作带走",
+      "Preserve unpushed work before moving environments"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "ChatGPT 打包搬迁时，旧沙箱还留着未推送的分支和一份桌面生成的报告",
+          "ChatGPT packs for migration and finds an unpushed branch and a report left on the old remote desktop"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "代码没推，桌面还有一份报告。迁移应用之后，它们会跟着走吗？",
+            "My code isn't pushed and there's a report on the desktop. Will they come across with the app migration?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐打开 Git 状态，圈出只在工作区里的提交，将报告拖到产物保存位",
+          "Claude opens Git status, circles the local-only commits, and registers the report for handoff"
+        ],
+        "say": [
+          [
+            "claude",
+            "逐项带走。重要代码提交并推送或下载，报告登记成产物，再清点临时数据和后台状态。",
+            "Preserve each item. Commit and push or download important code, register the report, and inventory temporary data and background state."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "退出前清点",
+            "Before moving"
+          ],
+          "lines": [
+            [
+              "未推代码 · 未登记文件 · 临时数据 · 后台状态",
+              "Unpushed code · unregistered files · temporary data · background state"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "ChatGPT 用所选沙箱的保存功能写出检查点，在新环境开一个测试恢复",
+          "ChatGPT saves a checkpoint for the selected backend and opens a test restore on the new environment"
+        ],
+        "say": [
+          [
+            "chatgpt",
+            "还要接着改的工作，我按当前后端保存可恢复状态，再试恢复。",
+            "For work I need to continue, I'll save recoverable state using this backend's supported process and test the restore."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 大小姐从新环境分别打开远端分支和产物报告，对照原工作台全部确认",
+          "Claude opens the remote branch and registered report from the new system and checks them against the originals"
+        ],
+        "say": [
+          [
+            "claude",
+            "分支、报告、工作区都从新环境打开过，才让旧工作台下线。",
+            "Check the branch, report, and workspace from the new environment before retiring the old one."
+          ]
+        ]
+      }
+    ]
+  }
+}

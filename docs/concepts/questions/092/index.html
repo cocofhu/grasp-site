@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>沙箱平时能随便连公司内网数据库或私密仓库吗？它什么时候才拿得到外部仓库的访问授权？ · Grasp</title>
+  <title>沙箱怎样访问私有仓库或内网服务？ · Grasp</title>
   <meta name="description" content="能否访问取决于后端的网络策略和任务授权。私有仓库要选匹配凭据，内网服务要在管理员允许的路径和权限内接入。沙箱的存在本身不会授予访问权。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/092/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/092/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>沙箱平时能随便连公司内网数据库或私密仓库吗？它什么时候才拿得到外部仓库的访问授权？</h1><p class="concept-answer">能否访问取决于后端的网络策略和任务授权。私有仓库要选匹配凭据，内网服务要在管理员允许的路径和权限内接入。沙箱的存在本身不会授予访问权。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>沙箱怎样访问私有仓库或内网服务？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/1.webp" width="900" height="600" alt="Kimi 在同一任务中试用私有仓库与内部 API，遇到两种不同结果。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>仓库能读，内网 API 却连接超时。现在先查什么？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/2.webp" width="900" height="600" alt="千问先核对仓库的匹配凭据，再看内网路由。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>私有库用匹配凭据。内网服务要先有管理员允许的网络路径，再用服务要求的授权。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/3.webp" width="900" height="600" alt="Kimi 从沙箱实际出口检查连接，在权限范围内修复。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi 娘</b><p>我从这台沙箱验证 DNS 和连接，不改已有的仓库凭据。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/092/4.webp" width="900" height="600" alt="千问验证管理员开通的具体路径。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>千问娘</b><p>允许的路径通了，再验证只读操作。访问能力来自网络策略和授权。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../091/">上一个概念</a><a href="../093/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

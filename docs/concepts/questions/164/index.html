@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>同一个沙箱重新登记了另一个端口或页面时，原来那个预览会保留还是被替换？为什么沙箱自带端口会被拒绝登记？ · Grasp</title>
+  <title>再次登记预览，会发生什么？ · Grasp</title>
   <meta name="description" content="重新登记会替换原活动预览。沙箱自带的终端、IDE 等保留端口不作为项目站点登记，这样能避免把内部服务送进应用预览链路。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/164/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/164/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">预览与本地 IDE</a></nav><h1>同一个沙箱重新登记了另一个端口或页面时，原来那个预览会保留还是被替换？为什么沙箱自带端口会被拒绝登记？</h1><p class="concept-answer">重新登记会替换原活动预览。沙箱自带的终端、IDE 等保留端口不作为项目站点登记，这样能避免把内部服务送进应用预览链路。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/preview/">预览与本地 IDE</a></nav><h1>再次登记预览，会发生什么？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/164/1.webp" width="900" height="600" alt="Grok 在新服务启动后仍看着旧预览。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>我把项目服务从 3000 换到 5173，抽屉还开着旧页面。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/164/2.webp" width="900" height="600" alt="Claude 给当前沙箱登记新前端端口。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>再次登记会替换原来活动预览。登记 5173 后重新打开。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/164/3.webp" width="900" height="600" alt="Grok 在内部服务旁拿着终端与 IDE 的专用接口。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Grok 娘</b><p>终端和浏览器 IDE 有自己的入口。我把预览留给项目服务。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/164/4.webp" width="900" height="600" alt="Claude 确认抽屉能打开新的页面。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>这次抽屉连到 5173。内部保留端口继续从各自工具打开。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../163/">上一个概念</a><a href="../165/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

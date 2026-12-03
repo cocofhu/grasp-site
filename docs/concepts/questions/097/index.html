@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>为什么有的沙箱久不操作会自动暂停（E2B），有的沙箱会一直开着不自动回收（Docker/K8s）？ · Grasp</title>
+  <title>为什么 E2B 会自动休息，Docker 和 K8s 还在跑？ · Grasp</title>
   <meta name="description" content="Grasp 的自动空闲回收只用于 E2B，借助原生暂停保留可恢复状态。Docker/K8s 容器会继续运行，通常由人执行停止、关闭，或由运行取消流程清理。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/097/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/097/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>为什么有的沙箱久不操作会自动暂停（E2B），有的沙箱会一直开着不自动回收（Docker/K8s）？</h1><p class="concept-answer">Grasp 的自动空闲回收只用于 E2B，借助原生暂停保留可恢复状态。Docker/K8s 容器会继续运行，通常由人执行停止、关闭，或由运行取消流程清理。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">沙箱与工作区</a></nav><h1>为什么 E2B 会自动休息，Docker 和 K8s 还在跑？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/097/1.webp" width="900" height="600" alt="大肥鱼隔天发现两台后端的状态不同。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>同样一晚上没用，为什么这台暂停了，另一台还占着资源？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/097/2.webp" width="900" height="600" alt="Claude 在 E2B 的空闲记录旁指向暂停状态。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>Grasp 的自动空闲回收用在 E2B。它可以原生暂停，留可恢复状态。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/097/3.webp" width="900" height="600" alt="另一台容器后端保持供电。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>Docker 和 K8s 通常继续运行。要释放，按需要停止、关闭或结束对应运行。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/097/4.webp" width="900" height="600" alt="大肥鱼查看每一台的后端与状态，而不是按时间猜。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我先看后端标签，再核对各自的生命周期和容量。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../096/">上一个概念</a><a href="../098/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

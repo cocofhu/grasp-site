@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why does Grasp ask for `known_hosts` when connecting to a Git repository over SSH? · Grasp</title>
+  <title>What does known_hosts verify in an SSH connection? · Grasp</title>
   <meta name="description" content="The `known_hosts` entry lets SSH verify it reached an approved Git server. Your key proves your identity to the server. The two checks verify both sides of the connection.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/106/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/106/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Why does Grasp ask for <code>known_hosts</code> when connecting to a Git repository over SSH?</h1><p class="concept-answer">The <code>known_hosts</code> entry lets SSH verify it reached an approved Git server. Your key proves your identity to the server. The two checks verify both sides of the connection.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>What does known_hosts verify in an SSH connection?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/1.webp" width="900" height="600" alt="ChatGPT brings her key to two similar-looking remote endpoints." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>I have my SSH key. Why do I also need to verify the server?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/2.webp" width="900" height="600" alt="Kimi checks the host&#x27;s fingerprint against a trusted source." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The known_hosts record confirms you&#x27;re connecting to a Git host you trust.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/3.webp" width="900" height="600" alt="ChatGPT holds her login identity separately from the host record." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>ChatGPT</b><p>The key proves who I am. The host record identifies the server I&#x27;m connecting to.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/106/4.webp" width="900" height="600" alt="Kimi proceeds with the clone after the host check matches." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Verify the host fingerprint with a trusted source, then try the clone with the configured identity.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../105/">Previous concept</a><a href="../107/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

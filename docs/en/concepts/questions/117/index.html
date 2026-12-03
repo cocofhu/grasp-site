@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does Grasp choose a Git credential, and what happens if it fails? · Grasp</title>
+  <title>Which Git credential is chosen when several could match? · Grasp</title>
   <meta name="description" content="Grasp tries a full repository URL match first, then a hostname match, then an SSH credential explicitly set to match any host. If the selected credential fails authentication, correct that configuration and try again.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/117/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/117/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>How does Grasp choose a Git credential, and what happens if it fails?</h1><p class="concept-answer">Grasp tries a full repository URL match first, then a hostname match, then an SSH credential explicitly set to match any host. If the selected credential fails authentication, correct that configuration and try again.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>Which Git credential is chosen when several could match?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/117/1.webp" width="900" height="600" alt="Kimi lays out envelopes for an exact URL, a host, and an unrestricted SSH match." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>This repository matches three entries. I need to know which one it used.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/117/2.webp" width="900" height="600" alt="Qwen matches the exact repository URL against the first tier." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Match the full repository URL first, then the host, then an SSH entry explicitly allowed for any host.</p></div><div class="concept-panel__evidence"><p>Match order</p><pre><code>Exact URL → Host → Unrestricted SSH</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/117/3.webp" width="900" height="600" alt="Kimi finds that the selected exact-URL credential was rejected." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>The matched credential expired. I&#x27;ll replace that entry with valid access for this repo.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/117/4.webp" width="900" height="600" alt="Qwen saves the corrected entry and retries the same repo." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Qwen</b><p>Correct the matching entry and retry. It&#x27;s also the record to inspect when access is denied.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../116/">Previous concept</a><a href="../118/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

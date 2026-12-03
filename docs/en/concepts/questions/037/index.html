@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Why can&#x27;t I select the ten additional CLI adapters directly in Agent Studio? · Grasp</title>
+  <title>Why are some sandbox CLIs missing from Agent Studio? · Grasp</title>
   <meta name="description" content="Native backends have product-level model bindings, validation, and run controls. The other adapters, such as Gemini CLI, Copilot CLI, and Pi, are supplied by a separate bridge runtime in the sandbox. They usually need their own CLI and authorization in that environment. The list of tools shown in Studio comes from the product capability list.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/037/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/037/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">First sign-in and model setup</a></nav><h1>Why can&#x27;t I select the ten additional CLI adapters directly in Agent Studio?</h1><p class="concept-answer">Native backends have product-level model bindings, validation, and run controls. The other adapters, such as Gemini CLI, Copilot CLI, and Pi, are supplied by a separate bridge runtime in the sandbox. They usually need their own CLI and authorization in that environment. The list of tools shown in Studio comes from the product capability list.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/setup/">First sign-in and model setup</a></nav><h1>Why are some sandbox CLIs missing from Agent Studio?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/1.webp" width="900" height="600" alt="Gemini checks Studio&#x27;s tool menu after setting up a CLI in the sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>The sandbox can run these CLIs. Why doesn&#x27;t Studio list the same options?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/2.webp" width="900" height="600" alt="GLM points to Studio&#x27;s tool-specific settings." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>Native tools have model binding, configuration validation, and a run entry point in the product.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/3.webp" width="900" height="600" alt="Gemini opens the bridge runtime at a separate sandbox workbench." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Gemini</b><p>Bridge adapters run inside the sandbox and typically need a CLI and authorization set up.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/037/4.webp" width="900" height="600" alt="GLM returns to the tool list the product actually provides." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>GLM</b><p>The capability list for your current release determines what Studio can select. Installing a CLI makes it available in the environment.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../036/">Previous concept</a><a href="../038/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>编码工具调用大模型 API 的网络流量，是从浏览器发、从 Grasp 发，还是直接从沙箱发往模型服务？ · Grasp</title>
+  <title>模型请求是谁发的，浏览器为什么不用直接连模型？ · Grasp</title>
   <meta name="description" content="通常由沙箱中的编码工具向配置的模型地址发请求，可经组织配置的网关或代理。浏览器负责展示，Grasp 服务负责安排任务与管理授权。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/307/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/307/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>编码工具调用大模型 API 的网络流量，是从浏览器发、从 Grasp 发，还是直接从沙箱发往模型服务？</h1><p class="concept-answer">通常由沙箱中的编码工具向配置的模型地址发请求，可经组织配置的网关或代理。浏览器负责展示，Grasp 服务负责安排任务与管理授权。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">系统架构</a></nav><h1>模型请求是谁发的，浏览器为什么不用直接连模型？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/1.webp" width="900" height="600" alt="大肥鱼在网站发需求，模型收件口在另一台设备。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>我在网页问问题。它会直接向模型地址发请求吗？</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/2.webp" width="900" height="600" alt="Claude 在沙箱编码工具前发送配置好的模型请求。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>通常由沙箱里的编码工具请求配置的模型地址。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/3.webp" width="900" height="600" alt="大肥鱼看到组织把调用经自己的网关或代理送出。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>如果组织配置了代理，这条请求就按那条线路走。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/4.webp" width="900" height="600" alt="Claude 在控制台核对授权，而浏览器呈现返回文本。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>页面显示过程，Grasp 安排任务和授权。看看这次沙箱实际使用哪个地址。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../306/">上一个概念</a><a href="../308/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

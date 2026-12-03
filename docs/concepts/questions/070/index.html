@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>需求还没完全想清楚时，怎么让 Agent 用「一次一题」的澄清卡片帮我把细节问出来？ · Grasp</title>
+  <title>需求没想全，怎样让 Agent 一次只问一件事？ · Grasp</title>
   <meta name="description" content="先让 Agent 按「一次只问一个会影响实现的问题」提问。依次确认谁能导、导哪批、导出哪些字段。把确认后的答案汇总成规格再进入实现。">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/concepts/questions/070/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/070/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>需求还没完全想清楚时，怎么让 Agent 用「一次一题」的澄清卡片帮我把细节问出来？</h1><p class="concept-answer">先让 Agent 按「一次只问一个会影响实现的问题」提问。依次确认谁能导、导哪批、导出哪些字段。把确认后的答案汇总成规格再进入实现。</p>
+      <nav class="concept-breadcrumb" aria-label="页面位置"><a href="../../">概念图解</a><span aria-hidden="true"> / </span><a href="../../topics/requirements/">需求与反馈</a></nav><h1>需求没想全，怎样让 Agent 一次只问一件事？</h1><ol class="concept-panels" data-panels="4" aria-label="漫画分镜" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/070/1.webp" width="900" height="600" alt="大肥鱼把还缺条件的订单需求交给 Claude。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>先别写实现。一次只问一个会改变结果的问题。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/070/2.webp" width="900" height="600" alt="Claude 只递出第一张关于角色的提问卡。" decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>第一张，只确认谁能点导出。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/070/3.webp" width="900" height="600" alt="大肥鱼回答后，再逐次处理范围与字段。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>大肥鱼</b><p>店长能导。然后再确认只导待发货，字段只要订单号和金额。</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/070/4.webp" width="900" height="600" alt="Claude 把已经确认的三张答案合成一份规格。" decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Claude 大小姐</b><p>我把三个答案合起来，先请你确认，再开始写代码。</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="相邻概念"><a href="../069/">上一个概念</a><a href="../071/">下一个概念</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

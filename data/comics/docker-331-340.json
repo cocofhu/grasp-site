@@ -1,0 +1,614 @@
+{
+  "331": {
+    "title": [
+      "Docker 的 host 和 bridge，127.0.0.1 指的是哪儿？",
+      "Where does 127.0.0.1 point in Docker host and bridge modes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼从容器访问一个以回环地址配置的服务。",
+          "DeepSeek Whale tries a service configured on the loopback address from a container."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我填了 127.0.0.1，从容器访问的是哪台？",
+            "Which machine does 127.0.0.1 refer to from this container?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 Linux 主机上展示 host 模式共享的网络栈。",
+          "Claude shows the shared Linux host network stack in host mode."
+        ],
+        "say": [
+          [
+            "claude",
+            "host 模式共享宿主网络，回环地址属于这套共享网络栈。",
+            "Host mode shares the host's network stack, including its loopback."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼转到 bridge 容器，看到自己的回环端点。",
+          "DeepSeek Whale switches to a bridge-mode container and finds its own loopback."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "bridge 下，这个回环指容器自己。宿主服务要换一个可达地址。",
+            "In bridge mode it points to the container itself. A host service needs an address reachable from the container."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从实际运行的容器分别验证两个测试地址。",
+          "Claude verifies both paths from the running container."
+        ],
+        "say": [
+          [
+            "claude",
+            "先核对启动的网络模式，再从实际容器测试要用的地址。",
+            "Check the actual network mode, then test the service address from that container."
+          ]
+        ]
+      }
+    ]
+  },
+  "332": {
+    "title": [
+      "改了 .env，为什么容器还读着旧值？",
+      "Why does the container still have the old value after I edit .env?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 关掉编辑器，运行容器的环境仍显示旧参数。",
+          "Grok closes the editor, but the running container still shows the previous setting."
+        ],
+        "say": [
+          [
+            "grok",
+            "我改了 .env，服务好像没看到。",
+            "I edited .env, but the service still has its old setting."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 先查 Compose 文件有没有把字段映射进服务。",
+          "Kimi checks whether Compose maps the value into that service."
+        ],
+        "say": [
+          [
+            "kimi",
+            ".env 为 Compose 提供输入。先核对它是否映射到了这个容器。",
+            ".env provides inputs for Compose. Check that the value is mapped to this service."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 按部署方式重建读入新环境的容器。",
+          "Grok recreates the service container so it gets the new environment."
+        ],
+        "say": [
+          [
+            "grok",
+            "实际环境在创建容器时注入。我按部署方式重建相应容器。",
+            "The container receives its environment at creation, so I'll recreate the relevant service as required."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从新容器核对生效值并复测。",
+          "Kimi checks the effective value inside the replacement and tests again."
+        ],
+        "say": [
+          [
+            "kimi",
+            "进新容器核对实际值，再重试同一个小任务。",
+            "Confirm the effective value inside the new container, then rerun the same small task."
+          ]
+        ]
+      }
+    ]
+  },
+  "333": {
+    "title": [
+      "服务端和网关，在哪分别改配置？",
+      "Where do I configure the Grasp service and gateway?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼打开两套不同的部署配置本。",
+          "DeepSeek Whale opens two deployment configuration files."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要改沙箱默认镜像，同时核对站点设置。在哪改？",
+            "I need to change the sandbox image and check the site configuration. Which files do I edit?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 Grasp 进程查看它的配置文件和环境。",
+          "Claude checks the config file and environment for the Grasp process."
+        ],
+        "say": [
+          [
+            "claude",
+            "Grasp 服务读自己的配置路径和进程变量。",
+            "The Grasp service reads its own configuration path and process environment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼到网关配置选择后端驱动、镜像与资源。",
+          "DeepSeek Whale sets the driver, image, and resources in the gateway config."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网关用另一份配置来定驱动、镜像和资源。我在这边改沙箱镜像。",
+            "The gateway has its own configuration for driver, image, and resources. I'll change the image there."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 按两套配置的位置分别确认结果。",
+          "Claude verifies each setting at the component that owns it."
+        ],
+        "say": [
+          [
+            "claude",
+            "两者字段和凭据不同。去实际负责的组件上验证生效。",
+            "The fields and credentials differ. Verify each setting in the component it belongs to."
+          ]
+        ]
+      }
+    ]
+  },
+  "334": {
+    "title": [
+      "环境变量、界面保存值和 YAML，谁覆盖谁？",
+      "Which wins: environment, saved settings, or YAML?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 在三个地方看到同一个设置不同值。",
+          "Grok finds different values for the same setting in three places."
+        ],
+        "say": [
+          [
+            "grok",
+            "界面一个值，文件另一个值，还有环境变量。最终用哪个？",
+            "The UI, file, and environment disagree. Which value is active?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将进程环境值摆到优先级最上方。",
+          "Kimi places the process environment value at the highest priority."
+        ],
+        "say": [
+          [
+            "kimi",
+            "常规配置先看进程环境。能在界面保存的字段，保存值排在环境之后。",
+            "Check the process environment first. For a field saved in the UI, the saved value comes next."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 继续查 YAML 和程序默认。",
+          "Grok checks YAML and the program default next."
+        ],
+        "say": [
+          [
+            "grok",
+            "再往后是 YAML 和代码默认。",
+            "YAML follows, then the code default."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "按优先级",
+            "Priority order"
+          ],
+          "lines": [
+            [
+              "进程环境 → 界面保存值（可保存字段） → YAML → 默认",
+              "Process env → Saved UI value (where supported) → YAML → Default"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 点开界面显示的实际配置来源。",
+          "Kimi opens the source field displayed in the interface."
+        ],
+        "say": [
+          [
+            "kimi",
+            "看界面标注的来源，和进程实际收到的值对照。",
+            "Check the source shown in the UI against what the process actually received."
+          ]
+        ]
+      }
+    ]
+  },
+  "335": {
+    "title": [
+      "字段在界面说「环境变量锁定」，怎样改值？",
+      "How do I change a setting locked by the environment?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在设置页发现字段只读。",
+          "DeepSeek Whale finds a read-only field in settings."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这项改不了。旁边说是环境变量锁定。",
+            "I can't edit this field. It says it's locked by the environment."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 确认字段来源来自进程环境。",
+          "Claude confirms the active source is the process environment."
+        ],
+        "say": [
+          [
+            "claude",
+            "先核对字段旁的来源，确认当前由注入的环境变量控制。",
+            "Check the source beside the field and confirm that the injected environment variable controls it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼请管理员调整真正传给进程的配置。",
+          "DeepSeek Whale asks an admin to update the setting actually injected into the process."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我请管理员改实际部署的注入值，按要求重启或重建。",
+            "I'll ask the admin to update the deployed environment and restart or recreate as required."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在实际服务里检查新的来源值。",
+          "Claude confirms the new value in the running service."
+        ],
+        "say": [
+          [
+            "claude",
+            "回来验证生效值和来源，再试原操作。",
+            "Verify the effective value and source, then retry the original operation."
+          ]
+        ]
+      }
+    ]
+  },
+  "336": {
+    "title": [
+      "沙箱镜像或模板，为什么去网关设置？",
+      "Why choose a sandbox image or template on the gateway?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包修改旧的服务器镜像字段，实际沙箱没变。",
+          "Doubao edits a legacy server-side field, but the sandbox image doesn't change."
+        ],
+        "say": [
+          [
+            "doubao",
+            "旧教程在服务端填沙箱镜像。我照做以后没生效。",
+            "The old guide puts the sandbox image on the server. That change didn't take effect."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从网关查看创建请求的实际选择。",
+          "Kimi checks what the gateway selects during creation."
+        ],
+        "say": [
+          [
+            "kimi",
+            "由网关选镜像和模板。服务端旧镜像字段已经弃用。",
+            "The gateway selects images and templates. The legacy server image field is deprecated."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包分别找到 Docker 镜像和云后端模板配置。",
+          "Doubao finds the Docker image and cloud template settings separately."
+        ],
+        "say": [
+          [
+            "doubao",
+            "Docker 在网关配容器镜像，E2B 这类后端在其配置里选模板。",
+            "Set the Docker image on the gateway. For backends like E2B, select the template in the backend settings."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用新建沙箱核对实际标识。",
+          "Kimi verifies the selected identifier on a newly created sandbox."
+        ],
+        "say": [
+          [
+            "kimi",
+            "新建一次小任务，查实际镜像或模板是否是你选的那份。",
+            "Start a small new task and confirm it uses the image or template you selected."
+          ]
+        ]
+      }
+    ]
+  },
+  "337": {
+    "title": [
+      "Docker 沙箱的默认 CPU、内存和上限怎么分？",
+      "How do Docker sandbox defaults differ from resource caps?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼想让普通沙箱默认两核，有些任务需要更多。",
+          "DeepSeek Whale wants ordinary sandboxes to get two cores, with larger jobs allowed more."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "多数任务用两核。大任务能不能申请四核？",
+            "Most tasks need two cores. Can a larger one request four?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在 Docker 网关资源里打开默认和上限。",
+          "Claude opens default and maximum resources in the Docker gateway."
+        ],
+        "say": [
+          [
+            "claude",
+            "docker.resources.default 给未单独指定的任务，max 限制能请求多大。",
+            "docker.resources.default serves tasks without an override. max limits how much a task may request."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼验证达到上限的请求被按规则处理。",
+          "DeepSeek Whale tests a request at the resource limit."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我测一条默认请求，再测一条更大请求，核对它们实际拿到什么。",
+            "I'll test a default request and a larger one, then inspect their actual resources."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 把并发任务放到宿主机容量表检验。",
+          "Claude checks concurrent jobs against the host's total resources."
+        ],
+        "say": [
+          [
+            "claude",
+            "总容量还看宿主机。把同时运行的任务一起算进去。",
+            "Total capacity depends on the host. Include the tasks that may run together."
+          ]
+        ]
+      }
+    ]
+  },
+  "338": {
+    "title": [
+      "调完默认资源，已有沙箱和新建沙箱都变吗？",
+      "Do resource-default changes affect existing or only new sandboxes?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 提高网关默认 CPU 后打开一个旧任务。",
+          "Grok increases the gateway's default CPU, then opens an existing sandbox."
+        ],
+        "say": [
+          [
+            "grok",
+            "旧沙箱还是原来的规格。新设置在哪里看？",
+            "The old sandbox has its original resources. Where do I see the new settings?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照旧沙箱创建当时的资源记录。",
+          "Kimi retrieves the old sandbox's launch settings."
+        ],
+        "say": [
+          [
+            "kimi",
+            "已有沙箱用创建时规格。默认设置影响之后的新建。",
+            "An existing sandbox uses its launch settings. Defaults apply to newly created sandboxes."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 确认 Grasp 覆盖项之后新建测试环境。",
+          "Grok checks for a Grasp override before creating a test sandbox."
+        ],
+        "say": [
+          [
+            "grok",
+            "我先确认没有旧覆盖，再创建一个测试沙箱。",
+            "I'll check for an override, then create a fresh test sandbox."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查新环境实际 CPU、内存和运行表现。",
+          "Kimi checks actual CPU, memory, and behavior on the new sandbox."
+        ],
+        "say": [
+          [
+            "kimi",
+            "看它实际 CPU、内存和行为。通过后再让新任务使用。",
+            "Inspect actual CPU, memory, and behavior before using the new settings for real work."
+          ]
+        ]
+      }
+    ]
+  },
+  "339": {
+    "title": [
+      "备份 .localdata，能一起找回未提交的项目吗？",
+      "Does backing up .localdata also preserve uncommitted project edits?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼备份主机的持久目录，桌上还有未提交文件。",
+          "DeepSeek Whale backs up the host's data while uncommitted files remain in a sandbox."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我已经备份 .localdata。沙箱里没提交的代码也在里面吗？",
+            "I backed up .localdata. Does it include the uncommitted sandbox edits?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 展示持久路径内的应用数据库、附件和网关状态。",
+          "Claude shows application data, attachments, and gateway state on persistent storage."
+        ],
+        "say": [
+          [
+            "claude",
+            "这个目录保存应用数据库、附件和网关持久状态。",
+            "This directory holds the app database, attachments, and persistent gateway state."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼找到存放改动的沙箱可写层。",
+          "DeepSeek Whale finds her edits in the sandbox's writable layer."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "这份未提交文件在沙箱可写层。我另做工作区归档或提交。",
+            "These uncommitted files are in the writable sandbox layer. I'll archive or commit them separately."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在两种恢复位置分别打开附件和代码样例。",
+          "Claude opens a sample attachment and project file from their separate backups."
+        ],
+        "say": [
+          [
+            "claude",
+            "还可以用适用的快照保存。分别验证应用备份和项目备份能还原。",
+            "Use a compatible snapshot when appropriate. Test recovery for app data and project files separately."
+          ]
+        ]
+      }
+    ]
+  },
+  "340": {
+    "title": [
+      "新部署好以后，怎样用一次小任务验完整链路？",
+      "How do I verify a new deployment end to end?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包先检查新环境的服务与网关健康。",
+          "Doubao checks the new service and gateway health endpoints first."
+        ],
+        "say": [
+          [
+            "doubao",
+            "两处健康已经通过。我还想确认真实任务能跑。",
+            "Both health endpoints pass. I also want to verify a real task."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用测试账号登录并发一条只读文件要求。",
+          "Claude signs in with a test account and requests a read-only file check."
+        ],
+        "say": [
+          [
+            "claude",
+            "用测试账号登录，让 Agent 列出工作区的实际文件。",
+            "Sign in with a test account and ask the agent to list actual workspace files."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包从终端核对文件，登记一份小结果。",
+          "Doubao compares the files in Terminal and submits a small artifact."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我在终端核对返回路径，并提交一份小产物。",
+            "I'll verify the path in Terminal and submit a small artifact."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 登记测试应用预览，并在浏览器点击核对。",
+          "Claude registers a test app preview and tries it in the browser."
+        ],
+        "say": [
+          [
+            "claude",
+            "最后登记并打开预览。把登录、执行、产物和预览各自的结果留下。",
+            "Finally, register and open Preview. Record evidence for sign-in, execution, artifacts, and preview."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>What should I store in workflow variables for several prompts and conditions to read? · Grasp</title>
+  <title>How can several nodes use the same priority? · Grasp</title>
   <meta name="description" content="Store shared details such as the work type, priority, or flags indicating which checks to run. Later prompts read the values with `${vars.xxx}`, and routing conditions can use the same data.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/225/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/225/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>What should I store in workflow variables for several prompts and conditions to read?</h1><p class="concept-answer">Store shared details such as the work type, priority, or flags indicating which checks to run. Later prompts read the values with <code>${vars.xxx}</code>, and routing conditions can use the same data.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/nodes/">Nodes, variables, and connections</a></nav><h1>How can several nodes use the same priority?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/1.webp" width="900" height="600" alt="DeepSeek Whale needs implementation, testing, and review to see the same priority." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I marked this urgent. Do I have to enter that at every node?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/2.webp" width="900" height="600" alt="Claude stores priority as a run variable shared by the workflow." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Use a workflow variable for values shared across steps so they all read the same data.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/3.webp" width="900" height="600" alt="DeepSeek Whale reads priority in the implementation prompt." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Read the variable in a prompt. Branch conditions can use it too.</p></div><div class="concept-panel__evidence"><p>Reading the variable</p><pre><code>${vars.priority}</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/225/4.webp" width="900" height="600" alt="Claude tests an urgent run and checks that both consumers see the same value." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>Try an urgent example and confirm the prompt and branch use the same value.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../224/">Previous concept</a><a href="../226/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

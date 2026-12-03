@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>The agent can chat but gets 401 or 403 when cloning a private repository. What should I check? · Grasp</title>
+  <title>The model answers, but clone returns 401 or 403. Which identity do I check? · Grasp</title>
   <meta name="description" content="A successful reply confirms the model credentials work. Cloning uses the Git identity selected for the repository. Check the clone URL, protocol, host, access permissions, and credential expiry.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/109/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/109/">
@@ -43,7 +43,16 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>The agent can chat but gets 401 or 403 when cloning a private repository. What should I check?</h1><p class="concept-answer">A successful reply confirms the model credentials work. Cloning uses the Git identity selected for the repository. Check the clone URL, protocol, host, access permissions, and credential expiry.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/repositories/">Repositories and Git access</a></nav><h1>The model answers, but clone returns 401 or 403. Which identity do I check?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/1.webp" width="900" height="600" alt="Doubao receives a chat reply while the repository drawer refuses to open." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>It answers in chat, but cloning the private repo returns 403.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/2.webp" width="900" height="600" alt="Kimi holds separate envelopes for the model and Git." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Chat confirms model access. Cloning uses the Git credential matched to the repository URL.</p></div><div class="concept-panel__evidence"><p>Two independent results · example</p><pre><code>Model request: response received
+Git clone: 403</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/3.webp" width="900" height="600" alt="Doubao checks the URL and selected Git credential." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Doubao</b><p>I&#x27;ll check the host, protocol, repository read access, and expiration.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/109/4.webp" width="900" height="600" alt="Kimi retries from the same sandbox with the corrected Git credential." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Kimi</b><p>Retry clone with the matched Git identity. The model group can keep using its current credential.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../108/">Previous concept</a><a href="../110/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

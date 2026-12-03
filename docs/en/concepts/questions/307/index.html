@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Where do model API requests from the coding tool originate? · Grasp</title>
+  <title>Who sends the model request, and why doesn&#x27;t the browser call the model? · Grasp</title>
   <meta name="description" content="The coding tool typically sends them from the sandbox to the configured model endpoint, possibly through an organization gateway or proxy. The browser presents progress and results, while the Grasp server schedules work and manages authorization.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/307/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/307/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Where do model API requests from the coding tool originate?</h1><p class="concept-answer">The coding tool typically sends them from the sandbox to the configured model endpoint, possibly through an organization gateway or proxy. The browser presents progress and results, while the Grasp server schedules work and manages authorization.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/architecture/">System architecture</a></nav><h1>Who sends the model request, and why doesn&#x27;t the browser call the model?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/1.webp" width="900" height="600" alt="DeepSeek Whale submits a request in the browser while the model endpoint is on another device." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I type my request in the browser. Does it call the model endpoint?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/2.webp" width="900" height="600" alt="Claude sends the configured model request from the coding tool inside the sandbox." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The coding tool in the sandbox usually sends the request to the configured model endpoint.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/3.webp" width="900" height="600" alt="DeepSeek Whale sees an organization route calls through its configured gateway or proxy." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>If the organization configured a proxy, the request follows that path.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/307/4.webp" width="900" height="600" alt="Claude checks authorization in the control plane while the browser shows the response." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The browser displays progress while Grasp manages tasks and access. Check which endpoint the sandbox actually used.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../306/">Previous concept</a><a href="../308/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

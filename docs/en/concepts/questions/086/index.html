@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>How does a test step see uncommitted changes made earlier in the same workflow run? · Grasp</title>
+  <title>How can testing see changes that implementation hasn&#x27;t pushed? · Grasp</title>
   <meta name="description" content="Grasp reuses the same sandbox for sequential steps in one run. The implementation step leaves its files in their existing directory, and the test step uses that same workspace even before the changes are pushed to Git.">
   <link rel="canonical" href="https://cocofhu.github.io/grasp-site/en/concepts/questions/086/">
   <link rel="alternate" hreflang="zh-CN" href="https://cocofhu.github.io/grasp-site/concepts/questions/086/">
@@ -43,7 +43,15 @@
     </div>
   </header>
   <main id="main" class="concept-shell concept-reading">
-      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>How does a test step see uncommitted changes made earlier in the same workflow run?</h1><p class="concept-answer">Grasp reuses the same sandbox for sequential steps in one run. The implementation step leaves its files in their existing directory, and the test step uses that same workspace even before the changes are pushed to Git.</p>
+      <nav class="concept-breadcrumb" aria-label="Page location"><a href="../../">Concept Comics</a><span aria-hidden="true"> / </span><a href="../../topics/sandbox/">Sandboxes and workspaces</a></nav><h1>How can testing see changes that implementation hasn&#x27;t pushed?</h1><ol class="concept-panels" data-panels="4" aria-label="Comic panels" role="list"><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/1.webp" width="900" height="600" alt="Claude leaves the edited orders file on this run&#x27;s bench." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The edits are in the sandbox. I haven&#x27;t pushed them to Git.</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/2.webp" width="900" height="600" alt="DeepSeek Whale takes the test step to the same workbench." decoding="async">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>Does the test step need to clone a second copy?</p></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/3.webp" width="900" height="600" alt="Claude points to the updated file still in the workspace." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>Lady Claude</b><p>The steps in one run reuse the same sandbox. Testing reads the files I just wrote.</p></div><div class="concept-panel__evidence"><p>The same run</p><pre><code>Implementation edits → Same workspace → Test reads</code></pre></div></figcaption></figure></li><li><figure class="concept-panel">
+        <img src="/grasp-site/assets/concepts/panels/086/4.webp" width="900" height="600" alt="DeepSeek Whale runs the test from the same directory and verifies two rows." decoding="async" loading="lazy">
+        <figcaption><div class="concept-panel__balloon"><b>DeepSeek Whale</b><p>I got the export from the changed version. I&#x27;ll record the result with this run&#x27;s files.</p></div></figcaption></figure></li></ol>
       <nav class="concept-reading__pager" aria-label="Adjacent concepts"><a href="../085/">Previous concept</a><a href="../087/">Next concept</a></nav>
     </main>
   <footer class="concept-footer"><div class="concept-shell">

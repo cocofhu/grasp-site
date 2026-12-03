@@ -1,0 +1,746 @@
+{
+  "381": {
+    "title": [
+      "谁拿走了最后一个沙箱名额",
+      "Who took the last sandbox slot?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 看着三张卡分别亮起 Solo、流程和聊天测试，容量表三格都满",
+          "GLM sees cards for solo, workflow and chat testing fill the three capacity slots"
+        ],
+        "say": [
+          [
+            "glm",
+            "我只开了一个 Solo，怎么仪表一下显示三个沙箱？",
+            "I opened only one solo session. Why does the meter show three sandboxes?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 沿计量表插槽拉出三条线，分别通向正在启动、在运行和正在释放的任务",
+          "Kimi follows the three slots to a starting, a running and a releasing sandbox"
+        ],
+        "say": [
+          [
+            "kimi",
+            "要沙箱的工作流、Agent 对话测试也用同一个池。创建中、运行中、还没确认释放都算。",
+            "Workflows and agent chat tests that need a sandbox use the same pool. Starting, running, and not-yet-released instances all count."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "容量实例",
+            "Example capacity"
+          ],
+          "lines": [
+            [
+              "上限 3",
+              "Limit 3"
+            ],
+            [
+              "Solo：运行中",
+              "Solo: running"
+            ],
+            [
+              "工作流：创建中",
+              "Workflow: starting"
+            ],
+            [
+              "Agent 测试：释放中",
+              "Agent test: releasing"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 把一张新的运行卡放到等候队列，盯着最后一格的释放信号",
+          "GLM puts a new run card in the queue and watches the final slot for release"
+        ],
+        "say": [
+          [
+            "glm",
+            "第四笔先排队。刚点停止的那台还没退回名额。",
+            "The fourth job queues. The one I just stopped hasn't returned its slot yet."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 收到释放确认，最后一格闪过空槽后新任务被取走",
+          "Kimi receives a release receipt; the last slot clears and the next queued task moves in"
+        ],
+        "say": [
+          [
+            "kimi",
+            "等后端确认释放，新任务才能拿走这一个名额。",
+            "The next job can take the slot once the provider confirms release."
+          ]
+        ]
+      }
+    ]
+  },
+  "382": {
+    "title": [
+      "创建和释放的过渡时间也占名额",
+      "Provisioning and releasing still use capacity"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 同时按了两个开始按钮，两张创建卡已插进仅有的两个算力槽",
+          "GLM starts two jobs; their provisioning cards occupy both available capacity slots"
+        ],
+        "say": [
+          [
+            "glm",
+            "两台还在启动，一台都没就绪。我再开一台会怎么样？",
+            "Both are still starting. What happens if I start a third?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把第三张卡送进队列，指向已插入的两个容量插槽",
+          "Kimi puts the third card on a queue and points at the two reserved slots"
+        ],
+        "say": [
+          [
+            "kimi",
+            "创建已经预留了算力。第三台等一个名额空出来，避免瞬间分超。",
+            "Provisioning reserves compute. The third job waits for a free slot so a burst can't overbook it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 取消第一张卡，容量格仍亮橙色，后端转运轨道尚未清空",
+          "GLM cancels the first card while the slot remains amber and provider cleanup is still in progress"
+        ],
+        "say": [
+          [
+            "glm",
+            "我点取消了，状态还是「释放中」。这时仍然不能算空闲。",
+            "I canceled it, but it still says Releasing. That slot isn't free yet."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 收到回收的绿色回执后移开旧卡，第三张卡从队列落到释放的槽里",
+          "Kimi receives a green release receipt, removes the old card, and moves the next queued job into the slot"
+        ],
+        "say": [
+          [
+            "kimi",
+            "拿到释放确认，再把这个名额分给排队任务。",
+            "Give the slot to the queued job once release is confirmed."
+          ]
+        ]
+      }
+    ]
+  },
+  "383": {
+    "title": [
+      "一直保活的工作台要算进容量",
+      "Include long-lived sandboxes in capacity planning"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 绘出两张一夜未关的工作台，又收到一叠早晨任务卡",
+          "GLM sees two workbenches still on overnight and receives a stack of morning jobs"
+        ],
+        "say": [
+          [
+            "glm",
+            "平时两台长期留着，上午最忙时还来八个任务。上限就设八？",
+            "We keep two around continuously and get eight extra jobs at peak. Should I set the limit to eight?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 把两张保留卡和八张高峰卡排在容量板上，再预留一个启动空槽",
+          "Kimi places two retained and eight peak-use cards on the board, leaving one spare slot for cold starts"
+        ],
+        "say": [
+          [
+            "kimi",
+            "先加上固定占用，再加高峰并发，给冷启动和释放时间留点余量。",
+            "Add steady use and peak concurrency, then leave headroom for provisioning and releasing."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "估算示例",
+            "Example estimate"
+          ],
+          "lines": [
+            [
+              "2 台常驻 + 8 台高峰并发 + 冷启动余量",
+              "2 retained + 8 peak concurrent + startup headroom"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 去查看两个 Docker 与 K8s 任务机器并发现仍插着容量插头",
+          "GLM checks Docker and Kubernetes workers and sees both still connected to capacity"
+        ],
+        "say": [
+          [
+            "glm",
+            "Docker 和 K8s 的任务还在挂着。我让不再需要的会话走正常释放。",
+            "The Docker and Kubernetes workers still have slots. I'll release sessions we no longer need through the normal flow."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 检查另一台明确设为保活的 E2B 工作台，它仍占一个橙色容量格",
+          "Kimi checks an E2B worker explicitly kept alive and sees it still in an amber capacity slot"
+        ],
+        "say": [
+          [
+            "kimi",
+            "E2B 如果显式保活也一样要算。跑一轮高峰，再用实际占用修正计划。",
+            "An E2B instance explicitly kept alive counts too. Run a peak exercise and adjust the plan from actual usage."
+          ]
+        ]
+      }
+    ]
+  },
+  "384": {
+    "title": [
+      "调低上限，谁会继续工作",
+      "What keeps running when the limit goes down"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在已有三个工作台亮着时，把容量滑块从三往二挪",
+          "GLM lowers the capacity slider from three to two while three workers are active"
+        ],
+        "say": [
+          [
+            "glm",
+            "三台还在跑。我把上限改成二，会当场挤掉一台吗？",
+            "Three workers are running. If I lower the limit to two, will one be kicked out immediately?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 指着仍亮的三台机器，让一个新建请求和一个恢复请求留在等候线",
+          "Kimi points at three lit workers and keeps a new launch and a resume request waiting"
+        ],
+        "say": [
+          [
+            "kimi",
+            "现有运行继续。这个上限约束之后的新建和恢复。",
+            "Current jobs continue. The limit applies to future launches and resumes."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "调低当下",
+            "At the time of the change"
+          ],
+          "lines": [
+            [
+              "已占用：3",
+              "In use: 3"
+            ],
+            [
+              "新上限：2",
+              "New limit: 2"
+            ],
+            [
+              "新建与恢复：等待",
+              "New launches and resumes: waiting"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 看第一台完成熄灯，两台仍亮，队列继续等",
+          "GLM sees the first worker finish, leaving two still lit and the queue waiting"
+        ],
+        "say": [
+          [
+            "glm",
+            "第一台收工后还在上限上，队列仍然没有空位。",
+            "The first job finished, and we are still at the limit. There is no free slot yet."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 等到第二台完成并确认释放，将排队请求放上一个空台",
+          "Kimi waits for the second release confirmation and sends a queued request to the newly available worker"
+        ],
+        "say": [
+          [
+            "kimi",
+            "降到一台时才空出名额，排队请求才重新有机会启动。",
+            "Once usage drops to one, a slot opens and a queued request becomes eligible."
+          ]
+        ]
+      }
+    ]
+  },
+  "385": {
+    "title": [
+      "给沙箱选内存，先看同时工作的峰值",
+      "Size sandbox memory from overlapping work"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 给命令行、构建、浏览器三张卡贴上同一个低内存标签，构建开始时指针升高",
+          "GLM gives the CLI, build and browser one small memory budget, then the gauge spikes when a build starts"
+        ],
+        "say": [
+          [
+            "glm",
+            "聊天单独跑得动，为什么一打开预览再打包就被杀了？",
+            "The CLI works on its own. Why does it get killed when I open preview and run a build?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用同一个典型项目把三条内存曲线分别测出来",
+          "Kimi measures separate memory traces for the CLI, build, and browser using the representative project"
+        ],
+        "say": [
+          [
+            "kimi",
+            "分开测 Agent CLI、构建和浏览器的峰值，用一份平时真会跑的项目。",
+            "Measure the peaks for the agent CLI, build, and browser on a project people actually use."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 让构建和浏览器同时工作，三条曲线叠在时间轴的同一段",
+          "GLM runs the build while the browser is active so peaks overlap on a shared timeline"
+        ],
+        "say": [
+          [
+            "glm",
+            "构建这一分钟和预览重在一起，合计峰值远高于只聊天的时候。",
+            "During that minute the build and preview overlap. The combined peak is much higher than during chat alone."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 调高测试模板预算到峰值上方，重复相同任务直到报告和预览同时成功",
+          "Kimi sets a test template above the observed peak and reruns the same job until the report and preview both succeed"
+        ],
+        "say": [
+          [
+            "kimi",
+            "给这段并发留余量，再小规模试跑。通过后才改默认模板规格。",
+            "Leave headroom for that overlap and run a small pilot before changing the default template."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "测试组合示例",
+            "Example test workload"
+          ],
+          "lines": [
+            [
+              "Agent CLI + npm run build + 浏览器预览",
+              "Agent CLI + npm run build + browser preview"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "386": {
+    "title": [
+      "池满了，先找可以收工的会话",
+      "Find finished sessions before freeing a full pool"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 看满格指示表和三张状态不同的任务卡",
+          "GLM sees a full capacity gauge with three task cards in different states"
+        ],
+        "say": [
+          [
+            "glm",
+            "池满了。我能把最老的一台直接停掉吗？",
+            "The pool is full. Can I just stop the oldest worker?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 逐张看活动状态与最近成果，圈出已交付的冷清工作台",
+          "Kimi checks activity and saved results and circles a quiet, delivered session"
+        ],
+        "say": [
+          [
+            "kimi",
+            "先找空闲或已交付的会话。确认有要保留的代码或产物，再决定怎么收工。",
+            "Start with idle or delivered sessions. Identify the code and artifacts to keep before deciding how to close one."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 打开已交付的报告和变更记录，按下保存并停止",
+          "GLM opens the delivered report and change record, then chooses Save and stop"
+        ],
+        "say": [
+          [
+            "glm",
+            "这笔报告已经登记，工作区还想留。选保存并停止，等它确认归档。",
+            "The report is registered and we still need the workspace. I'll save and stop and wait for the archive confirmation."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在另一张废弃实验的卡上标记取消，等待确认后队列往前推进",
+          "Kimi marks a discarded experiment for cancellation and watches the queue advance after confirmation"
+        ],
+        "say": [
+          [
+            "kimi",
+            "那笔不打算恢复的试验可以按流程取消。两种动作都看实际释放状态。",
+            "Cancel the experiment through the normal flow if it won't be resumed. In either case check the actual release status."
+          ]
+        ]
+      }
+    ]
+  },
+  "387": {
+    "title": [
+      "工作区归档里存了什么",
+      "What actually goes into a workspace archive"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 正往归档箱放项目源文件和依赖文件夹，重的缓存箱被卡在外边",
+          "GLM puts source files and a dependency folder toward the archive; large cache boxes stay out"
+        ],
+        "say": [
+          [
+            "glm",
+            "恢复后源码回来了，为什么刚装的依赖不在？",
+            "My source came back after restore. Why are the dependencies I installed missing?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将源码、配置和锁文件排进归档箱，把缓存和依赖放到可重建的架子",
+          "Kimi archives source, settings and lockfiles while placing caches and dependencies on the rebuild shelf"
+        ],
+        "say": [
+          [
+            "kimi",
+            "归档保留工作区文件。常见依赖和缓存可以复建，所以这些大目录会跳过。",
+            "The archive keeps workspace files. It skips common dependency and cache directories because they can be rebuilt."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "典型排除",
+            "Typical exclusions"
+          ],
+          "lines": [
+            [
+              "node_modules · .venv · __pycache__ · .cache · .pnpm-store",
+              "node_modules · .venv · __pycache__ · .cache · .pnpm-store"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 从新打开的归档拿出程序和锁文件，照项目说明执行安装",
+          "GLM pulls source and a lockfile from the restored archive and follows the project setup instructions"
+        ],
+        "say": [
+          [
+            "glm",
+            "我看到了锁文件。用它重新安装，再跑一次之前的测试。",
+            "I have the lockfile. I'll reinstall from it, then rerun the earlier test."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 拿到通过的测试报告，把启动命令和依赖文件留在项目架子",
+          "Kimi collects a passing test report and leaves the startup instructions alongside the project files"
+        ],
+        "say": [
+          [
+            "kimi",
+            "测试过了。下次恢复也能沿项目里的命令和锁文件找回工作环境。",
+            "The test passed. The checked-in commands and lockfile will let the next restore rebuild the same setup."
+          ]
+        ]
+      }
+    ]
+  },
+  "388": {
+    "title": [
+      "冷恢复能接回文件，进程要重开",
+      "A cold restore brings back files and restarts processes"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 在旧沙箱打开预览服务器旁边写代码，随后将工作区保存",
+          "GLM edits code beside a running preview server and saves the workspace"
+        ],
+        "say": [
+          [
+            "glm",
+            "我先保存，这个预览服务刚刚还开着。等会回来继续。",
+            "I'll save the workspace. The preview server was still running when I left."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 打开新沙箱工作台，项目文件可见，旧的进程指示和 IDE 缓存槽空着",
+          "Kimi opens a new worker with the project present and the old process and IDE cache slots empty"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这是冷恢复。新容器接回归档的文件，旧进程、内存和工作区外的远程 IDE 缓存要重建。",
+            "This is a cold restore. The new container gets archived files back. Processes, memory and remote IDE caches outside the workspace have to be rebuilt."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "GLM 对照一张复现说明安装依赖，照着启动命令重开服务",
+          "GLM checks a setup note, reinstalls dependencies and starts the preview server again"
+        ],
+        "say": [
+          [
+            "glm",
+            "我照复现说明核对系统版本，重新装依赖，再启动预览。",
+            "I'll check the system version, reinstall dependencies, and start preview using the setup notes."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "复现卡示例",
+            "Example setup note"
+          ],
+          "lines": [
+            [
+              "Node 版本 · 安装命令 · 服务启动命令",
+              "Node version · install command · service start command"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 在新沙箱打开页面，对照保存前的最后一个界面变化并通过",
+          "Kimi opens the page on the new worker and verifies the last UI change from before the save"
+        ],
+        "say": [
+          [
+            "kimi",
+            "页面回来了，刚才那行改动也在。把这张复现卡随项目留好。",
+            "The page is back, and the last edit is there. Keep these setup notes with the project."
+          ]
+        ]
+      }
+    ]
+  },
+  "389": {
+    "title": [
+      "保存失败时，先保住还在跑的工作区",
+      "Keep the running workspace when archiving fails"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 点击保存并停止，归档箱在容量校验口亮红灯，工作机仍亮着",
+          "GLM chooses Save and stop; the archive hits a size check while the worker stays on"
+        ],
+        "say": [
+          [
+            "glm",
+            "提示归档太大。我的工作台和刚改的文件还在吗？",
+            "The archive is too large. Is my workspace with the latest edits still there?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从仍运行的电脑打开刚修改的文件，再找最近写进工作区的巨大视频样例",
+          "Kimi opens the changed file on the live worker and finds an oversized sample video written recently"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这次保存失败，原工作负载保留。我们先查的大文件是刚放进去的样片。",
+            "The save failed and the workload was preserved. Let's start with the new sample video."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "失败示例",
+            "Example failed save"
+          ],
+          "lines": [
+            [
+              "归档超出大小限制",
+              "Archive exceeds size limit"
+            ],
+            [
+              "原工作负载保留",
+              "Original workload retained"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 将需要长期保留的视频单独归档，把多余副本移出工作区，然后再次保存",
+          "GLM stores the required video separately, removes the duplicate from the workspace, and tries saving again"
+        ],
+        "say": [
+          [
+            "glm",
+            "样片单独存好，再移出重复拷贝。我重试保存并核对归档是否成功。",
+            "I'll store the sample separately, remove the duplicate, and retry the save."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 看到归档校验成功和工作台关闭，把另一张存储故障排查卡分开放好",
+          "Kimi sees archive verification succeed and the worker shut down, with other storage failures kept on a separate card"
+        ],
+        "say": [
+          [
+            "kimi",
+            "这次归档通过，工作负载才收掉。若提示校验失败，则先看归档存储状态。",
+            "This time the archive passed, then the workload stopped. If verification fails next time, check the archive store first."
+          ]
+        ]
+      }
+    ]
+  },
+  "390": {
+    "title": [
+      "把备份权限收在一个桶前缀里",
+      "Scope workspace archive permissions to a bucket prefix"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "GLM 拿着涵盖整个仓库的大钥匙，面前只需要读写货架的一小格",
+          "GLM lifts a key for the whole store even though the archive uses only one shelf"
+        ],
+        "say": [
+          [
+            "glm",
+            "工作区归档要写 S3，我给整个存储账号的权限？",
+            "Workspace archives go to S3. Should I give it access to the whole storage account?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用一把小钥匙打开归档专用前缀，演示写入、读取、删除和中止未完成的拷贝",
+          "Kimi uses a narrow key for the archive prefix to write, read, delete and abort an incomplete upload"
+        ],
+        "say": [
+          [
+            "kimi",
+            "给这个桶前缀四种动作。写归档、恢复时读、清理旧点，以及中止分片上传。",
+            "Grant the four actions on the archive prefix: write, read for restore, delete old points, and abort multipart uploads."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "桶前缀对象权限",
+            "Bucket prefix object actions"
+          ],
+          "lines": [
+            [
+              "s3:PutObject",
+              "s3:PutObject"
+            ],
+            [
+              "s3:GetObject",
+              "s3:GetObject"
+            ],
+            [
+              "s3:DeleteObject",
+              "s3:DeleteObject"
+            ],
+            [
+              "s3:AbortMultipartUpload",
+              "s3:AbortMultipartUpload"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "GLM 在本地 MinIO 找不到桶专用域名，把桶名从主机位置移到地址路径",
+          "GLM has no bucket-specific hostname on local MinIO and moves the bucket name from host to path"
+        ],
+        "say": [
+          [
+            "glm",
+            "这台 MinIO 没有桶子域名。我切到路径式访问。",
+            "This MinIO setup doesn't have bucket subdomains. I'll turn on path-style access."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "路径式地址示例",
+            "Example path-style URL"
+          ],
+          "lines": [
+            [
+              "https://storage.example.invalid/archives/grasp/task-a.tgz",
+              "https://storage.example.invalid/archives/grasp/task-a.tgz"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Kimi 从沙箱读出刚备份的归档做恢复，又确认相邻存储空间仍锁着",
+          "Kimi restores from the saved archive and sees the neighboring prefix remain locked"
+        ],
+        "say": [
+          [
+            "kimi",
+            "用测试任务验证备份、恢复和清理，再确认这个账号碰不到旁边的前缀。",
+            "Use a test task to verify save, restore and cleanup, then confirm the account cannot reach a neighboring prefix."
+          ]
+        ]
+      }
+    ]
+  }
+}

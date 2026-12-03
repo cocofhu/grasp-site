@@ -1,0 +1,618 @@
+{
+  "321": {
+    "title": [
+      "用官方 Docker 发布栈，主机先准备什么？",
+      "What host setup does the Docker release stack need?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼拿着第一次部署的预备单。",
+          "DeepSeek Whale holds the checklist for her first deployment."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我准备拿一台机器启动发布版。先核对哪几件？",
+            "I'm preparing a host for the release stack. What should I verify first?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在待选机器检查系统和处理器。",
+          "Claude checks the operating system and processor of the intended host."
+        ],
+        "say": [
+          [
+            "claude",
+            "先选与镜像兼容的 Linux 主机。官方发布示例按 Linux amd64。",
+            "Choose a Linux host compatible with the image. The release example uses Linux amd64."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼检查 Git、Docker Engine 和 Compose v2。",
+          "DeepSeek Whale checks Git, Docker Engine, and Compose v2."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我确认这三个工具在主机可用。",
+            "I'll verify those three tools on the host."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 试拉所需镜像并核对浏览器可达的入口。",
+          "Claude verifies image pull access and that the browser can reach the intended endpoint."
+        ],
+        "say": [
+          [
+            "claude",
+            "再检查能否拉取镜像，以及用户能否访问要开放的服务。",
+            "Then check that the host can pull images and users can reach the services you expose."
+          ]
+        ]
+      }
+    ]
+  },
+  "322": {
+    "title": [
+      "镜像、容器和持久数据，有什么区别？",
+      "What are images, containers, and persistent data?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包想替换旧应用容器，担心附件跟着没。",
+          "Doubao wants to replace an old container and worries about attachments disappearing."
+        ],
+        "say": [
+          [
+            "doubao",
+            "换一个容器以后，之前上传的报告会丢吗？",
+            "If I replace the container, will earlier reports disappear?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从封好的基础镜像启动一个实例。",
+          "Kimi starts an instance from a packaged image."
+        ],
+        "say": [
+          [
+            "kimi",
+            "镜像是预先封装的环境。容器是从它启动的一次实例。",
+            "The image packages the environment. A container is an instance started from that image."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包看到附件独立保存在容器外挂载的磁盘。",
+          "Doubao sees attachments on storage mounted separately from the container."
+        ],
+        "say": [
+          [
+            "doubao",
+            "容器外的持久目录独立保存数据。确认报告在那个目录。",
+            "External persistent storage keeps data separately. I'll verify that's where the reports are stored."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用新容器挂上同一个持久目录并打开原报告。",
+          "Kimi mounts the same data on a replacement and opens the original report."
+        ],
+        "say": [
+          [
+            "kimi",
+            "新容器重新挂同一目录，再打开样例确认数据仍可读。",
+            "Mount the same directory on the replacement, then open a sample to verify the data."
+          ]
+        ]
+      }
+    ]
+  },
+  "323": {
+    "title": [
+      "发布栈、源码栈和生产覆盖文件各用在哪？",
+      "When should I use the release, source, or production Compose setup?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼在三份看起来相近的部署文件间选择。",
+          "DeepSeek Whale compares three deployment files that look similar."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我先试用，后面可能改代码或给团队正式用。要选哪个？",
+            "I'll try it first, then maybe develop it or deploy it for the team. Which file should I use?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用现成镜像从发布栈启一个测试站。",
+          "Claude starts a test deployment from release images."
+        ],
+        "say": [
+          [
+            "claude",
+            "试运行先用发布栈的现成镜像。",
+            "Use prebuilt release images for a quick trial."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在另一张开发桌打开源码与热更新工具。",
+          "DeepSeek Whale opens source and live update tooling at a development desk."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我要改项目代码时，换源码栈做开发和热更新。",
+            "For development and live updates, use the source stack."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在实际团队入口加生产覆盖配置。",
+          "Claude adds production overrides for the team deployment."
+        ],
+        "say": [
+          [
+            "claude",
+            "正式运行明确域名、密钥、镜像和持久目录，按需要加生产 Compose 覆盖。",
+            "For production, specify domains, secrets, images, and persistent data in the Compose overrides."
+          ]
+        ]
+      }
+    ]
+  },
+  "324": {
+    "title": [
+      "首页开了，第一次任务为什么还要等镜像？",
+      "Why does the first task still pull an image after the homepage loads?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼看到主页已经显示，首次运行却在等。",
+          "DeepSeek Whale sees the homepage load while the first task waits."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "站已经开了。为什么第一项任务还要下载东西？",
+            "The site already works. Why does the first task need a download?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 分开显示已经运行的控制面与尚未创建的任务沙箱。",
+          "Claude shows the running control plane separately from the sandbox that hasn't been created yet."
+        ],
+        "say": [
+          [
+            "claude",
+            "控制面起来时，任务沙箱可能还没有创建。",
+            "The control plane can start before any task sandbox exists."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼从第一次沙箱创建的记录看到拉镜像。",
+          "DeepSeek Whale sees the image pull in the first sandbox's startup events."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网关现在才拉沙箱镜像。第一次请求多承担了这一步。",
+            "The gateway is pulling the sandbox image now. The first task has to wait for it."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 按发布指南准备指定镜像，下一次创建更早进入启动。",
+          "Claude preloads the supported image and sees the next task reach startup sooner."
+        ],
+        "say": [
+          [
+            "claude",
+            "需要减少首次等待时，对照发布指南提前拉取那个沙箱镜像。",
+            "To reduce first-run wait, pre-pull the intended sandbox image using the release guide."
+          ]
+        ]
+      }
+    ]
+  },
+  "325": {
+    "title": [
+      "为什么服务端、网关和镜像要锁成一套？",
+      "Why pin the server, gateway, and sandbox image as a tested set?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 混用两套发布的网关和沙箱镜像，初次测试异常。",
+          "Grok mixes a gateway and image from different releases and sees a startup issue."
+        ],
+        "say": [
+          [
+            "grok",
+            "能打开页面，但新沙箱报能力等级不匹配。",
+            "The homepage loads, but the sandbox reports a capability mismatch."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 对照服务、网关和镜像的协议版本。",
+          "Kimi compares protocol and capability versions across the components."
+        ],
+        "say": [
+          [
+            "kimi",
+            "三者要满足协议和能力等级约定。选同一套已经验证的发布组合。",
+            "The three must agree on protocols and capability levels. Use a release combination you've tested."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 为三项分别记录实际镜像摘要。",
+          "Grok records the image digest for each component."
+        ],
+        "say": [
+          [
+            "grok",
+            "我记录每项实际运行的镜像摘要。",
+            "I'll record the digest for every image actually running."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用固定组合重跑一次真实任务。",
+          "Kimi reruns a real task on the pinned combination."
+        ],
+        "say": [
+          [
+            "kimi",
+            "用一项任务验证，出问题再从记录找实际运行的是哪套。",
+            "Verify with one real task. If it fails later, the records identify the exact combination."
+          ]
+        ]
+      }
+    ]
+  },
+  "326": {
+    "title": [
+      "镜像标签和摘要，哪个能找回完全一样的镜像？",
+      "Which lets me reproduce an exact image: tag or digest?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "豆包两次拉同一标签，发现包里的内容变了。",
+          "Doubao pulls the same tag twice and finds the content changed."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我还叫它 release，为什么重部署的镜像不同？",
+            "The tag is still release. Why is the redeployed image different?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 区分纸面发布标签和盖章的内容摘要。",
+          "Kimi compares a release label with a fingerprint of its contents."
+        ],
+        "say": [
+          [
+            "kimi",
+            "标签方便识别发布名，但可能指到新的内容。摘要指向确定内容。",
+            "A tag names a release, but it can move. A digest identifies exact contents."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "豆包在生产部署记录中保留收到的摘要。",
+          "Doubao records the digest used in production."
+        ],
+        "say": [
+          [
+            "doubao",
+            "我在部署记录写镜像摘要，以后能拿回这一份。",
+            "I'll record the image digest so I can retrieve that exact one."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 用原摘要进行试回滚并核对版本。",
+          "Kimi tests a rollback by selecting the recorded digest."
+        ],
+        "say": [
+          [
+            "kimi",
+            "重部署或回滚时按摘要核对，确认取到的是当时验证的镜像。",
+            "On redeployment or rollback, check the digest to confirm you're using the image you tested."
+          ]
+        ]
+      }
+    ]
+  },
+  "327": {
+    "title": [
+      "主页能开，要怎么分别检查 Grasp 和网关？",
+      "How do I check the Grasp service and gateway separately?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼登录了主页却创建不了任务。",
+          "DeepSeek Whale can open the homepage but can't create a task."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "网页能开。我怎么知道是控制面还是网关？",
+            "The site loads. How do I tell whether the service or gateway is failing?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 从用户服务入口检查健康接口。",
+          "Claude checks the service's health endpoint."
+        ],
+        "say": [
+          [
+            "claude",
+            "Grasp 服务查 /api/health。",
+            "Check the Grasp service at /api/health."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在另一台网关机器查看它自己的健康结果。",
+          "DeepSeek Whale checks the gateway's separate health result."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "沙箱网关查 /healthz。它和网页健康是两处。",
+            "Check the sandbox gateway at /healthz. It is a separate health check."
+          ]
+        ],
+        "evidence": {
+          "label": [
+            "两个检查",
+            "Two health checks"
+          ],
+          "lines": [
+            [
+              "Grasp：/api/health",
+              "Grasp: /api/health"
+            ],
+            [
+              "网关：/healthz",
+              "Gateway: /healthz"
+            ]
+          ]
+        }
+      },
+      {
+        "alt": [
+          "Claude 在两处都通过后开一个最小任务确认环境实际可用。",
+          "Claude opens a minimal task after both checks pass."
+        ],
+        "say": [
+          [
+            "claude",
+            "两处都好，再做一次最小创建验证。任务能不能开，还取决于网关。",
+            "After both pass, test a minimal sandbox launch. Task creation also depends on the gateway."
+          ]
+        ]
+      }
+    ]
+  },
+  "328": {
+    "title": [
+      "部署时提示端口被占用，去哪儿看？",
+      "Where do I check when a deployment port is already in use?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 第二次启动时报监听地址冲突。",
+          "Grok sees a listener conflict before the second deployment starts."
+        ],
+        "say": [
+          [
+            "grok",
+            "启动报端口占用。环境里可能已有另一个进程。",
+            "Startup says the port is in use. Another process might already be listening."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 从主机检查两个实际监听服务。",
+          "Kimi checks the two listener ports on the host."
+        ],
+        "say": [
+          [
+            "kimi",
+            "从宿主机查 8080 和 8899 的监听服务，确认谁在用。",
+            "Inspect listeners on ports 8080 and 8899 on the host and identify the process."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 给这个部署选一个空闲的端口。",
+          "Grok picks an unused port for this deployment."
+        ],
+        "say": [
+          [
+            "grok",
+            "我按部署配置调整到空闲端口。",
+            "I'll assign a free port in the deployment settings."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 核对改端口后的代理、回连和健康检查。",
+          "Kimi verifies proxy, callback, and health check targets after the change."
+        ],
+        "say": [
+          [
+            "kimi",
+            "同步检查各处代理地址、沙箱回连和健康目标，再开最小任务。",
+            "Update and test the proxy, callback, and health targets before running a small task."
+          ]
+        ]
+      }
+    ]
+  },
+  "329": {
+    "title": [
+      "为什么 Docker socket 和特权模式需要更小心？",
+      "Why are the Docker socket and privileged mode sensitive?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "Grok 把一条普通任务拿到能管理所有容器的控制口。",
+          "Grok brings an ordinary task to a control port that can manage every container."
+        ],
+        "say": [
+          [
+            "grok",
+            "这个 socket 能改宿主机上的容器。普通任务也要用吗？",
+            "This socket controls containers on the host. Does an ordinary task need it?"
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 将控制接口放回受限的管理位置。",
+          "Kimi restricts the control interface to a management station."
+        ],
+        "say": [
+          [
+            "kimi",
+            "Docker socket 权限很高。特权沙箱也能使用更广的系统能力。",
+            "The Docker socket has broad access. Privileged sandboxes also get greater system capabilities."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Grok 将获信任的任务和未知来源的任务分到不同环境。",
+          "Grok separates trusted jobs from jobs submitted by unknown parties."
+        ],
+        "say": [
+          [
+            "grok",
+            "我保护控制口，只让受信任的人和任务用这一套。",
+            "I'll restrict the control interface and keep this deployment for trusted people and workloads."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Kimi 在独立环境验证另一类任务的实际权限。",
+          "Kimi checks access for that other workload in a separate environment."
+        ],
+        "say": [
+          [
+            "kimi",
+            "不互信的任务另选合适隔离边界，按部署实际检查权限。",
+            "Use a suitable separate boundary for workloads that don't trust each other, and verify the actual permissions."
+          ]
+        ]
+      }
+    ]
+  },
+  "330": {
+    "title": [
+      "Docker 和微虚拟机，怎么按团队信任范围选？",
+      "How do I choose Docker or microVMs for my team's workloads?"
+    ],
+    "panels": [
+      {
+        "alt": [
+          "大肥鱼准备给同组做一次内部试运行。",
+          "DeepSeek Whale prepares a trial for her own team."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "我们已有 Linux 主机，先给同组试。",
+            "We already have a Linux host and want a trial for our own team."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 在同一信任范围用 Docker 跑一项小任务。",
+          "Claude runs a small Docker task within one trust boundary."
+        ],
+        "say": [
+          [
+            "claude",
+            "同一信任范围加现成主机，Docker 往往容易试跑。",
+            "Docker is often easy to try when you have a host and a shared trust boundary."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "大肥鱼在另一方案检查不同任务之间的内核边界。",
+          "DeepSeek Whale evaluates kernel boundaries for a different set of tasks."
+        ],
+        "say": [
+          [
+            "deepseek",
+            "另一组任务需要更强隔离，我评估微虚拟机。",
+            "The other workloads need stronger separation, so I'll evaluate microVMs."
+          ]
+        ]
+      },
+      {
+        "alt": [
+          "Claude 用试运行核对网络、权限和资源限制。",
+          "Claude checks networking, permissions, and resources in trial runs."
+        ],
+        "say": [
+          [
+            "claude",
+            "逐项验证网络、权限和资源限制，再决定这类任务放哪儿。",
+            "Verify networking, permissions, and resource limits before assigning workloads."
+          ]
+        ]
+      }
+    ]
+  }
+}
